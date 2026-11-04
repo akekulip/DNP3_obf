@@ -26,7 +26,20 @@ def block_bootstrap(per_block, seed=SEED, resamples=BOOTSTRAP_RESAMPLES):
                 resamples=resamples, seed=seed)
 
 
-def load_rows(path):
+def rows_by_device(rows):
+    """{device: rows} from one combined rows file's `device` column (eval_rows, step-2 T6); a row without a device is
+    refused, never pooled."""
+    out = {}
+    for row in rows:
+        if not row.get('device'):
+            raise ValueError('row %s/%s seq %s has no device' % (row.get('block_id'), row.get('arm'), row.get('seq')))
+        out.setdefault(row['device'], []).append(row)
+    return out
+
+
+def load_rows(path, combined=False):
+    """rows.csv as typed dicts. A file whose rows name more than one device is refused unless combined=True (then split
+    it with rows_by_device): every single-device tool would otherwise pool two relays (step-2 failure #12)."""
     rows = []
     with Path(path).open() as stream:
         for row in csv.DictReader(stream):
@@ -36,4 +49,8 @@ def load_rows(path):
                 row[field] = int(row[field])
             row['repetition'] = int(row['repetition']) if row['repetition'] else None
             rows.append(row)
+    devices = sorted({row.get('device') for row in rows} - {None, ''})
+    if len(devices) > 1 and not combined:
+        raise ValueError('%s holds rows of %d devices (%s); split them by device first'
+                         % (path, len(devices), ', '.join(devices)))
     return rows

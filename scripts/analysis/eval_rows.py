@@ -21,7 +21,8 @@ EXPECTED = {'READ': 65, 'SELECT': 64, 'OPERATE': 64}
 TRAIN_REPETITIONS = range(1, 9)
 FIELDS = ('campaign', 'block_id', 'block_index', 'd_ms', 'repetition', 'split', 'arm', 'arm_position', 'trial',
           'seq', 'operation', 'read_class', 'clrt_ms', 'ack_ms', 'rt_ms', 'req_len', 'resp_len', 'resp_segments',
-          'piggyback', 'outcome', 'iin', 'app_ok', 'crob', 'observed_at_ns', 'retx_out', 'retx_in', 'kernel_drops')
+          'piggyback', 'outcome', 'iin', 'app_ok', 'crob', 'observed_at_ns', 'retx_out', 'retx_in', 'kernel_drops',
+          'device')            # device: the block's configured outstation IP (step-2 T6); always the last column
 ARTIFACTS = ('out.pcap', 'in.pcap', 'master.json', 'result.json')
 
 
@@ -149,7 +150,8 @@ def campaign_rows(campaign):
             arm = trial.parent.name
             context = dict(campaign=manifest['campaign_id'], block_id=step['id'], block_index=index, d_ms=d_ms,
                            repetition=repetition, split=split, arm=arm,
-                           arm_position=order.index(arm) if arm in order else None)
+                           arm_position=order.index(arm) if arm in order else None,
+                           device=config['endpoints']['outstation_ip'])
             got, trial_problems, trial_inputs = trial_rows(trial, context, EXPECTED)
             rows.extend(got)
             problems.extend('%s: %s' % (step['id'], p) for p in trial_problems)

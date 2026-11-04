@@ -1,0 +1,105 @@
+{
+ "chance": 0.5,
+ "command": [
+  "--device",
+  "SEL-751=results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-751.csv",
+  "--device",
+  "SEL-787=results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-787.csv",
+  "--output",
+  "results/hardware/native/clrt_two_relays_20261104_01/analysis/device_fingerprint_rt_ms",
+  "--k",
+  "8",
+  "32",
+  "64",
+  "--feature",
+  "rt_ms"
+ ],
+ "feature": "rt_ms per operation (Formby Eq. 1 signature)",
+ "h_rule": "1.05 x q0.995 of training rt_ms",
+ "inputs": {
+  "SEL-751": {
+   "path": "results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-751.csv",
+   "sha256": "75e63c821c3c18abf4f0a87a0531dff9a0374ac39d05cc5f5d895525d6788cb3"
+  },
+  "SEL-787": {
+   "path": "results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-787.csv",
+   "sha256": "535a6df97be74dca54765e4f197f3bc2fb171e3c2db6f485576730f0f3fe01d3"
+  }
+ },
+ "label": "device",
+ "labels": [
+  "SEL-751",
+  "SEL-787"
+ ],
+ "results": [
+  {
+   "above_h_train": 10,
+   "arm": "off",
+   "ba": {
+    "blocks": 8,
+    "estimate": 0.70703125,
+    "lower": 0.671875,
+    "resamples": 10000,
+    "seed": 20261027,
+    "upper": 0.74609375
+   },
+   "d_ms": 0,
+   "h_ms": 20.425404961500053,
+   "k": 8,
+   "observer": "pre_deployment",
+   "operation": "READ",
+   "overflow_test": 0.00341796875,
+   "saturated": false,
+   "skipped_repetitions": [],
+   "test_windows": 256,
+   "train_windows": 256
+  },
+  {
+   "above_h_train": 10,
+   "arm": "off",
+   "ba": {
+    "blocks": 8,
+    "estimate": 0.875,
+    "lower": 0.78125,
+    "resamples": 10000,
+    "seed": 20261027,
+    "upper": 0.96875
+   },
+   "d_ms": 0,
+   "h_ms": 20.425404961500053,
+   "k": 32,
+   "observer": "pre_deployment",
+   "operation": "READ",
+   "overflow_test": 0.00341796875,
+   "saturated": false,
+   "skipped_repetitions": [],
+   "test_windows": 64,
+   "train_windows": 64
+  },
+  {
+   "above_h_train": 10,
+   "arm": "off",
+   "ba": {
+    "blocks": 8,
+    "estimate": 0.9375,
+    "lower": 0.84375,
+    "resamples": 10000,
+    "seed": 20261027,
+    "upper": 1.0
+   },
+   "d_ms": 0,
+   "h_ms": 20.425404961500053,
+   "k": 64,
+   "observer": "pre_deployment",
+   "operation": "READ",
+   "overflow_test": 0.00341796875,
+   "saturated": false,
+   "skipped_repetitions": [],
+   "test_windows": 32,
+   "train_windows": 32
+  }
+ ],
+ "schema": "device-fingerprint-v2",
+ "seed": 20261027,
+ "skipped": []
+}

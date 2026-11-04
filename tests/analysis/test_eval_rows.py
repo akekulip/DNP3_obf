@@ -159,3 +159,35 @@ def test_mixed_relay_wire_schemas_are_reported():
     assert eval_rows.mixed_schema_problems({'sel751-wire-v2'}) == []
     problems = eval_rows.mixed_schema_problems({'sel751-wire-v2', 'sel751-wire-v3'})
     assert len(problems) == 1 and 'sel751-wire-v2' in problems[0] and 'sel751-wire-v3' in problems[0]
+
+
+EVAL = ROOT / 'results/hardware/campaigns/rc01_hw_c72_eval_20261027_01/rc01_hw_c72_eval_20261027_01'
+
+
+@pytest.mark.skipif(not EVAL.is_dir(), reason='c72 evaluation campaign evidence not present')
+def test_device_column_is_appended_and_every_existing_column_is_unchanged():
+    """Step-2 T6 (failure #12): rows carry the block's device (its configured outstation IP). Dropping that column
+    reproduces the committed c72 rows byte for byte (results/analysis/evaluation/final/rows/rows_manifest.json)."""
+    import csv
+    import hashlib
+    import io
+    rows, problems, _, _ = eval_rows.campaign_rows(EVAL)
+    assert not problems and eval_rows.FIELDS[-1] == 'device'
+    assert {row['device'] for row in rows} == {'192.168.10.7'}
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=eval_rows.FIELDS[:-1], lineterminator='\r\n', extrasaction='ignore')
+    writer.writeheader()
+    writer.writerows(rows)
+    committed = json.loads((ROOT / 'results/analysis/evaluation/final/rows/rows_manifest.json').read_text())
+    assert hashlib.sha256(stream.getvalue().encode()).hexdigest() == committed['rows_sha256']
+
+
+def test_watchdog_flags_a_block_that_names_a_device():
+    """Its size, IIN and CROB expectations are the SEL-751's; a device block is reported, never silently checked
+    against them (step-2 T6; per-device expectations come with the step-4 design)."""
+    import eval_watchdog
+    cfg = json.loads((ROOT / 'results/hardware/campaigns/rc01_hw_c72_20261027_02/configs/02_d5_reference.json').read_text())
+    assert eval_watchdog.device_anomalies(cfg) == []
+    cfg['device'] = dict(file='devices/schweitzer_0030a7232fea.json', sha256='0' * 64)
+    (message,) = eval_watchdog.device_anomalies(cfg)
+    assert 'schweitzer_0030a7232fea' in message and 'SEL-751' in message

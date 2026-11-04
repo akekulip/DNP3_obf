@@ -68,6 +68,23 @@ Chance is 0.5 on both. Sources: `analysis/device_fingerprint/device_fingerprint.
   - Formby's substation devices had stable CLRTs of tens to hundreds of milliseconds, where two moments sufficed.
     These two relays differ mainly in the shape of a multimodal distribution, which the 200-bin histogram captures.
 
+**Other timing observers on the same windows (step-2 T6, R12; 4 Nov 2026).** The same two analyses on the other two
+times eval_rows records per exchange: `ack_ms` (request to the relay's ACK, which T does not defend) and `rt_ms`
+(request to complete response). Same rows, K and seed; each JSON records its command.
+
+| Feature | Naive Bayes BA, K = 8 | K = 32 | K = 64 | GMM accuracy, K = 8 / 32 / 64 / 128 |
+|---|---|---|---|---|
+| CLRT (`clrt_ms`, above) | 0.730 [0.684, 0.777] | 0.844 [0.781, 0.922] | 0.906 [0.812, 0.969] | 0.506 / 0.539 / 0.531 / 0.594 |
+| Request to ACK (`ack_ms`) | 0.566 [0.520, 0.617] | 0.625 [0.484, 0.750] | 0.594 [0.406, 0.781] | 0.539 / 0.555 / 0.609 / 0.531 |
+| Request to response (`rt_ms`) | 0.707 [0.672, 0.746] | 0.875 [0.781, 0.969] | 0.938 [0.844, 1.000] | 0.506 / 0.523 / 0.516 / 0.562 |
+
+Sources: `analysis/device_fingerprint_{ack_ms,rt_ms}/device_fingerprint.json` and
+`analysis/device_clustering_{ack_ms,rt_ms}/device_clustering.json`.
+- The request-to-ACK time separates the relays only weakly: above chance at K = 8, with intervals that reach below
+  0.5 at K = 32 and 64.
+- The request-to-response time separates them as well as CLRT does; it contains CLRT. When T holds every response to
+  ACK + D, the native `ack_ms` is what remains in `rt_ms`, so a defended run must report all three observers.
+
 **Timestamp resolution.** The timestamps are Vision's kernel software receive times (SO_TIMESTAMPNS). The NIC
 batches receive interrupts (adaptive coalescing, about 50 us; `scripts/hardware/restore_baseline/vision_rx_coalesce.json`),
 so an ACK and a response that arrive within one batch get almost the same time.

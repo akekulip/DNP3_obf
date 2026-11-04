@@ -69,8 +69,10 @@ def mean_variance(windows):
     return np.array([[float(np.mean(w['values'])), float(np.var(w['values']))] for w in windows], dtype=float)
 
 
-def run(devices, ks=KS, seed=eval_common.SEED):
+def run(devices, ks=KS, seed=eval_common.SEED, feature='clrt_ms'):
     """devices: {name: rows}. ARI and purity of an unlabelled grouping of the windows, per (method, K)."""
+    if feature not in device_fingerprint.FEATURES:
+        raise ValueError('feature must be one of %s' % ', '.join(device_fingerprint.FEATURES))
     if len(devices) < 2:
         raise ValueError('device clustering needs at least two devices (the label is the device)')
     if any(k < 1 for k in ks):
@@ -79,7 +81,7 @@ def run(devices, ks=KS, seed=eval_common.SEED):
     excluded = {name: sum(1 for r in rows if r['piggyback']) for name, rows in devices.items()}
     results = []
     for k in ks:
-        windows = [w for name in labels for w in device_fingerprint.windows(name, devices[name], k)]
+        windows = [w for name in labels for w in device_fingerprint.windows(name, devices[name], k, feature)]
         counts = {name: sum(w['device'] == name for w in windows) for name in labels}
         if min(counts.values()) < 2:
             results.append(dict(k=k, method=None, skipped='a device has fewer than two windows', windows=counts))
@@ -91,28 +93,39 @@ def run(devices, ks=KS, seed=eval_common.SEED):
         assign = best_mapping(truth, groups)
         predicted = [assign[g] for g in groups]
         per_class, summary = formby_metrics(truth, predicted, labels)
-        results.append(dict(k=k, method='formby_gmm', feature='(mean, variance) of CLRT per window', windows=counts,
+        results.append(dict(k=k, method='formby_gmm', feature='(mean, variance) of %s per window' % ('CLRT' if feature == 'clrt_ms' else feature), windows=counts,
                             per_class=per_class, summary=summary, ari=float(adjusted_rand_score(truth, groups)),
                             purity=purity(truth, groups), cluster_to_device={str(g): d for g, d in assign.items()},
                             gmm_means={assign[g]: [float(v) for v in gmm.means_[g]] for g in range(len(labels))}))
     return dict(schema='device-clustering-v1', label='device', labels_used_for='scoring only', labels=labels,
-                feature='(mean, variance) of CLRT per window of K (Formby Sec. IV-A3)', seed=seed,
+                feature='(mean, variance) of %s per window of K (Formby Sec. IV-A3)'
+                % ('CLRT' if feature == 'clrt_ms' else feature), seed=seed,
                 excluded_piggyback=excluded, results=results)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--device', action='append', required=True, metavar='NAME=ROWS_CSV')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--device', action='append', metavar='NAME=ROWS_CSV')
+    source.add_argument('--rows', type=Path, metavar='ROWS_CSV', help='one rows file, split by its device column')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--k', type=int, nargs='+', default=list(KS))
+    parser.add_argument('--feature', choices=device_fingerprint.FEATURES, default='clrt_ms')
     args = parser.parse_args(argv)
-    pairs = [item.split('=', 1) for item in args.device]
-    if len({name for name, _ in pairs}) != len(pairs):
-        parser.error('each --device NAME must be unique')
-    paths = dict(pairs)
-    report = run({name: eval_common.load_rows(path) for name, path in paths.items()}, ks=tuple(args.k))
-    report['inputs'] = {name: dict(path=path, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
-                        for name, path in paths.items()}
+    if args.rows is not None:
+        devices = eval_common.rows_by_device(eval_common.load_rows(args.rows, combined=True))
+        inputs = dict(rows=dict(path=str(args.rows), sha256=hashlib.sha256(args.rows.read_bytes()).hexdigest()))
+    else:
+        pairs = [item.split('=', 1) for item in args.device]
+        if len({name for name, _ in pairs}) != len(pairs):
+            parser.error('each --device NAME must be unique')
+        paths = dict(pairs)
+        devices = {name: eval_common.load_rows(path) for name, path in paths.items()}
+        inputs = {name: dict(path=path, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
+                  for name, path in paths.items()}
+    report = run(devices, ks=tuple(args.k), feature=args.feature)
+    report['inputs'] = inputs
+    report['command'] = list(sys.argv[1:] if argv is None else argv)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'device_clustering.json').write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
     for r in report['results']:

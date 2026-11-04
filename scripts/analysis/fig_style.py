@@ -31,6 +31,9 @@ ARM_MARKER = {'off': 'o', 'combined': 'D', 'timing_only': 's', 'size_only': '^'}
 ARM_STYLE = {'off': '-', 'combined': '--', 'timing_only': ':', 'size_only': '-.'}
 ARM_WIDTH = {'off': 1.4, 'combined': 1.4, 'timing_only': 1.9, 'size_only': 1.9}   # light colours drawn thicker
 ARM_ORDER = ('off', 'timing_only', 'size_only', 'combined')
+# Two devices, in the order a figure lists them (SEL-751 first in every committed figure). They reuse the off/combined
+# pair, so a figure coloured by device shows arms as panels, never as colours in the same axes.
+DEVICE_STYLE = (dict(color='#4472C4', marker='o', ls='-'), dict(color='#ED7D31', marker='D', ls='--'))
 CLASS_COLOR = {'READ': '#1B9E77', 'SELECT': '#7570B3', 'OPERATE': '#C2185B'}
 CLASS_STYLE = {'READ': '-', 'SELECT': '--', 'OPERATE': ':'}
 CLASS_MARKER = {'READ': 'P', 'SELECT': 'X', 'OPERATE': 'h'}

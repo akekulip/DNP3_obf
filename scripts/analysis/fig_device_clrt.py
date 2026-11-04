@@ -21,7 +21,6 @@ import device_fingerprint  # noqa: E402
 import eval_common  # noqa: E402
 import fig_style as fs  # noqa: E402
 
-STYLE = {0: dict(color='#4472C4', marker='o', ls='-'), 1: dict(color='#ED7D31', marker='D', ls='--')}
 BIN_MS, TOP_MS = 0.25, 12.0
 
 
@@ -40,7 +39,7 @@ def main(argv=None):
     fig, (ax_a, ax_b) = fs.pair()
     handles, bins = [], np.arange(0.0, TOP_MS + BIN_MS, BIN_MS)
     for index, (name, rows) in enumerate(sorted(devices.items())):
-        style = STYLE[index]
+        style = fs.DEVICE_STYLE[index]
         rows = [r for r in rows if not r['piggyback']]
         windows = device_fingerprint.windows(name, rows, args.k)
         means = [np.mean(w['values']) for w in windows]

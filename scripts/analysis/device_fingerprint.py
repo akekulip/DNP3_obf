@@ -47,8 +47,11 @@ def signature(values, high):
     return np.bincount(np.minimum(np.floor(values / high * (BINS - 1)), BINS - 1).astype(int), minlength=BINS)
 
 
-def windows(device, rows, k):
-    """Consecutive windows of k CLRT values, never crossing a device, block, arm or operation."""
+FEATURES = ('clrt_ms', 'ack_ms', 'rt_ms')     # CLRT (Formby), request->ACK, request->response (R12 observers)
+
+
+def windows(device, rows, k, feature='clrt_ms'):
+    """Consecutive windows of k values of one timing feature, never crossing a device, block, arm or operation."""
     groups = {}
     for row in rows:
         if not row['piggyback']:
@@ -60,7 +63,7 @@ def windows(device, rows, k):
             chunk = members[start:start + k]
             out.append(dict(device=device, block_id=block_id, arm=arm, operation=operation, d_ms=chunk[0]['d_ms'],
                             repetition=chunk[0]['repetition'], split=chunk[0]['split'],
-                            values=[r['clrt_ms'] for r in chunk]))
+                            values=[r[feature] for r in chunk]))
     return out
 
 
@@ -96,8 +99,10 @@ def evaluate(train, test, labels, rng):
                 ba=eval_common.block_bootstrap(per_rep) if per_rep else None, skipped_repetitions=skipped_reps)
 
 
-def run(devices, ks=KS, seed=eval_common.SEED):
+def run(devices, ks=KS, seed=eval_common.SEED, feature='clrt_ms'):
     """devices: {name: rows}. Balanced accuracy over devices per (observer, D, arm, operation, K)."""
+    if feature not in FEATURES:
+        raise ValueError('feature must be one of %s' % ', '.join(FEATURES))
     if len(devices) < 2:
         raise ValueError('device fingerprinting needs at least two devices (the label is the device)')
     if any(k < 1 for k in ks):
@@ -108,7 +113,7 @@ def run(devices, ks=KS, seed=eval_common.SEED):
     for k in ks:
         pool = {}
         for name, rows in devices.items():
-            for w in windows(name, rows, k):
+            for w in windows(name, rows, k, feature):
                 pool.setdefault((w['d_ms'], w['operation'], w['arm'], w['split']), []).append(w)
         arms = sorted({key[2] for key in pool})
         combos = [(o, d, a, op) for d in sorted({key[0] for key in pool}) for op in sorted({key[1] for key in pool})
@@ -125,23 +130,33 @@ def run(devices, ks=KS, seed=eval_common.SEED):
             results.append(dict(where, train_windows=len(train), test_windows=len(test),
                                 **evaluate(train, test, labels, rng)))
     return dict(schema='device-fingerprint-v2', label='device', labels=labels, chance=1 / len(labels),
-                feature='clrt_ms per operation (Formby Eq. 1 signature)', h_rule='1.05 x q%.3f of training CLRT'
-                % H_QUANTILE, seed=seed, results=results, skipped=skipped)
+                feature='%s per operation (Formby Eq. 1 signature)' % feature, h_rule='1.05 x q%.3f of training %s'
+                % (H_QUANTILE, 'CLRT' if feature == 'clrt_ms' else feature), seed=seed, results=results, skipped=skipped)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--device', action='append', required=True, metavar='NAME=ROWS_CSV')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--device', action='append', metavar='NAME=ROWS_CSV')
+    source.add_argument('--rows', type=Path, metavar='ROWS_CSV', help='one rows file, split by its device column')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--k', type=int, nargs='+', default=list(KS))
+    parser.add_argument('--feature', choices=FEATURES, default='clrt_ms')
     args = parser.parse_args(argv)
-    pairs = [item.split('=', 1) for item in args.device]
-    if len({name for name, _ in pairs}) != len(pairs):
-        parser.error('each --device NAME must be unique')
-    paths = dict(pairs)
-    report = run({name: eval_common.load_rows(path) for name, path in paths.items()}, ks=tuple(args.k))
-    report['inputs'] = {name: dict(path=path, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
-                        for name, path in paths.items()}
+    if args.rows is not None:
+        devices = eval_common.rows_by_device(eval_common.load_rows(args.rows, combined=True))
+        inputs = dict(rows=dict(path=str(args.rows), sha256=hashlib.sha256(args.rows.read_bytes()).hexdigest()))
+    else:
+        pairs = [item.split('=', 1) for item in args.device]
+        if len({name for name, _ in pairs}) != len(pairs):
+            parser.error('each --device NAME must be unique')
+        paths = dict(pairs)
+        devices = {name: eval_common.load_rows(path) for name, path in paths.items()}
+        inputs = {name: dict(path=path, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
+                  for name, path in paths.items()}
+    report = run(devices, ks=tuple(args.k), feature=args.feature)
+    report['inputs'] = inputs
+    report['command'] = list(sys.argv[1:] if argv is None else argv)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'device_fingerprint.json').write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
     for r in report['results']:

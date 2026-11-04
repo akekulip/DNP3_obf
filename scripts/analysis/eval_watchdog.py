@@ -57,6 +57,14 @@ def block_anomalies(rows, d_ms):
     return anomalies
 
 
+def device_anomalies(config):
+    """The expectations above are the SEL-751's (NATIVE, PADDED, IIN_OK, CROB statuses). A block that names a device
+    (step-2 registry) is reported, not checked against them; per-device expectations come with the step-4 design."""
+    if config.get('device') is None:
+        return []
+    return ['block names device %s: this watchdog checks only the SEL-751 expectations' % config['device']['file']]
+
+
 def retransmitted_exchanges(wire):
     """Indices of exchanges whose request or response bytes were sent more than once."""
     found = set()
@@ -122,7 +130,8 @@ def main():
             arms = sorted({row['arm'] for row in rows})
             if arms != sorted(order):
                 problems.append('arms with data %s, planned %s' % (arms, order))
-            anomalies = problems + capture_anomalies(step['run_root']) + block_anomalies(rows, d_ms)
+            anomalies = (device_anomalies(config) + problems + capture_anomalies(step['run_root'])
+                         + block_anomalies(rows, d_ms))
             stamp = time.strftime('%H:%M:%S')
             if anomalies:
                 for anomaly in anomalies:
