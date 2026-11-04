@@ -266,3 +266,63 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
 - 2026-10-30 evening: pushed at Philip's request (origin/main c08c66fac -> 1a4cacd74; tag c72-validation-final
   unchanged). HANDOVER rewritten for the stop: c72 is the build, c75 section, open items (wrap replay BLOCKED with
   both causes; window updates/keepalives documented, unqualified). No task open.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-10-31T01:16:23Z -->
+### Compaction handoff — 2026-10-31T01:16:23Z
+- Git: branch `main`, 10 uncommitted file(s): results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r1_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r2_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r3_20261030_01/ results/hardware/campaigns/rc01_hw_c74diag_e2o_20261030_01/ 
+- Last verification run recorded: 2026-10-31T00:22:23Z	cd /home/philip/.claude/projects/-home-philip-Projects-DNP3/memory && sed -i 's/origin\/main = 1a4cacd74 (c72 restored a
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+- 2026-11-02 Philip opened c76: c72 with the READ padding points ONLINE (flags octet 0x01, value 0) instead of
+  0x00, so a passive observer cannot pick the padding out by its Offline flag; the master ignores points >= 1024 by
+  index. Scope: derive from results/builds/c72/response_only.p4 (pipe-1 egress only: plu.padobj2, plz w0-w2 with
+  their block CRCs, the 4 continuation points written over rh appctrl/func/iin, the 32w0 inputs of crc_pl_uc and
+  crc_co_c0, and the mixed checksum constant folded into m.len_delta); new constants
+  tests/fixtures/vectors/constants_two_read_relay_online.json (never edit existing vectors, profile.py, build.py or
+  the template: they are every build's package closure); read_policy_expect.construct takes the continuation points
+  from the constants. Then package, compile once (SDK 9.13.2), pin, 17-driver model gate, compare with c72.
+  Hardware NOT in this step: dnp3_codec.py:391 (requires 00) sits in the bound checker closure and needs Philip's
+  go, as does any SEL-751 run. Before/after pcaps for c72: results/builds/c72/padding_pcaps/ (untracked).
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-02T22:40:50Z -->
+### Compaction handoff — 2026-11-02T22:40:50Z
+- Git: branch `main`, 20 uncommitted file(s): PLAN.md WORKING_NOTES.md scripts/model/read_policy_expect.py results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/analysis/c76_model_gate_console.log results/builds/c72/padding_pcaps/ results/builds/c76/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ 
+- Last verification run recorded: 2026-11-02T20:08:37Z	python3 -I -c " import json;d=json.load(open('tests/fixtures/vectors/read_class_templates.json'))['databases'] for db,v 
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-03T19:54:51Z -->
+### Compaction handoff — 2026-11-03T19:54:51Z
+- Git: branch `main`, 20 uncommitted file(s): PLAN.md WORKING_NOTES.md scripts/model/read_policy_expect.py results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/analysis/c76_model_gate_console.log results/builds/c72/padding_pcaps/ results/builds/c76/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ 
+- Last verification run recorded: 2026-11-03T19:51:16Z	cd /home/philip/Projects/DNP3-lin-offline; B=results/builds/lean_rows; rm -rf $B; mkdir -p $B/source; cp p4/response_onl
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-04T00:37:33Z -->
+### Compaction handoff — 2026-11-04T00:37:33Z
+- Git: branch `main`, 20 uncommitted file(s): PLAN.md WORKING_NOTES.md scripts/model/read_policy_expect.py results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/analysis/c76_model_gate_console.log results/builds/c72/padding_pcaps/ results/builds/c76/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ 
+- Last verification run recorded: 2026-11-04T00:36:50Z	cd /home/philip/Projects/DNP3-lin-offline; python3 - <<'EOF' from pathlib import Path p=Path('docs/RUN_STATE.md'); s=p.r
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-04T16:32:44Z -->
+### Compaction handoff — 2026-11-04T16:32:44Z
+- Git: branch `main`, 20 uncommitted file(s): PLAN.md WORKING_NOTES.md scripts/model/read_policy_expect.py results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/analysis/c76_model_gate_console.log results/builds/c72/padding_pcaps/ results/builds/c76/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ 
+- Last verification run recorded: 2026-11-04T16:32:41Z	cd /home/philip/Projects/DNP3-lin-offline && python3 - <<'EOF' from pathlib import Path p = Path('docs/HW_RESULTS_b12_20
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+## 2026-11-04 — Lin lane on hardware, one repository, classifier correction, SEL-787
+
+- b12 qualified on the SEL-751 except the select-window trial (blocks 9 and 10, t3) and the unrun block 10 t2. Every
+  padded READ was 293/294 octets with the declared object. Results: docs/HW_RESULTS_b12_20261104.md.
+- Philip: everything lives in this repo. The sibling lane, validation and prep folders were moved in (index:
+  docs/README.md) and then deleted. The records are commit 29f78ac1e; bulk data is in git-ignored results/lin_runs/.
+- Classifier: the operation-target classifier was removed (4744ec3b9) and the paper placeholders added (de95f75a3);
+  the device classifier is a5973eba7. The CLAUDE.md rule says the label is the device.
+- Lane code merge: uncommitted, test fixes done.
+  - c72's gate rerun in place is running (results/lin_runs/c72_inplace_gate_20261104/record.json).
+  - Commit only if summarize_v3(results/builds/c72) passes with no blocked reasons.
+  - c76's untracked files were moved to Archive/c76_wip/; they blocked every gate closure.
+- SEL-787 at 192.168.10.8: ARP and ping OK; DNP3 closed by the relay before any request.
+  - Waiting on Philip to set DNPIP1 = 192.168.10.1.
+  - Then run results/hardware/native/sel787_first_contact_20261104_01/probe_v2.py, which reports separate versus
+    piggybacked ACK.
+- Next action: wait for the in-place gate. Then re-pin tests/model/test_abandon_timed.py GATE_RUN to
+  results/models/c72/model_abandon_c72_03, rerun the full suites against the baseline, and commit the merge by
+  explicit paths.

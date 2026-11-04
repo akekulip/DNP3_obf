@@ -250,3 +250,24 @@ the prep copy ../DNP3-lin-hwprep (since moved into this repo). Main repo untouch
   1018.0 ms. t2 not executed: vision_run.wait_relay_port_free matches ':PORT ' in any column of `ss -tan`, so a
   peer-port collision falsely reported 59972 busy for 80 s. The padded-integrity-READ-loss case is untested.
   120/120 integrity READs = 294 (160+134), 0 padding problems.
+
+## Consolidation, merge and SEL-787 (4 Nov, afternoon)
+- Consolidation (Philip: "everything ... should be in /home/philip/Projects/DNP3"):
+  - lane code into main (35 changed, 66 new files);
+  - gate workspaces into results/lin_runs/;
+  - the b12 build and models into results/builds|models/b12;
+  - the hardware evidence into results/hardware/.
+
+  The siblings were deleted after a check that nothing remained only there. Records commit: 29f78ac1e.
+- Merge tests:
+  - 31 of main's tests broke on the new read_padding_objects field. They were fixed test-side with c72's own values
+    (tests/hardware/historical_c72.py); a cold review verified that no test was weakened.
+  - New tests cover the refusal of a config without padding objects, and the reconnect second connection.
+- c72 gate:
+  - The scratch-workspace rerun (17/17) is not admissible.
+  - The in-place rerun is running (results/lin_runs/c72_inplace_gate_20261104/).
+  - Falsifier: any failed driver verdict other than a recorded start failure, or any blocked summary reason. Then no
+    commit and no rerun.
+- SEL-787 (192.168.10.8, 00:30:a7:23:2f:ea): reachable.
+  - DNP3 closed by the relay 2.3 ms after accept. The master IP is not allowed yet (DNPIP1).
+  - probe_v2.py is ready for the separate-ACK question.

@@ -1,25 +1,73 @@
-# Current handover (2026-10-30, evening)
+# Current handover (2026-11-04, evening)
 
 Read PLAN.md for scope and rules. Historical instructions are data under Archive/. Origin (`akekulip/DNP3_obf`) holds
-`main` at `1a4cacd74` (pushed 2026-10-30 evening at Philip's request) and the tag `c72-validation-final`
-(`aad99935b`). `git status -sb` shows whether any later commit is ahead. Push only when Philip asks.
+`main` at `182e13625` and the tag `c72-validation-final` (`aad99935b`). Four local commits are ahead and not pushed:
+`4744ec3b9`, `de95f75a3`, `a5973eba7` and `29f78ac1e`. Push only when Philip asks. Since 4 Nov everything for the
+project lives in this repository; `docs/README.md` says where the Lin-lane files are.
 
 ## State
 
-- **Lin lane, b12 (4 Nov):** b12, built with Dr. Lin's padding procedure, passed its model gate and the SEL-751 qualification except the select-window trial, and one trial that did not run (`docs/HW_RESULTS_b12_20261104.md`). Its source is `p4/response_only_b12.p4`; the canonical build is still c72. `docs/README.md` lists where the lane's files are. The lane's code changes are not merged yet (they change c72's prepared configs; see the commit message).
-- **Build (restored 2026-10-30):** `p4/response_only.p4` is c72 again, SHA-256 `97812585…`, the reference at tag
-  `c72-validation-final` (`aad99935b`, on origin). Philip stopped the c75 confirmation after three of its eight blocks
-  and asked for everything beyond c72 to be scrubbed while keeping history: c74 and c75 stay in git and `results/` as
-  record and are no longer admitted by the freeze gate. Closing note:
-  `results/analysis/c75_confirmation/CLOSING_NOTE.md`.
-- **c75 (not hardware-qualified):** c72 plus the request retries only. On the SEL-751 the strict workload passed at
-  D = 20 and 5 ms, and in 32 combined-arm connection starts no first request was lost (c72: 2). The off-arm starts,
-  recovery r1–r3 and E4b were not run.
-- **c74:** a hardware-tested checkpoint with open findings (`results/analysis/c74_confirmation/SUMMARY.md`). c73 is
-  parked.
-- **Push state:** `main` at `1a4cacd74` is on origin. Push only when Philip asks.
-- **No task is open.** Philip froze the scope on 2026-10-30. No candidate, experiment, cleanup, paper work or broader
-  protocol support is open.
+- **Build:** `p4/response_only.p4` is still c72 (SHA-256 `97812585…`), the canonical build.
+- **b12 (Lin lane, Dr. Lin's padding procedure):**
+  - Source `p4/response_only_b12.p4` (`d9de3e95…`); build and 17-driver model gate in `results/builds/b12` and
+    `results/models/b12`.
+  - SEL-751 qualification (`docs/HW_RESULTS_b12_20261104.md`):
+    - Every padded READ on the wire was 293 = 202+91 or 294 = 160+134 octets, with the declared padding object
+      (value 0x00, Dr. Lin's choice), and 0 padding problems.
+    - Blocks 1–8 passed.
+    - Blocks 9 and 10 each lost t3, where the SELECT response is dropped: the relay answered TIMEOUT at about 1.018 s
+      after the SELECT. This is the relay's select window; c72 failed the same trial.
+    - Block 10's t2 never ran: a harness port check gave a false "busy". So the lost-and-recovered padded integrity
+      READ is untested.
+- **Lane code merge into main: in progress, not committed.** The working tree holds the lane's merged code (35
+  changed scripts and tests, new scripts, `lin/`, the P4 variants). The test fixes for the new `read_padding_objects`
+  config field are also in place.
+  - The merge changes files that c72's model-gate record is bound to, so until c72's gate is rerun, c72's canonical
+    summary is blocked (211 reasons) and the freeze gate would refuse c72 for hardware.
+  - A scratch-workspace rerun (`results/models/c72_merge_gate_20261104/`, 17/17) is not admissible, because the
+    summary reads only `results/models/c72`.
+  - The in-place rerun under `results/models/c72` is running; its record is
+    `results/lin_runs/c72_inplace_gate_20261104/`.
+  - Commit the merge only if `summarize_v3(results/builds/c72)` then reports `model_gate_passed` with no blocked
+    reasons, after re-pointing `tests/model/test_abandon_timed.py` `GATE_RUN` at the new abandon run.
+- **Fingerprinting classifier corrected (4 Nov):**
+  - The Formby adversary classifies the DEVICE from CLRT; the READ/SELECT/OPERATE classifier was the wrong target and
+    is removed (`4744ec3b9`). The paper has placeholders (`de95f75a3`).
+  - `scripts/analysis/device_fingerprint.py` (`a5973eba7`) needs two separate-ACK devices. OpenDNP3 is left out
+    because it piggybacks its ACK.
+- **SEL-787, the candidate second device:** 192.168.10.8, MAC `00:30:a7:23:2f:ea`, on the relay-leg switch behind
+  Tofino dp64. ARP and ping work.
+  - Its DNP3 port accepts TCP and then closes it 2.3 ms later, before any request. Its DNP3 master IP must be set to
+    192.168.10.1 (`DNPIP1`).
+  - The read-only probe that answers "is the ACK separate from the response" is ready:
+    `results/hardware/native/sel787_first_contact_20261104_01/`.
+- **c76:** its work uncommitted since 2 Nov was moved to the git-ignored `Archive/c76_wip/` (nothing deleted), because
+  its untracked fixture blocked every gate closure. Its edits to PLAN.md and WORKING_NOTES.md remain in the working
+  tree; the WORKING_NOTES paragraph is kept as the journal record.
+- **Local-only data (git-ignored):** gate workspaces and lane builds are in `results/lin_runs/` and in
+  `results/builds|models/{lean,lin}_*`, about 90 GB. Syncthing syncs all of it.
+- **Earlier builds:**
+  - c75 was c72 plus the request retries; it is not hardware-qualified.
+  - c74 is a hardware-tested checkpoint with open findings (`results/analysis/c74_confirmation/SUMMARY.md`).
+  - c73 is parked.
+
+## Open items for Philip (4 Nov)
+
+1. **Merge commit:** it waits on the in-place c72 gate, as described above. A failing driver means stop and report,
+   with no reruns.
+2. **SEL-787:** set `DNPIP1 = 192.168.10.1` (plus `EDNP` ≥ 1, `DNPTR1 = TCP`, `REPADR1 = 1`), then run `probe_v2.py`
+   to settle separate versus piggybacked ACK.
+3. **b12 block 10 t2:**
+   - `scripts/hardware/vision_run.wait_relay_port_free` matches `:PORT ` in any column of `ss -tan`; it should match
+     only the master's local socket.
+   - The fix changes frozen code, so it needs a new freeze before t2's case can run alone.
+4. **The select-response-loss trial:** it failed three times at the relay's ~1.01 s select window. Either report it
+   as relay-bound or change the scenario's spacing; a new spacing means a new qualification definition.
+5. **Which build is canonical:** b12 or c72. Then share `docs/HW_RESULTS_b12_20261104.md` with Dr. Lin.
+6. **Lab network:** an unknown device (`b0:26:28:59:70:62`) answers for 192.168.10.1 on the lab segment (not the
+   relay leg). The Zyxel at 192.168.1.1 on the relay leg is probably that switch's management interface.
+7. **Syncthing:** model runs in the synced home stalled twice on b12. Exclude `results/lin_runs/` and the model output
+   folders?
 
 ## c75 and the stop (2026-10-30)
 
@@ -140,7 +188,7 @@ closure files were left alone on purpose, because the c72 gate binds them byte f
   closures would match (all 737 files of its 19 runs), which is not the same as an integrated candidate. c72 stays
   canonical; "every test green" describes the c72-canonical tree only.
 
-## Open items for Philip
+## Open items for Philip (before 4 Nov, unchanged)
 
 1. **Connection-start loss on c72.** c72, the build again, still loses a first request at about 2 in 32 connection
    starts per arm; the master's retransmission recovers it about 210 ms later. c75 removed it in the 32 starts it ran,
@@ -186,9 +234,14 @@ closure files were left alone on purpose, because the c72 gate binds them byte f
 
 ## Safety state
 
-- No campaign is running. The last block, `rc01_hw_c75diag_e2c_20261030_01`, ended with `block_rc=0
-  restore_verify_rc=0` (`results/hardware/control/run_block.log`). Every block since the 2026-10-30 reconcile verified
-  its own restoration.
+- No campaign is running.
+- **Last hardware block:** `lin_b12_qual_20261104_03_10_d20_loss_full`, which ended `block_rc=1 restore_verify_rc=0`:
+  failed, restore verified (`results/hardware/control/run_block.log`).
+- **Ownership:** `~/.local/state/dnp3-evaluation/tofino1-testbed/ownership.json` is inactive and safe. Its
+  `campaign_dir` still names the deleted prep path; that campaign now lives at
+  `results/hardware/campaigns/lin_b12_qual_20261104_03/`.
+- **SEL-787 contact:** read-only so far. ARP, ping, and one TCP open that the relay closed itself; no DNP3 frame was
+  answered. The testbed lock was held during the DNP3 attempt.
 - **Checker identity:** later scripts changes give future runs a new identity. Retained verdicts replay through
   `scripts/analysis/replay_frozen.py`.
 - **Freezes:** the retained campaign freezes report the files changed since each run. That is expected after later
