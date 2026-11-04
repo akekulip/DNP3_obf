@@ -346,3 +346,13 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
     then T2a, T3 and T6.
   - Waiting on Philip: where the 147+147 = 294 integrity construction is. Not found in the repo, its history, the
     local data or the c76 archive.
+- Step 2 T4 done:
+  - checkers (3d56cd673): relay_check, standards, campaign_base and persistence take the block device's IP, READ
+    contracts and natives;
+  - Vision side (052f124e7): vision_run --device, relay_master, relay_loss state with IPs, the widened capture
+    filter in device mode, and the false 'port busy' fix.
+  - Configs without a device take exactly the old paths; the byte-identical tests pass.
+  - Suite 998 passed, 2 pre-existing errors; c72 model_gate_passed.
+  - Next: T2a (explicit response pairing in profile_rows and servable(); this stales c72's gate), T3 (freeze binds
+    the device file, preflight readback, MAC check, one device per block, symlink hardening), T0b (TCP profile
+    probe, read-only hardware), T6 (analysis device column). Last: c72 gate rerun in place.
