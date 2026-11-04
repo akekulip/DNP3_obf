@@ -2,6 +2,7 @@
 """Candidate-only installer entrypoint; baseline SHA/mirror gates retained."""
 import argparse
 import importlib.util
+import os
 import re
 import sys
 import tempfile
@@ -37,6 +38,25 @@ def candidate_ports(build_out, timing_contract=None):
     if not path.is_file():
         return {}, ['compiled candidate source is missing: ' + str(path)]
     text = path.read_text(errors='replace')
+    # E selecting its provenance ports through a value set (b11+): no literal dispatch to normalize; the baseline
+    # reader records the ports as runtime and keeps every other port and loopback check
+    provenance = (r'state\s+provenance\s*\{\s*pkt\.extract\(hdr\.prov\);\s*'
+                  r'transition\s+select\(hdr\.prov\.reserved\)\s*\{\s*'
+                  r'16w0:\s*eth;\s*default:\s*reject;\s*\}\s*\}')
+    if len(re.findall(r'transition\s+select\(eg\.egress_port\)\s*\{\s*provenance_ports\s*:\s*provenance;', text)) == 1:
+        if len(re.findall(provenance, text)) != 1:
+            return {}, ['candidate E must take reserved-zero provenance to Ethernet']
+        ports, errors = baseline_ports.read(build_out, timing_contract=timing_contract)
+        if not errors:
+            ports['e_relay_departure'] = 'runtime'     # the relay port is one of cp.e_parser_rows' ports
+        return ports, errors
+    # SBO-in-x candidates (compact19+) route the master port through response_format, which only peeks for
+    # the 0xf7 compact-provenance tag and otherwise continues to the same provenance state. Accept exactly
+    # that state and read the port as a provenance dispatch; any other target still fails below.
+    compact_format = (r'state\s+response_format\s*\{\s*transition\s+select\(pkt\.lookahead<bit<8>>\(\)\)\s*\{\s*'
+                      r'8w0xf7\s*:\s*compact_provenance;\s*default\s*:\s*provenance;\s*\}\s*\}')
+    if len(re.findall(compact_format, text)) == 1 and len(re.findall(r'9w\d+\s*:\s*response_format;', text)) == 1:
+        text = re.sub(r'(9w\d+\s*:\s*)response_format;', r'\1provenance;', text)
     # relay_sbo (c48+) also strips provenance on the physical relay departure. Accept that one extra
     # entry only when it is this build's compiled t_RELAY_PORT, and remove it before the baseline reader.
     relay = re.findall(r'const PortId_t t_RELAY_PORT\s*=\s*9w(\d+)', text)
@@ -49,9 +69,6 @@ def candidate_ports(build_out, timing_contract=None):
             text = text[:found[0].start()] + found[0].group(1) + found[0].group(3) + text[found[0].end():]
     dispatch = (r'transition\s+select\(eg\.egress_port\)\s*\{\s*'
                 r'9w\d+\s*:\s*provenance;\s*9w\d+\s*:\s*provenance;\s*default:\s*accept;\s*\}')
-    provenance = (r'state\s+provenance\s*\{\s*pkt\.extract\(hdr\.prov\);\s*'
-                  r'transition\s+select\(hdr\.prov\.reserved\)\s*\{\s*'
-                  r'16w0:\s*eth;\s*default:\s*reject;\s*\}\s*\}')
     matches = list(re.finditer(dispatch, text))
     if len(matches) != 1 or len(re.findall(provenance, text)) != 1:
         return {}, ['candidate E must dispatch exactly two ports through reserved-zero provenance to Ethernet']
@@ -121,6 +138,8 @@ sealed_readback = module('rearm_sealed_readback', HERE / 'readback.py')
 
 def configure(build_out):
     p4pp = Path(build_out) / 'response_only.p4pp'
+    # cp's device-profile rows go only to the tables this build declares without const entries (profile_rows.py)
+    os.environ['LIN_PROFILE_SOURCE'] = str(p4pp)
     P1_PAD['enabled'] = p4pp.is_file() and 'p1_conn' in p4pp.read_text(errors='replace')
     descriptor = profile.describe(build_out)
     sealed = descriptor['sealed']

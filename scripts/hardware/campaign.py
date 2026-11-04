@@ -15,7 +15,7 @@ _spec.loader.exec_module(HEADROOM)
 _spec = importlib.util.spec_from_file_location('candidate_timing_profile', HERE / 'sealed_profile.py')
 TIMING_PROFILE = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(TIMING_PROFILE)
-EXTRA_FILES = ('scripts/model/cp.py', CANDIDATE + '/hardware/bringup_composite.py', CANDIDATE + '/hardware/snapshot_counters.py', CANDIDATE + '/hardware/sealed_profile.py', CANDIDATE + '/hardware/generation_headroom.py', CANDIDATE + '/hardware/mau_snapshot.py')
+EXTRA_FILES = ('scripts/model/cp.py', 'scripts/model/profile_rows.py', 'scripts/model/device_profile.json', CANDIDATE + '/hardware/bringup_composite.py', CANDIDATE + '/hardware/snapshot_counters.py', CANDIDATE + '/hardware/sealed_profile.py', CANDIDATE + '/hardware/generation_headroom.py', CANDIDATE + '/hardware/mau_snapshot.py')
 
 def _native_inputs_supported(encoding, endpoint_profile='sel751'):
     """The control-timing contract's native inputs: SELECT/OPERATE 37 and either the range READ (49, the single-READ
@@ -158,8 +158,17 @@ class CandidateCampaign(base.Campaign):
             raise HEADROOM.HeadroomError('SEL-751 profile endpoint/physical port identity mismatch')
         if profile.get('tcp_profile') != 'sel751_ts' or encoding.get('tcp_header_octets') != 32 or encoding.get('syn_tcp_header_octets') != 40 or (encoding.get('synack_tcp_header_octets') != 44) or (encoding.get('ipv4_ihl') != 5) or (encoding.get('timestamp_option_prefix') != '0101080a'):
             raise HEADROOM.HeadroomError('SEL-751 profile does not bind the observed timestamp/header contract')
-        if encoding.get('read_images') != {'91': 141, '134': 158} or build.get('image_len') != 60 or build.get('read_images') != {'mixed': 141, 'integrity': 158} or (build.get('read_padding') != {'mixed': 26, 'integrity': 4}):
-            raise HEADROOM.HeadroomError('SEL-751 config and profile must bind the selected two READ images and control60')
+        images = encoding.get('read_images') or {}
+        shapes = inputs.get('read_shapes') or {}
+        declared = {'mixed': images.get('91'), 'integrity': images.get('134')}
+        padding = {'mixed': (shapes.get('mixed') or {}).get('padding_points'),
+                   'integrity': (shapes.get('full') or {}).get('padding_points')}
+        objects = build.get('read_padding_objects') or {}
+        if set(objects) != {'mixed', 'integrity'} or any(type(o) is not dict or o.get('last', -1) - o.get('first', 0) + 1 != padding[c]
+                                                         for c, o in objects.items()):
+            raise HEADROOM.HeadroomError('SEL-751 config must name each READ padding object, matching its point count')
+        if set(images) != {'91', '134'} or build.get('image_len') != 60 or build.get('read_images') != declared or (build.get('read_padding') != padding):
+            raise HEADROOM.HeadroomError('SEL-751 config must bind its profile\'s two READ images and padding, and control60')
         if not _native_inputs_supported(encoding, endpoint_profile) or encoding.get('output_octets') != 60 or type(profile.get('t_child_count')) is not int or (profile['t_child_count'] != 1) or any((type(timing.get(key)) is not int or timing[key] <= 0 for key in keys)):
             raise HEADROOM.HeadroomError('unsupported control-timing profile contract')
         return True

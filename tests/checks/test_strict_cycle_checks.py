@@ -428,11 +428,13 @@ def test_relay_check_cli_derives_the_strict_plan(tmp_path):
     strict_conversation(tmp_path)
     argv = [str(tmp_path), '--master-port', str(PORT), '--reads', '4', '--sbo', '2', '--read-schedule', 'mixed_full']
     with contextlib.redirect_stdout(io.StringIO()):
-        assert relay_check.main(argv + ['--strict-cycle', '--padded', '1']) == 0
+        assert relay_check.main(argv + ['--strict-cycle', '--padded', '1', '--read-images', '141,158,60']) == 0
         assert relay_check.main(argv + ['--strict-cycle', '--padded', '0']) == 1
         assert relay_check.main(argv) == 1                          # the strict master under a normal plan
     with contextlib.redirect_stderr(io.StringIO()), pytest.raises(SystemExit):
         relay_check.main(argv + ['--strict-cycle'])                 # the arm's image is required
+    with contextlib.redirect_stderr(io.StringIO()), pytest.raises(SystemExit):
+        relay_check.main(argv + ['--strict-cycle', '--padded', '1'])  # padded images are the build's, never assumed
 
 
 # ------------------------------------------------------------------------------------------------ standards

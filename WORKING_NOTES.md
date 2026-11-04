@@ -326,3 +326,9 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
 - Next action: wait for the in-place gate. Then re-pin tests/model/test_abandon_timed.py GATE_RUN to
   results/models/c72/model_abandon_c72_03, rerun the full suites against the baseline, and commit the merge by
   explicit paths.
+- Evening:
+  - c72's in-place gate passed 17/17 and `model_summary --enforce` reports `model_gate_passed`. The lane merge is
+    committed (see git log).
+  - SEL-787 (DNP3 address 0): separate ACK on 5/5 READs; record results/hardware/native/sel787_first_contact_20261104_02/.
+  - Next: Philip decides the scope of device fingerprinting. Native SEL-751 vs SEL-787 is possible now; the defended
+    arms need switch support for relay .8.

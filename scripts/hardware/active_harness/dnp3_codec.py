@@ -361,10 +361,18 @@ def read_workload_for_request(application: bytes) -> str:
     raise ValueError("READ request is outside the legacy/mixed/integrity contracts")
 
 
+# switch-added READ padding uses the reserved point range; relay points never reach it (constants reserved_range)
+PADDING_FIRST_INDEX = 1024
+
+
 def validate_response(resp: Response, *, expect_seq: int, expect_function: int,
                       expect_points=None, require_success: bool = False,
-                      expect_read_groups=None, expect_read_workload=None) -> list:
-    """Validate a complete fragment against the entire requested response contract."""
+                      expect_read_groups=None, expect_read_workload=None, expect_padding=None) -> list:
+    """Validate a complete fragment against the entire requested response contract.
+
+    READ padding (points at index >= PADDING_FIRST_INDEX) must be one object of padding points only, the first object
+    of the fragment (the switch prepends it), contiguous from PADDING_FIRST_INDEX, every octet zero. expect_padding,
+    when given (the build's {group, variation, first, last} for this workload), pins its type and range exactly."""
     problems = list(resp.problems)
     if resp.function != FUNC_RESPONSE:
         problems.append("function 0x%02x, expected 0x81" % resp.function)
@@ -381,14 +389,19 @@ def validate_response(resp: Response, *, expect_seq: int, expect_function: int,
             problems.append("unknown READ workload/schema")
             return problems
         schema = READ_SCHEMAS[workload]
-        actual, padding = {}, []
-        for obj in resp.objects:
+        actual, padding, padding_objects = {}, {}, []
+        for position, obj in enumerate(resp.objects):
             key = (obj["group"], obj["variation"])
+            reserved = [point["index"] >= PADDING_FIRST_INDEX for point in obj["points"]]
+            if any(reserved):
+                padding_objects.append(position)
+                if not all(reserved):
+                    problems.append("object %d mixes padding and relay points" % position)
             for point in obj["points"]:
                 index = point["index"]
-                if key == (1, 2) and index >= 1024:
-                    padding.append(index)
-                    if point["raw_hex"] != "00":
+                if index >= PADDING_FIRST_INDEX:
+                    padding.setdefault(key, []).append(index)
+                    if any(bytes.fromhex(point["raw_hex"])):
                         problems.append("padding point %d flags/value are not zero" % index)
                 else:
                     indices = actual.setdefault(key, [])
@@ -401,10 +414,18 @@ def validate_response(resp: Response, *, expect_seq: int, expect_function: int,
             if sorted(actual.get(key, [])) != list(indices):
                 problems.append("object group %d variation %d indices %r, expected %r" %
                                 (key[0], key[1], actual.get(key, []), list(indices)))
-        if padding:
-            count = {"mixed": 26, "integrity": 4}.get(workload, 0)
-            if padding != list(range(1024, 1024+count)):
-                problems.append("padding indices %r do not match selected %s contract" % (padding, workload))
+        # Padding is the build's (any group/variation the planner chose); its point count follows from the image
+        # length, which the campaign checks against the build's declared images (standards.sel751_images).
+        if padding and (workload not in ("mixed", "integrity") or len(padding) != 1 or padding_objects != [0] or
+                        next(iter(padding.values())) != list(range(PADDING_FIRST_INDEX, PADDING_FIRST_INDEX +
+                                                                   len(next(iter(padding.values())))))):
+            problems.append("padding %r (objects %r) is not one leading contiguous reserved-range object for the %s "
+                            "READ" % (padding, padding_objects, workload))
+        if padding and expect_padding is not None:
+            want = {(expect_padding["group"], expect_padding["variation"]):
+                    list(range(expect_padding["first"], expect_padding["last"] + 1))}
+            if padding != want:
+                problems.append("padding %r differs from the build's %r" % (sorted(padding), sorted(want)))
     elif expect_function in (FUNC_SELECT, FUNC_OPERATE):
         if resp.group != 12:
             problems.append("object group %r, expected 12" % resp.group)

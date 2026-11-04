@@ -26,6 +26,8 @@ import diag_mirror_sessions  # noqa: E402
 import relay_master  # noqa: E402
 import rows  # noqa: E402
 import vision_run  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import historical_c72  # noqa: E402
 
 SCHEMAS = Path(os.environ.get('SDE_INSTALL', '/home/philip/bf-sde-9.13.2/install')) / 'share/bf_rt_shared'
 DIAG_SHA = 'a46cc55a73a77dfa5691e292451d18d4ec663a04fb5f07b39c6e91915010d437'
@@ -341,7 +343,7 @@ def test_diag_mirror_sessions_is_in_the_installer_source_set_copied_and_verified
 
 # ------------------------------------------------------------------------------------------------ campaign
 def c72_config():
-    return json.loads(C72_CONFIG.read_text())
+    return historical_c72.with_read_padding_objects(json.loads(C72_CONFIG.read_text()))
 
 
 def diag_config(state='on'):
@@ -463,7 +465,7 @@ def relay_verdict_fixture(monkeypatch, tmp_path, cfg, mirror_files):
     for name, content in mirror_files.items():
         (dest / name).write_bytes(content)
     import relay_check
-    monkeypatch.setattr(relay_check, 'analyze', lambda *_args: dict(packets={}, failures=[], exchanges=[]))
+    monkeypatch.setattr(relay_check, 'analyze', lambda *_args, padding=None: dict(packets={}, failures=[], exchanges=[]))
     monkeypatch.setattr(relay_check, 'visible_clrt', lambda _report: {})
     monkeypatch.setattr(c, 'validate_standards_file', lambda *_args, **_kwargs: [])
     monkeypatch.setattr(campaign_base.checks, 'load_evidence_files', lambda **_kwargs: {})

@@ -288,6 +288,8 @@ class PacketGate:
         for table, key, action, data, priority in cp.e_conn_rows(0, self.relay, self.master,
                                                                  n_ack_return=self.pm.n_ack_return):
             m.add('p0.r_' + table, dict(key), 'r_' + action, dict(data), priority)
+        for table, key, action, data, priority in cp.e_parser_rows(self.master, self.relay, n_ack_return=self.pm.n_ack_return):
+            m.add(table, dict(key), action, dict(data), priority)
         if rp.POLICY:   # pipe-1 READ padder's size enable, mirroring E's fwd_conn row (cp.p1_pad_rows)
             for table, key, action, data, priority in cp.p1_pad_rows(self.relay, self.master, True):
                 m.add(table, dict(key), action, dict(data), priority)

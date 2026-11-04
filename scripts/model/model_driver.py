@@ -23,6 +23,137 @@ for _p in (_P, _P + '/tofino', _P + '/tofino/bfrt_grpc'):
 import bfrt_grpc.client as gc  # noqa: E402
 
 PACKET_OUTGOING = 4
+_FUNCTIONAL_INITIALIZED = {}
+
+
+def _process_commandline():
+    from pathlib import Path
+    return [os.fsdecode(value) for value in Path('/proc/self/cmdline').read_bytes().split(b'\0') if value]
+
+
+def _constructor_log_prefix(output):
+    import hashlib
+    import re
+    import model_log_view as view
+    path = view.log_path(output)
+    if (path is None or path.is_symlink() or path.resolve().parent != output
+            or re.fullmatch(r'model_[A-Za-z0-9_.-]+\.log', path.name) is None):
+        raise ValueError('constructor ordering requires one actual model log in OUT')
+    with path.open('rb') as stream:
+        prefix = stream.read(16 * 1024 * 1024 + 1)
+    if not prefix or len(prefix) > 16 * 1024 * 1024 or not prefix.endswith(b'\n'):
+        raise ValueError('constructor model-log prefix is empty, partial or exceeds the bounded 16 MiB startup limit')
+    lines = prefix.decode('utf-8').splitlines(True)
+    timestamp = r'^:\d\d-\d\d \d\d:\d\d:\d\d\.\d+:\s+'
+    if (re.fullmatch(timestamp + r'Setting logging fn\s*', lines[0]) is None
+            or any(re.match(timestamp, line) is None for line in lines)):
+        raise ValueError('constructor model-log startup format is unrecognized')
+    records = view.rac.ingress_records(lines)
+    packet_start = (timestamp + r':(?:0x[0-9a-f]+|-):(?:0x[0-9a-f]+|-):'
+                    r'<\d+,(?:\d+|-),[-\d]+>:Begin packet processing\s*')
+    if records or any(re.fullmatch(packet_start, line) for line in lines):
+        raise ValueError('model ingress/packet processing preceded constructor completion')
+    return dict(name=path.name, size_bytes=len(prefix), sha256=hashlib.sha256(prefix).hexdigest(),
+                ingress_records=0, parser='model_log_view.rac.ingress_records',
+                startup_format='sde-timestamped-logging-start-v1')
+
+
+def _functional_legacy_context(prog, grpc, pipe):
+    """Qualifying 17-driver startup only; focused/kernel drivers own their explicit reset."""
+    import json
+    from pathlib import Path
+    inputs_path = os.environ.get('PORT_MAP')
+    if not inputs_path:
+        return None
+    inputs_path = Path(inputs_path).resolve()
+    inputs = json.loads(inputs_path.read_text())
+    import model_profile
+    if not model_profile.is_functional_profile(inputs.get('supported_profile')):
+        return None
+    import run_model
+    targets = {path.resolve() for path in run_model.DRIVERS.values()}
+    executed = Path(sys.argv[0]).resolve()
+    target = Path(os.environ['CTL_CLOSURE_TARGET']).resolve() if os.environ.get('CTL_CLOSURE_TARGET') else None
+    if executed not in targets and target not in targets:
+        return None
+    root = Path(__file__).resolve().parents[2]
+    out = Path(os.environ.get('OUT', '')).resolve()
+    recorder = root / 'scripts/model/record_closure.py'
+    process_argv = _process_commandline()
+    if (executed != target or target not in targets
+            or Path(os.environ.get('CTL_CLOSURE_REPO', '')).resolve() != root
+            or Path(os.environ.get('CTL_CLOSURE_OUT', '')).resolve() != out / 'dependency_closure.json'
+            or Path(os.environ.get('POST_DRIVER', '')).resolve() != recorder
+            or len(process_argv) < 2 or Path(process_argv[1]).resolve() != recorder):
+        raise ValueError('functional legacy initialization requires the exact qualifying driver/recorder closure')
+    if (prog != os.environ.get('PROG') or grpc != '127.0.0.1:50052' or pipe != 0xffff
+            or any(os.environ.get(name) for name in ('MODEL_EXTRA', 'MODEL_NO_PORTMAP', 'MODEL_INT_PORT_LOOP'))):
+        raise ValueError('functional legacy initialization requires the declared private model endpoint')
+    # Both checks are read-only and precede ClientInterface/BFRT access.
+    identity = model_profile.functional_build_evidence(inputs_path.parent)
+    support = model_profile._functional_module('_legacy_startup_support', 'functional_model_support.py')
+    ports = [int(value) for value in os.environ.get('DEV_PORTS', '').split()]
+    if (len(ports) != len(set(ports)) or any(not 0 <= port < 256 for port in ports)
+            or not set(identity['required_model_ports']) <= set(ports)):
+        raise ValueError('functional legacy initialization requires all declared model ports')
+    runtime = support.verify_runtime(inputs_path.parent, out, os.environ.get('LIN_PARENT_NETNS'), ports)
+    return dict(support=support, identity=identity, runtime=runtime, output=out,
+                closure=dict(target=str(target), target_sha256=support.sha(target),
+                             recorder_sha256=support.sha(recorder), process_argv=process_argv,
+                             repo=str(root), output=str(out / 'dependency_closure.json')),
+                program=prog, grpc=grpc, model_driver_sha256=support.sha(__file__))
+
+
+def _initialize_functional_legacy(model, context):
+    """Reset exact constructors once in this fresh OUT; never reset a later Model."""
+    import hashlib
+    import json
+    import traceback
+    support, output = context['support'], context['output']
+    path = output / 'functional_constructor_initialization.json'
+    binding = {name: context[name] for name in ('identity', 'runtime', 'closure', 'program', 'grpc', 'model_driver_sha256')}
+    digest = hashlib.sha256(json.dumps(binding, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    key = str(output)
+    previous = _FUNCTIONAL_INITIALIZED.get(key)
+    if previous is not None:
+        if previous['binding_sha256'] != digest or not path.is_file() or support.sha(path) != previous['evidence_sha256']:
+            raise ValueError('functional constructor initialization binding/evidence changed during the run')
+        return dict(path=str(path), sha256=previous['evidence_sha256'], reused=True)
+    # Existing evidence without this process's successful completion is stale.
+    record = dict(schema='functional-constructor-initialization-v1', complete=False, hardware=False,
+                  process_id=os.getpid(), output=str(output), binding_sha256=digest,
+                  position='first-Model-before-port-enable-or-packets',
+                  binding=binding, operations=[], initialization=[])
+    with path.open('x') as stream:
+        json.dump(record, stream, indent=1)
+        stream.write('\n')
+    claimed = support.sha(path)
+    class Recorder:
+        def register_write(self, table, index, fields, pipe):
+            row = dict(operation='write', table=table, index=index, pipe=pipe, written=dict(fields), returned=False)
+            record['operations'].append(row)
+            model.register_write(table, index, fields, pipe=pipe)
+            row['returned'] = True
+
+        def register_read(self, table, index, pipe):
+            # Raw BFRT readback, never the action-log observation adapter.
+            values = model._register_read(table, index, pipe=pipe)
+            record['operations'].append(dict(operation='read', table=table, index=index, pipe=pipe, readback=values))
+            return values
+    try:
+        record['initialization'] = support.initialize_registers(Recorder(), context['identity']['resets'])
+        record['constructor_log_prefix'] = _constructor_log_prefix(output)
+        record['complete'] = True
+    except Exception:
+        record['exception'] = traceback.format_exc()
+        raise
+    finally:
+        if support.sha(path) != claimed:
+            raise ValueError('exclusive functional initialization evidence changed before completion')
+        path.write_text(json.dumps(record, indent=1) + '\n')
+    evidence_sha = support.sha(path)
+    _FUNCTIONAL_INITIALIZED[key] = dict(binding_sha256=digest, evidence_sha256=evidence_sha)
+    return dict(path=str(path), sha256=evidence_sha, reused=False)
 
 
 def same_frame(got, sent, original=None):
@@ -83,12 +214,14 @@ class Model:
                  pipe=0xffff, settle=2.0, client_id=1):
         self.prog = prog or os.environ['PROG']
         self.grpc = grpc or os.environ.get('MODEL_GRPC', '127.0.0.1:50052')
+        startup = _functional_legacy_context(self.prog, self.grpc, pipe)
         self.iface = gc.ClientInterface(self.grpc, client_id=client_id, device_id=0)
         self.iface.bind_pipeline_config(self.prog)
         self.info = self.iface.bfrt_info_get(self.prog)
         self.target = gc.Target(device_id=0, pipe_id=pipe)
         self._tables = {}
         self._rx = {}
+        self.functional_initialization = _initialize_functional_legacy(self, startup) if startup is not None else None
         self.ports = list(ports if ports is not None else
                           [int(p) for p in os.environ.get('MODEL_ENABLE_PORTS', '').split()])
         self.port_errors = {}

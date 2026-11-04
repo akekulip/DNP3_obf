@@ -1,0 +1,15 @@
+{
+  "schema": "lin-observation-review-v1",
+  "candidate": "lin/lean/lean_b12.p4",
+  "reviewed_by": "Claude, 2026-11-03: b12 = lean_b11r (b11 with N's m.tcp_sum constant back in crc_t) + lin/derive_boundary.py (x builds the 293/294-octet boundary images; E recognises them). The zero-window image outcomes for the new images are new actions that observe exactly like c72's out_zero_img_141/_158, which stay declared and are selected by no const entry.",
+  "allowed_added_fields": [],
+  "added_actions": {
+    "r_Egress.out_zero_img_293": {"maps_like": "r_Egress.out_zero_img_141", "why": "zero-window outcome of the mixed READ image (91 native), now 293 octets"},
+    "r_Egress.out_zero_img_294": {"maps_like": "r_Egress.out_zero_img_158", "why": "zero-window outcome of the integrity READ image (134 native), now 294 octets"}
+  },
+  "removed_actions": [
+    "t_Ingress.bypass_request",
+    "t_Ingress.stop_blocking_off",
+    "t_Ingress.unmatched"
+  ]
+}

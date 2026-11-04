@@ -1,0 +1,19 @@
+{
+  "schema": "lin-observation-review-v1",
+  "candidate": "p4/response_only_sbo_compact_view_19.p4",
+  "reviewed_by": "Claude (Opus 5.5), 2026-11-03, statement diff of every observed action against c72",
+  "allowed_added_fields": [
+    "m.checksum_plain",
+    "m.checksum_compact_n",
+    "m.checksum_compact_p"
+  ],
+  "allowed_added_fields_reason": "Compiler checksum-selection flags for the native vs compact IPv4/TCP checksum update in E's deparser. Thirteen observed r_Egress action bodies gain only these assignments; no statement is removed and m.result is untouched.",
+  "added_actions": {
+    "t_Ingress.release_compact_response": {
+      "maps_like": "t_Ingress.release_response_counted",
+      "reason": "held_verdict row (0, RESP_HELD, 0, _, _, 1, _, _, _, true) is the compact-view twin of the release_response_counted row: same key with hdr.ceth valid, releases the held response to t_FORWARD_PORT; it marks provenance in hdr.cprov instead of calling export_held()."
+    }
+  },
+  "candidate_sha256": "7e0dc50895b512d71b17237e3077010301edb89b78803975d0e26802850fd866",
+  "derived_from": "compact18 (LF) plus ip.version/ihl/proto restored in select_compact_prepared/native; those two actions are not observed"
+}

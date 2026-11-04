@@ -1,0 +1,100 @@
+{
+  "device": "SEL-751 guarded profile (points 1 and 3), as in c72",
+  "link": {
+    "start": "0x0564",
+    "ctrl_master": "0xc4",
+    "ctrl_outstation": "0x44"
+  },
+  "fir_fin": {
+    "transport": 3,
+    "application": "0xc"
+  },
+  "select_operate": {
+    "request_funcs": [
+      3,
+      4
+    ],
+    "response_func": "0x81",
+    "object": {
+      "group": 12,
+      "variation": 1,
+      "qualifier": "0x17",
+      "count": 2
+    },
+    "crobs": [
+      {
+        "index": 1,
+        "code": 1,
+        "count": 1,
+        "on_ms": 200,
+        "off_ms": 0
+      },
+      {
+        "index": 3,
+        "code": 1,
+        "count": 1,
+        "on_ms": 200,
+        "off_ms": 0
+      }
+    ]
+  },
+  "read": {
+    "func": 1,
+    "response_func": "0x81",
+    "request_full": [
+      {
+        "group": 60,
+        "variation": 2,
+        "qualifier": "0x06"
+      },
+      {
+        "group": 60,
+        "variation": 3,
+        "qualifier": "0x06"
+      },
+      {
+        "group": 60,
+        "variation": 4,
+        "qualifier": "0x06"
+      },
+      {
+        "group": 60,
+        "variation": 1,
+        "qualifier": "0x06"
+      }
+    ],
+    "request_ranges": [
+      {
+        "group": 1,
+        "variation": 2,
+        "qualifier": "0x00",
+        "start": 0,
+        "stop": 15
+      },
+      {
+        "group": 30,
+        "variation": 1,
+        "qualifier": "0x00",
+        "start": 0,
+        "stop": 7
+      }
+    ],
+    "response_first_object": {
+      "group": 1,
+      "variation": 2,
+      "qualifier": "0x00",
+      "start": 0,
+      "stop": 15
+    },
+    "responses": [
+      {
+        "name": "mixed",
+        "user_octets": 71
+      },
+      {
+        "name": "integrity",
+        "user_octets": 110
+      }
+    ]
+  }
+}

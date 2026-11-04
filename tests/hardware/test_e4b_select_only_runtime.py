@@ -44,7 +44,10 @@ NORMAL_WORKLOADS = {'sbo64_mixed_full': dict(reads=65, schedule='mixed_full', sb
 GOLDEN_UNIT_CALLS = {'Campaign': '102dac9e1fbd355c5ca1942ab3e46e7a1bc468b7eaaed275dd754241bd74e986',
                      'CandidateCampaign': '142afa870cc9fbd9ccc452006328ccb6274114fedacb8843dc2ed0bf6005254d'}
 GOLDEN_TRIAL_RECORD = {'Campaign': '818ca5dc7795580eea616de23b6a2aafb7c5eb0812cf4d60d969ee877e81655a',
-                       'CandidateCampaign': 'bab1fc4ab166761b878d0211113fd66182b76c4f7d957932ecd6dcbbc6eaa134'}
+                       # re-pinned 4 Nov 2026 (Lin-lane merge): the record differs from the previous pin bab1fc4a...
+                       # only in candidate_source_identity -- new hashes of cp.py, bringup_composite.py and
+                       # sealed_profile.py, and the installer's new profile_rows.py and device_profile.json
+                       'CandidateCampaign': 'a1e47732e676173f37118597e145125e2c5f988cc6bca7e93eefad3c369b3f68'}
 GOLDEN_ENDPOINT_CONTROLS = dict(read_pause_ms=25, run_sbo=True, close_grace_ms=0, sbo_cycles=64,
                                 read_schedule='mixed_full')
 # vision_run.main -> run_connection keyword arguments at ca0db02d1
@@ -358,7 +361,8 @@ def verdict_fixture(monkeypatch, tmp_path, cfg):
 def test_select_only_verdict_plans_zero_operate_for_wire_master_and_switch(monkeypatch, tmp_path):
     trial, seen = verdict_fixture(monkeypatch, tmp_path, e4b_config())
     ((args, kwargs),) = seen['analyze']
-    assert args[2] == dict(READ=20, SELECT=4, OPERATE=0) and kwargs == dict(select_only=True)
+    assert args[2] == dict(READ=20, SELECT=4, OPERATE=0) and kwargs == dict(
+        select_only=True, padding=diag.historical_c72.C72_READ_PADDING_OBJECTS)     # the padded arm
     ((_args, switch),) = seen['switch']
     assert switch['sbo_count'] == 4 and switch['operate_count'] == 0
     assert trial['ok'] is True and trial['observed']['connections']['single']['master_acceptance'] is True
@@ -367,7 +371,8 @@ def test_select_only_verdict_plans_zero_operate_for_wire_master_and_switch(monke
 def test_normal_verdict_keeps_todays_relay_check_call(monkeypatch, tmp_path):
     trial, seen = verdict_fixture(monkeypatch, tmp_path, e4b_config(select_only=False))
     ((args, kwargs),) = seen['analyze']
-    assert args[2] == dict(READ=20, SELECT=4, OPERATE=4) and kwargs == {}
+    assert args[2] == dict(READ=20, SELECT=4, OPERATE=4) and kwargs == dict(
+        padding=diag.historical_c72.C72_READ_PADDING_OBJECTS)     # the padded arm
     ((_args, switch),) = seen['switch']
     assert switch['sbo_count'] == 4 and switch['operate_count'] == 4
     assert trial['ok'] is True
@@ -380,6 +385,55 @@ def test_generation_reserve_for_select_only_stays_the_conservative_pair_budget()
     reserve, budget = c._headroom_reserve({'reads': 20}, {'build': 'current', 'T': 1})
     assert budget['read_lane_per_connection'] == 20 + 2 * 4 >= 20 + 4
     assert reserve == {'read': 28 + 2 + 16}
+
+
+def test_campaign_refuses_a_config_without_its_build_read_padding_objects():
+    """A SEL-751 config must name each READ padding object with its build's point count (c72: 26 mixed, 4 integrity);
+    a config written before 4 Nov, or one whose object range disagrees with the build's padding, is refused."""
+    c = campaign.CandidateCampaign(e4b_config(), campaign_base.DryRunner(), 'offline_fixture')
+    c._headroom_reserve({'reads': 20}, {'build': 'current', 'T': 1})                 # the named objects pass
+    for broken in ('absent', 'one point short', 'one class only'):
+        cfg = e4b_config()
+        objects = cfg['builds']['current']['read_padding_objects']
+        if broken == 'absent':
+            del cfg['builds']['current']['read_padding_objects']
+        elif broken == 'one point short':
+            objects['mixed']['last'] -= 1
+        else:
+            del objects['integrity']
+        c = campaign.CandidateCampaign(cfg, campaign_base.DryRunner(), 'offline_fixture')
+        with pytest.raises(campaign.HEADROOM.HeadroomError, match='must name each READ padding object'):
+            c._headroom_reserve({'reads': 20}, {'build': 'current', 'T': 1})
+
+
+def test_reconnect_second_connection_is_checked_native_without_padding_objects(monkeypatch, tmp_path):
+    """On the reconnect scenario the second connection is native by design: relay_check gets the build's padding
+    objects for c1 only, and None for c2, even on a padded arm."""
+    cfg = diag.historical_c72.with_read_padding_objects(json.loads(
+        (ROOT / 'results/hardware/campaigns/rc01_hw_c72_20261027_02/configs/08_d20_reconnect.json').read_text()))
+    c = campaign_base.Campaign(cfg, campaign_base.ShellRunner(cfg['hosts']), 'offline_fixture', scenario='reconnect')
+    plan = dict(READ=20, **campaign_base.checks.planned_controls(cfg['traffic']))
+    connections = {}
+    for name, port in (('c1', 60000), ('c2', 60001)):
+        directory = tmp_path / name
+        (directory / 'snapshots').mkdir(parents=True)
+        (directory / 'master.json').write_text(json.dumps(dict(ok=True, counts=plan, records=[])))
+        connections[name] = (str(directory), port)
+    seen = {}
+    import relay_check
+    monkeypatch.setattr(relay_check, 'analyze', lambda directory, *args, **kwargs: seen.setdefault(
+        Path(directory).name, kwargs) and None or dict(packets={}, failures=[], exchanges=[]))
+    monkeypatch.setattr(relay_check, 'visible_clrt', lambda _report: {})
+    monkeypatch.setattr(c, 'validate_standards_file', lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(campaign_base.checks, 'load_evidence_files', lambda **_kwargs: {})
+    monkeypatch.setattr(campaign_base.checks, 'evaluate_switch', lambda *_args, **_kwargs: ([], {}))
+    trial = dict(label='t', master_port=60000, reads=20, failures=[], ok=False)
+    padded = c.arms[-1]
+    assert padded['padding']
+    c.relay_verdict(trial, {}, 't', str(tmp_path / 'c1'), campaign_base.Result(0, '', ''), padded, 'physical_relay',
+                    connections=connections, raise_on_failure=False)
+    assert seen['c1']['padding'] == diag.historical_c72.C72_READ_PADDING_OBJECTS
+    assert seen['c2']['padding'] is None
 
 
 def test_select_only_endpoint_controls_reach_the_effective_record():

@@ -19,28 +19,27 @@ project lives in this repository; `docs/README.md` says where the Lin-lane files
       after the SELECT. This is the relay's select window; c72 failed the same trial.
     - Block 10's t2 never ran: a harness port check gave a false "busy". So the lost-and-recovered padded integrity
       READ is untested.
-- **Lane code merge into main: in progress, not committed.** The working tree holds the lane's merged code (35
-  changed scripts and tests, new scripts, `lin/`, the P4 variants). The test fixes for the new `read_padding_objects`
-  config field are also in place.
-  - The merge changes files that c72's model-gate record is bound to, so until c72's gate is rerun, c72's canonical
-    summary is blocked (211 reasons) and the freeze gate would refuse c72 for hardware.
-  - A scratch-workspace rerun (`results/models/c72_merge_gate_20261104/`, 17/17) is not admissible, because the
-    summary reads only `results/models/c72`.
-  - The in-place rerun under `results/models/c72` is running; its record is
-    `results/lin_runs/c72_inplace_gate_20261104/`.
-  - Commit the merge only if `summarize_v3(results/builds/c72)` then reports `model_gate_passed` with no blocked
-    reasons, after re-pointing `tests/model/test_abandon_timed.py` `GATE_RUN` at the new abandon run.
+- **Lane code merged into main (4 Nov):**
+  - The lane's code, `lin/` and the P4 variants are committed. Prepared configs now name each build's READ padding
+    objects (`read_padding_objects`).
+  - Tests adapted, with c72's own values in `tests/hardware/historical_c72.py`; a cold review found no weakened test.
+  - Two new tests cover the refusal and the reconnect cases. One lane case was dropped: the 0x01 ONLINE case read
+    c76's fixture.
+  - c72's 17-driver model gate was rerun in place on the merged code and passed: `results/models/c72/*_c72_02..04`,
+    record `results/lin_runs/c72_inplace_gate_20261104/`.
+  - `model_summary.py results/builds/c72 --enforce` reports `model_gate_passed`, so c72 can still be frozen for
+    hardware.
 - **Fingerprinting classifier corrected (4 Nov):**
   - The Formby adversary classifies the DEVICE from CLRT; the READ/SELECT/OPERATE classifier was the wrong target and
     is removed (`4744ec3b9`). The paper has placeholders (`de95f75a3`).
   - `scripts/analysis/device_fingerprint.py` (`a5973eba7`) needs two separate-ACK devices. OpenDNP3 is left out
     because it piggybacks its ACK.
-- **SEL-787, the candidate second device:** 192.168.10.8, MAC `00:30:a7:23:2f:ea`, on the relay-leg switch behind
-  Tofino dp64. ARP and ping work.
-  - Its DNP3 port accepts TCP and then closes it 2.3 ms later, before any request. Its DNP3 master IP must be set to
-    192.168.10.1 (`DNPIP1`).
-  - The read-only probe that answers "is the ACK separate from the response" is ready:
-    `results/hardware/native/sel787_first_contact_20261104_01/`.
+- **SEL-787, the second device:** 192.168.10.8, MAC `00:30:a7:23:2f:ea`, DNP3 link address 0, on the relay-leg
+  switch behind Tofino dp64. Philip set its DNP3 master IP to 192.168.10.1.
+  - **It sends a separate ACK.** In five class 0 READs, the relay's first segment was always a bare ACK (1.0–4.4 ms),
+    then the 140-octet response (4.9–14.1 ms); CLRT 2.3–11.5 ms.
+  - Record: `results/hardware/native/sel787_first_contact_20261104_02/`. It is a second Case A device for
+    `device_fingerprint.py`.
 - **c76:** its work uncommitted since 2 Nov was moved to the git-ignored `Archive/c76_wip/` (nothing deleted), because
   its untracked fixture blocked every gate closure. Its edits to PLAN.md and WORKING_NOTES.md remain in the working
   tree; the WORKING_NOTES paragraph is kept as the journal record.
@@ -53,10 +52,11 @@ project lives in this repository; `docs/README.md` says where the Lin-lane files
 
 ## Open items for Philip (4 Nov)
 
-1. **Merge commit:** it waits on the in-place c72 gate, as described above. A failing driver means stop and report,
-   with no reruns.
-2. **SEL-787:** set `DNPIP1 = 192.168.10.1` (plus `EDNP` ≥ 1, `DNPTR1 = TCP`, `REPADR1 = 1`), then run `probe_v2.py`
-   to settle separate versus piggybacked ACK.
+1. **Device fingerprinting with SEL-751 and SEL-787:** native CLRT for both can be collected now, read-only, through
+   the production program. The defended arms need a switch build that serves a second relay identity: the builds
+   bind relay 192.168.10.7 on dp64, and both relays now share that port. Decide the scope.
+2. **c76's remaining edits:** its PLAN.md edits are still uncommitted in the working tree; c76's files are in
+   `Archive/c76_wip/`.
 3. **b12 block 10 t2:**
    - `scripts/hardware/vision_run.wait_relay_port_free` matches `:PORT ` in any column of `ss -tan`; it should match
      only the master's local socket.

@@ -219,7 +219,7 @@ def test_non_diagnostic_prepare_is_byte_for_byte_unchanged(pinned_matrix, tmp_pa
     assert len(before) == matrix.DEFINITIONS[name]['blocks'] + 1
     shutil.rmtree(output)
     manifest = matrix.prepare(C72, NATIVE, output, 'offline_' + name, definition=name)
-    assert snapshot(output) == before
+    assert snapshot(output) == historical_c72.as_prepared_now(before)     # + c72's read_padding_objects only
     for path in configs_of(json.loads(manifest.read_text())):
         cfg = json.loads(path.read_text())
         assert 'purpose' not in cfg and 'diag_mirror' not in cfg and cfg['ports_map']['stat_ports'] == '9,64'

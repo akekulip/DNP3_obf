@@ -10,6 +10,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 HERE = Path(__file__).resolve().parent
+FUNCTIONAL_PROFILE_VERSION = 'lin-two-child-read-377-to-409-v1'
+
+
+def is_functional_profile(profile):
+    return isinstance(profile, dict) and profile.get('profile_version') == FUNCTIONAL_PROFILE_VERSION
+
+
+def _functional_module(name, filename):
+    spec = importlib.util.spec_from_file_location(name, ROOT / 'lin' / filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def functional_build_evidence(build):
+    """Strict offline package and actual compiler/schema/reset/physical evidence."""
+    package = _functional_module('_model_functional_package', 'package_functional.py')
+    checks = package.verify_package(build)
+    if not checks or any(value is not True for value in checks.values()):
+        raise ValueError('functional package identity or complete closure changed')
+    support = _functional_module('_model_functional_support', 'functional_model_support.py')
+    return support.verify_build(build)
+
+
+def functional_register_inventory(build):
+    """Every actual functional bank; no aliases, synthetic defaults or writes."""
+    evidence = functional_build_evidence(build)
+    prefixes = {'N': 'p0.n_Ingress.', 'E': 'p0.r_Egress.', 'T': 'p1.t_Ingress.'}
+    registers = {role: {} for role in prefixes}
+    for row in evidence['resets']:
+        matches = [(role, prefix) for role, prefix in prefixes.items() if row['table'].startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError('unexpected functional register domain: ' + row['table'])
+        role, prefix = matches[0]
+        name = row['table'][len(prefix):]
+        if name in registers[role] or not row['fields']:
+            raise ValueError('duplicate or fieldless functional register: ' + row['table'])
+        registers[role][name] = tuple(sorted(row['fields']))
+    if any(not names for names in registers.values()):
+        raise ValueError('missing functional register inventory')
+    return {role: dict(sorted(names.items())) for role, names in registers.items()}
+
+
 def resolve(inputs, source, milestone=None):
     """Resolve current semantics only after checking actual source and both profiles."""
     if not isinstance(inputs, dict):
@@ -27,7 +70,11 @@ def resolve(inputs, source, milestone=None):
     profile = inputs.get('supported_profile')
     if not isinstance(profile, dict) or profile.get('reset_restart_required') is not True:
         raise ValueError('current profile must require reset restart coverage')
-    if profile.get('t_child_count') != 1 or profile.get('endpoint_profile') != 'sel751':
+    if is_functional_profile(profile):
+        if type(profile.get('t_child_count')) is not int or profile['t_child_count'] != 2:
+            raise ValueError('functional profile requires exactly two T children')
+        functional_build_evidence(Path(source).parent)
+    elif profile.get('t_child_count') != 1 or profile.get('endpoint_profile') != 'sel751':
         raise ValueError('current profile requires SEL-751 and exactly one T child')
     if (profile.get('candidate') or {}).get('source_sha256') != digest:
         raise ValueError('supported profile does not bind this source')
@@ -212,6 +259,16 @@ def compiled_t_state_of_build(build, timing_contract=None):
     problems, layout = list(audit['problems']), {}
     roles = (('N', 'p0', 'ingress', 'max_index', 9), ('E', 'p0', 'egress', 'max_index', 9),
              ('T', 'p1', 'ingress', 'max_index', 7), ('p1_egress', 'p1', 'egress', 'max_index', 3))
+    inputs_path = Path(build) / 'response_only.inputs.json'
+    if inputs_path.is_file():
+        try:
+            profile = json.loads(inputs_path.read_text()).get('supported_profile')
+            if is_functional_profile(profile):
+                functional_build_evidence(build)
+                roles = tuple((role, pipe, direction, kind, 11)
+                              for role, pipe, direction, kind, _limit in roles)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            problems.append('functional physical/schema preflight failed: ' + str(error))
     for role, pipe, direction, bound_kind, limit in roles:
         tables = [table for table in contexts[pipe]['tables'] if isinstance(table, dict)
                   and (table.get('direction') or table.get('gress')) == direction]

@@ -1,0 +1,144 @@
+{
+  "profile": "relay two-READ-target boundary (mixed 91 -> 293, integrity 134 -> 294): one TCP segment, two link frames; SEL-751 outstation",
+  "policy_targets": [
+    293,
+    294
+  ],
+  "reserved_range": [
+    1024,
+    4095
+  ],
+  "seed": 11949,
+  "captures": "read_complete_01/evidence/relay_native_20261024/native_20261024.json",
+  "captures_sha256": "5272d4674da730c471588fd6c4799991171f1f2ea6e2045e7d761926ef3acc0e",
+  "note": "Dr. Lin procedure (inventory, target above one maximal link frame, existing types first); manifests evidence/boundary_01",
+  "live_checks": {
+    "mixed": {
+      "n": 3,
+      "native_sha256": [
+        "6c3800b64e4d247162f194b465a9673905193ffd0f75d5168b6f66ac831b8667",
+        "7c60052dd9871121a82c469e4a7baad6216b88ac02bed4790c17c30a2fcb1970",
+        "67fa231b69c5b752e5817b7886ce982f0bcbc865d4ad85829a7e466c0d96b17e"
+      ]
+    },
+    "integrity": {
+      "n": 3,
+      "native_sha256": [
+        "8c266011483e97126e7943b2e2c3a13e8c38746a72e7b91234af19044caa3b18",
+        "3e13dbcea343401c8d0faa62890b1c0889001a7fe83b475e24201f177b00a9f7",
+        "c3eff51c1e290e7960206b5a2e242874cb81f11afc55462e69cf6f8a538c08db"
+      ]
+    }
+  },
+  "shapes": {
+    "mixed_g1v2_g30v1_91": {
+      "shape": "mixed_g1v2_g30v1_91",
+      "native_total": 91,
+      "native_link_len": 76,
+      "native_ip_len": 131,
+      "target": 293,
+      "added": 202,
+      "padding_points": 162,
+      "padding_indices": [
+        1024,
+        1185
+      ],
+      "padding_object": "g1v2 q0x01 (16-bit start/stop), every point 00",
+      "frames_out": [
+        202,
+        91
+      ],
+      "prefix_frame_len": 202,
+      "prefix_link_len": 175,
+      "prefix_link_ctrl": 68,
+      "prefix_user_len": 170,
+      "padobj_head": "0102010004a1040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "padobj_header": "0102010004a104",
+      "link_crc_delta": 11485,
+      "request_len": 25,
+      "request_link_len": 18,
+      "request_ip_len": 65,
+      "request_objects": "010200000f1e01000007",
+      "response_headers": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          30,
+          1,
+          0,
+          0,
+          7
+        ]
+      ],
+      "padding_group": 1,
+      "padding_variation": 2,
+      "padding_point_hex": "00",
+      "continuation_hex": "00000000",
+      "verified_by": "evidence/boundary_01/decode_check.json"
+    },
+    "integrity_134": {
+      "shape": "integrity_134",
+      "native_total": 134,
+      "native_link_len": 115,
+      "native_ip_len": 174,
+      "target": 294,
+      "added": 160,
+      "padding_points": 62,
+      "padding_indices": [
+        1024,
+        1085
+      ],
+      "padding_object": "g30v4 q0x01 (16-bit start/stop), every point 0000",
+      "frames_out": [
+        160,
+        134
+      ],
+      "prefix_frame_len": 160,
+      "prefix_link_len": 137,
+      "prefix_link_ctrl": 68,
+      "prefix_user_len": 132,
+      "padobj_head": "1e040100043d04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "padobj_header": "1e040100043d04",
+      "link_crc_delta": 54922,
+      "request_len": 27,
+      "request_link_len": 20,
+      "request_ip_len": 67,
+      "request_objects": "3c02063c03063c04063c0106",
+      "response_headers": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          20
+        ]
+      ],
+      "padding_group": 30,
+      "padding_variation": 4,
+      "padding_point_hex": "0000",
+      "continuation_hex": "00000000",
+      "verified_by": "evidence/boundary_01/decode_check.json"
+    }
+  },
+  "planner": "lin/padding_planner.py placement=prefix",
+  "planner_sha256": "0745170cc5fdfb01c0ec2161475e7550a5d185a9ae685bb66c4045e2bb562033"
+}

@@ -45,6 +45,16 @@ def load_json(path):
     return json.loads(Path(path).read_text(), object_pairs_hook=unique)
 
 
+INGRESS = re.compile(r'Ingress Pkt from port (\d+)(?: \((\d+) bytes\))?')
+
+
+def ingress_header(text):
+    """(port, true packet length or None) of an 'Ingress Pkt from port P (N bytes)' header. The model prints at
+    most --pkt-log-len octets of the packet (launch_model.sh: 256); N is the whole length, trailer included."""
+    m = INGRESS.search(text)
+    return int(m.group(1)), int(m.group(2)) if m.group(2) else None
+
+
 def ingress_records(lines):
     """Ingress records {wall, pipe, frame, actions} from model-log lines, attributed per pipe as described above."""
     records, current, dumping = [], {}, {}
@@ -54,8 +64,8 @@ def ingress_records(lines):
             continue
         wall, pipe, text = m.group(1), int(m.group(2)), m.group(3).strip()
         if text.startswith('==========') and 'Ingress Pkt from port' in text:
-            port = re.search(r'Ingress Pkt from port (\d+)', text)
-            rec = dict(wall=wall, pipe=pipe, frame='', actions=[], t_units=None, port=int(port.group(1)))
+            port, length = ingress_header(text)
+            rec = dict(wall=wall, pipe=pipe, frame='', actions=[], t_units=None, port=port, length=length)
             records.append(rec)
             current[pipe] = rec
             dumping[pipe] = 'header'

@@ -19,17 +19,33 @@ WRAPPED = {'abort': {'model_contention.py': HERE / 'model_contention.py'}}
 DEPENDENCIES = [HERE / 'model_repeat.py', HERE / 'model_drive_composite.py']
 
 
-def gate_environment(inputs_path, inputs, driver, out, model_sde):
+def gate_environment(inputs_path, inputs, driver, out, model_sde, profile=None):
     """The qualifying gate has fixed coverage; inherited diagnostic knobs cannot narrow it."""
     env = dict(os.environ)
     for name in ('CONTENTION_SECTIONS', 'CONTENTION_TIMELINE', 'POLICY_CASE', 'CTL_PB',
-                 'MODEL_EXTRA', 'MODEL_NO_PORTMAP', 'MODEL_INT_PORT_LOOP', 'MODEL_ENABLE_PORTS', 'PYTHONPATH'):
+                 'MODEL_EXTRA', 'MODEL_NO_PORTMAP', 'MODEL_INT_PORT_LOOP', 'MODEL_ENABLE_PORTS', 'PYTHONPATH',
+                 'LIN_PROFILE_SOURCE'):     # models decide profile/value-set rows from PORT_MAP's build only
         env.pop(name, None)
     env.update(PORT_MAP=str(inputs_path), PAD_ENABLE='1', MILESTONE=inputs['milestone'],
                REPEAT_CYCLES='64', REPEAT_TIMED_CYCLES='3', ABANDON_T='0',
                MODEL_SDE=str(model_sde), CTL_CLOSURE_REPO=str(ROOT),
                CTL_CLOSURE_TARGET=str(driver), CTL_CLOSURE_OUT=str(out / 'dependency_closure.json'))
+    from model_profile import is_functional_profile
+    if is_functional_profile(profile):
+        # Capture before unshare; an inherited marker is not evidence of this launcher's namespace.
+        env['LIN_PARENT_NETNS'] = os.readlink('/proc/self/ns/net')
     return env
+
+
+def functional_constructor_launch(out, profile, env):
+    """Pin the actual record after exit, including incomplete evidence from failed drivers."""
+    from model_profile import is_functional_profile
+    if not is_functional_profile(profile):
+        return {}
+    path = out / 'functional_constructor_initialization.json'
+    return dict(functional_parent_netns=env['LIN_PARENT_NETNS'],
+                functional_constructor_initialization_sha256=(
+                    hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None))
 
 def model_ports(inputs, driver=None):
     """Ports are source-profile data, including distinct physical relay dev64."""
@@ -116,7 +132,8 @@ def main():
     driver = DRIVERS[args.driver]
     command = ['bash', str(HERE / 'launch_model.sh'), '-p', str(build / 'compile_local/out'),
                '-o', str(out), '-P', model_ports(inputs, driver=args.driver), '-d', str(HERE / 'record_closure.py')]
-    env = gate_environment(inputs_path, inputs, driver, out, compiler_evidence.DEFAULT_COMPILER.parents[2])
+    env = gate_environment(inputs_path, inputs, driver, out, compiler_evidence.DEFAULT_COMPILER.parents[2],
+                           profile=profile)
     result = subprocess.run(command, env=env)
     exit_code = result.returncode
     if out.is_dir():
@@ -155,6 +172,7 @@ def main():
             'model_log_retention_sha256': (hashlib.sha256((out / MANIFEST).read_bytes()).hexdigest()
                                           if (out / MANIFEST).is_file() else None),
             'retention_error': retention_error,
+            **functional_constructor_launch(out, profile, env),
             'exit_code': exit_code}, indent=2) + '\n')
         if args.driver == 'contention':
             (out / 'committed_precondition.json').write_text(json.dumps(dict(applicable=False,

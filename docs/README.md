@@ -12,8 +12,8 @@ everything is inside this repository; the sibling folders `DNP3-lin-offline`, `D
 | Lane tools (planner, derivation, audits) and their tests | `lin/` |
 | Lane experimental P4 variants and probes | `p4/response_only_*.p4`, `p4/probes/` |
 | b12 build and 17-driver model gate | `results/builds/b12/`, `results/models/b12/` |
-| c72 model gate on the merged code | in place under `results/models/c72/` (running 4 Nov; record `results/lin_runs/c72_inplace_gate_20261104/`). The scratch-workspace run `results/models/c72_merge_gate_20261104/` passed 17/17 but is not admissible, because the summary reads only `results/models/c72` |
-| SEL-787 first contact and the separate-ACK probe | `results/hardware/native/sel787_first_contact_20261104_01/` |
+| c72 model gate on the merged code (17/17, in place, `model_gate_passed`) | `results/models/c72/` (attempts 02–04), record `results/lin_runs/c72_inplace_gate_20261104/` |
+| SEL-787 first contact and separate-ACK result | `results/hardware/native/sel787_first_contact_20261104_01/` and `_02/` |
 | Hardware qualification evidence | `results/hardware/campaigns/lin_b12_qual_20261104_0{2,3}/`, `results/hardware/blocks/lin_b12_qual_*`, `results/hardware/native/b12_native_20261104_01/` |
 | Results write-up | `docs/HW_RESULTS_b12_20261104.md`; summary JSON `evidence/hw_qualification_b12_20261104.json` |
 | Run state, fix log, offline run report | `docs/RUN_STATE.md`, `docs/FIX_LOG.md`, `docs/RUN_REPORT_20261103.md` |

@@ -20,7 +20,9 @@ TIMED_DRIVER = MODEL / 'model_abandon_t1.py'
 BUILD = ROOT / 'results/builds/c72'
 # the canonical candidate whose live model gate must stay unblocked (c75 since c75 became canonical)
 CANON = ROOT / json.loads((ROOT / 'results/analysis/stage_cut/current_build.json').read_text())['build']
-GATE_RUN = ROOT / 'results/models/c72/model_abandon_c72_02'
+# c72's in-place abandon gate run on the merged Lin-lane code (4 Nov 2026), the latest attempt the canonical summary
+# reads; model_abandon_c72_02 passed on the driver before the merge (00059dce...)
+GATE_RUN = ROOT / 'results/models/c72/model_abandon_c72_03'
 EXPECTATIONS = ROOT / 'results/models/c72_e4_abandon_t1/EXPECTATIONS.json'
 MASTER, RELAY = 9, 64
 sys.path[:0] = [str(MODEL), str(ROOT / 'scripts/hardware'), str(ROOT / 'scripts/checks')]
@@ -182,7 +184,7 @@ def test_gate_environment_keeps_abandon_t_zero_even_when_t1_is_inherited(tmp_pat
 def test_gate_driver_is_byte_identical_to_the_passing_gate_run():
     _source, recorded = gate_reference()
     assert hashlib.sha256(DRIVER.read_bytes()).hexdigest() == recorded['meta']['driver_sha256'] == \
-        '00059dce369af4017eaf5a657f4476a86323765e1e23eb142419102da8ef919a'
+        '2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf'
 
 
 def test_canonical_gate_summary_has_no_blocked_abandon_closure():

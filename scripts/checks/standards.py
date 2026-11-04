@@ -14,8 +14,23 @@ SBO = ("SELECT", "OPERATE")
 SCHEMA_VERSION_SEL751 = 'dnp3-standards-sel751-v1'
 SEL751_SCOPE = 'sel751_receiver_visible'
 # padded -> response octets per class (physical SEL-751 relay profile)
+# native wire lengths (False) and c72's padded images (True; the record for c72-era analyses). Live checks of a
+# configured build use sel751_images(), which takes the padded lengths from the build itself.
 SEL751_IMAGES = {False: {'mixed': 91, 'integrity': 134, 'SELECT': 49, 'OPERATE': 49},
                  True: {'mixed': 141, 'integrity': 158, 'SELECT': 60, 'OPERATE': 60}}
+
+
+def sel751_images(build, padded):
+    """Class wire lengths of a configured SEL-751 build: native, or its declared READ images and control image.
+
+    A build that declares no read_images (synthetic or c72-era configs) is held to c72's images. Every matrix config
+    declares them, and campaign.py refuses a config whose images differ from its build's profile."""
+    if not padded:
+        return dict(SEL751_IMAGES[False])
+    if not (build or {}).get('read_images'):
+        return dict(SEL751_IMAGES[True])
+    return dict(mixed=build['read_images']['mixed'], integrity=build['read_images']['integrity'],
+                SELECT=build['image_len'], OPERATE=build['image_len'])
 SEL751_CAPTURE_FILES = {'out': 'out.pcap', 'in': 'in.pcap', 'master': 'master.json', 'run_result': 'result.json',
                         'capture_offloads': 'capture_offloads.json', 'relay_wire': 'relay_wire.json'}
 SEL751_CAPTURES = tuple(SEL751_CAPTURE_FILES)
@@ -177,6 +192,19 @@ def _sel751_emission_required(context):
                 (config.get('standards') or {}).get('packet_boundary_required'))
 
 
+def _context_images(context, padded):
+    """Class wire lengths of the trial's arm (expected and observed sides use the same)."""
+    config = context.get('config') or {}
+    return sel751_images(_build(config, context.get('arm') or _first_config_arm(config)), padded)
+
+
+def _context_padding(context, padded):
+    """The arm build's READ padding objects on a padded arm (matrix configs declare them), else None."""
+    config = context.get('config') or {}
+    build = _build(config, context.get('arm') or _first_config_arm(config)) or {}
+    return build.get('read_padding_objects') if padded else None
+
+
 def _sel751_expected(context):
     config = context.get('config') or {}
     arm = context.get('arm') or _first_config_arm(config)
@@ -185,7 +213,7 @@ def _sel751_expected(context):
     if schedule not in SEL751_READ_ORDER:
         raise ValueError('SEL-751 read_schedule %r unsupported' % schedule)
     padded = bool(arm and arm.get('padding') and not context.get('unbound_native'))
-    images = SEL751_IMAGES[padded]
+    images = _context_images(context, padded)
     order = SEL751_READ_ORDER[schedule]
     classes = {}
     for i in range(counts['READ']):
@@ -236,6 +264,8 @@ def _sel751_observed(context, captures, expected):
     select_only = expected.get('select_only') is True
     # strict cycle: the order/binding gate, with the arm's class images; absent, both calls are today's
     strict = {'strict_cycle': True} if expected.get('strict_cycle') is True else {}
+    images = _context_images(context, expected['padded'])
+    padding = _context_padding(context, expected['padded'])
     transport, application, sizes, rows, crob_failed = [], [], [], {}, set()
     try:
         if missing:
@@ -244,9 +274,9 @@ def _sel751_observed(context, captures, expected):
             raise ValueError('master_port missing or malformed: %r' % (port,))
         master = json.loads((root / 'master.json').read_text())
         findings = relay_check.master_checks(master, port, planned, expected['read_schedule'], select_only=select_only,
-                                             **strict)
+                                             **strict, padding=padding)
         report = relay_check.analyze(root, port, planned, expected['read_schedule'], select_only=select_only,
-                                     **(dict(strict, images=SEL751_IMAGES[expected['padded']]) if strict else {}))
+                                     **(dict(strict, images=images) if strict else {}), padding=padding)
         if report['failures'][:len(findings)] != findings:
             raise ValueError('relay_check failure order differs from its master checks')
         # the select-only and strict-cycle wire findings (an OPERATE on the wire, a wrong transaction order or binding)
@@ -271,7 +301,7 @@ def _sel751_observed(context, captures, expected):
                 size = 0
             if size not in row['resp_len']:
                 row['resp_len'] = sorted(row['resp_len'] + [size])
-            want = SEL751_IMAGES[expected['padded']].get(record.get('workload') if operation == 'READ' else operation)
+            want = images.get(record.get('workload') if operation == 'READ' else operation)
             if not exchange.get('response'):
                 sizes.append('%s response not located in the in capture' % key)
             elif size != want:

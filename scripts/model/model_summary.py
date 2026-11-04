@@ -286,6 +286,195 @@ def _closure_problems(build, r):
     return problems
 
 
+def _canonical_json(value):
+    # JSON comparison keeps bool distinct from int, including nested BFRT cells.
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+
+
+def _constructor_runtime(build, run_dir, launch, identity, runtime, load_json):
+    """Re-derive private config and recorded namespace identity without entering that namespace."""
+    import importlib.util
+    import run_model
+    out = build / 'compile_local/out'
+    inputs = load_json(build / 'response_only.inputs.json')
+    driver = run_model.DRIVERS[launch['driver']]
+    recorder = HERE / 'record_closure.py'
+    ports_text = run_model.model_ports(inputs, launch['driver'])
+    ports = [int(value) for value in ports_text.split()]
+    expected_command = ['bash', str(HERE / 'launch_model.sh'), '-p', str(out),
+                        '-o', str(run_dir), '-P', ports_text, '-d', str(recorder)]
+    if (launch.get('command') != expected_command or launch.get('PORT_MAP') != str(build / 'response_only.inputs.json')
+            or launch.get('closure_target') != str(driver) or launch.get('driver_sha256') != _sha(driver)
+            or launch.get('hardware') is not False
+            or launch.get('source_sha256') != identity['source_sha256']
+            or launch.get('supported_profile_sha256') != identity['inputs_sha256']
+            or launch.get('compile_manifest_sha256') != identity['compile_manifest_sha256']):
+        raise ValueError('constructor launch source/compiler/profile/driver/command binding differs')
+    own, parent = runtime.get('netns'), launch.get('functional_parent_netns')
+    if (not isinstance(own, str) or not isinstance(parent, str) or own == parent
+            or re.fullmatch(r'net:\[\d+\]', own) is None or re.fullmatch(r'net:\[\d+\]', parent) is None
+            or not set(identity['required_model_ports']) <= set(ports)):
+        raise ValueError('constructor namespace is not distinct from the launcher-pinned parent')
+    manifest = load_json(build / 'compile_local/manifest.json')
+    configs = [name for name in manifest['artifact_sha256'] if name.endswith('.conf')]
+    if len(configs) != 1 or Path(configs[0]).is_absolute() or '..' in Path(configs[0]).parts:
+        raise ValueError('constructor needs one verified original compiler config')
+    original = out / configs[0]
+    if _sha(original) != manifest['artifact_sha256'][configs[0]]:
+        raise ValueError('constructor original compiler config changed')
+    expected_config = load_json(original)
+    spec = importlib.util.spec_from_file_location('_constructor_compiler_inventory', ROOT / 'scripts/build.py')
+    compiler = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(compiler)
+    inventory, observed = compiler.pipeline_contexts(out), set()
+    programs = []
+    for device in expected_config['p4_devices']:
+        device.pop('agent0', None)
+        for program in device['p4_programs']:
+            programs.append(program['program-name'])
+            program['bfrt-config'] = str(out / 'bfrt.json')
+            if 'model_json_path' in program:
+                program['model_json_path'] = str(out / 'share' / program['program-name'] / 'aug_model.json')
+            for pipe in program['p4_pipelines']:
+                name = pipe['p4_pipeline_name']
+                if name not in inventory or name in observed:
+                    raise ValueError('constructor config pipeline inventory differs')
+                observed.add(name)
+                context = inventory[name]
+                pipe.update(context=str(out / context), config=str(out / context.parent / 'tofino.bin'), path=str(out))
+    if (len(programs) != 1 or observed != set(inventory)
+            or _canonical_json(load_json(run_dir / 'noagent.conf')) != _canonical_json(expected_config)):
+        raise ValueError('constructor private config differs from the verified compiler derivation')
+    config_binding = dict(schema='private-model-config-v1', source_sha256=identity['source_sha256'],
+        compile_manifest_sha256=identity['compile_manifest_sha256'], selected_out=str(out),
+        original_config=configs[0], original_config_sha256=_sha(original),
+        derived_config='noagent.conf', derived_config_sha256=_sha(run_dir / 'noagent.conf'))
+    if _canonical_json(load_json(run_dir / 'model_config_binding.json')) != _canonical_json(config_binding):
+        raise ValueError('constructor private config binding differs')
+    return dict(netns=own, parent_netns=parent,
+                interfaces=sorted({'lo'} | {'veth%d' % (2 * p + delta) for p in ports for delta in (0, 1)}),
+                interface_inventory_source='socket.if_nameindex in the current network namespace',
+                model_grpc='127.0.0.1:50052', program=programs[0], binding=config_binding,
+                binding_sha256=_sha(run_dir / 'model_config_binding.json'),
+                model_config_helper_sha256=_sha(HERE / 'model_config.py'))
+
+
+def _constructor_log_prefix(run_dir, recorded):
+    """Check actual retained bytes, allowing scenario traffic only after the captured prefix."""
+    import model_log_view
+    logs = sorted(run_dir.glob('model_*.log'))
+    if len(logs) != 1 or logs[0].is_symlink() or logs[0].resolve().parent != run_dir:
+        raise ValueError('constructor ordering needs one actual retained model log in OUT')
+    path = logs[0]
+    size = recorded.get('size_bytes')
+    if (re.fullmatch(r'model_[A-Za-z0-9_.-]+\.log', path.name) is None
+            or type(size) is not int or not 0 < size <= 16 * 1024 * 1024):
+        raise ValueError('constructor model-log prefix name/size is invalid')
+    with path.open('rb') as stream:
+        prefix = stream.read(size)
+    if len(prefix) != size or not prefix.endswith(b'\n'):
+        raise ValueError('constructor model-log prefix is missing or partial')
+    lines = prefix.decode('utf-8').splitlines(True)
+    timestamp = r'^:\d\d-\d\d \d\d:\d\d:\d\d\.\d+:\s+'
+    if (re.fullmatch(timestamp + r'Setting logging fn\s*', lines[0]) is None
+            or any(re.match(timestamp, line) is None for line in lines)):
+        raise ValueError('constructor retained model-log startup format is unrecognized')
+    packet_start = (timestamp + r':(?:0x[0-9a-f]+|-):(?:0x[0-9a-f]+|-):'
+                    r'<\d+,(?:\d+|-),[-\d]+>:Begin packet processing\s*')
+    if model_log_view.rac.ingress_records(lines) or any(re.fullmatch(packet_start, line) for line in lines):
+        raise ValueError('model ingress/packet processing preceded constructor completion')
+    expected = dict(name=path.name, size_bytes=size, sha256=hashlib.sha256(prefix).hexdigest(),
+                    ingress_records=0, parser='model_log_view.rac.ingress_records',
+                    startup_format='sde-timestamped-logging-start-v1')
+    if _canonical_json(recorded) != _canonical_json(expected):
+        raise ValueError('constructor log-prefix record does not bind the retained bytes')
+
+
+def _functional_constructor_problems(build, r):
+    """Independently verify first-Model constructor evidence, never post-scenario register state."""
+    import model_profile
+    import record_closure
+    import run_model
+    from reset_application_check import load_json
+    try:
+        build = Path(build).resolve()
+        run_dir = (model_root(build) / r['run']).resolve()
+        if run_dir.parent != model_root(build).resolve() or r['driver'] not in run_model.DRIVERS:
+            raise ValueError('invalid functional attempt directory/driver')
+        path = run_dir / 'functional_constructor_initialization.json'
+        launch = load_json(run_dir / 'launch_command.json')
+        if path.is_symlink() or not path.is_file():
+            raise ValueError('no actual functional_constructor_initialization.json')
+        if launch.get('functional_constructor_initialization_sha256') != _sha(path):
+            raise ValueError('launch does not bind the actual constructor record after driver exit')
+        record = load_json(path)
+        fields = {'schema', 'complete', 'hardware', 'process_id', 'output', 'position', 'binding',
+                  'binding_sha256', 'operations', 'initialization', 'constructor_log_prefix'}
+        if record.get('complete') is not True:
+            raise ValueError('functional constructor record is incomplete: %s' % record.get('exception', 'no completion'))
+        if (set(record) != fields or record['schema'] != 'functional-constructor-initialization-v1'
+                or record['hardware'] is not False or type(record['process_id']) is not int or record['process_id'] <= 0
+                or record['output'] != str(run_dir) or record['position'] != 'first-Model-before-port-enable-or-packets'):
+            raise ValueError('functional constructor record schema/process/output/position differs')
+        identity = model_profile.functional_build_evidence(build)
+        support = model_profile._functional_module('_summary_constructor_support', 'functional_model_support.py')
+        resets = support.register_resets((build / 'response_only.p4').read_text(),
+                                         load_json(build / 'compile_local/out/bfrt.json'))
+        if _canonical_json(identity['resets']) != _canonical_json(resets):
+            raise ValueError('strict build identity differs from independent source/BFRT constructor rows')
+        binding = record['binding']
+        if record['binding_sha256'] != hashlib.sha256(_canonical_json(binding)).hexdigest():
+            raise ValueError('constructor binding hash differs')
+        # Do not trust the record's copied identity or a producer's acceptance result.
+        launch_for_runtime = dict(launch, driver=r['driver'])
+        runtime = _constructor_runtime(build, run_dir, launch_for_runtime, identity, binding['runtime'], load_json)
+        target, recorder = run_model.DRIVERS[r['driver']], HERE / 'record_closure.py'
+        argv = binding['closure']['process_argv']
+        if (not isinstance(argv, list) or len(argv) != 2 or not isinstance(argv[0], str) or not argv[0]
+                or argv[1] != str(recorder)):
+            raise ValueError('constructor recorder process argv differs from the qualifying launch')
+        expected_binding = dict(identity=identity, runtime=runtime,
+            closure=dict(target=str(target), target_sha256=_sha(target), recorder_sha256=_sha(recorder),
+                         process_argv=argv, repo=str(ROOT), output=str(run_dir / 'dependency_closure.json')),
+            program=runtime['program'], grpc='127.0.0.1:50052', model_driver_sha256=_sha(HERE / 'model_driver.py'))
+        if _canonical_json(binding) != _canonical_json(expected_binding):
+            raise ValueError('constructor source/package/compiler/runtime/closure binding is stale or inconsistent')
+        initialization, operations = [], []
+        for row in resets:
+            for index in range(row['size']):
+                key = dict(table=row['table'], index=index, pipe=row['pipe'])
+                readback = {field: [value] for field, value in row['fields'].items()}
+                initialization.append(dict(key, written=row['fields'], readback=readback))
+                operations.extend((dict(key, operation='write', written=row['fields'], returned=True),
+                                   dict(key, operation='read', readback=readback)))
+        if _canonical_json(record['operations']) != _canonical_json(operations):
+            raise ValueError('constructor ordered writes/raw readbacks do not cover every exact source/BFRT row')
+        if _canonical_json(record['initialization']) != _canonical_json(initialization):
+            raise ValueError('constructor initialization rows differ from exact source/BFRT values')
+        closure_path = run_dir / 'dependency_closure.json'
+        closure = load_json(closure_path)
+        if (launch.get('dependency_closure_sha256') != _sha(closure_path)
+                or closure.get('closure_version') != record_closure.CLOSURE_VERSION
+                or closure.get('target') != str(target.relative_to(ROOT))
+                or closure.get('target_sha256') != _sha(target) or closure.get('repo') != str(ROOT)):
+            raise ValueError('constructor final dependency closure target/repo/hash differs')
+        for rel, digest in closure['files'].items():
+            helper = ROOT / rel
+            if (Path(rel).is_absolute() or '..' in Path(rel).parts or not helper.is_file()
+                    or _sha(helper) != digest):
+                raise ValueError('constructor dependency closure file is invalid or changed: ' + rel)
+        needed = [target, recorder, HERE / 'model_driver.py', HERE / 'model_profile.py', HERE / 'run_model.py',
+                  ROOT / 'lin/package_functional.py', ROOT / 'lin/functional_model_support.py',
+                  ROOT / 'scripts/profile.py', ROOT / 'scripts/build.py']
+        for helper in needed:
+            if closure.get('files', {}).get(str(helper.relative_to(ROOT))) != _sha(helper):
+                raise ValueError('constructor dependency closure lacks current helper: ' + str(helper.relative_to(ROOT)))
+        _constructor_log_prefix(run_dir, record['constructor_log_prefix'])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as error:
+        return ['functional constructor initialization: ' + str(error)]
+    return []
+
+
 def _reset_application_problems(run_dir):
     """The report must cover the complete executed reset experiment, with consistent measured attribution."""
     import reset_application_check
@@ -373,10 +562,10 @@ def _unmeasured_points(run_dir):
 
 
 
-def _single_child_problems(results):
+def _single_child_problems(results, register_inventory=None):
     """Retain the full invalid-child state-immutability matrix and policy-off positive controls."""
     import copy
-    from model_response_ready import child_ingress_problems
+    from model_response_ready import child_ingress_problems, functional_readback_problems
     no_j = (results.get('meta') or {}).get('timing_contract') == 'response_ready_ack_d_no_j_v3'
     required = {'N': {'owner', 'epoch', 'client', 'server'},
                 'E': {'epoch', 'mode', 'front', 'acct', 'img_end', 'img_start', 'img_wend'},
@@ -385,6 +574,13 @@ def _single_child_problems(results):
                       'ack_commit_at_reg', 'ack_commit_gen_reg', 'outcomes'}}
     if no_j:
         required['T'] -= {'op_gen_alloc_reg','op_t0_reg','op_done_reg'}
+    if register_inventory is not None:
+        if set(register_inventory) != set(required) or any(
+                not (names - ({'outcomes'} if domain == 'T' else set())).issubset(register_inventory[domain])
+                for domain, names in required.items()):
+            return ['functional inventory omits required common registers']
+        required = {domain: set(names) | ({'outcomes'} if domain == 'T' else set())
+                    for domain, names in register_inventory.items()}
     rows = (results.get('meta') or {}).get('single_child_probes') or []
     expected_cases = [('response', None, child) for child in (1, 2, 255)] + [
         ('held', role, child) for role in ((14, 15) if no_j else (14, 15, 16)) for child in (1, 2, 255)] + [
@@ -401,6 +597,10 @@ def _single_child_problems(results):
         if set(before) != set(required) or any(set(before.get(domain, {})) != names for domain, names in required.items()):
             problems.append(tag + ': full N/E/T register state not measured')
             continue
+        if register_inventory is not None:
+            for label, state in (('before', before), ('after', after)):
+                problems.extend(tag + ': ' + label + ': ' + issue
+                                for issue in functional_readback_problems(state, register_inventory))
         if not isinstance(before['T']['outcomes'], list) or len(before['T']['outcomes']) != 25:
             problems.append(tag + ': all 25 T outcomes not measured')
             continue
@@ -449,8 +649,9 @@ def _generation_isolation_problems(results):
     return problems
 
 
-def _response_ready_problems(results):
-    """Require the complete v2 matrix and ownership-qualified retry/cleanup proofs."""
+def _response_ready_problems(results, register_inventory=None, read_images=None):
+    """Require the complete v2 matrix and ownership-qualified retry/cleanup proofs. read_images: the build's
+    {native READ length: image length} (inputs.json read_images)."""
     from model_response_ready import committed_problems, lane_integrity_problems, retry_problems, post_release_replay_problems, cleanup_problems, delta, no_j_operate_problems, removed_operate_token_problems
     meta=results.get('meta') or {};points=meta.get('points') or [];problems=[]
     contract = meta.get('timing_contract')
@@ -469,7 +670,8 @@ def _response_ready_problems(results):
     for gap in durations:
         for order in ('ack_first','response_first'):
             for cls in ('mixed','integrity'):
-                for suffix,native,image in (('',91 if cls=='mixed' else 134,141 if cls=='mixed' else 158),('_SELECT',49,60),('_OPERATE',49,60)):
+                read_native = 91 if cls=='mixed' else 134
+                for suffix,native,image in (('',read_native,read_images[read_native]),('_SELECT',49,60),('_OPERATE',49,60)):
                     tag='D%d_%s_%s%s'%(gap//1000000,order,cls,suffix);point=one(tag)
                     if point is None:continue
                     units=point.get('written_units') or {}
@@ -524,7 +726,7 @@ def _response_ready_problems(results):
             committed(recovery,tag+'_recovery')
             if point is not None and point.get('epoch')==recovery.get('epoch'):
                 problems.append(tag+': cleanup did not recover through a fresh handshake')
-    problems+=_single_child_problems(results)+_generation_isolation_problems(results)
+    problems+=_single_child_problems(results, register_inventory)+_generation_isolation_problems(results)
     if no_j:
         immediate = one('no_j_immediate_OPERATE')
         if immediate is not None:
@@ -535,7 +737,7 @@ def _response_ready_problems(results):
         if len(probes) != 6 or {row.get('name') for row in probes} != expected_tokens:
             problems.append('missing complete removed OPERATE token rejection matrix')
         for row in probes:
-            problems.extend('removed OPERATE token: '+issue for issue in removed_operate_token_problems(row))
+            problems.extend('removed OPERATE token: '+issue for issue in removed_operate_token_problems(row, register_inventory))
     expected=(['no_j_immediate_OPERATE','removed_operate_tokens'] if no_j else [])+['invalid_child_ids','request_retry_policy','stale_token_isolation']+['D%d_%s'%(gap//1000000,order) for gap in durations for order in ('ack_first','response_first')]+[
         'waiting_and_cleanup','generation_A_to_B_isolation','disabled_and_exhaustion']
     if meta.get('planned_cases')!=expected or meta.get('completed_cases')!=expected:
@@ -592,19 +794,29 @@ def summarize_v3(build):
     inputs_path = build / 'response_only.inputs.json'
     import model_profile
     profile = None
+    functional_inventory = None
     has_inputs = inputs_path.is_file()
     if has_inputs:
         try:
             profile = model_profile.resolve(json.loads(inputs_path.read_text()), build / 'response_only.p4')
         except (OSError, ValueError, TypeError) as error:
             reasons.append('unsupported or inconsistent build profile: %s' % error)
+    if model_profile.is_functional_profile(profile):
+        try:
+            functional_inventory = model_profile.functional_register_inventory(build)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            reasons.append('functional register inventory failed: %s' % error)
     if profile and profile.get('timing_contract') in ('response_ready_ack_d_v2', 'response_ready_ack_d_no_j_v3'):
         state_audit = model_profile.compiled_t_state_of_build(build, profile.get('timing_contract'))
         base['compiled_t_state_audit'] = state_audit
         reasons.extend('compiled T state precondition: ' + problem for problem in state_audit['problems'])
+    if model_profile.is_functional_profile(profile):
+        for r in base['runs']:
+            # Keep earlier failed/incomplete records visible; only the latest attempt qualifies its driver.
+            r['constructor_initialization_problems'] = _functional_constructor_problems(build, r)
     for driver, run in sorted(base['latest_by_driver'].items()):
         r = next(x for x in base['runs'] if x['run'] == run)
-        problems = _closure_problems(build, r)
+        problems = _closure_problems(build, r) + r.get('constructor_initialization_problems', [])
         run_profile = profile
         if not has_inputs:
             try:
@@ -633,13 +845,19 @@ def summarize_v3(build):
         if driver == 'control_timing' and run_profile and run_profile.get('timing_contract') in ('response_ready_ack_d_v2', 'response_ready_ack_d_no_j_v3'):
             result_files = list((model_root(build) / run).glob('*_results.json'))
             if len(result_files) == 1:
-                problems += _single_child_problems(json.loads(result_files[0].read_text()))
+                problems += _single_child_problems(json.loads(result_files[0].read_text()), functional_inventory)
             else:
                 problems.append('response-ready control_timing needs exactly one results file')
         if driver == 'response_ready':
             result_files = list((model_root(build) / run).glob('*_results.json'))
             if len(result_files) == 1:
-                problems += _response_ready_problems(json.loads(result_files[0].read_text()))
+                inputs_path = build / 'response_only.inputs.json'
+                images = json.loads(inputs_path.read_text()).get('read_images') if inputs_path.is_file() else None
+                if not images:
+                    problems.append('response-ready needs the build\'s declared read_images (response_only.inputs.json)')
+                else:
+                    problems += _response_ready_problems(json.loads(result_files[0].read_text()), functional_inventory,
+                                                         {int(k): v for k, v in images.items()})
             else:
                 problems.append('response-ready needs exactly one results file')
         r['dependency_problems'] = problems

@@ -48,7 +48,7 @@ def authorize_relay_run(args):
         raise ValueError('software endpoint and unsupported loss controls are forbidden on the physical profile')
     if args.drop:
         import relay_loss
-        relay_loss.parse_drop(args.drop, args.read_schedule, args.relay_padding)
+        relay_loss.parse_drop(args.drop, args.read_schedule, args.relay_padding, args.read_image)
     if os.environ.get('DEFENSE4_HW_AUTHORIZED') != '1' and (not args.apply):
         raise ValueError('physical run requires authorization environment or explicit --apply')
     from relay_master import preflight
@@ -475,6 +475,7 @@ def main():
     ap.add_argument('--endpoint-profile', choices=('sel751',), default='sel751')
     ap.add_argument('--apply', action='store_true', help='explicit frozen-wrapper authorization for a validated physical run')
     ap.add_argument('--relay-padding', type=int, choices=(0, 1), default=0)
+    ap.add_argument('--read-image', type=int, help='padded READ image of the mixed/full schedule (physical loss)')
     ap.add_argument('--loss-baseline', action='store_true', help='physical setup: retain host firewall baseline for independent restore')
     ap.add_argument('mode', choices=('setup', 'restore', 'state', 'casea', 'run'))
     ap.add_argument('label', nargs='?')
@@ -547,7 +548,7 @@ def main():
     if a.drop:
         try:
             import relay_loss
-            drop = relay_loss.parse_drop(a.drop, a.read_schedule, a.relay_padding)
+            drop = relay_loss.parse_drop(a.drop, a.read_schedule, a.relay_padding, a.read_image)
         except ValueError as e:
             sys.exit(str(e))
     if a.scenario == 'persistence':

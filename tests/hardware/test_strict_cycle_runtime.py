@@ -234,13 +234,14 @@ def test_strict_verdict_passes_the_strict_plan_and_the_arm_image_to_relay_check(
     trial, seen = e4b.verdict_fixture(monkeypatch, tmp_path, cfg)
     ((args, kwargs),) = seen['analyze']
     assert args[2] == dict(READ=20, SELECT=32, OPERATE=32)
-    assert kwargs == dict(strict_cycle=True, images=standards.SEL751_IMAGES[bool(padding)])
+    assert kwargs == dict(strict_cycle=True, images=standards.SEL751_IMAGES[bool(padding)],
+                          padding=diag.historical_c72.C72_READ_PADDING_OBJECTS if padding else None)
 
 
 def test_normal_verdict_keeps_todays_relay_check_call(monkeypatch, tmp_path):
     _trial, seen = e4b.verdict_fixture(monkeypatch, tmp_path, strict_config(strict=False))
     ((_args, kwargs),) = seen['analyze']
-    assert kwargs == {}
+    assert kwargs == dict(padding=diag.historical_c72.C72_READ_PADDING_OBJECTS)     # the padded arm
 
 
 def test_the_campaign_vision_command_reaches_the_workload_as_strict(monkeypatch):

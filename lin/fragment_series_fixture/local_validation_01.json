@@ -1,0 +1,38 @@
+{
+  "schema": "lin-fragment-series-local-tests-v1",
+  "created_utc": "2026-11-02T22:30:10.073830+00:00",
+  "kind": "synthetic-parser-and-isolation-guard-tests-only",
+  "hardware": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "command": [
+    "C:\\Users\\Philip\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "lin/fragment_series_fixture",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "console": "test_complete_synthetic_series_and_point_validation (test_analyzer.AnalyzerTests.test_complete_synthetic_series_and_point_validation) ... ok\ntest_conflicting_retransmission_rejected (test_analyzer.AnalyzerTests.test_conflicting_retransmission_rejected) ... ok\ntest_duplicate_point_rejected (test_analyzer.AnalyzerTests.test_duplicate_point_rejected) ... ok\ntest_exact_retransmission_is_deduplicated (test_analyzer.AnalyzerTests.test_exact_retransmission_is_deduplicated) ... ok\ntest_frame_cut_across_tcp_packets_preserves_byte_times (test_analyzer.AnalyzerTests.test_frame_cut_across_tcp_packets_preserves_byte_times) ... ok\ntest_link_ack_does_not_become_application_confirm (test_analyzer.AnalyzerTests.test_link_ack_does_not_become_application_confirm) ... ok\ntest_missing_confirm_is_failed_gate (test_analyzer.AnalyzerTests.test_missing_confirm_is_failed_gate) ... ok\ntest_missing_final_fin_rejected (test_analyzer.AnalyzerTests.test_missing_final_fin_rejected) ... ok\ntest_tcp_sequence_wrap (test_analyzer.AnalyzerTests.test_tcp_sequence_wrap) ... ok\ntest_wrong_confirm_sequence_is_failed_gate (test_analyzer.AnalyzerTests.test_wrong_confirm_sequence_is_failed_gate) ... ok\ntest_changed_source_anchor_rejected (test_runner.RunnerTests.test_changed_source_anchor_rejected) ... ok\ntest_host_namespace_refused_before_commands (test_runner.RunnerTests.test_host_namespace_refused_before_commands) ... ok\ntest_no_nonlinux_host_network_fallback (test_runner.RunnerTests.test_no_nonlinux_host_network_fallback) ... ok\ntest_non_loopback_route_refused (test_runner.RunnerTests.test_non_loopback_route_refused) ... ok\ntest_only_two_source_insertions (test_runner.RunnerTests.test_only_two_source_insertions) ... ok\ntest_physical_interface_refused (test_runner.RunnerTests.test_physical_interface_refused) ... ok\ntest_private_loopback_guard_records_evidence (test_runner.RunnerTests.test_private_loopback_guard_records_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.016s\n\nOK\n",
+  "python38_syntax_files": [
+    "lin\\characterize_fragment_series.py",
+    "lin\\fragment_series_fixture\\analyzer.py",
+    "lin\\fragment_series_fixture\\test_analyzer.py",
+    "lin\\fragment_series_fixture\\test_runner.py"
+  ],
+  "before_sha256": {
+    "lin\\characterize_fragment_series.py": "f5210f63fde55b0691175cb0a170f35077520875fc5bb029d8c2d75a767facdb",
+    "lin\\fragment_series_fixture\\analyzer.py": "b7ab7fc7deb32060962fac696649b91bbf7476ae9df91945e61fa31f43d72162",
+    "lin\\fragment_series_fixture\\test_analyzer.py": "7fef9a97ab9f331dd1b44dcb2f8897c403b0946f8bdb613d6ac8ba5dc177773e",
+    "lin\\fragment_series_fixture\\test_runner.py": "ce6c7aca06c2b5814121097bba20098e5e20fe4904f04e33752267ac3d30f0b1"
+  },
+  "after_sha256": {
+    "lin\\characterize_fragment_series.py": "f5210f63fde55b0691175cb0a170f35077520875fc5bb029d8c2d75a767facdb",
+    "lin\\fragment_series_fixture\\analyzer.py": "b7ab7fc7deb32060962fac696649b91bbf7476ae9df91945e61fa31f43d72162",
+    "lin\\fragment_series_fixture\\test_analyzer.py": "7fef9a97ab9f331dd1b44dcb2f8897c403b0946f8bdb613d6ac8ba5dc177773e",
+    "lin\\fragment_series_fixture\\test_runner.py": "ce6c7aca06c2b5814121097bba20098e5e20fe4904f04e33752267ac3d30f0b1"
+  }
+}

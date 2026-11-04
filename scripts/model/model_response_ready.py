@@ -33,6 +33,41 @@ def delta(later, earlier):
     return None if later is None or earlier is None else (later - earlier) % WRAP
 
 
+# A model-log record prints at most --pkt-log-len octets of a packet (launch_model.sh: 256), and its header gives the
+# packet's true length (record['length'], trailer included). b12's 293-octet READ image is longer than the print
+# (gate_b12_01/02), so packet comparisons use the true length plus every printed octet.
+def _printed(record):
+    return bytes.fromhex(record.get('frame') or '')
+
+
+def _length(record):
+    """True packet length; a record from before the length was parsed counts only if printed whole."""
+    return record['length'] if record.get('length') is not None else len(_printed(record))
+
+
+def dump_is(record, frame):
+    """The logged packet is `frame`: same true length and every printed octet equal."""
+    printed = _printed(record)
+    return _length(record) == len(frame) and bool(printed) and frame.startswith(printed)
+
+
+def dump_starts(record, frame):
+    """The logged packet begins with `frame`: long enough, and equal wherever printed."""
+    printed = _printed(record)
+    n = min(len(printed), len(frame))
+    return _length(record) >= len(frame) and n > 0 and printed[:n] == frame[:n]
+
+
+def dump_shows(record, payload):
+    """The logged packet carries `payload`: found, inside the true length, equal wherever printed."""
+    printed = _printed(record)
+    at = printed.find(payload[:16])
+    if at < 0 or at + len(payload) > _length(record):
+        return False
+    shown = printed[at:at + len(payload)]
+    return payload.startswith(shown) and (len(shown) == len(payload) or at + len(shown) == len(printed))
+
+
 def child_ingress_problems(row):
     """Bind the child-id control to its actual compiled ingress branch, without a synthetic counter."""
     kind, role, child = (row.get(key) for key in ('kind', 'role', 'child'))
@@ -70,7 +105,7 @@ def child_ingress_problems(row):
         return problems + ['child probe requires exactly one actual T ingress record']
     record = records[0]
     # AF_PACKET inputs carry the same four-byte zero trailer observed throughout this model harness.
-    if record.get('pipe') != 1 or record.get('port') != port or record.get('frame') != (frame + bytes(4)).hex() or \
+    if record.get('pipe') != 1 or record.get('port') != port or not dump_is(record, frame + bytes(4)) or \
             type(record.get('t_units')) is not int or type(record.get('ordinal')) is not int:
         problems.append('actual child model ingress differs from the complete injected frame/port')
     actions = record.get('actions')
@@ -117,9 +152,9 @@ class LiveIngress:
                 continue
             wall, pipe, text = match.group(1), int(match.group(2)), match.group(3).strip()
             if text.startswith('==========') and 'Ingress Pkt from port' in text:
-                port = int(re.search(r'Ingress Pkt from port (\d+)', text).group(1))
+                port, length = self.rac.ingress_header(text)
                 record = dict(wall=wall, pipe=pipe, frame='', actions=[], t_units=None,
-                              port=port, ordinal=len(self.records))
+                              port=port, length=length, ordinal=len(self.records))
                 self.records.append(record)
                 self.current[pipe], self.dumping[pipe] = record, 'header'
                 if pipe == 1:
@@ -164,9 +199,8 @@ class LiveIngress:
         return next((record for record in self.records if 't_Ingress.' + name in record['actions']), None)
 
     def frame(self, port, raw):
-        frame = raw.hex()
         return next((record for record in self.records if record['port'] == port and
-                     record['frame'].startswith(frame)), None)
+                     dump_starts(record, raw)), None)
 
 def completion_transitions(lines, register_name='ack_done_reg'):
     """Observe the actual ACK completion SALU state transition on that ingress pass's T clock."""
@@ -397,12 +431,35 @@ def functional_token_state(state):
             for domain, registers in state.items()}
 
 
-def removed_operate_token_problems(row):
+def functional_readback_problems(state, register_inventory):
+    """Require every source/BFRT-verified field, including packed N/E banks."""
+    for domain, registers in register_inventory.items():
+        if not isinstance(registers, dict):
+            return ['functional inventory lacks verified register field names']
+        measured = state.get(domain) if isinstance(state, dict) else None
+        if not isinstance(measured, dict):
+            return ['incomplete functional register domain: ' + domain]
+        for name, fields in registers.items():
+            value = measured.get(name)
+            # No register metadata exception is supported by retained SDK evidence.
+            if not fields or not isinstance(value, dict) or set(value) != set(fields) or any(
+                    not isinstance(cell, list) or len(cell) != 1 or type(cell[0]) is not int or cell[0] < 0
+                    for cell in value.values()):
+                return ['incomplete functional register readback: %s.%s' % (domain, name)]
+    return []
+
+
+def removed_operate_token_problems(row, register_inventory=None):
     """Bind each obsolete format to its live state, expected port and complete ingress."""
     required = {'N': {'owner','epoch','client','server'},
                 'E': {'epoch','mode','front','acct','img_end','img_start','img_wend'},
                 'T': {'cur_epoch_reg','gen_alloc_reg','ack_done_reg','resp_done_reg',
                       'child_seen0_reg','ack_commit_at_reg','ack_commit_gen_reg'}}
+    if register_inventory is not None:
+        if set(register_inventory) != set(required) or any(
+                not names.issubset(register_inventory[domain]) for domain, names in required.items()):
+            return ['functional inventory omits required common registers']
+        required = {domain: set(names) for domain, names in register_inventory.items()}
     for label in ('before','after'):
         state = row.get(label)
         if not isinstance(state, dict) or set(state) != set(required):
@@ -410,6 +467,11 @@ def removed_operate_token_problems(row):
         if any(not isinstance(state[domain], dict) or set(state[domain]) - ({'outcomes'} if domain == 'T' else set()) != names
                for domain, names in required.items()):
             return ['obsolete OPERATE token requires every common functional register']
+        if register_inventory is not None:
+            problems = functional_readback_problems(state, register_inventory)
+            if problems:
+                return problems
+            continue
         for domain, names in required.items():
             for name in names:
                 value = state[domain][name]
@@ -445,7 +507,7 @@ def removed_operate_token_problems(row):
     if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
         return problems + ['obsolete OPERATE token requires exactly one actual T ingress record']
     record = records[0]
-    if record.get('pipe') != 1 or record.get('port') != port or record.get('frame') != (frame + bytes(4)).hex():
+    if record.get('pipe') != 1 or record.get('port') != port or not dump_is(record, frame + bytes(4)):
         problems.append('obsolete OPERATE token differs from actual injected ingress')
     if functional_token_state(before) != functional_token_state(row['after']) or row.get('output_frames') != 0:
         problems.append('obsolete OPERATE token changed functional state or produced output')
@@ -477,7 +539,8 @@ def no_j_operate_problems(point):
 
 def main(*, control_only=False, duplicate_only=False):
     sys.path.insert(0, str(HERE))
-    from model_profile import from_env, RESPONSE_READY_CONTRACTS, RESPONSE_READY_NO_J
+    from model_profile import (from_env, RESPONSE_READY_CONTRACTS, RESPONSE_READY_NO_J,
+                               is_functional_profile, functional_register_inventory)
     profile = from_env()
     contract = profile.get('timing_contract')
     no_j = contract == RESPONSE_READY_NO_J
@@ -492,6 +555,8 @@ def main(*, control_only=False, duplicate_only=False):
     class ReadyGate(RelayGate):
         def configure(self):
             super().configure()
+            self.functional_inventory = (functional_register_inventory(Path(os.environ['PORT_MAP']).parent)
+                                         if is_functional_profile(profile) else None)
             self.log = view.log_path()
             if self.log is None:
                 raise ValueError('model T-clock log is required')
@@ -677,7 +742,7 @@ def main(*, control_only=False, duplicate_only=False):
             find = lambda action: next((record for record in trecs if action in acts(record)), None)
             stamp = lambda action: find(action)['t_units'] if find(action) else None
             response_recs = [record for record in trecs if record['port'] == self.pm.t_in and
-                rsp[34:46].hex() in record['frame'] and (native.hex() in record['frame'] or image.hex() in record['frame'])]
+                rsp[34:46].hex() in record['frame'] and (dump_shows(record, native) or dump_shows(record, image))]
             masters = [frame for port, frame in captured if port == self.master.dev_port]
             labels = ['ack' if self.h.same_frame(frame, want_ack, ack) else 'response' if self.h.same_frame(frame, want_rsp, rsp)
                       else 'other' for frame in masters]
@@ -715,7 +780,7 @@ def main(*, control_only=False, duplicate_only=False):
             if stale_probe:
                 probe={key:value for key,value in stale_probe.items() if key!='frame'}
                 artifact=next((record for record in records if record['port']==stale_probe['port'] and
-                               record['frame'].startswith(stale_probe['frame'].hex())),None)
+                               dump_starts(record, stale_probe['frame'])),None)
                 probe.update(frame_hex=stale_probe['frame'].hex(),ingress_ordinal=artifact['ordinal'] if artifact else None,
                     ingress_t_units=artifact['t_units'] if artifact else None,
                     held_ack_ordinal=find('hold_ack')['ordinal'] if find('hold_ack') else None,
@@ -948,6 +1013,8 @@ def main(*, control_only=False, duplicate_only=False):
             prefixes = {'N': 'p0.n_Ingress.', 'E': 'p0.r_Egress.', 'T': 'p1.t_Ingress.'}
             if no_j:
                 names['T'] = tuple(name for name in names['T'] if name not in ('op_gen_alloc_reg','op_t0_reg','op_done_reg'))
+            if getattr(self, 'functional_inventory', None) is not None:
+                names = self.functional_inventory
             result = {domain: {name: self.m.register_read(prefixes[domain] + name, 0,
                        pipe=1 if domain == 'T' else 0) for name in registers}
                       for domain, registers in names.items()}
@@ -956,7 +1023,9 @@ def main(*, control_only=False, duplicate_only=False):
             return result
 
         def invalid_child_ids(self):
-            self.add('single_child_source_profile_declared', 1, profile['t_child_count'])
+            self.add('single_child_source_profile_declared',
+                     2 if getattr(self, 'functional_inventory', None) is not None else 1,
+                     profile['t_child_count'])
             self.set_timing(5_000_000)
             state = self.new_connection('single_child_ids')
             state = self.exchange_ready('single_child_live_READ', 'mixed', state)
@@ -1072,7 +1141,8 @@ def main(*, control_only=False, duplicate_only=False):
                 rows.append(row)
                 self.add('removed_operate_' + name + '_no_output', 0, row['output_frames'])
                 self.add('removed_operate_' + name + '_state_unchanged', functional_token_state(before), functional_token_state(after))
-                self.add('removed_operate_' + name + '_actual_ingress', [], removed_operate_token_problems(row))
+                self.add('removed_operate_' + name + '_actual_ingress', [],
+                         removed_operate_token_problems(row, getattr(self, 'functional_inventory', None)))
             self.close(*state, 'removed_operate_token_close')
 
         def immediate_operate(self):

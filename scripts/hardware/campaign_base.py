@@ -476,7 +476,9 @@ def switch_tools():
     return [(str(Path(HERE) / name), name) for name in ('restore_ports.py', 'live_snapshot.py', 'observe_program.py', 'switch_slot.py', 'switch_swap.sh', 'launch_composite.sh')] + [(str(Path(HERE).parent / 'model/response_path_cp.py'), 'response_path_cp.py')]
 
 def installer_sources():
-    return [str(Path(HERE).parent / 'model' / name) for name in ('cp.py', 'cp_base.py', 'port_map.py', 'response_path_cp.py')]
+    # cp.py loads profile_rows.py, which reads device_profile.json beside it (runtime profile rows, b9 onward)
+    return [str(Path(HERE).parent / 'model' / name) for name in ('cp.py', 'cp_base.py', 'port_map.py', 'response_path_cp.py',
+                                                                  'profile_rows.py', 'device_profile.json')]
 
 def installer_hw_files():
     return [str(p) for p in sorted(Path(HERE).glob('*.py'))]
@@ -698,7 +700,12 @@ class Campaign:
         profile): the padding the switch is declared to add per scheduled class, so the endpoint's strict check
         requires exactly it. An off arm, or a build without read_padding, passes nothing -- the endpoint then fails on
         any added point."""
-        return ' --relay-padding %d' % arm['padding']
+        schedule = self.cfg['traffic'].get('read_schedule')
+        if not arm['padding'] or schedule not in ('mixed', 'full'):
+            return ' --relay-padding %d' % arm['padding']
+        # a single-class schedule may carry a physical loss rule that matches the padded READ by its IPv4 length
+        image = self.cfg['builds'][arm['build']]['read_images']['mixed' if schedule == 'mixed' else 'integrity']
+        return ' --relay-padding 1 --read-image %d' % image
 
     def endpoint_binary_arg(self):
         return ' --endpoint-binary %s' % q(self.cfg['endpoint']['binary']) if 'binary' in self.cfg['endpoint'] else ''
@@ -1029,10 +1036,13 @@ class Campaign:
         for name, (directory, port) in connections.items():
             try:
                 # strict cycle: the order/binding gate, with this connection's class images (padded or native)
-                strict = dict(strict_cycle=True, images=standards.SEL751_IMAGES[bool(
-                    arm['padding'] and not (name == 'c2' and self.scenario == 'reconnect'))]) if strict_cycle else {}
+                build = self.cfg['builds'][arm['build']]
+                padded = bool(arm['padding'] and not (name == 'c2' and self.scenario == 'reconnect'))
+                strict = dict(strict_cycle=True, images=standards.sel751_images(build, padded)) if strict_cycle else {}
+                # a padded connection's READ padding must be exactly the build's object (type, range, position)
                 report = relay_check.analyze(directory, port, planned, self.cfg['traffic']['read_schedule'],
-                                             **select_only, **strict)
+                                             **select_only, **strict,
+                                             padding=build['read_padding_objects'] if padded else None)
                 master = json.loads((Path(directory) / 'master.json').read_text())
                 for direction, packets in report['packets'].items():
                     for packet in packets:
@@ -1042,11 +1052,9 @@ class Campaign:
                                 report['failures'].append('SYN header differs from selected physical TCP profile')
                         elif packet['payload_len'] and (packet['tcp_header_bytes'] != 32 or packet['ipv4_header_bytes'] != 20 or (not packet['tcp_options_hex'].startswith('0101080a'))):
                             report['failures'].append('data header/options differ from selected physical TCP profile')
-                native_connection = name == 'c2' and self.scenario == 'reconnect'
-                padded = bool(arm['padding'] and (not native_connection))
                 for record in master['records']:
                     operation, workload = (record['operation'], record.get('workload'))
-                    expected = standards.SEL751_IMAGES[padded].get(workload if operation == 'READ' else operation)
+                    expected = standards.sel751_images(build, padded).get(workload if operation == 'READ' else operation)
                     if len(bytes.fromhex(record.get('response_wire_hex', ''))) != expected:
                         report['failures'].append('response length differs from selected relay image: ' + operation)
                 report['ok'] = not report['failures']

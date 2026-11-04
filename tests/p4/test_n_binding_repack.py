@@ -19,6 +19,13 @@ N = SOURCE.split('control n_Ingress(')[1].split('control n_IgDeparser(')[0]
 EDGES = (0, 1, 45, 49, 0x7fffffff, 0x80000000, 0xffffffd3, 0xffffffff)
 
 
+@pytest.fixture(autouse=True)
+def _rows_for_this_source(monkeypatch):
+    """cp's profile/value-set rows depend on the build; these tests build rows for SOURCE (c72), so name it."""
+    monkeypatch.setenv('LIN_PROFILE_SOURCE', str(ROOT / 'p4/response_only.p4'))
+    monkeypatch.delenv('PORT_MAP', raising=False)
+
+
 @lru_cache(maxsize=64)
 def block(text, pattern):
     match = re.search(pattern, text)

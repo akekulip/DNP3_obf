@@ -30,14 +30,16 @@ def firewall_snapshot(run=sh):
     return result
 
 
-def parse_drop(text, schedule, padding):
+def parse_drop(text, schedule, padding, read_image=None):
+    """read_image: the build's padded READ image for this schedule (--read-image); required on a padded arm."""
     if schedule not in ('mixed', 'full') or padding not in (0, 1):
         raise ValueError('physical loss requires one declared READ class and padding bit')
     match = re.fullmatch(r'([a-z0-9_]+):([1-9][0-9]?)(:identity)?', text)
     if not match:
         raise ValueError('physical loss requires a known CLASS:N[:identity] with N in 1..99')
     name, n, identity = match.group(1), int(match.group(2)), bool(match.group(3))
-    read_image = 141 if schedule == 'mixed' else 158
+    if padding and (type(read_image) is not int or read_image <= (91 if schedule == 'mixed' else 134)):
+        raise ValueError('a padded physical loss needs the build READ image (--read-image) above the native length')
     definitions = {
         'request_mixed': ('M>O', 25, 'ACK,PSH', 0, 'READ', n - 1, 'request'),
         'request_full': ('M>O', 27, 'ACK,PSH', 0, 'READ', n - 1, 'request'),
@@ -53,7 +55,7 @@ def parse_drop(text, schedule, padding):
             (name == 'request_full' and schedule != 'full') or ('padded' in name and not padding):
         raise ValueError('selector is not present on this physical workload: ' + name)
     direction, payload, flags, offset, operation, index, frontier = definitions[name]
-    spec = dict(text=text, schedule=schedule, padding=padding, **{'class': name}, n=n,
+    spec = dict(text=text, schedule=schedule, padding=padding, read_image=read_image, **{'class': name}, n=n,
                 dir=direction, ip_len=52 + payload, flags=flags, occurrence=n + offset,
                 chain='INPUT' if direction == 'O>M' else 'OUTPUT', base=name,
                 operation=operation, index=index, frontier=frontier, length_only=False)
@@ -150,7 +152,7 @@ class IdentityTarget:
 def owned_rule(spec, port, label, run=sh, identity=None):
     if type(port) is not int or not 1024 <= port <= 65535 or not re.fullmatch(r'[A-Za-z0-9_]+', label):
         raise ValueError('invalid physical loss ownership identity')
-    if spec != parse_drop(spec['text'], spec['schedule'], spec['padding']):
+    if spec != parse_drop(spec['text'], spec['schedule'], spec['padding'], spec['read_image']):
         raise ValueError('physical loss specification changed')
     prefix = 'D4R' + hashlib.sha256((label + str(port) + spec['text']).encode()).hexdigest()[:16]
     rule = loss.LossRule(lambda _ns, *args: run(list(args)), spec, MASTER_IP, RELAY_IP, port, RELAY_PORT,

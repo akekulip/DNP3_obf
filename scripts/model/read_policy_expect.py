@@ -274,7 +274,21 @@ def construct(native, c=None):
     seq = user[0] & 63
     prefix = std.frame(hdr[:2] + bytes([c['prefix_link_len']]) + hdr[3:],
                        bytes([0x40 | seq]) + user[1:5] + bytes.fromhex(c['padobj_head']))
-    return prefix + std.frame(hdr, bytes([(user[0] & std.FIN) | ((seq + 1) & 63)]) + bytes(4) + user[5:])
+    # The last 4 padding octets replace the relay frame's application header.
+    continuation = bytes.fromhex(c['continuation_hex']) if 'continuation_hex' in c else padding_octet(c) * 4
+    return prefix + std.frame(hdr, bytes([(user[0] & std.FIN) | ((seq + 1) & 63)]) + continuation + user[5:])
+
+
+def padding_octet(c):
+    """Every padding point's octet in the build's constants: 0x00 up to c72, 0x01 (flags ONLINE, state 0) on c76."""
+    return bytes.fromhex(c.get('padding_octet', '00'))
+
+
+def padding_point(c):
+    """(group, variation, point octets) of the shape's synthetic padding object: G1V2 with the padding octet unless
+    the constants name another (the boundary integrity image pads with G30V4, value 0)."""
+    point = bytes.fromhex(c['padding_point_hex']) if 'padding_point_hex' in c else padding_octet(c)
+    return c.get('padding_group', 1), c.get('padding_variation', 2), point
 
 
 def read_image_fn(fallback):
@@ -364,7 +378,8 @@ def _std():
 def check_read_image(native, image, expected_statuses=None):
     """Independent decode of a policy READ image (any number of link frames): one reassembled fragment, the
     native application header/IIN unchanged, the native points as the suffix (values and flags), exactly the
-    synthetic reserved-range G1V2 points (flags/value 0) as the prefix, every CRC valid, the policy length."""
+    synthetic reserved-range points of the shape's padding object (padding_point: G1V2 with the build's padding octet,
+    or the object the constants name) as the prefix, every CRC valid, the policy length."""
     std = _std()
     c = SHAPES.get(len(native), POLICY) if TWO_READ else POLICY
     if TWO_READ and len(native) not in SHAPES:
@@ -389,7 +404,8 @@ def check_read_image(native, image, expected_statuses=None):
     n = c['padding_points']
     if points[n:] != native_points:
         raise AssertionError('original READ points not preserved as the suffix')
-    if [(g, v, i, d) for g, v, i, d in points[:n]] != [(1, 2, _first_index(c) + k, b'\x00') for k in range(n)]:
+    group, variation, point = padding_point(c)
+    if [(g, v, i, d) for g, v, i, d in points[:n]] != [(group, variation, _first_index(c) + k, point) for k in range(n)]:
         raise AssertionError('padding is not exactly the reserved synthetic prefix')
     if expected_statuses is not None and [obj[3][0] for obj in points[n:]] != list(expected_statuses):
         raise AssertionError('READ statuses changed')

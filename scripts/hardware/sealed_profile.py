@@ -1,4 +1,4 @@
-"""Current source/artifact-bound one-child schema; no historical profile lookup."""
+"""Source/artifact-bound schema; explicit offline two-child successor only."""
 import hashlib
 import json
 import re
@@ -7,7 +7,8 @@ import t_config
 
 def child_registers(descriptor):
     count = descriptor.get('t_child_count')
-    if type(count) is not int or count != 1:
+    functional = descriptor.get('profile_version') == 'lin-two-child-read-377-to-409-v1'
+    if type(count) is not int or count != (2 if functional else 1):
         raise ValueError('unsupported T child count')
     return tuple('child_seen%d_reg' % index for index in range(count))
 
@@ -45,6 +46,11 @@ def _source_profile(out):
     if not isinstance(supported, dict) or supported.get('reset_restart_required') is not True:
         raise ValueError('successor supported profile must require reset restart coverage')
     child_registers(supported)
+    functional = supported.get('profile_version') == 'lin-two-child-read-377-to-409-v1'
+    if functional:
+        # Lazy: functional support imports the pure model state audit, never this resolver.
+        import model_profile
+        model_profile.functional_build_evidence(directory)
     candidate = supported.get('candidate')
     if not isinstance(candidate, dict):
         raise ValueError('supported profile candidate identity is missing')
@@ -87,8 +93,11 @@ def _source_profile(out):
         path = out / relative
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError('supported profile artifact differs or is missing: ' + name)
-    return dict(sealed=True, t_child_count=supported['t_child_count'], source_sha256=digest,
-                compile_name=compile_name, timing_contract=contract)
+    descriptor = dict(sealed=True, t_child_count=supported['t_child_count'], source_sha256=digest,
+                      compile_name=compile_name, timing_contract=contract)
+    if functional:
+        descriptor['profile_version'] = supported['profile_version']
+    return descriptor
 
 
 def describe(build_out):

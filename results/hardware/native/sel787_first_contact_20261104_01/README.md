@@ -15,3 +15,26 @@ The SEL-787 sits at 192.168.10.8 (MAC `00:30:a7:23:2f:ea`), on the relay-leg swi
   - For each READ it reports whether the relay's first acknowledging segment is a bare ACK (separate; CLRT measured)
     or carries the response (piggybacked).
   - It is ready to run once the relay's DNP3 session admits master 192.168.10.1 (`DNPIP1`).
+
+## Run 02 (`../sel787_first_contact_20261104_02/`), after Philip set the relay's DNP3 master IP
+
+The session stayed open. The relay's outstation link address is **0**; it was the first one tried in the Request
+Link Status scan.
+
+Five class 0 READs each got one 140-octet response: function 129, IIN `80 00`, no CON, CRCs valid. IIN1.7 (device
+restart) is set, presumably from the settings change; clearing it needs a WRITE, which was not sent.
+
+| READ | bare ACK (ms after request) | response (ms after request) | CLRT = response − ACK (ms) |
+|---|---|---|---|
+| 0 | 2.539 | 4.852 | 2.313 |
+| 1 | 4.434 | 8.892 | 4.458 |
+| 2 | 0.987 | 10.240 | 9.253 |
+| 3 | 3.213 | 6.921 | 3.709 |
+| 4 | 2.600 | 14.110 | 11.510 |
+
+**The SEL-787 sends a separate ACK** (zero-length segment, flags A) before every response (flags PA). It is
+therefore a second Case A device, like the SEL-751. OpenDNP3 piggybacks its ACK instead.
+
+How to read these numbers:
+- They are five samples through the production switch program; that is a reading, not a distribution.
+- The SEL-751's integrity READ is 134 octets; the SEL-787's class 0 response is 140.

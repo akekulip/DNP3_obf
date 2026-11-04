@@ -271,3 +271,8 @@ the prep copy ../DNP3-lin-hwprep (since moved into this repo). Main repo untouch
 - SEL-787 (192.168.10.8, 00:30:a7:23:2f:ea): reachable.
   - DNP3 closed by the relay 2.3 ms after accept. The master IP is not allowed yet (DNPIP1).
   - probe_v2.py is ready for the separate-ACK question.
+- Evening:
+  - In-place c72 gate: 17/17 passed on the first attempts; summary `model_gate_passed`, 0 blocked.
+  - Lane test change: the 0x01 case of test_prefix_placement_restricted_to_g1v2 is dropped, because c76's fixture is
+    archived.
+  - SEL-787 run 02: link address 0, separate ACK on 5/5 READs (ACK 1.0–4.4 ms, response 4.9–14.1 ms).

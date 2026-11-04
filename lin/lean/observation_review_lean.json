@@ -1,0 +1,12 @@
+{
+  "schema": "lin-observation-review-v1",
+  "candidate": "p4/response_only_lean.p4",
+  "reviewed_by": "Claude, 2026-11-03: lean = c72 minus dead declarations, uninstantiated blocks, unreachable parser states, never-valid unreferenced headers, and whitespace layout; each step proven compile-equivalent (lin/compiled_equivalence.py)",
+  "allowed_added_fields": [],
+  "added_actions": {},
+  "removed_actions": [
+    "t_Ingress.bypass_request",
+    "t_Ingress.stop_blocking_off",
+    "t_Ingress.unmatched"
+  ]
+}

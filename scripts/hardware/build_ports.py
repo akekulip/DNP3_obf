@@ -30,6 +30,8 @@ def read(build_out, timing_contract=None):
                 errs.append("no-J build retains the OPERATE HB port")
             continue
         found = re.findall(r'const PortId_t %s\s*=\s*9w(\d+)' % const, text)
+        if ours == 't_n_return' and not found:
+            continue        # lean builds drop it: T's logic never used N's return port (cross-checked below if present)
         if len(found) != 1:
             errs.append('build defines %s %d times' % (const, len(found)))
         else:
@@ -39,9 +41,14 @@ def read(build_out, timing_contract=None):
         errs.append('build defines t_CLONE_SESSION_ID %d times' % len(sid))
     else:
         ports['clone_session'] = int(sid[0])
-    # E's egress parser dispatches on two literal ports: the master's and N's ACK lap (make_e.py).
-    e_ports = re.findall(r'transition select\(eg\.egress_port\)\s*\{\s*9w(\d+)\s*:\s*eth;\s*9w(\d+)\s*:\s*eth;', text)
-    if len(e_ports) != 1:
+    # E's egress parser dispatches on two literal ports: the master's and N's ACK lap (make_e.py). A build whose E
+    # selects them through the provenance_ports value set gets them from the control plane (cp.e_parser_rows, which
+    # always writes N's ACK lap), so there are no compiled ports to read.
+    runtime_e = len(re.findall(r'transition select\(eg\.egress_port\)\s*\{\s*provenance_ports\s*:\s*provenance;', text)) == 1
+    e_ports = [] if runtime_e else re.findall(r'transition select\(eg\.egress_port\)\s*\{\s*9w(\d+)\s*:\s*eth;\s*9w(\d+)\s*:\s*eth;', text)
+    if runtime_e:
+        ports['e_ports'] = 'runtime'
+    elif len(e_ports) != 1:
         errs.append('build has %d E egress-port dispatches, expected 1' % len(e_ports))
     else:
         ports['e_ports'] = sorted(int(p) for p in e_ports[0])
@@ -49,9 +56,9 @@ def read(build_out, timing_contract=None):
         return ports, errs
     if ports['n_handoff'] != ports['t_in']:
         errs.append('N hands off to %d but T listens on %d' % (ports['n_handoff'], ports['t_in']))
-    if ports['t_n_return'] != ports['return_port']:
+    if 't_n_return' in ports and ports['t_n_return'] != ports['return_port']:
         errs.append("T's N_RETURN %d is not N's RETURN_PORT %d" % (ports['t_n_return'], ports['return_port']))
-    if ports['n_ack_return'] not in ports['e_ports']:
+    if ports['e_ports'] != 'runtime' and ports['n_ack_return'] not in ports['e_ports']:
         errs.append("E dispatches on %s, which lacks N's ACK lap port %d" % (ports['e_ports'], ports['n_ack_return']))
     active_loops = loop_names(timing_contract)
     loops = [ports[n] for n in active_loops]
@@ -84,7 +91,8 @@ def check_endpoints(ports, master_dev, relay_dev, timing_contract=None):
         errs.append('build has t_FORWARD_PORT = %d, this plan needs %d' % (ports['forward'], master_dev))
     if ports['relay'] != relay_dev:
         errs.append('build has t_RELAY_PORT = %d, this plan needs %d' % (ports['relay'], relay_dev))
-    if master_dev not in ports['e_ports']:
+    # a value-set E gets the master's port from cp.e_parser_rows, written for these same endpoints
+    if ports['e_ports'] != 'runtime' and master_dev not in ports['e_ports']:
         errs.append("E dispatches on %s, which lacks the master's port %d" % (ports['e_ports'], master_dev))
     for name, port in sorted(loopback_ports(ports, timing_contract=timing_contract).items()):
         if port in NEVER_LOOP or port in (master_dev, relay_dev):

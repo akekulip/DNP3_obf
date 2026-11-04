@@ -71,4 +71,8 @@ def build(master, outstation, decoy, ports, read_dst=0x0000, read_src=0x0100, pa
     if stale or not _uses(n_rows, ack) or not _uses(e_rows, ack):
         raise ValueError("cp.py's rows do not use the build's N_ACK_RETURN %d (default %d still used: %s): "
                          'rows.py must follow cp.py' % (ack, default, stale))
-    return _convert('n', n_rows) + _convert('r', e_rows)
+    # E's parser value set (builds that select the provenance ports at runtime): fully qualified, no action
+    vs = [dict(kind='p4', pipe=0xffff, table=table, priority=priority, action=action,
+               key=[(f, v[0], v[1]) if isinstance(v, tuple) else (f, v, None) for f, v in key], data=list(data))
+          for table, key, action, data, priority in cp.e_parser_rows(master, outstation, n_ack_return=ack)]
+    return _convert('n', n_rows) + _convert('r', e_rows) + vs

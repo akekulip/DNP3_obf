@@ -321,7 +321,10 @@ def test_installer_cannot_bind_a_different_ip_pair():
         rows.endpoints('192.168.10.2',59410,9,'192.168.10.7',20000,64)
 
 
-def test_current_data_connection_rows_are_exactly_one_reciprocal_ip_pair():
+def test_current_data_connection_rows_are_exactly_one_reciprocal_ip_pair(monkeypatch):
+    # the rows are c72's (the current hardware build): name it, since cp decides profile rows per build
+    monkeypatch.setenv('LIN_PROFILE_SOURCE', str(ROOT / 'p4/response_only.p4'))
+    monkeypatch.delenv('PORT_MAP', raising=False)
     master,relay=rows.endpoints('192.168.10.1',59410,9,'192.168.10.7',20000,64)
     operations=rows.build(master,relay,rows.VECTOR_DECOY,{'n_ack_return':48,'return_port':68})
     bindings=[dict((name,value)for name,value,_ in operation['key'])for operation in operations

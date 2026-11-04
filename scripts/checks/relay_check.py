@@ -54,8 +54,9 @@ def application_from_wire(raw):
     return fragments[0]
 
 
-def application_observation(request_wire, response_wire, record):
-    """Decode the located wire bytes; master strings are claims to check, never authority."""
+def application_observation(request_wire, response_wire, record, padding=None):
+    """Decode the located wire bytes; master strings are claims to check, never authority. padding: the build's
+    {workload: {group, variation, first, last}} on a padded arm (dnp3_codec.validate_response expect_padding)."""
     request = application_from_wire(request_wire)
     response = application_from_wire(response_wire)
     failures = []
@@ -74,6 +75,7 @@ def application_observation(request_wire, response_wire, record):
         if record.get('workload') != workload:
             failures.append('READ workload metadata differs from decoded request')
         kwargs['expect_read_workload'] = workload
+        kwargs['expect_padding'] = (padding or {}).get(workload)
     else:
         kwargs['expect_points'] = [1, 3]
         # CROB request and response have the same object layout; insert only the
@@ -223,7 +225,7 @@ def _strict_label(kind):
     return 'nothing' if kind is None else ' '.join(part for part in kind if part)
 
 
-def _strict_response_problems(request, response, kind):
+def _strict_response_problems(request, response, kind, padding=None):
     """Complete and successful from the captured bytes: the response fragment validates against its own request
     (sequence, function, READ class objects, or the guarded CROB echo with SUCCESS on points 1 and 3)."""
     if kind[0] == 'malformed request' or len(request) < 2:
@@ -232,6 +234,7 @@ def _strict_response_problems(request, response, kind):
     problems = []
     if kind[0] == 'READ' and kind[1] in ('mixed', 'integrity'):
         kwargs['expect_read_workload'] = kind[1]
+        kwargs['expect_padding'] = (padding or {}).get(kind[1])
     elif kind[0] in ('SELECT', 'OPERATE'):
         kwargs['expect_points'] = [1, 3]
         command = codec.parse_application_response(request[:1] + b'\x81\x00\x00' + request[2:])
@@ -247,7 +250,7 @@ def _strict_response_problems(request, response, kind):
     return problems + codec.validate_response(codec.parse_application_response(response), **kwargs)
 
 
-def strict_cycle_wire_checks(streams, records, expected, images):
+def strict_cycle_wire_checks(streams, records, expected, images, padding=None):
     """From captured bytes, not master claims, for the strict-cycle plan:
 
     * the logical request transactions (application_transactions of the master stream) are exactly [READ mixed,
@@ -301,7 +304,7 @@ def strict_cycle_wire_checks(streams, records, expected, images):
                             'time' % (k, k))
             break
         kind = kinds[k]
-        problems = _strict_response_problems(requests[k]['app'], response['app'], kind)
+        problems = _strict_response_problems(requests[k]['app'], response['app'], kind, padding)
         if problems:
             failures.append(STRICT_CYCLE + 'transaction %d %s: %s' % (k, _strict_label(kind), '; '.join(problems)))
         image = images.get(kind[1] if kind[0] == 'READ' else kind[0]) if kind in STRICT_STEPS else None
@@ -323,7 +326,8 @@ def strict_cycle_wire_checks(streams, records, expected, images):
     return failures
 
 
-def master_checks(master, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False):
+def master_checks(master, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False,
+                  padding=None):
     failures = []
     records = master.get('records') or []
     if expected is None:
@@ -361,7 +365,7 @@ def master_checks(master, master_port, expected=None, schedule=None, select_only
                 failures.append(prefix + ' complete wire/frame/application evidence missing or invalid')
         try:
             observation = application_observation(bytes.fromhex(rec.get('request_wire_hex', '')),
-                                                  bytes.fromhex(rec.get('response_wire_hex', '')), rec)
+                                                  bytes.fromhex(rec.get('response_wire_hex', '')), rec, padding)
             failures += [str(rec.get('operation')) + ' application: ' + error
                          for error in observation['failures']]
         except (ValueError, TypeError, codec.TransportError):
@@ -510,13 +514,15 @@ def byte_counts(segments):
                 retransmitted_segments=sum(contributed.get(seg['index'], 0) < b - a for a, b, seg in stream['copies']))
 
 
-def analyze(root, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False, images=None):
-    """strict_cycle adds strict_cycle_wire_checks with images, the arm's {class: response octets}."""
+def analyze(root, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False, images=None,
+            padding=None):
+    """strict_cycle adds strict_cycle_wire_checks with images, the arm's {class: response octets}. padding: the
+    build's READ padding objects on a padded arm (pins each padding object's type and range)."""
     root = Path(root)
     master = json.loads((root / 'master.json').read_text())
     result = json.loads((root / 'result.json').read_text())
     failures = master_checks(master, master_port, expected, schedule, select_only=select_only,
-                             **({'strict_cycle': True} if strict_cycle else {}))
+                             **({'strict_cycle': True} if strict_cycle else {}), padding=padding)
     streams, packets = {}, {}
     for direction, src, dst, sport, dport in [('out', MASTER_IP, RELAY_IP, master_port, RELAY_PORT),
                                             ('in', RELAY_IP, MASTER_IP, RELAY_PORT, master_port)]:
@@ -540,7 +546,7 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
     if select_only:
         failures += select_only_wire_checks(reassembled['out'], master.get('records', []))
     if strict_cycle:
-        failures += strict_cycle_wire_checks(reassembled, master.get('records') or [], expected, images)
+        failures += strict_cycle_wire_checks(reassembled, master.get('records') or [], expected, images, padding)
     for record in master.get('records', []):
         request = locate(reassembled['out'], record.get('request_wire_hex', ''), cursors['out'])
         response = locate(reassembled['in'], record.get('response_wire_hex', ''), cursors['in'])
@@ -561,7 +567,7 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
         if request and response:
             try:
                 application = application_observation(bytes.fromhex(request['wire_hex']),
-                                                      bytes.fromhex(response['wire_hex']), record)
+                                                      bytes.fromhex(response['wire_hex']), record, padding)
             except (ValueError, TypeError, codec.TransportError) as error:
                 failures.append('captured DNP3 application cannot be decoded: ' + str(error))
         exchanges.append(dict(operation=record.get('operation'), workload=record.get('workload'),
@@ -669,16 +675,22 @@ def main(argv=None):
     parser.add_argument('--strict-cycle', action='store_true',
                         help='plan [READ mixed, SELECT, OPERATE, READ integrity] x --sbo; needs --padded')
     parser.add_argument('--padded', type=int, choices=(0, 1), help='strict cycle: class images of a padded arm (1)')
+    parser.add_argument('--read-images', help='padded arm: the build images MIXED,INTEGRITY,CONTROL (c72: 141,158,60)')
     args = parser.parse_args(argv)
     if args.strict_cycle != (args.padded is not None):
         parser.error('--strict-cycle and --padded 0/1 (the arm class images) go together')
+    if bool(args.padded) != (args.read_images is not None):
+        parser.error('--padded 1 needs --read-images (the build\'s own images); --padded 0 takes none')
     strict = {}
     if args.strict_cycle:
         if __package__:
             from . import standards
         else:
             import standards
-        strict = dict(strict_cycle=True, images=standards.SEL751_IMAGES[bool(args.padded)])
+        if args.padded:
+            mixed, integrity, control = (int(v) for v in args.read_images.split(','))
+            build = dict(read_images=dict(mixed=mixed, integrity=integrity), image_len=control)
+        strict = dict(strict_cycle=True, images=standards.sel751_images(build if args.padded else None, bool(args.padded)))
     try:
         result = analyze(args.root, args.master_port,
                          dict(READ=args.reads, SELECT=args.sbo, OPERATE=0 if args.select_only else args.sbo),

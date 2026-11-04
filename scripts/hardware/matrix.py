@@ -12,6 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CODE_ROOT = Path(__file__).resolve().parents[2]          # the repo whose profile.py packaged the build's constants
 sys.path[:0] = [str(HERE), str(HERE.parent / 'checks')]
 import campaign_base
 import checks
@@ -244,6 +245,20 @@ def prepare(build, native, output, campaign_id, definition='qualification'):
     definition, spec = load_definition(definition)
     manifest = json.loads((build / 'compile_local/manifest.json').read_text())
     source_hash = sha(build / 'response_only.p4')
+    # the READ images and their padding are the build's own (its packaged profile), never another build's constants
+    inputs = json.loads((build / 'response_only.inputs.json').read_text())
+    read_images = dict(mixed=inputs['read_images']['91'], integrity=inputs['read_images']['134'])
+    read_padding = dict(mixed=inputs['read_shapes']['mixed']['padding_points'],
+                        integrity=inputs['read_shapes']['full']['padding_points'])
+    # the padding object of each class, from the constants file the build was packaged with (G1V2 when the file
+    # names none, as c72's does; read_policy_expect.padding_point reads it the same way)
+    constants = CODE_ROOT / inputs['policy']['constants_file']
+    if sha(constants) != inputs['policy']['constants_sha256']:
+        raise ValueError('READ constants differ from the ones the build was packaged with')
+    shapes = {s['native_total']: s for s in json.loads(constants.read_text())['shapes'].values()}
+    read_padding_objects = {cls: dict(group=shapes[n].get('padding_group', 1), variation=shapes[n].get('padding_variation', 2),
+                                      first=shapes[n]['padding_indices'][0], last=shapes[n]['padding_indices'][1])
+                            for cls, n in (('mixed', 91), ('integrity', 134))}
     diag = diagnostic_contract(build, source_hash, definition['diag']) if spec.get('diagnostic') else None
     output.mkdir(parents=True)
     configs = output / 'configs'
@@ -264,8 +279,8 @@ def prepare(build, native, output, campaign_id, definition='qualification'):
             profile='sel751_current', endpoint_profile='sel751', image_len=60,
             control_padding=True, control_timed=True, lifecycle_rearm=True, mirror_fix=True,
             switch_telemetry=False, piggyback_bound=False, timing_contract=cfg['timing_contract'],
-            source_sha256=source_hash, read_images=dict(mixed=141, integrity=158),
-            read_padding=dict(mixed=26, integrity=4), allowed_loop_octet_gap={},
+            source_sha256=source_hash, read_images=read_images,
+            read_padding=read_padding, read_padding_objects=read_padding_objects, allowed_loop_octet_gap={},
             manifest=str((build / 'compile_local/manifest.json').relative_to(ROOT)),
             out_dir=str((build / 'compile_local/out').relative_to(ROOT)),
             hashes={name: manifest['artifact_sha256'][name] for name in campaign_base.BUILD_HASHED},

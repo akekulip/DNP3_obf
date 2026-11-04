@@ -153,6 +153,8 @@ def main():
                   'hdr.tcp.sport': source.port, 'hdr.tcp.dport': dest.port}, 'n_Ingress.configure', dc)
         for table, key, action, data, priority in cp.e_conn_rows(0, relay, master, pad_enable=True, n_ack_return=pm.n_ack_return):
             m.add('p0.r_' + table, dict(key), 'r_' + action, dict(data), priority)
+        for table, key, action, data, priority in cp.e_parser_rows(master, relay, n_ack_return=pm.n_ack_return):
+            m.add(table, dict(key), action, dict(data), priority)
         if rp.POLICY:
             for table, key, action, data, priority in cp.p1_pad_rows(relay, master, True):
                 m.add(table, dict(key), action, dict(data), priority)

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 HERE = Path(__file__).resolve().parent
 OBSERVATIONS = HERE / 'action_observations.json'
+FUNCTIONAL_OBSERVATIONS = HERE / 'action_observations_functional.json'
 E_COUNTER = 'p0.r_Egress.outcome'
 REGISTERS = ('p1.t_Ingress.outcomes', 'p0.n_Ingress.count_first', 'p0.n_Ingress.count_busy')
 EGRESS = re.compile(r':-:(0x[0-9a-fA-F]+):<\d+,0,\d+>:(.*)$')   # a pipe-0 egress line: its pass id and text
@@ -36,10 +37,26 @@ def _actions(text, control):
     return out
 
 
+def observations_path(source):
+    """Keep canonical observations; a functional map needs its own package pin."""
+    inputs_path = Path(source).with_name('response_only.inputs.json')
+    if inputs_path.is_file():
+        inputs = json.loads(inputs_path.read_text())
+        import model_profile
+        if model_profile.is_functional_profile(inputs.get('supported_profile')):
+            model_profile.resolve(inputs, source)
+            name = 'scripts/model/action_observations_functional.json'
+            if (not FUNCTIONAL_OBSERVATIONS.is_file()
+                    or inputs.get('package_files', {}).get(name) != hashlib.sha256(FUNCTIONAL_OBSERVATIONS.read_bytes()).hexdigest()):
+                raise ValueError('functional observation map absent or not pinned by this package')
+            return FUNCTIONAL_OBSERVATIONS
+    return OBSERVATIONS
+
+
 def verified_observations(source=None):
     source = Path(source) if source is not None else Path(os.environ['PORT_MAP']).with_name('response_only.p4')
     text = source.read_text()
-    declared = json.loads(OBSERVATIONS.read_text())
+    declared = json.loads(observations_path(source).read_text())
     if declared.get('source_sha256') != hashlib.sha256(source.read_bytes()).hexdigest():
         raise ValueError('model observation semantics need review for a different canonical source')
     actions = {}
