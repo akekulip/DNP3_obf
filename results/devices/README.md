@@ -49,3 +49,30 @@ and input sha256 are in the JSON's `provenance`.
 The last two are outside the DNP3 payload, so no padding or timing policy changes them; hiding them would need the
 switch to rewrite DF and the TCP timestamps on every segment (and the master's echoes back). That is a scope
 decision for Philip before b13 is designed, not something assumed here.
+
+## Common integrity frame split, 147 + 147 = 294 (step 4, 4 Nov 2026)
+
+Philip's decision: the integrity image equalizes size and frame split; original points stay, no fictitious points.
+`lin/padding_planner.py` gains `placement='split'` with a declared frame-size list: the switch's object order
+(application header, one padding object at reserved indices, then the native objects byte for byte) serialized
+into exactly those link frames. Dr. Lin's search order is unchanged (existing object types first).
+
+| Relay | Native | Application octets | Split | Padding object (existing type) | Relay points / padding points |
+|---|---|---|---|---|---|
+| SEL-751 | 134 | 109 -> 240 | 147 + 147 | g30v4 qualifier 0x01, 1024-1085 | 69 / 62 |
+| SEL-787 | 140 | 113 -> 240 | 147 + 147 | g30v4 qualifier 0x01, 1024-1083 | 71 / 60 |
+
+Three independent receivers accept both images:
+- the planner's own checker, `scripts/model/dnp3_std.py` (`lin/test_padding_planner.py` CommonSplitTest);
+- the experiment master's codec, `scripts/hardware/active_harness/dnp3_codec.py`, against each device's READ
+  contract and the declared padding (`tests/devices/test_split_master_acceptance.py`). Its rule that padding must
+  lead the fragment is why the split keeps the switch's order; the same bytes with trailing padding are refused;
+- the unchanged OpenDNP3 master (pinned build, private loopback namespace), `lin/split_receiver_gate.py`, evidence
+  in `split_receiver_20261104/`: one successful integrity READ per case, link frames exactly 147 + 147, every
+  relay point delivered with its value, exactly the declared padding points (value 0). The gate keeps its own
+  session's application header, link addresses and transport sequence. `lin/test_split_receiver_gate.py` shows
+  each check fails on tampered evidence.
+
+What stays different: the object headers (analog range 0-20 vs 0-22, padding range 1024-1085 vs 1024-1083), as
+decided. Not yet qualified: P4 (re-framing moves native bytes across frame boundaries, so x must recompute the data
+CRCs), TCP mapping, timing, and hardware.

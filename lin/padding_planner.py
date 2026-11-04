@@ -237,8 +237,13 @@ def _frame(head, user):
     return std.frame(head[:2] + bytes([5 + len(user)]) + head[3:], user)
 
 
-def _serialize(app, head, sequence):
-    chunks = [app[i:i + 249] for i in range(0, len(app), 249)]
+def _serialize(app, head, sequence, sizes=None):
+    """Transport segments of 249 application octets (canonical), or of the declared sizes (split placement)."""
+    if sizes is None:
+        chunks = [app[i:i + 249] for i in range(0, len(app), 249)]
+    else:
+        ends = [sum(sizes[:i + 1]) for i in range(len(sizes))]
+        chunks = [app[end - size:end] for size, end in zip(sizes, ends)]
     return b''.join(_frame(head, bytes([((sequence + i) & 63) |
                                        (std.FIR if i == 0 else 0) |
                                        (std.FIN if i == len(chunks) - 1 else 0)]) + chunk)
@@ -403,6 +408,22 @@ def _prefix_geometry(native_total, target):
     return dict(prefix_octets=prefix, prefix_user_octets=user, synthetic_octets=user - 1), None
 
 
+def _split_geometry(frames, target, max_frames):
+    """A declared common frame split: every wire size is exactly one link frame and they sum to the target. Returns
+    the application octets each frame carries (its user octets minus the transport header), or a reason."""
+    if not frames or len(frames) > max_frames or any(type(w) is not int for w in frames):
+        return None, 'split needs 1..%d integer frame sizes; got frames %r' % (max_frames, frames)
+    if sum(frames) != target:
+        return None, 'frame sizes %r sum to %d, not the target %d' % (frames, sum(frames), target)
+    sizes = []
+    for wire in frames:
+        user = next((u for u in range(2, 251) if std.frame_length(u) == wire), None)
+        if user is None:
+            return None, 'framing gap: no link frame is exactly %d octets long' % wire
+        sizes.append(user - 1)
+    return sizes, None
+
+
 def _synthetic(choices):
     ordered = sorted(choices, key=lambda c: c.header + c.data)
     return ordered, b''.join(c.header + c.data for c in ordered)
@@ -480,15 +501,46 @@ def _plan_prefix(decoded, target, allowed, reserved_range, qualifiers, max_point
     return result
 
 
+def _plan_split(decoded, target, frames, allowed, reserved_range, qualifiers, max_points, max_headers, max_frames,
+                octet, bounds):
+    """The switch's object order (application header, the synthetic padding objects, then the native objects byte for
+    byte, as _plan_prefix) serialized into the declared common frame split instead of a prefix frame."""
+    sizes, reason = _split_geometry(frames, target, max_frames)
+    if sizes is None:
+        return dict(status='unreachable', target=target, reason=reason, bounds=bounds)
+    increase = sum(sizes) - len(decoded['app'])
+    if increase <= 0:
+        return dict(status='unreachable', target=target, bounds=bounds,
+                    reason='the split carries %d application octets, no more than the native %d'
+                           % (sum(sizes), len(decoded['app'])))
+    existing = {(o['group'], o['variation']) for o in decoded['objects']}
+    # Dr. Lin's step 3 then step 4: existing group types first, the rest of the catalogue only if they cannot
+    choices = _search(decoded, increase, allowed & existing, reserved_range, qualifiers,
+                      max_points, max_headers, octet, extend=False)
+    if choices is None:
+        choices = _search(decoded, increase, allowed, reserved_range, qualifiers,
+                          max_points, max_headers, octet, extend=False)
+    if choices is None:
+        return dict(status='unreachable', target=target, bounds=bounds,
+                    reason='no exact construction of %d synthetic octets in the declared catalogue and bounds' % increase)
+    ordered, synthetic = _synthetic(choices)
+    app = decoded['app'][:4] + synthetic + decoded['app'][4:]
+    head, _ = std.deframe(decoded['frames'][0])
+    output = _serialize(app, head, decoded['sequence'], sizes)
+    mapping = list(range(4)) + list(range(4 + len(synthetic), len(app)))
+    return _manifest(decoded, (output,), _insertions(ordered, existing, octet), mapping, 'split-leading')
+
+
 def plan_padding(native, target, *, reserved_range=(1024, 4095), permitted_types=None,
                  qualifiers=(0, 1), max_app_bytes=2048, max_frames=9,
-                 max_points=256, max_headers=3, padding_octet=0, placement='canonical'):
+                 max_points=256, max_headers=3, padding_octet=0, placement='canonical', frames=None):
     """Find an exact canonical construction within the declared finite catalogue/bounds.
 
     Dr. Lin's procedure: (1) inventory the response's objects (_decode); (2) the target is given here and chosen by
     target_policy; (3) search existing group types first (knapsack over exact added octets); (4) only then the rest
     of the catalogue. placement='prefix' is the switch's construction (_prefix_geometry); 'canonical' re-frames
-    the whole fragment (software scope only).
+    the whole fragment (software scope only); 'split' re-frames it into the declared wire sizes `frames` (one link
+    frame each, summing to the target), so different devices can share one frame split (software scope only).
 
     Existing types are searched to exhaustion first. Each type may extend one
     contiguous existing range and add ranges within the header/point bounds.
@@ -500,9 +552,12 @@ def plan_padding(native, target, *, reserved_range=(1024, 4095), permitted_types
     try:
         bounds = dict(reserved_range=list(reserved_range), max_app_bytes=max_app_bytes,
                       max_frames=max_frames, max_points=max_points, max_additional_headers=max_headers,
-                      max_contiguous_extensions_per_type=1, framing='canonical 249-application-octet segments',
+                      max_contiguous_extensions_per_type=1,
+                      framing=('declared split %s' % list(frames) if placement == 'split' and frames is not None
+                               else 'canonical 249-application-octet segments'),
                       index_allocation='ascending contiguous reserved indices, separately for each group/variation',
                       object_placement=('switch prefix frame before the native objects' if placement == 'prefix' else
+                                        'leading padding objects, then the native objects' if placement == 'split' else
                                         'extend at the original header; append new ranges at fragment end'),
                       placement=placement, qualifiers=list(qualifiers))
         decoded = _decode(native)
@@ -512,8 +567,10 @@ def plan_padding(native, target, *, reserved_range=(1024, 4095), permitted_types
                 not qualifiers or any(type(q) is not int or q not in (0, 1) for q in qualifiers) or
                 any(type(n) is not int or n < 0 for n in (max_app_bytes, max_frames, max_points, max_headers)) or
                 max_app_bytes > 16384 or max_frames > 64 or max_headers > len(CATALOGUE) or
-                placement not in ('canonical', 'prefix')):
+                placement not in ('canonical', 'prefix', 'split')):
             raise Unsupported('invalid target, flags, reservation, qualifier or finite search bounds')
+        if frames is not None and placement != 'split':
+            raise Unsupported('frames are declared only with placement=split')
         allowed = set(CATALOGUE if permitted_types is None else map(tuple, permitted_types))
         if not allowed <= set(CATALOGUE):
             raise Unsupported('permitted types include a type outside the static catalogue')
@@ -528,6 +585,11 @@ def plan_padding(native, target, *, reserved_range=(1024, 4095), permitted_types
         elif placement == 'prefix':
             result = _plan_prefix(decoded, target, allowed, reserved_range, qualifiers, max_points, max_headers,
                                   padding_octet, bounds)
+            if result['status'] != 'valid':
+                return result
+        elif placement == 'split':
+            result = _plan_split(decoded, target, frames, allowed, reserved_range, qualifiers, max_points,
+                                 max_headers, max_frames, padding_octet, bounds)
             if result['status'] != 'valid':
                 return result
         else:

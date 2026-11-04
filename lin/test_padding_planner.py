@@ -369,3 +369,51 @@ class SplitTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CommonSplitTest(unittest.TestCase):
+    """Philip's decision (4 Nov): equal size AND equal frame split for the integrity READ, original points kept and no
+    fictitious points. placement='split' serializes into a declared frame-size list, here 147 + 147 = 294."""
+    DEVICES = {name: json.loads((ROOT / 'devices' / ('schweitzer_%s.json' % mac)).read_text())
+               for name, mac in (('SEL-751', '0030a7024ca2'), ('SEL-787', '0030a7232fea'))}
+
+    def native(self, name):
+        return bytes.fromhex(self.DEVICES[name]['identity']['natives']['integrity']['native_hex'])
+
+    def test_both_relays_reach_147_plus_147_with_their_points_unchanged(self):
+        splits, headers = {}, {}
+        for name in self.DEVICES:
+            native = self.native(name)
+            result = planner.plan_padding(native, 294, placement='split', frames=(147, 147))
+            self.assertEqual(result['status'], 'valid', result.get('reason'))
+            self.assertEqual((result['construction'], result['output_total']), ('split-leading', 294))
+            output = bytes.fromhex(result['output_hex'])
+            frames = planner.split_frames(output)
+            self.assertEqual([len(f) for f in frames], [147, 147])
+            users = [std.deframe(f)[1] for f in frames]
+            self.assertEqual([u[0] & (std.FIR | std.FIN) for u in users], [std.FIR, std.FIN])
+            self.assertEqual((users[1][0] - users[0][0]) & 63, 1)                 # consecutive transport sequence
+            before, after = planner.inventory(native), planner.inventory(output)
+            # the switch's object order: one leading padding object at reserved indices, then the native objects
+            # byte for byte (the master's codec requires padding to lead: dnp3_codec.validate_response)
+            native_objects = [o['original_hex'] for o in before['objects']]
+            self.assertEqual([o['original_hex'] for o in after['objects'][1:]], native_objects)
+            self.assertGreaterEqual(after['objects'][0]['first_index'], 1024)
+            v = result['validation']
+            self.assertTrue(v['original_point_bytes_preserved'] and v['original_object_headers_unchanged'] and
+                            v['all_lengths_and_crcs_valid'])
+            splits[name] = [f['wire_octets'] for f in after['frames']]
+            headers[name] = [o['header_hex'] for o in after['objects']]
+        self.assertEqual(splits['SEL-751'], splits['SEL-787'])                    # the frame split is common
+        self.assertNotEqual(headers['SEL-751'], headers['SEL-787'])               # headers differ: stated, not hidden
+
+    def test_a_split_that_cannot_be_framed_or_summed_is_refused(self):
+        native = self.native('SEL-787')
+        cases = (((147, 146), 'sum'), ((265, 29), '29'), ((), 'frames'))
+        for frames, needle in cases:
+            result = planner.plan_padding(native, 294, placement='split', frames=frames)
+            self.assertNotEqual(result['status'], 'valid', frames)
+            self.assertIn(needle, result['reason'], frames)
+        other = planner.plan_padding(native, 294, placement='prefix', frames=(147, 147))   # frames only with split
+        self.assertEqual(other['status'], 'unsupported')
+        self.assertIn('split', other['reason'])

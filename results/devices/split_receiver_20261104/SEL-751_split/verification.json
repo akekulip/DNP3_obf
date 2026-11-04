@@ -1,0 +1,74 @@
+{
+  "application_octets": 240,
+  "capture_command": [
+    "dumpcap",
+    "-q",
+    "-i",
+    "lo",
+    "-F",
+    "pcap",
+    "-f",
+    "tcp port 20000 or tcp port 20001",
+    "-w",
+    "-"
+  ],
+  "case": "split",
+  "commands": {
+    "master": [
+      "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+      "master",
+      "127.0.0.1",
+      "20001",
+      "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_split/endpoint/stop",
+      "1",
+      "integrity",
+      "25"
+    ],
+    "outstation": [
+      "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+      "outstation",
+      "127.0.0.1",
+      "20000",
+      "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_split/endpoint/stop",
+      "60",
+      "large"
+    ]
+  },
+  "device": "SEL-751",
+  "device_file": "devices/schweitzer_0030a7024ca2.json",
+  "device_sha256": "8855143360d422e4a157f72cb450c892cd6d96afb2f9e594cccac9f36e4f1fcc",
+  "iin": {
+    "9000": 1
+  },
+  "input_sha256": {
+    "capture_ns.pcap": "a23c815b0bb3fa76a6ca7095a67c809258152a27491dd165c3ab5b05e26864ca",
+    "master.log": "c7436379a60cbae7da996ba282c4985cc9e82c84a8ddfce011eed82df36b3e8b",
+    "proxy.jsonl": "81faed03d77e12dbf2d3e68307fc4674faf94c2d8d22488a34912f2f89b23b67"
+  },
+  "insertions": [
+    {
+      "extended_object_index": null,
+      "first_index": 1024,
+      "group": 30,
+      "header_hex": "1e040100043d04",
+      "kind": "append",
+      "last_index": 1085,
+      "new_type": false,
+      "point_count": 62,
+      "point_octets": 2,
+      "qualifier": 1,
+      "synthetic_point_hex": "0000",
+      "variation": 4
+    }
+  ],
+  "link_frames": [
+    147,
+    147
+  ],
+  "padding_points": 62,
+  "relay_points": 69,
+  "status": "PASS",
+  "unchanged_master_task": {
+    "SUCCESS": 1
+  }
+}

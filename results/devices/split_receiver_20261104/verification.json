@@ -1,0 +1,388 @@
+{
+  "cases": [
+    {
+      "application_octets": 109,
+      "capture_command": [
+        "dumpcap",
+        "-q",
+        "-i",
+        "lo",
+        "-F",
+        "pcap",
+        "-f",
+        "tcp port 20000 or tcp port 20001",
+        "-w",
+        "-"
+      ],
+      "case": "native",
+      "commands": {
+        "master": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "master",
+          "127.0.0.1",
+          "20001",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_native/endpoint/stop",
+          "1",
+          "integrity",
+          "25"
+        ],
+        "outstation": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "outstation",
+          "127.0.0.1",
+          "20000",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_native/endpoint/stop",
+          "60",
+          "large"
+        ]
+      },
+      "device": "SEL-751",
+      "device_file": "devices/schweitzer_0030a7024ca2.json",
+      "device_sha256": "8855143360d422e4a157f72cb450c892cd6d96afb2f9e594cccac9f36e4f1fcc",
+      "iin": {
+        "9000": 1
+      },
+      "input_sha256": {
+        "capture_ns.pcap": "26d2d4bf7181c284a0ab1de647850bd3c703e6ebf183e53fe6d21936a40dc4de",
+        "master.log": "2afac2a3cc6e81a059b580f75d892a98f2dfd08c29b9232094b6c8757b5ec24f",
+        "proxy.jsonl": "3ed1c1fe1f7f8f1983abd0358808967c3e6a04c733ae339d9cedcb18c3a57e86"
+      },
+      "insertions": [],
+      "link_frames": [
+        134
+      ],
+      "padding_points": 0,
+      "relay_points": 69,
+      "status": "PASS",
+      "unchanged_master_task": {
+        "SUCCESS": 1
+      }
+    },
+    {
+      "application_octets": 240,
+      "capture_command": [
+        "dumpcap",
+        "-q",
+        "-i",
+        "lo",
+        "-F",
+        "pcap",
+        "-f",
+        "tcp port 20000 or tcp port 20001",
+        "-w",
+        "-"
+      ],
+      "case": "split",
+      "commands": {
+        "master": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "master",
+          "127.0.0.1",
+          "20001",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_split/endpoint/stop",
+          "1",
+          "integrity",
+          "25"
+        ],
+        "outstation": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "outstation",
+          "127.0.0.1",
+          "20000",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_split/endpoint/stop",
+          "60",
+          "large"
+        ]
+      },
+      "device": "SEL-751",
+      "device_file": "devices/schweitzer_0030a7024ca2.json",
+      "device_sha256": "8855143360d422e4a157f72cb450c892cd6d96afb2f9e594cccac9f36e4f1fcc",
+      "iin": {
+        "9000": 1
+      },
+      "input_sha256": {
+        "capture_ns.pcap": "a23c815b0bb3fa76a6ca7095a67c809258152a27491dd165c3ab5b05e26864ca",
+        "master.log": "c7436379a60cbae7da996ba282c4985cc9e82c84a8ddfce011eed82df36b3e8b",
+        "proxy.jsonl": "81faed03d77e12dbf2d3e68307fc4674faf94c2d8d22488a34912f2f89b23b67"
+      },
+      "insertions": [
+        {
+          "extended_object_index": null,
+          "first_index": 1024,
+          "group": 30,
+          "header_hex": "1e040100043d04",
+          "kind": "append",
+          "last_index": 1085,
+          "new_type": false,
+          "point_count": 62,
+          "point_octets": 2,
+          "qualifier": 1,
+          "synthetic_point_hex": "0000",
+          "variation": 4
+        }
+      ],
+      "link_frames": [
+        147,
+        147
+      ],
+      "padding_points": 62,
+      "relay_points": 69,
+      "status": "PASS",
+      "unchanged_master_task": {
+        "SUCCESS": 1
+      }
+    },
+    {
+      "application_octets": 113,
+      "capture_command": [
+        "dumpcap",
+        "-q",
+        "-i",
+        "lo",
+        "-F",
+        "pcap",
+        "-f",
+        "tcp port 20000 or tcp port 20001",
+        "-w",
+        "-"
+      ],
+      "case": "native",
+      "commands": {
+        "master": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "master",
+          "127.0.0.1",
+          "20001",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-787_native/endpoint/stop",
+          "1",
+          "integrity",
+          "25"
+        ],
+        "outstation": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "outstation",
+          "127.0.0.1",
+          "20000",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-787_native/endpoint/stop",
+          "60",
+          "large"
+        ]
+      },
+      "device": "SEL-787",
+      "device_file": "devices/schweitzer_0030a7232fea.json",
+      "device_sha256": "767a20fcb9d1db436e4419d4bb7d79860580ba7fca679c934303bc554125ed5b",
+      "iin": {
+        "9000": 1
+      },
+      "input_sha256": {
+        "capture_ns.pcap": "e7e32d224fef103b0e0f46ba2842af3cdaaa858b0431e228a209c4e9b9df40ef",
+        "master.log": "954589f00b2a2c2b73ad792ca39d139e2285286423ea907cf58ac1840e488fa7",
+        "proxy.jsonl": "a06f7d96b531fe6f880e30549ca725b6d985089a2fdab0710ef0567b8b1ce98d"
+      },
+      "insertions": [],
+      "link_frames": [
+        140
+      ],
+      "padding_points": 0,
+      "relay_points": 71,
+      "status": "PASS",
+      "unchanged_master_task": {
+        "SUCCESS": 1
+      }
+    },
+    {
+      "application_octets": 240,
+      "capture_command": [
+        "dumpcap",
+        "-q",
+        "-i",
+        "lo",
+        "-F",
+        "pcap",
+        "-f",
+        "tcp port 20000 or tcp port 20001",
+        "-w",
+        "-"
+      ],
+      "case": "split",
+      "commands": {
+        "master": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "master",
+          "127.0.0.1",
+          "20001",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-787_split/endpoint/stop",
+          "1",
+          "integrity",
+          "25"
+        ],
+        "outstation": [
+          "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+          "outstation",
+          "127.0.0.1",
+          "20000",
+          "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-787_split/endpoint/stop",
+          "60",
+          "large"
+        ]
+      },
+      "device": "SEL-787",
+      "device_file": "devices/schweitzer_0030a7232fea.json",
+      "device_sha256": "767a20fcb9d1db436e4419d4bb7d79860580ba7fca679c934303bc554125ed5b",
+      "iin": {
+        "9000": 1
+      },
+      "input_sha256": {
+        "capture_ns.pcap": "f41af73865966102b89870749b35380995b7571d7d467f4436b093db17ee6472",
+        "master.log": "cc29b015d99513c33f05ad93246f83e378fd0b05b5d8a06b1f4725ab5aad68e3",
+        "proxy.jsonl": "480c03b80416c9db2dc44b9db926764ada2b09b890ca2661c15d8adaf7165737"
+      },
+      "insertions": [
+        {
+          "extended_object_index": null,
+          "first_index": 1024,
+          "group": 30,
+          "header_hex": "1e040100043b04",
+          "kind": "append",
+          "last_index": 1083,
+          "new_type": false,
+          "point_count": 60,
+          "point_octets": 2,
+          "qualifier": 1,
+          "synthetic_point_hex": "0000",
+          "variation": 4
+        }
+      ],
+      "link_frames": [
+        147,
+        147
+      ],
+      "padding_points": 60,
+      "relay_points": 71,
+      "status": "PASS",
+      "unchanged_master_task": {
+        "SUCCESS": 1
+      }
+    }
+  ],
+  "hardware": false,
+  "interpretation": "Both relays' integrity objects, split 147 + 147 with declared padding points, accepted by one unchanged OpenDNP3 master; the padding points are visible to it. Application header, link addresses and transport sequence are the gate session's. No P4, TCP-mapping, timing or hardware qualification.",
+  "namespace": {
+    "addresses": [
+      {
+        "addr_info": [
+          {
+            "family": "inet",
+            "label": "lo",
+            "local": "127.0.0.1",
+            "preferred_life_time": 4294967295,
+            "prefixlen": 8,
+            "scope": "host",
+            "valid_life_time": 4294967295
+          },
+          {
+            "family": "inet6",
+            "local": "::1",
+            "preferred_life_time": 4294967295,
+            "prefixlen": 128,
+            "scope": "host",
+            "valid_life_time": 4294967295
+          }
+        ],
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "group": "default",
+        "ifindex": 1,
+        "ifname": "lo",
+        "link_type": "loopback",
+        "mtu": 65536,
+        "operstate": "UNKNOWN",
+        "qdisc": "noqueue",
+        "txqlen": 1000
+      }
+    ],
+    "checked_before_endpoint_start": true,
+    "host_network_namespace": "net:[4026531840]",
+    "links": [
+      {
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00",
+        "flags": [
+          "LOOPBACK"
+        ],
+        "group": "default",
+        "ifindex": 1,
+        "ifname": "lo",
+        "link_type": "loopback",
+        "linkmode": "DEFAULT",
+        "mtu": 65536,
+        "operstate": "DOWN",
+        "qdisc": "noop",
+        "txqlen": 1000
+      }
+    ],
+    "private_network_namespace": "net:[4026532619]",
+    "routes": [
+      {
+        "dev": "lo",
+        "dst": "127.0.0.0/8",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "lo",
+        "dst": "127.0.0.1",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "host",
+        "table": "local",
+        "type": "local"
+      },
+      {
+        "dev": "lo",
+        "dst": "127.255.255.255",
+        "flags": [],
+        "prefsrc": "127.0.0.1",
+        "protocol": "kernel",
+        "scope": "link",
+        "table": "local",
+        "type": "broadcast"
+      },
+      {
+        "dev": "lo",
+        "dst": "::1",
+        "flags": [],
+        "metric": 0,
+        "pref": "medium",
+        "protocol": "kernel",
+        "table": "local",
+        "type": "local"
+      }
+    ]
+  },
+  "original_identity_after": {
+    "DecoyGateCommandHandler.h": true,
+    "FullReadGate.cpp": true,
+    "pinned_commit": true,
+    "unchanged_library": true,
+    "unchanged_master": true
+  },
+  "original_identity_before": {
+    "DecoyGateCommandHandler.h": true,
+    "FullReadGate.cpp": true,
+    "pinned_commit": true,
+    "unchanged_library": true,
+    "unchanged_master": true
+  },
+  "status": "PASS"
+}

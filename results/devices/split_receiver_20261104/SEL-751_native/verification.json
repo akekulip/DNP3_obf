@@ -1,0 +1,58 @@
+{
+  "application_octets": 109,
+  "capture_command": [
+    "dumpcap",
+    "-q",
+    "-i",
+    "lo",
+    "-F",
+    "pcap",
+    "-f",
+    "tcp port 20000 or tcp port 20001",
+    "-w",
+    "-"
+  ],
+  "case": "native",
+  "commands": {
+    "master": [
+      "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+      "master",
+      "127.0.0.1",
+      "20001",
+      "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_native/endpoint/stop",
+      "1",
+      "integrity",
+      "25"
+    ],
+    "outstation": [
+      "/tmp/claude-1002/full_read_build_01/build/full_read_gate",
+      "outstation",
+      "127.0.0.1",
+      "20000",
+      "/home/philip/Projects/DNP3/results/devices/split_receiver_20261104/SEL-751_native/endpoint/stop",
+      "60",
+      "large"
+    ]
+  },
+  "device": "SEL-751",
+  "device_file": "devices/schweitzer_0030a7024ca2.json",
+  "device_sha256": "8855143360d422e4a157f72cb450c892cd6d96afb2f9e594cccac9f36e4f1fcc",
+  "iin": {
+    "9000": 1
+  },
+  "input_sha256": {
+    "capture_ns.pcap": "26d2d4bf7181c284a0ab1de647850bd3c703e6ebf183e53fe6d21936a40dc4de",
+    "master.log": "2afac2a3cc6e81a059b580f75d892a98f2dfd08c29b9232094b6c8757b5ec24f",
+    "proxy.jsonl": "3ed1c1fe1f7f8f1983abd0358808967c3e6a04c733ae339d9cedcb18c3a57e86"
+  },
+  "insertions": [],
+  "link_frames": [
+    134
+  ],
+  "padding_points": 0,
+  "relay_points": 69,
+  "status": "PASS",
+  "unchanged_master_task": {
+    "SUCCESS": 1
+  }
+}
