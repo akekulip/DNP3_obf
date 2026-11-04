@@ -109,4 +109,9 @@ and each ends with its own verification before the next starts.
 
 - **Step 1, device profiler: done (4 Nov).** `scripts/devices/probe_agent.py` and `profile_devices.py`, 22 tests,
   cold-reviewed and fixed. The live run on the relay leg profiled both relays as defendable (`devices/README.md`).
-- **Step 2, multi-device profile rows and installer:** next.
+- **Step 2, device-driven control plane and harness (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md): built (4 Nov).** T0,
+  T0b, T1, T2a, T3, T4 and T6 are committed with tests; T2b, T5 and the device part of `matrix.prepare` wait for b13
+  (step 3) by plan. The cold review's findings are fixed (46322f97b, 0aa046f98) and c72's in-place gate passed again
+  (7626fa6ef). Step 2 is closed.
+  - T0b found two per-packet differences outside the DNP3 payload (IP DF bit; TCP timestamp value), listed in
+    `results/devices/README.md`. Whether b13 must rewrite them is Philip's scope decision.

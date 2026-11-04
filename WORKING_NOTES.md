@@ -356,3 +356,23 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - Next: T2a (explicit response pairing in profile_rows and servable(); this stales c72's gate), T3 (freeze binds
     the device file, preflight readback, MAC check, one device per block, symlink hardening), T0b (TCP profile
     probe, read-only hardware), T6 (analysis device column). Last: c72 gate rerun in place.
+
+- Step 2 T2a, T3, T0b and T6 done (4 Nov, evening):
+  - T2a (261c37e53): READ responses paired with image actions by name; servable() refuses b12 + SEL-787.
+  - T3 (682deb1ea, 1c14842f6): freeze binds the device file; MAC check per unit; installed rows read back and
+    compared with servable(); build refusal before contact; one device per block.
+  - T0b (c21fcfda1, 2859aa8f5, 5ce42babd, 46bf9bdf7): TCP profile per device; two read-only re-profiles;
+    observer view in results/devices/README.md. Both relays fit the 52-octet header layout. DF (clear vs set) and the
+    TCP timestamp value differ on every segment: padding and timing cannot hide them. Scope decision for Philip.
+  - T6 (65cfc1cf3): eval_rows device column (legacy rows reproduce sha 29b02822...), split loader, two-device files
+    refused by every single-device tool, ack_ms/rt_ms observers on native data (rt_ms BA 0.94 at K 64; ack_ms weak).
+  - Deferred to step 3 with b13: T2b, T5, matrix.prepare's device part, per-device watchdog/table/figure sizes.
+  - Philip (4 Nov): always invoke karpathy-guidelines for code and tofino-p4 for Tofino work, and improve both
+    skills; a draft of the skill changes is in progress (proposals only, reviewed before install).
+  - Cold review of step 2 (2 High, 4 Medium, 6 Low) fixed in 46322f97b and 0aa046f98: Vision now gets --device and
+    the device files; the standards gate judges the named device; installed rows are checked before traffic; other
+    relay-leg hosts are reported; device files name their observation; the canonical sweep has a committed script.
+    Not changed, with reasons in 46322f97b: L2, L5, L6 (a per-device CLRT gate needs Philip's decision).
+  - c72 in-place gate rerun: 17/17 rc 0, model_gate_passed (7626fa6ef).
+  - Step 2 is closed. Next (Philip's order): step 3, Dr. Lin's construction procedure for b13 (no fictitious
+    points). Open for Philip: should b13 also rewrite DF and the TCP timestamps (both identify the relay per packet)?
