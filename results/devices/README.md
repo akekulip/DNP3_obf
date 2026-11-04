@@ -1,0 +1,25 @@
+# Device design inputs for b13 (step-2 plan, T0b)
+
+## Canonical-framing target sweep (`canonical_target_sweep_20261104.json`, 4 Nov 2026)
+
+Philip's decision 1 asks that padded responses be identical across relays in size **and framing**. This sweep asks
+whether Dr. Lin's planner (`lin/padding_planner.py`, sha256 recorded in the JSON) can achieve that.
+- **Method:** `plan_padding(native, target, placement='canonical')`, which re-frames the whole fragment, for every
+  target from 141 to 420 (integrity) and 92 to 420 (mixed).
+- **Inputs:** both relays' profiled natives (`devices/schweitzer_*.json`, sha256 in the JSON).
+- **Comparison:** each valid output's frame split (link LEN − 5 per frame) and object headers, between the relays.
+
+| Class | Targets valid on both relays | Identical frame split | Identical frame split and object headers |
+|---|---|---|---|
+| mixed | 275 | 275 | 275 |
+| integrity | 232 | 232 | **0** |
+
+- Under the canonical construction, neither relay reaches exactly 293 (mixed) or 294 (integrity). The prefix
+  construction that b12 uses does reach them, but keeps each relay's own frame: integrity frames 132+110 against
+  128+114.
+- **Why integrity never matches:** the planner keeps each relay's real analog range (g30v4 0–20 on the SEL-751,
+  0–22 on the SEL-787) and pads with a separate object at reserved indices from 1024. The padding range then
+  differs to make up the size (at target 292: 1024–1156 against 1024–1152).
+- **What equal headers would need:** the SEL-751's response would have to claim analog points 21–22 inside its
+  normal index range, which makes synthetic points look like real ones. That is a design decision, not a planner
+  setting.
