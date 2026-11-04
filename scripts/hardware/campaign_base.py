@@ -479,6 +479,49 @@ def device_read_schemas(device):
     import registry
     return registry.read_schemas(device)
 
+
+def device_servable():
+    """scripts/devices/servable.py, imported only for a block that names a device."""
+    sys.path.insert(0, str(Path(HERE).parent / 'devices'))
+    import servable
+    return servable
+
+
+def build_dir(build):
+    """A build's directory; every committed config's out_dir is <build>/compile_local/out."""
+    return Path(path_of(build['out_dir'])).parents[1]
+
+
+def device_refusals(cfg, arms, device):
+    """Before any contact (failure #5): each arm build must serve the block's device (servable.check on the build's
+    declared inputs and table sizes). No device named: nothing is added."""
+    if device is None:
+        return []
+    servable, out = device_servable(), []
+    for name in sorted({a['build'] for a in arms}):
+        try:
+            plan = servable.check(device, build_dir(cfg['builds'][name]))
+        except ValueError as error:
+            out.append('build %s cannot be checked for device %s: %s' % (name, device['identity']['ip'], error))
+            continue
+        out += ['build %s cannot serve device %s: %s' % (name, device['identity']['ip'], r) for r in plan['refusals']]
+    return out
+
+
+ONE_DEVICE_KEYS = ('device', 'endpoints', 'outstation_ip')
+
+
+def one_device_per_block(cfg):
+    """R3: a block names one device (cfg device and endpoints). No arm, scenario or paired block may carry its own,
+    so two relays never merge into one arm record."""
+    parts = [('arm', a.get('name'), a) for a in cfg['arms']]
+    parts += [('scenario', k, v) for k, v in (cfg.get('scenarios') or {}).items()]
+    parts += [('paired block', k, v) for k, v in (cfg.get('paired_blocks') or {}).items()]
+    for kind, name, part in parts:
+        own = sorted(k for k in ONE_DEVICE_KEYS if isinstance(part, dict) and k in part)
+        if own:
+            raise ValueError('one device per block: %s %r carries its own %s' % (kind, name, ', '.join(own)))
+
 def switch_tools():
     return [(str(Path(HERE) / name), name) for name in ('restore_ports.py', 'live_snapshot.py', 'observe_program.py', 'switch_slot.py', 'switch_swap.sh', 'launch_composite.sh')] + [(str(Path(HERE).parent / 'model/response_path_cp.py'), 'response_path_cp.py')]
 
@@ -494,6 +537,7 @@ class Campaign:
 
     def __init__(self, cfg, runner_, run_id, arms=None, installer_flags=None, out=print, fixtures=None, paired=None, loss=None, scenario=None, reconnect_policy=None, config_path=None):
         self.cfg, self.rn, self.run_id, self.out = (cfg, runner_, run_id, out)
+        one_device_per_block(cfg)
         self.device = endpoint_profiles.device_for(cfg)        # the block's relay (registry); None = SEL-751
         if 'diag_mirror' in cfg and (loss is not None or scenario is not None or paired is not None):
             raise ValueError('a diagnostic mirror block runs plain trials only '
@@ -662,7 +706,7 @@ class Campaign:
 
     def preflight(self):
         """Everything that must stop a real run; `plan` prints the same list as banners and carries on."""
-        errs = check_bindings(self.cfg, self.arms) + self.blocked()
+        errs = check_bindings(self.cfg, self.arms) + self.blocked() + device_refusals(self.cfg, self.arms, self.device)
         labels = [self.label(u) for u in self.units()]
         if len(set(labels)) != len(labels):
             errs.append('run labels are not unique (a Vision run directory cannot be reused)')
@@ -1101,17 +1145,38 @@ class Campaign:
             telemetry=build.get('switch_telemetry') is not False,
             operate_count=installed * controls['OPERATE'])
         mirror_failures = self.diag_mirror_evidence(trial, dest)
-        failures = application_failures + failures + switch_failures + standards_failures + mirror_failures
+        device_failures = self.device_install_failures(label, dest, arm)
+        failures = application_failures + failures + switch_failures + standards_failures + mirror_failures + device_failures
         if v is None or v.rc:
             failures.append('physical relay Vision workload failed')
         trial.update(ok=not failures, failures=failures, observed=dict(connections=observed, switch=switch_observed), endpoint_profile='sel751', dimension_verdicts=dict(application=not application_failures, switch=not switch_failures, standards=not standards_failures))
         if 'diag_mirror' in self.cfg:
             trial['dimension_verdicts']['diag_mirror'] = not mirror_failures
+        if self.device is not None:
+            trial['dimension_verdicts']['device'] = not device_failures
         (Path(dest) / 'trial.json').write_text(json.dumps(trial, indent=2) + '\n')
         if raise_on_failure and (application_failures or switch_failures or standards_failures or mirror_failures
+                                 or device_failures
                                  or (v is None) or v.rc):
             raise StepFailed('physical relay application/switch gate failed: ' + '; '.join(failures[:4]))
         return trial
+
+    def device_install_failures(self, label, dest, arm):
+        """R8 and failure #3: the unit's read-back bring-up manifest holds exactly the device-profile rows
+        servable() plans for the block's device and build, and every IP-keyed row names the device. A block without
+        a device is not checked here (its record is unchanged)."""
+        if self.device is None:
+            return []
+        path = os.path.join(dest, 'bringup_manifest_%s.json' % label)
+        try:
+            manifest = json.loads(Path(path).read_text())
+        except (OSError, ValueError) as error:
+            return ['device install unverifiable: %s: %s' % (path, error)]
+        servable = device_servable()
+        plan = servable.check(self.device, build_dir(self.cfg['builds'][arm['build']]))
+        problems = servable.installed_problems(plan, manifest, bool(arm['padding']))
+        problems += servable.connection_problems(manifest, self.device['identity']['ip'])
+        return ['device install: ' + p for p in problems]
 
     def verdict(self, trial, rec, label, dest, v, arm, fixture):
         return self.relay_verdict(trial, rec, label, dest, v, arm, fixture)

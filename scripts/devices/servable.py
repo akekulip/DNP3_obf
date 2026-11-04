@@ -7,7 +7,9 @@ Decided before any contact from what the build declares, never from its name:
   (profile_rows.runtime_tables on the build's own source), each table within its size in the build's bfrt.json.
 Returns {ok, refusals, rows, occupancy}; ok only with no refusal.
 """
+import ipaddress
 import json
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -54,3 +56,44 @@ def check(device, build):
             refusals.append('table %s: %d rows needed, size %s in bfrt.json' % (table, used, size))
     return dict(ok=not refusals, refusals=refusals, rows=rows, occupancy=occupancy, build=build.name,
                 device=device['identity']['ip'])
+
+
+def row_form(op):
+    """A read-back manifest write in profile_rows' row form: (table, key, action, data, priority); a ternary or
+    masked key field becomes (value, mask), an exact one the bare value."""
+    key = tuple((f, v if m is None else (v, m)) for f, v, m in op['key'])
+    return (op['table'], key, op.get('action'), tuple(tuple(d) for d in op.get('data') or ()), op.get('priority'))
+
+
+def installed_problems(plan, manifest, padded):
+    """Differences between the device-profile rows a unit installed (its bring-up manifest, every write read back)
+    and the rows check() planned for the device and build. Every planned table is compared as a multiset. Pipe-1
+    profile rows are installed only on a padded arm (cp.p1_pad_rows), so an unpadded arm must have none."""
+    if not plan['ok']:
+        return ['build cannot serve the device: ' + r for r in plan['refusals']]
+    tables = {r[0] for r in plan['rows']}
+    planned = Counter(repr(r) for r in plan['rows'] if padded or not r[0].startswith('p1.'))
+    installed = Counter(repr(row_form(op)) for op in manifest['installed'] if op.get('table') in tables)
+    problems = ['%s: planned row not installed: %s' % (eval_table(r), r[:300]) for r in sorted(planned - installed)]
+    problems += ['%s: installed row not planned: %s' % (eval_table(r), r[:300]) for r in sorted(installed - planned)]
+    return problems
+
+
+def eval_table(text):
+    """The table name at the head of a repr'd row."""
+    return text.split("'")[1]
+
+
+def connection_problems(manifest, device_ip):
+    """Every installed row keyed on an IP pair must name the device: a row for another outstation means the unit
+    was installed for the wrong relay (failure #3)."""
+    want = int(ipaddress.IPv4Address(device_ip))
+    problems = []
+    for op in manifest['installed']:
+        key = {f: v for f, v, _m in op.get('key') or ()}
+        if 'hdr.ip.src' not in key or 'hdr.ip.dst' not in key or key['hdr.ip.src'] == 0:
+            continue
+        if want not in (key['hdr.ip.src'], key['hdr.ip.dst']):
+            names = ' -> '.join(str(ipaddress.IPv4Address(key[f])) for f in ('hdr.ip.src', 'hdr.ip.dst'))
+            problems.append('%s row names %s, not the device %s' % (op['table'], names, device_ip))
+    return problems
