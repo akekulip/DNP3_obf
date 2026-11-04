@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'scripts/checks'))
-import formby_eval as fe  # noqa: E402
+import eval_common as ec  # noqa: E402
 from endpoint_profiles import MASTER_IP, RELAY_IP, RELAY_PORT  # noqa: E402
 
 SCHEMA = 'c72-overhead-v2'
@@ -230,7 +230,7 @@ def latency_added(rows):
                             deltas.append(float(np.percentile([r[field] for r in a], q) -
                                                 np.percentile([r[field] for r in o], q)))
                     if deltas:
-                        ci = fe.block_bootstrap(dict(enumerate(deltas)), seed=fe.SEED, resamples=RESAMPLES)
+                        ci = ec.block_bootstrap(dict(enumerate(deltas)), seed=ec.SEED, resamples=RESAMPLES)
                         out.append(dict(d_ms=d, arm=arm, **{'class': cls}, field=field, stat=name,
                                         estimate=ci['estimate'], lower=ci['lower'], upper=ci['upper'],
                                         blocks=ci['blocks']))
@@ -347,7 +347,7 @@ def main(argv=None):
     parser.add_argument('--rows', type=Path, default=ROWS)
     parser.add_argument('--output', type=Path, default=OUT)
     args = parser.parse_args(argv)
-    rows = fe.load_rows(args.rows)
+    rows = ec.load_rows(args.rows)
     by_trial = group(rows, ('trial',))
     manifest = json.loads((args.rows.parent / 'rows_manifest.json').read_text())['inputs']
     found = trials()
@@ -404,7 +404,7 @@ def main(argv=None):
                   aggregate=aggregate_rows, connections=connections, latency_tails=tails, latency_added=added,
                   wire_estimate_rule=dict(fcs=FCS, preamble_sfd=PREAMBLE_SFD, ifg=IFG, min_frame=MIN_FRAME),
                   percentile_method='numpy.percentile linear interpolation', bootstrap=dict(
-                      resamples=RESAMPLES, seed=fe.SEED, unit='block (paired with the same block off arm)'))
+                      resamples=RESAMPLES, seed=ec.SEED, unit='block (paired with the same block off arm)'))
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'overhead_v2.json').write_text(json.dumps(record, indent=1, default=float) + '\n')
     for name, records in (('bytes_per_connection', connections), ('bytes_per_d_arm', aggregate_rows),

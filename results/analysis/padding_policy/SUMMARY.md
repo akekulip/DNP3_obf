@@ -35,15 +35,15 @@ Schema `c72-padding-policy-v1`. Rows `/home/philip/Projects/DNP3/results/analysi
 
 ## Assignments and added bytes (d)
 
-Ideal ceiling: if READ sizes remain separate from SBO and SELECT/OPERATE have identical size distributions, the ideal size-only three-class BA ceiling is 2/3. In general the bound is (classes with distinct size distributions) / (classes). Added bytes are response payload octets relative to native, over the 12352 retained off-arm exchanges.
+Added bytes are response payload octets relative to native, over the 12352 retained off-arm exchanges.
 
-| assignment | mixed | integrity | SELECT/OPERATE | attainable | ceiling 3-class | ceiling workload | added B/txn | req+resp % | resp % |
-|---|---|---|---|---|---|---|---|---|---|
-| native | 91 (+0) | 134 (+0) | 49 (+0) | True | 0.6667 | 1.0000 | 0.0000 | 0.0000 | 0.0000 |
-| current | 141 (+50) | 158 (+24) | 60 (+11) | True | 0.6667 | 1.0000 | 19.8238 | 18.2086 | 28.2091 |
-| merged_read | 158 (+67) | 158 (+24) | 60 (+11) | True | 0.6667 | 0.5000 | 22.7306 | 20.8785 | 32.3454 |
-| full_merge | 162 (+71) | 162 (+28) | 162 (+113) | True | 0.3333 | 0.5000 | 91.7254 | 84.2519 | 130.5242 |
-| mixed_sbo_overlap | 123 (+32) | 158 (+24) | 123 (+74) | True | 0.6667 | 1.0000 | 58.5285 | 53.7598 | 83.2854 |
+| assignment | mixed | integrity | SELECT/OPERATE | attainable | added B/txn | req+resp % | resp % |
+|---|---|---|---|---|---|---|---|
+| native | 91 (+0) | 134 (+0) | 49 (+0) | True | 0.0000 | 0.0000 | 0.0000 |
+| current | 141 (+50) | 158 (+24) | 60 (+11) | True | 19.8238 | 18.2086 | 28.2091 |
+| merged_read | 158 (+67) | 158 (+24) | 60 (+11) | True | 22.7306 | 20.8785 | 32.3454 |
+| full_merge | 162 (+71) | 162 (+28) | 162 (+113) | True | 91.7254 | 84.2519 | 130.5242 |
+| mixed_sbo_overlap | 123 (+32) | 158 (+24) | 123 (+74) | True | 58.5285 | 53.7598 | 83.2854 |
 
 Reading the costs:
 - merged_read adds 22.73 − 19.82 = +2.91 B per transaction, averaged over all 12,352 retained exchanges.
@@ -54,134 +54,5 @@ Reading the costs:
 - Scope of these costs: they belong to the five named plans (native, current, merged_read, full_merge,
   mixed_sbo_overlap; `scripts/analysis/padding_policy.py`) of one restricted construction, a READ prefix frame plus
   SBO reframing. They are not a minimum cost over all padding designs.
-- Every classifier figure here is balanced accuracy (BA), not plain accuracy. The "operation classifier" and
-  "workload classifier" tables measure operation classification on one SEL-751 with one master; hidden device
-  identity is not addressed. These are offline estimates; no P4 or
-  profile change was made.
 
-## Size-only NB on the off arm with mapped sizes (retrained, test reps 9-16)
-
-BA [block-bootstrap 95% interval over test blocks]; n/a = unavailable.
-
-operation classifier:
-
-| assignment | D ms | K=8 | K=32 | K=64 |
-|---|---|---|---|---|
-| native | 5 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| native | 10 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| native | 15 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| native | 20 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| current | 5 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| current | 10 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| current | 15 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| current | 20 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| merged_read | 5 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| merged_read | 10 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| merged_read | 15 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| merged_read | 20 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| full_merge | 5 | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] |
-| full_merge | 10 | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] |
-| full_merge | 15 | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] |
-| full_merge | 20 | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] | 0.333 [0.333, 0.333] |
-| mixed_sbo_overlap | 5 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| mixed_sbo_overlap | 10 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| mixed_sbo_overlap | 15 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-| mixed_sbo_overlap | 20 | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] | 0.667 [0.667, 0.667] |
-
-workload classifier:
-
-| assignment | D ms | K=8 | K=16 | K=32 | K=64 |
-|---|---|---|---|---|---|
-| native | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| merged_read | 5 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| merged_read | 10 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| merged_read | 15 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| merged_read | 20 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| full_merge | 5 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| full_merge | 10 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| full_merge | 15 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| full_merge | 20 | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | 0.500 [0.500, 0.500] | n/a |
-| mixed_sbo_overlap | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-
-
-## Joint CLRT+size on the combined arm: OFFLINE POLICY ESTIMATE ASSUMING UNCHANGED TIMING, NOT A HARDWARE RESULT
-
-BA [block-bootstrap 95% interval over test blocks]; n/a = unavailable.
-
-operation classifier:
-
-| assignment | D ms | K=8 | K=32 | K=64 |
-|---|---|---|---|---|
-| native | 5 | 0.729 [0.667, 0.792] | 0.771 [0.667, 0.876] | 0.667 [0.500, 0.833] |
-| native | 10 | 0.682 [0.646, 0.724] | 0.688 [0.604, 0.792] | 0.833 [0.708, 0.958] |
-| native | 15 | 0.734 [0.667, 0.792] | 0.812 [0.729, 0.896] | 0.833 [0.708, 0.958] |
-| native | 20 | 0.672 [0.641, 0.698] | 0.792 [0.729, 0.833] | 0.875 [0.750, 1.000] |
-| current | 5 | 0.729 [0.667, 0.792] | 0.771 [0.667, 0.876] | 0.667 [0.500, 0.833] |
-| current | 10 | 0.682 [0.646, 0.724] | 0.688 [0.604, 0.792] | 0.833 [0.708, 0.958] |
-| current | 15 | 0.734 [0.667, 0.792] | 0.812 [0.729, 0.896] | 0.833 [0.708, 0.958] |
-| current | 20 | 0.672 [0.641, 0.698] | 0.792 [0.729, 0.833] | 0.875 [0.750, 1.000] |
-| merged_read | 5 | 0.729 [0.667, 0.792] | 0.771 [0.667, 0.876] | 0.667 [0.500, 0.833] |
-| merged_read | 10 | 0.682 [0.646, 0.724] | 0.688 [0.604, 0.792] | 0.833 [0.708, 0.958] |
-| merged_read | 15 | 0.734 [0.667, 0.792] | 0.812 [0.729, 0.896] | 0.833 [0.708, 0.958] |
-| merged_read | 20 | 0.672 [0.641, 0.698] | 0.792 [0.729, 0.833] | 0.875 [0.750, 1.000] |
-| full_merge | 5 | 0.385 [0.333, 0.443] | 0.354 [0.229, 0.521] | 0.375 [0.167, 0.583] |
-| full_merge | 10 | 0.385 [0.344, 0.427] | 0.375 [0.292, 0.438] | 0.458 [0.333, 0.583] |
-| full_merge | 15 | 0.391 [0.339, 0.448] | 0.417 [0.333, 0.500] | 0.458 [0.375, 0.583] |
-| full_merge | 20 | 0.328 [0.286, 0.370] | 0.229 [0.145, 0.333] | 0.250 [0.125, 0.417] |
-| mixed_sbo_overlap | 5 | 0.729 [0.667, 0.792] | 0.771 [0.667, 0.876] | 0.667 [0.500, 0.833] |
-| mixed_sbo_overlap | 10 | 0.682 [0.646, 0.724] | 0.688 [0.604, 0.792] | 0.833 [0.708, 0.958] |
-| mixed_sbo_overlap | 15 | 0.734 [0.667, 0.792] | 0.812 [0.729, 0.896] | 0.833 [0.708, 0.958] |
-| mixed_sbo_overlap | 20 | 0.672 [0.641, 0.698] | 0.792 [0.729, 0.833] | 0.875 [0.750, 1.000] |
-
-workload classifier:
-
-| assignment | D ms | K=8 | K=16 | K=32 | K=64 |
-|---|---|---|---|---|---|
-| native | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| native | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| current | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| merged_read | 5 | 0.422 [0.359, 0.500] | 0.469 [0.312, 0.625] | 0.500 [0.312, 0.688] | n/a |
-| merged_read | 10 | 0.547 [0.469, 0.625] | 0.562 [0.500, 0.688] | 0.562 [0.500, 0.688] | n/a |
-| merged_read | 15 | 0.641 [0.516, 0.750] | 0.719 [0.625, 0.812] | 0.688 [0.562, 0.875] | n/a |
-| merged_read | 20 | 0.547 [0.484, 0.594] | 0.531 [0.438, 0.625] | 0.562 [0.500, 0.688] | n/a |
-| full_merge | 5 | 0.422 [0.359, 0.500] | 0.469 [0.312, 0.625] | 0.500 [0.312, 0.688] | n/a |
-| full_merge | 10 | 0.547 [0.469, 0.625] | 0.562 [0.500, 0.688] | 0.562 [0.500, 0.688] | n/a |
-| full_merge | 15 | 0.641 [0.516, 0.750] | 0.719 [0.625, 0.812] | 0.688 [0.562, 0.875] | n/a |
-| full_merge | 20 | 0.547 [0.484, 0.594] | 0.531 [0.438, 0.625] | 0.562 [0.500, 0.688] | n/a |
-| mixed_sbo_overlap | 5 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 10 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 15 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-| mixed_sbo_overlap | 20 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | n/a |
-
-## Cross-check against formby_results.json
-
-36 of 36 recorded cells reproduced exactly (native size = off, current size = size_only, current joint = combined; retrained NB).
-
-Workload K=64 is unavailable: each block holds 33 mixed and 32 integrity READs, and windows never cross blocks. SELECT and OPERATE windows have identical size signatures; MultinomialNB then returns the first class in its sorted order (OPERATE), which the confusion matrices in the JSON show. Intervals of zero width reflect deterministic per-class sizes, not measurement precision.
-
-## Findings (under the enumerated targets, framing rules and limits)
-
-| assignment | size operation BA range over D, K | size workload BA range over D, K | joint operation BA range over D, K | joint workload BA range over D, K | added B/txn |
-|---|---|---|---|---|---|
-| native: reference: unpadded native sizes | 0.667-0.667 | 1.000-1.000 | 0.667-0.875 | 1.000-1.000 | 0.0000 |
-| current: (i) current c72 targets | 0.667-0.667 | 1.000-1.000 | 0.667-0.875 | 1.000-1.000 | 19.8238 |
-| merged_read: (ii) both READ workloads at the integrity target | 0.667-0.667 | 0.500-0.500 | 0.667-0.875 | 0.422-0.719 | 22.7306 |
-| full_merge: (iii) smallest size reachable by all four classes | 0.333-0.333 | 0.500-0.500 | 0.229-0.458 | 0.422-0.719 | 91.7254 |
-| mixed_sbo_overlap: (iii) smallest size shared by mixed READ and SBO; integrity unchanged | 0.667-0.667 | 1.000-1.000 | 0.667-0.875 | 1.000-1.000 | 58.5285 |
-
-Joint columns are offline policy estimate assuming unchanged timing, not a hardware result. Construction on the retained rows: combined 12352/12352, size_only 12352/12352 responses at their current target (padded arms). Size-only scores of `current` equal the native ones in every D/K cell: the mapping relabels the native size classes without merging them, so the size leakage measured by these classifiers remains.
+Construction on the retained rows: combined 12352/12352, size_only 12352/12352 responses at their current target (padded arms).

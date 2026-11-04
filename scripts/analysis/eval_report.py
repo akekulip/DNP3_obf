@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Numbers-only evaluation report generated from the pipeline outputs; every value is read, none is typed.
 
-Reads OUT/rows/rows_manifest.json, OUT/figures/{sufficiency,verdicts,status}.json and the T2-T4 CSV tables written by
-run_evaluation.sh, and writes OUT/REPORT_NUMBERS.md: dataset completeness, the pre-registered verdicts, classifier
-headline cells, overhead and delivery. Interpretation is written separately by a person after reading the figures.
+Reads OUT/rows/rows_manifest.json, OUT/figures/{sufficiency,verdicts,status}.json and the T3-T4 CSV tables written by
+run_evaluation.sh, and writes OUT/REPORT_NUMBERS.md: dataset completeness, the pre-registered verdicts, overhead and
+delivery. Interpretation is written separately by a person after reading the figures.
 
   python3 scripts/analysis/eval_report.py OUT_DIR
 """
@@ -12,8 +12,6 @@ import csv
 import json
 from pathlib import Path
 
-DS = (5, 10, 15, 20)
-ARMS = ('off', 'timing_only', 'size_only', 'combined')
 LABEL = {'off': 'No obfuscation', 'timing_only': 'Timing', 'size_only': 'Size', 'combined': 'Timing+Size'}
 
 
@@ -44,7 +42,6 @@ def build(out):
     status = json.loads((out / 'figures/status.json').read_text())
     if status['inputs']['rows_sha256'] != manifest['rows_sha256']:
         raise SystemExit('refusing: figures/status.json is bound to other rows than rows_manifest.json')
-    t2 = read_csv(out / 'figures/T2_classifier_metrics.csv')
     t3 = read_csv(out / 'figures/T3_delivery.csv')
     t4 = read_csv(out / 'figures/T4_overhead.csv')
     blocks = manifest['blocks']
@@ -67,10 +64,8 @@ def build(out):
               '- Data sufficient: **%s**.' % ('yes' if status['data_sufficient'] else 'no'),
               '- Transformation correct: **%s** (every padded response is its class image).' % (
                   'yes' if status['transformation_correct'] else 'no'),
-              '- Hypothesis supported: timing spread criterion falsified in %d of %d cells; timing classifier '
-              'criterion falsified in %d of %d cells.' % (
-                  hypothesis['spread_cells_falsified'], hypothesis['spread_cells'],
-                  hypothesis['classifier_cells_falsified'], hypothesis['classifier_cells']), '',
+              '- Hypothesis supported: timing spread criterion falsified in %d of %d cells.' % (
+                  hypothesis['spread_cells_falsified'], hypothesis['spread_cells']), '',
               '## Pre-registered verdicts', '',
               'Size falsifier (%s): **%s**, %d violating responses.' % (
                   verdicts['size']['rule'], 'FALSIFIED' if verdicts['size']['falsified'] else 'not falsified',
@@ -79,33 +74,9 @@ def build(out):
     rows = []
     for key, cell in sorted(verdicts['timing']['cells'].items(),
                             key=lambda kv: (int(kv[0].split('/')[0][1:]), kv[0])):
-        by_k = cell['classifier_by_k']
         rows.append([key, num(cell['median_spread_ms']), num(cell['off_median_spread_ms']),
-                     'yes' if cell['spread_falsified'] else 'no'] +
-                    ['%s [%s, %s] %s' % (num(c.get('off_minus_arm')), num(c.get('lower')), num(c.get('upper')),
-                                         'FALSIFIED' if c.get('falsified') else 'ok') if 'unavailable' not in c
-                     else 'n/a (%s)' % c['unavailable'] for c in (by_k.get(k) or by_k.get(str(k)) or {}
-                                                                   for k in (8, 32, 64))])
-    lines += table(['D/arm', 'class-median spread (ms)', 'off spread (ms)', 'spread falsified',
-                    'off \u2212 arm NB BA, K=8 [95% CI]', 'K=32', 'K=64'], rows)
-    lines += ['', '## Classifier headline (CLRT, joint and size; K = 64; naive Bayes and GMM block means with 95% CI; '
-              'FF-ANN pooled on its random split)', '']
-    rows = []
-    for d in DS:
-        for arm in ARMS:
-            for feature in ('clrt', 'size', 'joint'):
-                cells = {(r['classifier'], r['attacker']): r for r in t2 if r['d_ms'] == str(d) and r['arm'] == arm
-                         and r['feature'] == feature and r['k'] == '64'}
-                def show(key):
-                    r = cells.get(key)
-                    if not r or r['ba_pooled'] == '':
-                        return 'n/a'
-                    if r['ba_block_mean'] == '':
-                        return num(r['ba_pooled'])
-                    return '%s [%s, %s]' % (num(r['ba_block_mean']), num(r['ci_lower']), num(r['ci_upper']))
-                rows.append([d, LABEL[arm], feature, show(('nb', 'retrained')), show(('nb', 'pre_deployment')),
-                             show(('ff_ann', 'retrained')), show(('gmm', 'retrained'))])
-    lines += table(['D (ms)', 'Arm', 'Feature', 'NB retrained', 'NB pre-deployment', 'FF-ANN', 'GMM'], rows)
+                     'yes' if cell['spread_falsified'] else 'no'])
+    lines += table(['D/arm', 'class-median spread (ms)', 'off spread (ms)', 'spread falsified'], rows)
     lines += ['', '## Overhead (relative to the same block\'s no-obfuscation arm)', '']
     rows = [[r['d_ms'], LABEL[r['arm']], num(r['pad_READ_B'], 1), num(r['pad_SELECT_B'], 1), num(r['pad_OPERATE_B'], 1),
              num(r['bytes_per_txn_pct'], 1), '%s %s' % (num(r['added_p50_ms']), r['added_p50_ci']),

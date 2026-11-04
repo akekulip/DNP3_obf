@@ -23,25 +23,14 @@
   "piggyback": "excluded from classes, reported separately",
   "features": {
     "clrt": "ACK -> complete response (Formby CLRT; the D contract's observable)",
-    "size": "response TCP payload octets",
-    "joint": "clrt and size signatures concatenated"
+    "size": "response TCP payload octets"
   },
   "descriptive_only": ["request->ACK", "request->complete response"],
-  "signature": "Formby Eq.1: 199 equal bins on [0,H) + overflow bin (m >= H; Formby drops m == H, disclosed); H = 1.05 x max training value, training only",
-  "windows_K": [8, 32, 64],
   "window_rule": "same-operation, never crossing block or arm",
-  "classifiers": {
-    "multinomial_nb": "alpha=1, chronological split",
-    "ff_ann": "MLPClassifier one hidden layer; Formby random 75/25 split; hidden size by GroupKFold on training only",
-    "gmm": "unsupervised, full covariance, 3 components, window [mean, variance], Hungarian label matching"
-  },
-  "attackers": ["pre_deployment: trained on off, tested on each arm", "retrained per arm"],
-  "metrics": ["Formby per-class accuracy/precision/recall: mean across classes and minimum class",
-              "balanced accuracy with 95% CI from 10,000 paired bootstrap resamples of test blocks",
-              "confusion matrices"],
+  "removed_2026-11-04": "Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).",
   "claims_under_test": {
     "timing": "contract response_ready_ack_d_no_j_v3: CLRT ~= D for every class in timed arms",
-    "timing_falsifier": "timed-arm per-class CLRT medians differ by more than the off-arm spread, or retrained CLRT classifier is not below off at the same D (paired bootstrap 95% CI)",
+    "timing_falsifier": "timed-arm per-class CLRT medians differ by more than the off-arm spread",
     "size": "padded arms: every response equals its class image (READ 91->141, 134->158; SBO 49->60)",
     "size_falsifier": "any padded response not equal to its class image, or any native size in a padded arm",
     "size_expected_limit": "READ remains separable from SBO by construction; reported as the current transform's limit",

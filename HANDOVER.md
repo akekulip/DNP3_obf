@@ -96,12 +96,10 @@ Every claim is labelled c72, diagnostic or model.
   - the coverage record marks the abandoned SELECT with timing on as not covered by the gate;
   - TShark decode agrees on all 49,408 responses (wrap responses decoded only on copies with renumbered transport
     sequence); opendnp3 reassembles the 128 READ 63→0 wraps.
-- **Classifier v2:** one grouped chronological split, block-clustered intervals, paired Δ. CLRT is unchanged from
-  v1. Joint CLRT+size under timing+size is 0.667–0.875. The scope is operation classification on one SEL-751 with
-  one master, not hidden device identity.
-- **Padding policy:** across the five named plans of one restricted construction (READ prefix, SBO reframing),
-  size-only balanced accuracy is 0.667 except for `full_merge` (162 octets, +84.25% request-plus-response payload),
-  which reaches 0.333. This is not a minimum cost over all padding designs.
+- Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
+- **Padding policy:** five named plans of one restricted construction (READ prefix, SBO reframing); `full_merge`
+  (162 octets) costs +84.25% request-plus-response payload. This is not a minimum cost over all padding designs.
+  Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
   Overhead: payload +18.21%, captured frames +6.40%, wire estimate +5.18%.
 
 **Hardware, each block a single-block campaign with a fresh freeze, a dry-run and verified restoration:**
@@ -166,7 +164,7 @@ closure files were left alone on purpose, because the c72 gate binds them byte f
 ## Tooling added in this pass (all test-first)
 
 - **Analysis:** `replay_frozen.py`, `replay_scenario_adapter.py`, `corrected_v3.py`, `independent_decode.py`,
-  `opendnp3_wrap_check.py`, `formby_eval_v2.py`, `padding_policy.py`, `overhead_v2.py`, `preservation_check.py`,
+  `opendnp3_wrap_check.py`, `padding_policy.py`, `overhead_v2.py`, `preservation_check.py`,
   `diag_mirror_d3.py`, `recovery_e3.py`.
 - **Hardware:**
   - freeze-gate diagnostic admission;

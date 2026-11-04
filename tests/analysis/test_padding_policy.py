@@ -5,7 +5,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts/analysis'))
-pytest.importorskip('sklearn')
 import padding_policy as pp  # noqa: E402
 
 NATIVE = {'mixed': 91, 'integrity': 134, 'SELECT': 49, 'OPERATE': 49}
@@ -74,45 +73,6 @@ def test_assignment_maps_by_class_and_refuses_an_undeclared_native():
     rows[0]['resp_len'] = 92
     with pytest.raises(ValueError):
         pp.apply_assignment(rows, CURRENT, NATIVE)
-
-
-def test_workload_windows_stay_inside_one_block_and_unfit_sizes_are_unavailable():
-    rows = synthetic(blocks=4)
-    windows = pp.workload_windows(rows, 'size', 8)
-    assert windows and all(len(w['values']) == 8 for w in windows)
-    for w in windows:
-        members = [r for r in rows if r['block_id'] == w['block_id'] and r['read_class'] == w['operation']]
-        assert len(members) >= 8
-    assert {w['operation'] for w in windows} == {'mixed', 'integrity'}
-    assert pp.window_fits(rows, 32) and not pp.window_fits(rows, 33)
-    assert len(pp.workload_windows(rows, 'size', 32)) == 4 * 2
-    short = [r for r in rows if not (r['block_id'].startswith('e03') and r['read_class'] == 'integrity'
-                                      and r['seq'] > 40)]
-    assert not pp.window_fits(short, 32)                        # never completed by borrowing another block
-    assert pp.evaluate_workload(short, 'size', 32)['unavailable']
-
-
-def test_ceiling_counts_groups_of_identical_class_distributions():
-    rows = synthetic(blocks=2)
-    assert pp.ceiling(rows, CURRENT, NATIVE, pp.OPERATIONS) == pytest.approx(2 / 3)
-    merged = dict(CURRENT, mixed=158)
-    assert pp.ceiling(rows, merged, NATIVE, pp.OPERATIONS) == pytest.approx(2 / 3)
-    assert pp.ceiling(rows, merged, NATIVE, pp.WORKLOADS) == pytest.approx(1 / 2)
-    assert pp.ceiling(rows, CURRENT, NATIVE, pp.WORKLOADS) == pytest.approx(1.0)
-    everything = dict.fromkeys(NATIVE, 175)
-    assert pp.ceiling(rows, everything, NATIVE, pp.OPERATIONS) == pytest.approx(1 / 3)
-
-
-def test_size_only_classifiers_reach_the_ceiling_on_deterministic_sizes():
-    rows = pp.apply_assignment(synthetic(blocks=4), CURRENT, NATIVE)
-    operation = pp.evaluate_operation(rows, 'size', 8)
-    assert operation['balanced_accuracy'] == pytest.approx(2 / 3)
-    assert operation['test_blocks'] == 2 and operation['ci'] is not None
-    assert pp.evaluate_workload(rows, 'size', 8)['balanced_accuracy'] == pytest.approx(1.0)
-    merged = pp.apply_assignment(synthetic(blocks=4), dict(CURRENT, mixed=158), NATIVE)
-    assert pp.evaluate_workload(merged, 'size', 8)['balanced_accuracy'] == pytest.approx(0.5)
-    flat = pp.apply_assignment(synthetic(blocks=4), dict.fromkeys(NATIVE, 175), NATIVE)
-    assert pp.evaluate_operation(flat, 'size', 8)['balanced_accuracy'] == pytest.approx(1 / 3)
 
 
 def test_added_bytes_per_class_and_per_transaction():

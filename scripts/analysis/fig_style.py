@@ -100,20 +100,6 @@ def event_line(ax, x, label='D'):
             transform=mtransforms.blended_transform_factory(ax.transData, ax.transAxes))
 
 
-def chance_line(ax):
-    ax.axhline(1 / 3, **CHANCE)
-
-
-def chance_handle():
-    return plt.Line2D([], [], label='Chance (1/3)', **{k: v for k, v in CHANCE.items() if k != 'zorder'})
-
-
-def thirds(ax):
-    ax.set_ylim(0, 1.02)
-    ax.yaxis.set_major_locator(mticker.FixedLocator([0, 1 / 3, 2 / 3, 1]))
-    ax.yaxis.set_major_formatter(mticker.FixedFormatter(['0', '1/3', '2/3', '1']))
-
-
 def plain_numbers(ax, n=4):
     ax.yaxis.set_major_locator(mticker.MaxNLocator(n))
     ax.yaxis.set_major_formatter(mticker.StrMethodFormatter('{x:g}'))

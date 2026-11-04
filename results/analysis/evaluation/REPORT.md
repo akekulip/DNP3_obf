@@ -1,4 +1,4 @@
-# c72 evaluation on the SEL-751: timing and size distributions, Formby classifiers, overhead
+# c72 evaluation on the SEL-751: timing and size distributions, overhead
 
 Campaign `rc01_hw_c72_eval_20261027_01`, run 2026-10-27 19:55 to 2026-10-28 ~03:10. Every number below comes from
 `final/REPORT_NUMBERS.md`, `final/figures/*.csv|json` or `final/rows/rows.csv`, which `scripts/analysis/run_evaluation.sh`
@@ -27,17 +27,15 @@ ACK was piggybacked. 16 TCP segments were retransmitted (T3), each one on the fi
 
 **Size: not falsified.** In the size and timing+size arms every response equals its class image: READ mixed
 141 octets, READ integrity 158, SELECT and OPERATE 60. No native size appears (Fig. 3). The transform does not make READ
-and SBO responses equal, so a size-only classifier separates READ from SELECT/OPERATE in every arm, at balanced
-accuracy 0.667 for K = 64 (T2). That separation is the design limit of the current transform. Neither SELECT nor
+and SBO responses equal. That difference is the design limit of the current transform. Neither SELECT nor
 OPERATE is distinguishable by size, natively or padded.
+
+Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 
 **Timing, criterion 1 (class-median spread): not falsified at any D.** In the timed arms the per-class CLRT medians
 lie within 0.004-0.036 ms of each other. In the no-obfuscation arm at the same D they are 0.40-0.58 ms apart.
 
-**Timing, criterion 2 (retrained naive Bayes on CLRT lower than no obfuscation): supported in 21 of 24 cells.** At
-D = 10, 15 and 20 ms, every timed cell's paired block-bootstrap interval for (no-obfuscation BA minus arm BA) lies
-above zero for K = 8, 32 and 64. At D = 5 ms the interval includes zero for timing+size at K = 32 and K = 64 and for
-timing at K = 32. Those three cells count as falsified, as registered.
+Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 
 ## Distributions
 
@@ -48,36 +46,15 @@ timing at K = 32. Those three cells count as falsified, as registered.
   deviation of 0.86-1.70 ms. The per-class CDFs overlap at every D (S01, S03).
 - **Size only.** CLRT is indistinguishable from no obfuscation at the level of these summaries (T1).
 
-## Formby classifiers (T2, Fig. 4, Fig. 5, S08-S10)
+Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 
-At K = 64, naive Bayes on CLRT scores the following balanced accuracy, as a block mean with 95% interval:
+### Exploratory, not pre-registered: residual SELECT/OPERATE CLRT difference under timing+size
 
-| Arm | D = 5 ms | D = 10 ms | D = 15 ms | D = 20 ms |
-|---|---|---|---|---|
-| No obfuscation | 0.625 [0.500, 0.750] | 0.708 [0.583, 0.833] | 0.750 [0.583, 0.917] | 0.750 [0.583, 0.875] |
-| Timing | 0.375 [0.250, 0.500] | 0.375 [0.167, 0.542] | 0.375 [0.250, 0.500] | 0.417 [0.250, 0.625] |
-| Timing+size | 0.375 [0.167, 0.583] | 0.458 [0.333, 0.583] | 0.458 [0.375, 0.583] | 0.250 [0.125, 0.417] |
+Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 
-Chance is 0.333. The pre-deployment attacker, trained on no obfuscation, falls to 0.29-0.46 on the timed arms. The
-FF-ANN scores every timed cell below no obfuscation. The GMM sits near chance in every arm. With no obfuscation the
-GMM already scores 0.333-0.375 at K = 64, so the GMM shows no reduction to measure.
-
-The size feature pushes a pre-deployment attacker to exactly 0.333 on the padded arms. That number is an artefact of
-fitting H on native sizes: every padded size lands in the overflow bin. It does not mean padding hides size (see the
-size verdict).
-
-### Exploratory, not pre-registered: residual SELECT/OPERATE information under timing+size
-
-The joint feature (CLRT and size) was registered, but this breakdown was not. Size removes READ, so the joint naive
-Bayes reduces to a SELECT-versus-OPERATE test on CLRT. Under timing+size it labels SELECT/OPERATE test windows
-correctly 45 of 64 times at K = 64 (70%; one-sided binomial p = 0.0008), against 64 of 64 with no obfuscation and 35
-of 64 under timing alone. The pooled SELECT and OPERATE CLRT distributions in the timed arms differ only slightly:
+The pooled SELECT and OPERATE CLRT distributions in the timed arms differ only slightly:
 medians within 0.024 ms, means within 0.12 ms, KS D = 0.03-0.07. Per D and timed arm (eight tests) the smallest KS
 p is 0.022, so none survives a Bonferroni correction over the eight.
-
-The timing hold therefore removes most, but not all, of the SELECT/OPERATE CLRT difference. Under timing+size, a
-residual mostly in the upper tail stays detectable with 64-transaction windows. The mechanism has not been determined.
-This should be stated as a limitation and not explained away.
 
 ## Overhead (T4, Fig. 6-8)
 
@@ -122,10 +99,9 @@ one-frame deficit seen above in connections without a retransmission. The pipeli
   packet boundaries at the switch.
 - Requests keep their native size: 25 octets for READ mixed, 27 for READ integrity, 45 for SELECT/OPERATE. Request
   size therefore identifies the operation class in every arm (S11).
-- The claims cover transaction-class leakage on one SEL-751 with one master, not device identification.
+- Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 - The cyclic Latin square balances arm position but not carry-over from the previous arm.
-- The FF-ANN follows Formby's random 75/25 window split, which shares blocks between training and testing. No
-  block-level interval exists for it.
+- Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
 - The paper's historical RO2, a single 61-octet response size, describes the earlier software-outstation testbed and
   was not evaluated.
 
@@ -133,10 +109,11 @@ one-frame deficit seen above in connections without a retransmission. The pipeli
 
 - `final/rows/rows.csv` (SHA-256 in `final/rows/rows_manifest.json`) with input hashes bound to each block's
   `artifact_manifest.json`.
-- `final/formby/formby_results.json` and `final/SHA256SUMS`.
-- `final/figures/`: 8 main figures (`main/`, fig01-fig08) and 39 supplementary figures (`supplementary/`, S01-S12),
-  each as PDF and SVG, in the P4USE (IEEE TDSC 2026) style; T1-T4 as CSV and Markdown; `verdicts.json`,
-  `sufficiency.json` and `figure_notes.json`.
-- Tooling: `scripts/analysis/{eval_rows,eval_watchdog,formby_eval,eval_tables,eval_figures,eval_report}.py`, the
+- `final/SHA256SUMS`.
+- `final/figures/`: 6 main figures (`main/`, fig01-fig03 and fig06-fig08) and 18 supplementary figures
+  (`supplementary/`, S01-S03, S07, S11 and S12), each as PDF and SVG, in the P4USE (IEEE TDSC 2026) style; T1, T3 and
+  T4 as CSV and Markdown; `verdicts.json`, `sufficiency.json` and `figure_notes.json`.
+- Removed 2026-11-04: operation-target classifier results (not the Formby device-fingerprinting threat model; see CLAUDE.md).
+- Tooling: `scripts/analysis/{eval_rows,eval_watchdog,eval_common,eval_tables,eval_figures,eval_report}.py`, the
   figure modules `fig_style.py`, `figs_main.py` and `figs_supp.py`, and `run_evaluation.sh`, with tests in
   `tests/analysis/`.

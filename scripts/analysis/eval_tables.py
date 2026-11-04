@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Evaluation tables T1-T4, the pre-registered sufficiency gate and the size/timing verdicts (no plotting).
+"""Evaluation tables T1, T3, T4, T4b, the pre-registered sufficiency gate and the size/timing verdicts (no plotting).
 
-Split out of eval_figures.py; eval_figures.py imports these. Every value is computed from rows.csv and
-formby_results.json; piggybacked exchanges are counted in T3 only.
+Split out of eval_figures.py; eval_figures.py imports these. Every value is computed from rows.csv; piggybacked
+exchanges are counted in T3 only.
 """
+import collections
 import csv
 from pathlib import Path
 import sys
@@ -12,13 +13,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import eval_common  # noqa: E402
 import eval_watchdog  # noqa: E402
-import formby_eval  # noqa: E402
 
 ROOT = HERE.parents[1]
 DS = (5, 10, 15, 20)
-ARMS, CLASSES = formby_eval.ARMS, formby_eval.CLASSES
-SEED = formby_eval.SEED
+ARMS, CLASSES = eval_common.ARMS, eval_common.CLASSES
+SEED = eval_common.SEED
 
 
 def pick(rows, **filters):
@@ -33,7 +34,7 @@ def ci(values):
     """Mean and 95% block-bootstrap interval of per-block values."""
     if not values:
         return np.nan, np.nan, np.nan
-    b = formby_eval.block_bootstrap(dict(enumerate(values)), seed=SEED, resamples=2000)
+    b = eval_common.block_bootstrap(dict(enumerate(values)), seed=SEED, resamples=2000)
     return b['estimate'], b['lower'], b['upper']
 
 
@@ -79,7 +80,7 @@ def write_table(out, name, records):
     (out / (name + '.md')).write_text('\n'.join(lines) + '\n')
 
 
-def tables(rows, results, out):
+def tables(rows, out):
     clean = [r for r in rows if not r['piggyback']]   # piggybacked exchanges are counted in T3 only
     t1 = []
     for d in DS:
@@ -91,28 +92,6 @@ def tables(rows, results, out):
                         t1.append(dict(d_ms=d, arm=arm, operation=c, field=field, blocks=len(blocks_of(cell)),
                                        **stats([r[field] for r in cell])))
     write_table(out, 'T1_distribution_stats', t1)
-    t2 = []
-    for r in results:
-        for model in ('nb', 'ff_ann', 'gmm'):
-            base = dict(d_ms=r['d_ms'], arm=r['arm'], feature=r['feature'], k=r['k'], attacker=r['attacker'],
-                        classifier=model)
-            m = r.get(model)
-            if not m or 'balanced_accuracy' not in m:
-                reason = (r.get('unavailable') or r.get('%s_unavailable' % model) or (m or {}).get('unavailable')
-                          or 'not computed')
-                t2.append(dict(base, test_windows='', ba_pooled='', ba_block_mean='', ci_lower='', ci_upper='',
-                               mean_accuracy='', min_accuracy='', mean_precision='', min_precision='',
-                               mean_recall='', min_recall='', note=reason))
-                continue
-            interval = m.get('ci') or {}
-            t2.append(dict(base, test_windows=m['n'], ba_pooled=m['balanced_accuracy'],
-                           ba_block_mean=interval.get('estimate', ''), ci_lower=interval.get('lower', ''),
-                           ci_upper=interval.get('upper', ''),
-                           mean_accuracy=m['mean_accuracy'], min_accuracy=m['min_accuracy'],
-                           mean_precision=m['mean_precision'], min_precision=m['min_precision'],
-                           mean_recall=m['mean_recall'], min_recall=m['min_recall'],
-                           note=m.get('ci_unavailable') or (m.get('split') or '')))
-    write_table(out, 'T2_classifier_metrics', t2)
     t3, t4 = [], []
     for d in DS:
         for arm in ARMS:
@@ -147,6 +126,13 @@ def tables(rows, results, out):
         (out / 'T4b_switch_resources.json').write_text(resources.read_text())
 
 
+def window_count(rows, k):
+    """Complete windows of k same-operation transactions per block and arm, piggybacked exchanges excluded (a data
+    count for the gate)."""
+    counts = collections.Counter((r['block_id'], r['arm'], r['operation']) for r in rows if not r['piggyback'])
+    return sum(n // k for n in counts.values())
+
+
 def sufficiency(rows):
     report = {}
     for d in DS:
@@ -157,8 +143,8 @@ def sufficiency(rows):
                 report['D%d/%s/%s' % (d, arm, c)] = dict(
                     train_blocks=len(blocks_of(pick(cell, operation=c, split='train'))),
                     test_blocks=len(blocks_of(test)),
-                    test_windows_K8=len([w for w in formby_eval.make_windows(test, 'clrt', 8)]),
-                    test_windows_K64=len([w for w in formby_eval.make_windows(test, 'clrt', 64)]))
+                    test_windows_K8=window_count(test, 8),
+                    test_windows_K64=window_count(test, 64))
     capture_clean = all(r['kernel_drops'] == 0 for r in rows)
     gate = capture_clean and all(v['train_blocks'] >= 8 and v['test_blocks'] >= 8 and v['test_windows_K64'] >= 8
                                  and v['test_windows_K8'] >= 64 for v in report.values())
@@ -180,17 +166,14 @@ def size_verdict(rows):
                 rule='padded arms: READ mixed 141, READ integrity 158, SELECT/OPERATE 60 octets')
 
 
-def timing_verdict(rows, comparisons):
-    """DESIGN timing falsifier per D and timed arm: (1) the spread of per-class CLRT medians exceeds the off arm's
-    spread of per-class medians at the same D; (2) the retrained NB on CLRT is not below off (paired block-bootstrap
-    95% interval of off - arm BA not entirely above 0), per window size K."""
+def timing_verdict(rows):
+    """DESIGN timing falsifier per D and timed arm: the spread of per-class CLRT medians exceeds the off arm's
+    spread of per-class medians at the same D."""
     clean = [r for r in rows if not r['piggyback']]
     def spread(cell):
         medians = [np.median([r['clrt_ms'] for r in cell if r['operation'] == c]) for c in CLASSES
                    if any(r['operation'] == c for r in cell)]
         return float(max(medians) - min(medians)) if len(medians) == 3 else None
-    by = {(c['d_ms'], c['arm'], c['k']): c for c in comparisons
-          if c.get('model') == 'nb' and c['feature'] == 'clrt' and c['attacker'] == 'retrained'}
     cells = {}
     for d in DS:
         off_spread = spread(pick(clean, d_ms=d, arm='off'))
@@ -198,15 +181,6 @@ def timing_verdict(rows, comparisons):
             arm_spread = spread(pick(clean, d_ms=d, arm=arm))
             if arm_spread is None or off_spread is None:
                 continue
-            classifier = {}
-            for k in formby_eval.WINDOWS_K:
-                c = by.get((d, arm, k))
-                if not c or 'off_minus_arm' not in c:
-                    classifier[k] = dict(unavailable=(c or {}).get('unavailable', 'no comparison'))
-                    continue
-                interval = c['off_minus_arm']
-                classifier[k] = dict(off_minus_arm=interval['estimate'], lower=interval['lower'],
-                                     upper=interval['upper'], falsified=not interval['lower'] > 0)
             cells['D%d/%s' % (d, arm)] = dict(median_spread_ms=arm_spread, off_median_spread_ms=off_spread,
-                                              spread_falsified=arm_spread > off_spread, classifier_by_k=classifier)
+                                              spread_falsified=arm_spread > off_spread)
     return dict(cells=cells, rule=timing_verdict.__doc__.split('DESIGN timing falsifier per D and timed arm: ')[1])

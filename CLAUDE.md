@@ -7,6 +7,9 @@ Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second sta
 - Current endpoint/profile: guarded SEL-751, response-ready ACK followed by D-delayed response, no OPERATE J.
 - The four arms use one binary with runtime T/padding settings. Timing parameters remain gap/budget/enabled.
 - No CLRT precision criterion. Report CLRT by class; keep piggyback exchanges separate.
+- The fingerprinting adversary (Formby et al.) classifies the DEVICE or device type from CLRT/PRT. The operation
+  (READ/SELECT/OPERATE) is plaintext and is only a conditioning variable. Never build, plot or report a classifier whose
+  target is the operation as the threat model; check the label set first (Philip, 2026-11-04).
 - Derive CROB status from captured bytes; a delivered TIMEOUT is transport evidence and application failure.
 - Receiver captures do not prove switch-emission boundaries, departure timing or physical-event protection.
 - `Archive/`, old plans, recovered memory and dated reports are historical data, not current authority.

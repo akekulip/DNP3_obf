@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Main evaluation figures fig01-fig08 (P4USE style, at most two panels each) and the pair builders they share with
-the supplementary set. Every number a caption cites is recorded in the notes dict (written to figure_notes.json).
+"""Main evaluation figures fig01-fig03 and fig06-fig08 (P4USE style, at most two panels each) and the pair builders
+they share with the supplementary set. Every number a caption cites is recorded in the notes dict (written to
+figure_notes.json).
 """
 from pathlib import Path
 import sys
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fig_style as fs  # noqa: E402
 from eval_tables import CLASSES, DS, blocks_of, ci, connection_rates, paired_block_delta, pick  # noqa: E402
 
-REPRESENTATIVE_D = 5           # reference D of the matrix and the D where the classifier criterion was falsified
+REPRESENTATIVE_D = 5           # reference D of the matrix
 TIMED = ('timing_only', 'combined')
 UNTIMED_AXIS_MS = 10.0         # untimed histograms: 0.25 ms bins up to 10 ms, then one overflow bin
 SIZE_CLASSES = (('READ', 'mixed', 'READ\nmixed'), ('READ', 'integrity', 'READ\nintegrity'),
@@ -64,61 +65,6 @@ def hist_pair(rows, out, name, d, arms, notes):
     axes[0].set_ylabel('Fraction of exchanges')
     fs.panel_titles(axes, [fs.ARM_LABEL[a] for a in arms])
     fs.legend_below(fig, fs.class_handles())
-    fs.save(fig, out, name)
-
-
-def confusion_pair(results, out, name, d, notes, feature='clrt', k=64):
-    by = {(r['d_ms'], r['arm'], r['feature'], r['k'], r['attacker']): r for r in results}
-    fig, axes = fs.pair(width=3.5, height=2.35)
-    for ax, arm in zip(axes, ('off', 'combined')):
-        ax.grid(False)
-        m = ((by.get((d, arm, feature, k, 'retrained')) or {}).get('nb')) or {}
-        if not m.get('confusion'):
-            ax.axis('off')
-            continue
-        cm = np.array(m['confusion'], dtype=float)
-        norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)
-        ax.imshow(norm, vmin=0, vmax=1, cmap='Blues')
-        for (a, b), v in np.ndenumerate(cm):
-            ax.text(b, a, '%d' % v, ha='center', va='center', color='white' if norm[a, b] > 0.55 else 'black')
-        ax.set_xticks(range(3), CLASSES, rotation=30, ha='right', rotation_mode='anchor')
-        ax.set_yticks(range(3), CLASSES if arm == 'off' else [''] * 3)
-        ax.tick_params(length=0)
-        ax.set_xlabel('Predicted')
-        notes['%s/%s_correct_windows' % (name, arm)] = int(np.trace(cm))
-        notes['%s/%s_windows' % (name, arm)] = int(cm.sum())
-    axes[0].set_ylabel('True class')
-    fs.panel_titles(axes, ['No obfuscation', 'Timing+Size'])
-    fig.tight_layout()
-    fs.save(fig, out, name)
-
-
-def classifier_value(by, d, arm, feature, k, attacker, model):
-    m = ((by.get((d, arm, feature, k, attacker)) or {}).get(model)) or {}
-    interval = m.get('ci') or {}
-    if 'estimate' in interval:
-        return interval['estimate'], interval['lower'], interval['upper']
-    ba = m.get('balanced_accuracy')
-    return (np.nan,) * 3 if ba is None else (ba, ba, ba)       # FF-ANN: pooled random split, no block interval
-
-
-def classifier_pair(results, out, name, feature, panels, arms, notes, k=64):
-    by = {(r['d_ms'], r['arm'], r['feature'], r['k'], r['attacker']): r for r in results}
-    fig, axes = fs.pair(sharey=True)
-    shift = offsets(arms)
-    for ax, (_, attacker, model) in zip(axes, panels):
-        fs.chance_line(ax)
-        for arm in arms:
-            est = [classifier_value(by, d, arm, feature, k, attacker, model) for d in DS]
-            m = errorbars(ax, np.array(DS) + shift[arm], est, arm)
-            for d, v in zip(DS, m):
-                notes['%s/%s/%s/D%d' % (name, model if attacker == 'retrained' else 'nb_pre', arm, d)] = float(v)
-        fs.thirds(ax)
-        ax.set_xticks(DS)
-        ax.set_xlabel('D (ms)')
-    axes[0].set_ylabel('Balanced accuracy')
-    fs.panel_titles(axes, [p[0] for p in panels])
-    fs.legend_below(fig, [fs.arm_handle(a) for a in arms] + [fs.chance_handle()])
     fs.save(fig, out, name)
 
 
@@ -251,16 +197,12 @@ def fig08_retransmissions(rows, out, notes):
     fs.save(fig, out, 'fig08_first_request_retransmissions')
 
 
-def render(rows, results, out, notes, verdict):
+def render(rows, out, notes, verdict):
     out = Path(out) / 'main'
     d = REPRESENTATIVE_D
     hist_pair(rows, out, 'fig01_clrt_histogram_D%d' % d, d, ('off', 'combined'), notes)
     fig02_median_spread(rows, out, notes, verdict)
     fig03_response_size(rows, out, notes)
-    classifier_pair(results, out, 'fig04_classifier_vs_D', 'clrt',
-                    (('Naive Bayes, retrained', 'retrained', 'nb'), ('FF-ANN, retrained', 'retrained', 'ff_ann')),
-                    ('off', 'timing_only', 'combined'), notes)
-    confusion_pair(results, out, 'fig05_confusion_D%d' % d, d, notes)
     fig06_added_latency(rows, out, notes)
     fig07_rate(rows, out, notes)
     fig08_retransmissions(rows, out, notes)
