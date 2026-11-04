@@ -10,6 +10,12 @@ Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second sta
 - The fingerprinting adversary (Formby et al.) classifies the DEVICE or device type from CLRT/PRT. The operation
   (READ/SELECT/OPERATE) is plaintext and is only a conditioning variable. Never build, plot or report a classifier whose
   target is the operation as the threat model; check the label set first (Philip, 2026-11-04).
+- Nothing from memory (Philip, 2026-11-04): "do not manufacture or report anything from memory. Remember everything
+  will be peer reviewed and reproduced." Every number, setting name, file:line, behaviour or method in code, docs,
+  commits or reports must trace to a command run (output saved), a file read (cited path:line), or an external source
+  actually opened. Memory, training knowledge and subagent summaries are leads to re-check, never evidence. Anything
+  unchecked is omitted or marked UNVERIFIED with the check that settles it. Artifacts record command, input sha256
+  and outputs; figures and tables come from committed scripts on committed data.
 - Derive CROB status from captured bytes; a delivered TIMEOUT is transport evidence and application failure.
 - Receiver captures do not prove switch-emission boundaries, departure timing or physical-event protection.
 - `Archive/`, old plans, recovered memory and dated reports are historical data, not current authority.

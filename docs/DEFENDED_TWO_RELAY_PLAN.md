@@ -3,6 +3,16 @@
 Philip's direction: a script builds the profile of any device connected in the range and sends it to the MAU at
 runtime, so the defence adapts to the device instead of being recompiled for it.
 
+## Standing rule: nothing from memory (Philip, 2026-11-04)
+
+"Do not manufacture or report anything from memory. Remember everything will be peer reviewed and reproduced."
+- Every number, setting name, file:line, behaviour or method in a deliverable traces to a command run in the session
+  (its output saved in the repo), a file read (cited path:line), or an external source actually opened.
+- Memory notes, training knowledge and subagent summaries are leads, re-checked before use; never evidence.
+- Anything unchecked is omitted or marked UNVERIFIED, with the check that would settle it.
+- Every artifact records its command, its inputs (sha256) and its outputs. Figures and tables come from committed
+  scripts on committed data, never typed in.
+
 ## What b12 already does at runtime, and what it does not
 
 | Device-specific item | Where it lives in b12 | Runtime? |

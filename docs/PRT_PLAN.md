@@ -11,10 +11,12 @@ command to the unsolicited response reporting the event change (their method 1),
 - With nothing wired to the outputs, PRT here would measure each relay's internal command-to-event-report path, not a
   mechanical operation.
 
-**What it needs at the relays.** Setting names are from the SEL-7xx family, unverified on these models; check with
-`SHO P 1`.
-- Unsolicited reporting on for DNP session 1 (`UNSOL1 = Y`).
-- A class for binary events (`ECLASSB1 = 1`).
+**What it needs at the relays.** The two requirements follow from Formby's method (unsolicited responses, Sec. IV-B,
+read from the paper on 4 Nov). The relay setting names are **UNVERIFIED**: they came from memory, not from a source.
+Before any change at a relay, read the real names and values from the relay's `SHO P 1` output or the SEL-787 /
+SEL-751 instruction manuals, and record them here with that source.
+- Unsolicited reporting on for the DNP session. The setting name is UNVERIFIED (`UNSOL1` was given from memory).
+- A class for binary events. The setting name is UNVERIFIED (`ECLASSB1` was given from memory).
 - An event for the operated point. If an OPERATE on binary output 1 produces none, that bit may need to be added to
   the DNP binary-input map.
 
@@ -28,3 +30,13 @@ command to the unsolicited response reporting the event change (their method 1),
    - Every unsolicited response is confirmed. The run ends with point 1 off and unsolicited disabled.
 3. The same two Formby analyses as for CLRT: naive Bayes on 200-bin signatures (`device_fingerprint.py`), and the
    full-covariance GMM on (mean, variance) (`device_clustering.py`).
+
+## Standing rule: nothing from memory (Philip, 2026-11-04)
+
+"Do not manufacture or report anything from memory. Remember everything will be peer reviewed and reproduced."
+- Every number, setting name, file:line, behaviour or method in a deliverable traces to a command run in the session
+  (its output saved in the repo), a file read (cited path:line), or an external source actually opened.
+- Memory notes, training knowledge and subagent summaries are leads, re-checked before use; never evidence.
+- Anything unchecked is omitted or marked UNVERIFIED, with the check that would settle it.
+- Every artifact records its command, its inputs (sha256) and its outputs. Figures and tables come from committed
+  scripts on committed data, never typed in.
