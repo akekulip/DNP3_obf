@@ -104,10 +104,13 @@ def run_relay_connection(run_dir, label, master_port, reads, gap_ms=0, read_paus
     select_only = unused.get('select_only', False)
     strict_cycle = unused.get('strict_cycle', False)
     from relay_master import workload
-    from endpoint_profiles import MASTER_IP, RELAY_IP
+    from endpoint_profiles import MASTER_IP
+    RELAY_IP = relay_ip()
     os.makedirs(run_dir)
     open(os.path.join(run_dir, 'state.txt'), 'w').write(state() + '\n')
     result = dict(label=label, endpoint_profile='sel751', master_port=master_port, reads=reads, observation_scope='single master NIC TX/RX; switch emission not observed', endpoint_controls=dict(read_pause_ms=read_pause_ms, run_sbo=bool(run_sbo), close_grace_ms=close_grace_ms), tcpdump={}, ok=False)
+    if RELAY_DEVICE is not None:
+        result['device'] = dict(file=RELAY_DEVICE['file'], sha256=RELAY_DEVICE['sha256'], relay_ip=RELAY_IP)
     if select_only is not False:
         result['endpoint_controls']['sbo_select_only'] = select_only
     if strict_cycle is not False:
@@ -120,7 +123,9 @@ def run_relay_connection(run_dir, label, master_port, reads, gap_ms=0, read_paus
             result['source_port_wait'] = wait_relay_port_free(master_port)
             if result['source_port_wait']['result'] != 'free':
                 raise RuntimeError('physical source port unavailable: ' + str(result['source_port_wait']))
-            flt = 'tcp and host %s and host %s and port 20000' % (MASTER_IP, RELAY_IP)
+            # with a named device, capture the whole relay leg so the idle relay's traffic is visible (#16);
+            # relay_check still selects this connection's 4-tuple
+            flt = capture_filter(MASTER_IP, RELAY_IP)
             for direction in ('out', 'in'):
                 command = ['tcpdump', '--immediate-mode', '-i', PARENT, '-Q', direction, '-s0', '-U', '-n', '-w', os.path.join(run_dir, direction + '.pcap'), flt]
                 caps[direction] = subprocess.Popen(command, stderr=subprocess.PIPE, text=True)
@@ -132,18 +137,19 @@ def run_relay_connection(run_dir, label, master_port, reads, gap_ms=0, read_paus
                 mirror.start()
             if unused.get('drop'):
                 import relay_loss
-                loss_owner[0] = relay_loss.RelayLoss(unused['drop'], master_port, label, HOME + '/relay_loss_state.json', capture=os.path.join(run_dir, 'in.pcap'))
+                loss_owner[0] = relay_loss.RelayLoss(unused['drop'], master_port, label, HOME + '/relay_loss_state.json', capture=os.path.join(run_dir, 'in.pcap'), relay_ip=RELAY_IP)
                 loss_owner[0].install()
             time.sleep(start_delay_ms(start_delay_max, start_seed) / 1000)
             if os.environ.get('RELAY_EVENT_CLEAR') == '1':
                 import event_clear
                 from session import Session
-                with Session(RELAY_IP, 20000, source_address=(MASTER_IP, master_port)) as session:
+                with Session(RELAY_IP, 20000, source_address=(MASTER_IP, master_port), read_schemas=relay_read_schemas()) as session:
                     master = event_clear.clear(session)
                 json.dump(master, open(os.path.join(run_dir, 'event_clear.json'), 'w'), indent=2)
                 result.update(ok=master['ok'], master_rc=0 if master['ok'] else 1, event_clear=True)
                 return result
-            master = workload(master_port, reads, schedule=read_schedule or 'mixed_full', sbo_cycles=sbo_cycles,
+            device_kwargs = {} if RELAY_DEVICE is None else dict(relay_ip=RELAY_IP, read_schemas=relay_read_schemas())
+            master = workload(master_port, reads, **device_kwargs, schedule=read_schedule or 'mixed_full', sbo_cycles=sbo_cycles,
                               run_sbo=run_sbo, gap_ms=gap_ms, read_pause_ms=read_pause_ms,
                               close_grace_ms=close_grace_ms, close_mode=close_mode,
                               loss_target=loss_owner[0] if loss_owner[0] is not None and loss_owner[0].identity
@@ -181,6 +187,49 @@ def run_relay_connection(run_dir, label, master_port, reads, gap_ms=0, read_paus
     with capture_observation.offload_capture_context(run_dir, interface=PARENT):
         return capture()
 
+RELAY_DEVICE = None      # the block device (--device); None keeps the SEL-751 identity of endpoint_profiles
+
+
+def relay_ip():
+    from endpoint_profiles import RELAY_IP
+    return RELAY_IP if RELAY_DEVICE is None else RELAY_DEVICE['ip']
+
+
+def relay_read_schemas():
+    return None if RELAY_DEVICE is None else RELAY_DEVICE['read_schemas']
+
+
+def load_device(path):
+    """--device: the block's device profile, through the registry (deployed beside this file on Vision; in the
+    repository it lives in scripts/devices)."""
+    import hashlib
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path[:0] = [here, os.path.join(os.path.dirname(here), 'devices')]
+    import registry
+    device = registry.load(path)
+    return dict(ip=device['identity']['ip'], read_schemas=registry.read_schemas(device), file=os.path.basename(path),
+                sha256=hashlib.sha256(open(path, 'rb').read()).hexdigest())
+
+
+def capture_filter(master_ip, relay):
+    """tcpdump filter of one relay connection's capture. Without a named device it is today's exact two-host filter;
+    with one it covers the relay leg, so traffic from the other (idle) relay is captured too (#16)."""
+    if RELAY_DEVICE is None:
+        return 'tcp and host %s and host %s and port 20000' % (master_ip, relay)
+    return 'tcp and host %s and net 192.168.10.0/24 and port 20000' % master_ip
+
+
+def port_in_use(ss_output, master_ip, port):
+    """True when a socket with this LOCAL address exists in `ss -tan` output. Only the local-address column counts:
+    a peer that happens to use the same port number (block 10 t2, 4 Nov) is not this master's socket."""
+    local = '%s:%d' % (master_ip, port)
+    for line in ss_output.splitlines()[1:]:
+        fields = line.split()
+        if len(fields) >= 5 and fields[3] == local:
+            return True
+    return False
+
+
 def wait_relay_port_free(port, tries=80):
     """Passive host TCP-state barrier; no namespace/profile/sysctl mutation."""
     start = time.monotonic()
@@ -188,7 +237,8 @@ def wait_relay_port_free(port, tries=80):
         probe = sh('ss', '-tan')
         if probe.returncode:
             return dict(result='probe_error', error=probe.stderr, polls=poll)
-        if ':%d ' % port not in probe.stdout:
+        from endpoint_profiles import MASTER_IP
+        if not port_in_use(probe.stdout, MASTER_IP, port):
             return dict(result='free', polls=poll, elapsed_s=time.monotonic() - start)
         time.sleep(1)
     return dict(result='busy', polls=tries, elapsed_s=time.monotonic() - start)
@@ -196,7 +246,8 @@ def wait_relay_port_free(port, tries=80):
 def wait_relay_close(run_dir, master_port, mode, tries=60):
     """Retain capture until close is observed or 3 seconds expire; no packet/socket creation."""
     import wire_check
-    from endpoint_profiles import MASTER_IP, RELAY_IP, RELAY_PORT
+    from endpoint_profiles import MASTER_IP, RELAY_PORT
+    RELAY_IP = relay_ip()
     start, last_error = (time.monotonic(), None)
     for poll in range(1, tries + 1):
         try:
@@ -473,6 +524,7 @@ def bounded_ms(value):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--endpoint-profile', choices=('sel751',), default='sel751')
+    ap.add_argument('--device', help='the block device profile (scripts/devices registry); omitted = the SEL-751')
     ap.add_argument('--apply', action='store_true', help='explicit frozen-wrapper authorization for a validated physical run')
     ap.add_argument('--relay-padding', type=int, choices=(0, 1), default=0)
     ap.add_argument('--read-image', type=int, help='padded READ image of the mixed/full schedule (physical loss)')
@@ -513,6 +565,8 @@ def main():
     ap.add_argument('--mirror-iface', metavar='IFACE',
                     help='diagnostic BASE_diag_mirror builds only: capture the relay-leg copies arriving on IFACE (mirror.pcap)')
     a = ap.parse_args()
+    global RELAY_DEVICE
+    RELAY_DEVICE = load_device(a.device) if a.device else None
     if a.mirror_iface is not None and (a.mode != 'run' or a.scenario or a.drop or a.event_clear or a.connect_must_fail
                                        or not MIRROR_IFACE.fullmatch(a.mirror_iface) or a.mirror_iface == PARENT):
         sys.exit('--mirror-iface IFACE is only for one plain physical SEL-751 run, on an interface other than '

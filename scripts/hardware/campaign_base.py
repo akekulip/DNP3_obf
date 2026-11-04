@@ -1128,7 +1128,8 @@ class Campaign:
                 loaded[name] = None
                 trial['failures'].append('%s missing or unreadable: %s' % (name, error))
         result = loaded['result.json'] or {}
-        failures = relay_loss.target_checks(result.get('loss') or {}, loaded['relay_wire.json'], port) if loaded['relay_wire.json'] is not None else ['physical loss target unverifiable']
+        failures = relay_loss.target_checks(result.get('loss') or {}, loaded['relay_wire.json'], port,
+                                            **({} if self.device is None else dict(relay_ip=self.device['identity']['ip']))) if loaded['relay_wire.json'] is not None else ['physical loss target unverifiable']
         trial['loss'] = result.get('loss')
         trial['failures'] += failures
         trial['dimension_verdicts']['loss_target'] = not failures

@@ -31,11 +31,12 @@ def preflight():
 
 def workload(master_port, reads, schedule='mixed_full', sbo_cycles=0, run_sbo=True,
              gap_ms=0, read_pause_ms=25, close_grace_ms=0, budget_ms=3000, close_mode='graceful',
-             loss_target=None, select_only=False, strict_cycle=False):
+             loss_target=None, select_only=False, strict_cycle=False, relay_ip=None, read_schemas=None):
     """select_only (E4b): each of the sbo_cycles cycles is a guarded SELECT with no OPERATE, then the READ schedule
     continues; the plan is SELECT=sbo_cycles, OPERATE=0. Only an explicit True with sbo_cycles is accepted.
     strict_cycle: the SBO precedes only the odd-index READs, so the order is [READ mixed, SELECT, OPERATE, READ
-    integrity] x sbo_cycles; only an explicit True with mixed_full, run_sbo and reads == 2 x sbo_cycles is accepted."""
+    integrity] x sbo_cycles; only an explicit True with mixed_full, run_sbo and reads == 2 x sbo_cycles is accepted.
+    relay_ip / read_schemas: the block device's outstation and READ contracts (vision_run --device); None = SEL-751."""
     if os.environ.get('DEFENSE4_HW_AUTHORIZED') != '1':
         raise ValueError('relay master requires DEFENSE4_HW_AUTHORIZED=1')
     if select_only is not False and (select_only is not True or not sbo_cycles or run_sbo is not True):
@@ -63,7 +64,9 @@ def workload(master_port, reads, schedule='mixed_full', sbo_cycles=0, run_sbo=Tr
             return selected.ok and unsent
         records.extend([selected.as_dict(), operated.as_dict()])
         return selected.ok and operated.ok
-    with Session(RELAY_IP, RELAY_PORT, source_address=(MASTER_IP, master_port)) as session:
+    # without a device the call is exactly today's (no read_schemas keyword)
+    with Session(relay_ip or RELAY_IP, RELAY_PORT, source_address=(MASTER_IP, master_port),
+                 **({} if read_schemas is None else dict(read_schemas=read_schemas))) as session:
         if loss_target is not None:
             # identity loss (relay_loss.RelayLoss): ISNs now, then every request passes through before_send, which
             # arms the u32 rule immediately before the target leaves; a failure there raises before the send.

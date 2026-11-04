@@ -91,13 +91,13 @@ def identity_rules(rules, key, value):
     return out
 
 
-def syn_ack_isns(in_pcap, master_port):
+def syn_ack_isns(in_pcap, master_port, relay_ip=None):
     """(master ISN, relay ISN) from the relay's SYN-ACK in the master's receive capture: its SEQ is the relay ISN,
     its ACK the master ISN + 1. ValueError unless exactly one distinct SYN-ACK of this connection is present."""
     import wire_check
     segments, _ = wire_check.parse(in_pcap)
     found = {(s['seq'], s['ack']) for s in segments
-             if (s['src'], s['dst'], s['sport'], s['dport']) == (RELAY_IP, MASTER_IP, RELAY_PORT, master_port)
+             if (s['src'], s['dst'], s['sport'], s['dport']) == (relay_ip or RELAY_IP, MASTER_IP, RELAY_PORT, master_port)
              and s['flags'] & 0x17 == 0x12}
     if len(found) != 1:
         raise ValueError('expected one SYN-ACK of port %d in %s, found %d' % (master_port, in_pcap, len(found)))
@@ -149,13 +149,14 @@ class IdentityTarget:
         return self.hit
 
 
-def owned_rule(spec, port, label, run=sh, identity=None):
+def owned_rule(spec, port, label, run=sh, identity=None, relay_ip=None):
+    """The exact owned iptables rule for one loss. relay_ip: the block device's outstation (None = the SEL-751)."""
     if type(port) is not int or not 1024 <= port <= 65535 or not re.fullmatch(r'[A-Za-z0-9_]+', label):
         raise ValueError('invalid physical loss ownership identity')
     if spec != parse_drop(spec['text'], spec['schedule'], spec['padding'], spec['read_image']):
         raise ValueError('physical loss specification changed')
     prefix = 'D4R' + hashlib.sha256((label + str(port) + spec['text']).encode()).hexdigest()[:16]
-    rule = loss.LossRule(lambda _ns, *args: run(list(args)), spec, MASTER_IP, RELAY_IP, port, RELAY_PORT,
+    rule = loss.LossRule(lambda _ns, *args: run(list(args)), spec, MASTER_IP, relay_ip or RELAY_IP, port, RELAY_PORT,
                          chain=spec['chain'], log_prefix=prefix)
     if spec.get('target') == IDENTITY:
         rule.MODE = IDENTITY_MODE
@@ -177,8 +178,13 @@ def restore_owned(path, run=sh):
     try:
         state = json.loads(path.read_text())
         identity = state.get('identity')
+        # Rules are rebuilt from the IPs the owner recorded. A state file without them can only have been written
+        # before the owner recorded IPs, when every loss targeted the SEL-751 (RELAY_IP).
+        if state.get('master_ip', MASTER_IP) != MASTER_IP:
+            raise ValueError('physical loss state names master %s' % state['master_ip'])
         rule, prefix = owned_rule(state['spec'], state['port'], state['label'], run=run,
-                                  identity=tuple(identity) if identity else None)
+                                  identity=tuple(identity) if identity else None,
+                                  relay_ip=state.get('relay_ip', RELAY_IP))
         if prefix != state['prefix'] or not isinstance(state['before'], list):
             raise ValueError('physical loss ownership/baseline mismatch')
         # an identity loss that was never armed installed nothing: there is no exact rule to look for
@@ -207,9 +213,10 @@ class RelayLoss:
     master's receive capture, and before_send() -- called by the master before every request -- arms the u32
     rules immediately before the target request leaves, confirming them with iptables -C. Any failure raises, so
     the master never sends the target unarmed; finish() always removes and reports."""
-    def __init__(self, spec, port, label, state_path, run=sh, capture=None):
+    def __init__(self, spec, port, label, state_path, run=sh, capture=None, relay_ip=None):
         self.spec, self.port, self.label, self.state_path, self.run = spec, port, label, Path(state_path), run
-        self.rule, self.prefix = owned_rule(spec, port, label, run=run)
+        self.relay_ip = relay_ip or RELAY_IP
+        self.rule, self.prefix = owned_rule(spec, port, label, run=run, relay_ip=self.relay_ip)
         self.identity = spec.get('target') == IDENTITY
         self.capture, self.target = capture, IdentityTarget(spec) if self.identity else None
         self.armed, self.arm_error, self.before, self.arm_ns = None, None, None, None
@@ -229,7 +236,8 @@ class RelayLoss:
         return self
 
     def _write_state(self, identity, create=False):
-        state = dict(spec=self.spec, port=self.port, label=self.label, prefix=self.prefix, before=self.before)
+        state = dict(spec=self.spec, port=self.port, label=self.label, prefix=self.prefix, before=self.before,
+                     master_ip=MASTER_IP, relay_ip=self.relay_ip)
         if self.identity:
             state['identity'] = list(identity) if identity else None
         if create:
@@ -248,7 +256,7 @@ class RelayLoss:
         deadline, last = time.monotonic() + timeout_s, None
         while True:
             try:
-                self.target.set_isns(*syn_ack_isns(self.capture, self.port))
+                self.target.set_isns(*syn_ack_isns(self.capture, self.port, self.relay_ip))
                 return
             except Exception as error:      # a live pcap may end in an unfinished record
                 last = error
@@ -272,7 +280,8 @@ class RelayLoss:
         try:
             if self.armed is not None:
                 raise RuntimeError('identity loss rule already armed')
-            rule, _prefix = owned_rule(self.spec, self.port, self.label, run=self.run, identity=(key, value))
+            rule, _prefix = owned_rule(self.spec, self.port, self.label, run=self.run, identity=(key, value),
+                                       relay_ip=self.relay_ip)
             if any(rule._ipt('-C', rule.chain, *arguments).returncode != 1 for arguments in rule.rules):
                 raise RuntimeError('identity loss rules already exist or cannot be checked')
             self._write_state((key, value))             # ownership first, so a crash can still remove them
@@ -327,7 +336,7 @@ class RelayLoss:
         return report
 
 
-def target_checks(report, wire, master_port):
+def target_checks(report, wire, master_port, relay_ip=None):
     failures = []
     if not report.get('exact') or not report.get('restoration', {}).get('restored'):
         failures.append('physical loss counter/log/restoration proof missing or failed')
@@ -339,7 +348,8 @@ def target_checks(report, wire, master_port):
         wanted = row['request'] if frontier in ('request', 'request_ack') else row['response']
         key = 'ACK' if frontier.endswith('_ack') else 'SEQ'
         value = wanted['sequence_end'] if key == 'ACK' else wanted['sequence_start']
-        source, destination = (MASTER_IP, RELAY_IP) if spec['dir'] == 'M>O' else (RELAY_IP, MASTER_IP)
+        relay = relay_ip or RELAY_IP
+        source, destination = (MASTER_IP, relay) if spec['dir'] == 'M>O' else (relay, MASTER_IP)
         sport, dport = (master_port, RELAY_PORT) if spec['dir'] == 'M>O' else (RELAY_PORT, master_port)
         if packet.get(key) != value or packet.get('SRC') != source or packet.get('DST') != destination or \
                 packet.get('LEN') != spec['ip_len'] or packet.get('SPT') != sport or packet.get('DPT') != dport:
