@@ -58,8 +58,7 @@ project lives in this repository; `docs/README.md` says where the Lin-lane files
      K = 8 / 32 / 64.
    - Formby's full-covariance GMM on (mean, variance) stays at chance (accuracy 0.51–0.59, ARI ≈ 0): it splits
      windows that contain a long-tail outlier from the rest.
-   - PRT is not measured. It needs SELECT/OPERATE on both relays, unsolicited responses enabled, and a wired
-     output-to-input loop, as in Formby's SEL-751A plus latching-relay setup.
+   - PRT: deferred by Philip ("only CLRT for now"). The plan and relay prerequisites are in `docs/PRT_PLAN.md`.
 2. **Device fingerprinting under defence (SEL-751 and SEL-787):** native CLRT for both can be collected now, read-only, through
    the production program. The defended arms need a switch build that serves a second relay identity: the builds
    bind relay 192.168.10.7 on dp64, and both relays now share that port. Decide the scope.

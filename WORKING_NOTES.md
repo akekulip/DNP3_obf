@@ -336,3 +336,4 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - Naive Bayes BA 0.73/0.84/0.91 (K 8/32/64). Formby GMM (mean, variance) at chance.
   - Record and figure: results/hardware/native/clrt_two_relays_20261104_01/.
   - PRT waits on Philip: control points, unsolicited responses, physical loop.
+- Philip: CLRT only for now; PRT later (plan in docs/PRT_PLAN.md).

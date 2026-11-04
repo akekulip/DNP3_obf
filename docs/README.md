@@ -20,3 +20,5 @@ everything is inside this repository; the sibling folders `DNP3-lin-offline`, `D
 | How the hardware package was assembled | `docs/HARDWARE_PACKAGE_b12.md` |
 | Gate workspaces, snapshots (local only, git-ignored, about 62 GB) | `results/lin_runs/validation/` |
 | Lane experimental builds and model runs (local only, git-ignored) | `results/builds/{lean,lin}_*`, `results/models/{lean,lin}_*`, `results/candidates/` |
+| Native two-relay CLRT and Formby's two analyses | `results/hardware/native/clrt_two_relays_20261104_01/README.md` |
+| PRT plan (deferred) and relay DNP3 maps | `docs/PRT_PLAN.md`, `results/hardware/native/relay_maps_20261104_01/` |
