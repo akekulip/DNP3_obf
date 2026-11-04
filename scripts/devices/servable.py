@@ -72,16 +72,11 @@ def installed_problems(plan, manifest, padded):
     if not plan['ok']:
         return ['build cannot serve the device: ' + r for r in plan['refusals']]
     tables = {r[0] for r in plan['rows']}
-    planned = Counter(repr(r) for r in plan['rows'] if padded or not r[0].startswith('p1.'))
-    installed = Counter(repr(row_form(op)) for op in manifest['installed'] if op.get('table') in tables)
-    problems = ['%s: planned row not installed: %s' % (eval_table(r), r[:300]) for r in sorted(planned - installed)]
-    problems += ['%s: installed row not planned: %s' % (eval_table(r), r[:300]) for r in sorted(installed - planned)]
+    planned = Counter(r for r in plan['rows'] if padded or not r[0].startswith('p1.'))
+    installed = Counter(row_form(op) for op in manifest['installed'] if op.get('table') in tables)
+    problems = ['%s: planned row not installed: %r' % (r[0], r[1:]) for r in sorted(planned - installed, key=repr)]
+    problems += ['%s: installed row not planned: %r' % (r[0], r[1:]) for r in sorted(installed - planned, key=repr)]
     return problems
-
-
-def eval_table(text):
-    """The table name at the head of a repr'd row."""
-    return text.split("'")[1]
 
 
 def connection_problems(manifest, device_ip):

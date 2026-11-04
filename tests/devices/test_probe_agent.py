@@ -216,6 +216,8 @@ def test_tcp_profile_summarizes_the_handshake_data_headers_and_timestamp_clock()
     data = [s for s in segs if s['dir'] == 'from_device' and s['len']]
     assert prof['data_headers'] == {'52': len(data)} and len(data) > 100
     assert prof['ts_clock']['segments'] > 100 and prof['ts_clock']['tsval_per_s'] > 0
+    sent = [s for s in segs if s['dir'] == 'from_device']
+    assert prof['df'] == dict(set=0, clear=len(sent))                    # the SEL-751 never sets DF in b12
 
 
 def test_tcp_options_refuse_nothing_and_name_unknown_kinds():

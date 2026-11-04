@@ -13,7 +13,8 @@ Never SELECT, OPERATE, WRITE, restart or enable-unsolicited. Confirming an event
 relay's buffer, so the contact is read-only for data but not quite stateless.
 
 Per device it also records, from its own capture, the TCP profile: SYN-ACK header lengths and options, the header
-octets of every data segment, and the TCP timestamp clock (tcp_profile).
+octets of every data segment, DF, and the TCP timestamp clock (tcp_profile). The capture's segment records (headers
+and the first 16 payload octets) are printed too, so a later header question is answered offline.
 
 It probes only addresses inside the configured subnet, and stops at an overall deadline (`deadline_s`) so it
 cannot outlive the caller's testbed lock. It prints one JSON document of raw observations; the profile is built
@@ -229,8 +230,8 @@ def segment(data, ts, master, net, port):
 
 def tcp_profile(segments, device, master_port):
     """The device's TCP profile on one connection: its SYN-ACK (header lengths, options, window, TTL, DF), the
-    master's SYN for context, the IPv4+TCP header octets of every data segment it sent, and its TCP timestamp clock
-    (TSval increase per second of kernel receive time) when it sends timestamps."""
+    master's SYN for context, the IPv4+TCP header octets of every data segment it sent, how many of its segments set
+    DF, and its TCP timestamp clock (TSval increase per second of kernel receive time) when it sends timestamps."""
     mine = [x for x in segments if x['device'] == device and x['master_port'] == master_port]
 
     def handshake(direction, flags):
@@ -249,8 +250,10 @@ def tcp_profile(segments, device, master_port):
         span = (ticks[-1]['t_ns'] - ticks[0]['t_ns']) / 1e9
         clock = dict(tsval_per_s=round(((ticks[-1]['tsval'] - ticks[0]['tsval']) & 0xFFFFFFFF) / span, 1),
                      segments=len(ticks), span_s=round(span, 3))
+    sent = [x for x in mine if x['dir'] == 'from_device']
     return dict(syn_ack=handshake('from_device', 0x12), syn=handshake('to_device', 0x02),
-                data_headers=dict(sorted(headers.items())), data_segments=len(data), ts_clock=clock)
+                data_headers=dict(sorted(headers.items())), data_segments=len(data), ts_clock=clock,
+                df=dict(set=sum(x['df'] for x in sent), clear=sum(not x['df'] for x in sent)))
 
 
 class Capture(threading.Thread):
@@ -488,7 +491,7 @@ def main():
             obs['tcp_profile'] = tcp_profile(cap.segments, obs['ip'], obs['master_port'])
     print(json.dumps(dict(schema='device-observations-v1', started=started, config=cfg, discovered=devices,
                           timestamps='kernel software receive (SO_TIMESTAMPNS); NIC coalescing quantizes sub-0.1 ms gaps',
-                          observations=observations, segments_captured=len(cap.segments))))
+                          observations=observations, segments_captured=len(cap.segments), segments=cap.segments)))
 
 
 if __name__ == '__main__':
