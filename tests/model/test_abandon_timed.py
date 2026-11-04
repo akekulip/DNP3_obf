@@ -20,9 +20,9 @@ TIMED_DRIVER = MODEL / 'model_abandon_t1.py'
 BUILD = ROOT / 'results/builds/c72'
 # the canonical candidate whose live model gate must stay unblocked (c75 since c75 became canonical)
 CANON = ROOT / json.loads((ROOT / 'results/analysis/stage_cut/current_build.json').read_text())['build']
-# c72's in-place abandon gate run on the merged Lin-lane code (4 Nov 2026), the latest attempt the canonical summary
-# reads; model_abandon_c72_02 passed on the driver before the merge (00059dce...)
-GATE_RUN = ROOT / 'results/models/c72/model_abandon_c72_03'
+# c72's in-place abandon gate run after step 2's model-code edits (4 Nov 2026), the latest attempt the canonical
+# summary reads; _03 passed on the same driver (2288caa3...) before T2a, _02 on the pre-merge driver (00059dce...)
+GATE_RUN = ROOT / 'results/models/c72/model_abandon_c72_04'
 EXPECTATIONS = ROOT / 'results/models/c72_e4_abandon_t1/EXPECTATIONS.json'
 MASTER, RELAY = 9, 64
 sys.path[:0] = [str(MODEL), str(ROOT / 'scripts/hardware'), str(ROOT / 'scripts/checks')]
