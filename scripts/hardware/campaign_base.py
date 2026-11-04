@@ -556,6 +556,9 @@ class Campaign:
         self.config_sha256 = hashlib.sha256(json.dumps(cfg, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         self.config_file_sha256 = sha256_file(config_path) if config_path else None
         self.runner_identity = {str(Path(path).relative_to(ARCH)): sha256_file(path) for path in relay_checker_files()+[str(Path(HERE)/name)for name in ('campaign.py','campaign_base.py','vision_run.py')]}
+        if self.device is not None:                    # device-mode checkers (registry, servable)
+            self.runner_identity.update({'scripts/devices/%s' % name: sha256_file(str(Path(ARCH) / 'scripts/devices' / name))
+                                         for name in ('registry.py', 'servable.py')})
         self.soft_failures = []
         self.expected_outcomes = []
         if loss is not None and loss not in cfg['loss'].get('presets', {}):
@@ -747,6 +750,12 @@ class Campaign:
         prefix = ' --endpoint-profile sel751 --apply'
         return prefix + ''.join((' --%s %s' % (key.replace('_', '-'), value if isinstance(value, str) else int(value)) for key, value in self.endpoint_controls().items()))
 
+    def device_arg(self):
+        """' --device <Vision copy>' for a block that names a device (vision_run --device); '' keeps today's command."""
+        if self.device is None:
+            return ''
+        return ' --device %s' % q(self.V + '/' + Path(self.cfg['device']['file']).name)
+
     def pad_expect_arg(self, arm):
         """' --pad-expect <class>=<n>,...' on a PADDED arm whose build declares read_padding (the two-READ-target
         profile): the padding the switch is declared to add per scheduled class, so the endpoint's strict check
@@ -819,6 +828,9 @@ class Campaign:
         files = {name: Path(HERE) / name for name in ('vision_run.py', 'relay_master.py', 'loss.py', 'capture_observation.py', 'relay_loss.py')}
         files.update({p.name: p for p in (Path(HERE).parent / 'checks').glob('*.py')})
         files.update({'active_harness/' + p.name: p for p in (Path(HERE) / 'active_harness').glob('*.py')})
+        if self.device is not None:        # vision_run --device loads the device file through the registry beside it
+            files['registry.py'] = Path(HERE).parent / 'devices' / 'registry.py'
+            files[Path(self.cfg['device']['file']).name] = Path(path_of(self.cfg['device']['file']))
         self.step('vision', 'make relay helper directory', 'mkdir -p %s/active_harness' % q(self.V))
         for name, path in files.items():
             self.step('local', 'deploy relay helper ' + name, 'scp -q %s %s:%s' % (q(path), self.cfg['hosts']['vision'], q(self.V + '/' + name)))
@@ -830,6 +842,8 @@ class Campaign:
                 if got.get(self.V + '/' + name) != value:
                     raise StepFailed('relay helper identity mismatch: ' + name)
         self.record['endpoint_observed'] = dict(endpoint_profile='sel751', source_hashes=hashes, master_ip='192.168.10.1', relay_ip='192.168.10.7')
+        if self.device is not None:
+            self.record['endpoint_observed'].update(relay_ip=self.device['identity']['ip'], device=dict(self.cfg['device']))
         result = self.step('vision', 'guarded builder preflight', RELAY_PYTHON + ' %s/relay_master.py --preflight' % q(self.V), check=False)
         self.record['relay_helper_preflight'] = dict(rc=result.rc, stdout=result.out, stderr=result.err)
         self.save(self.root, 'relay_helper_preflight.out', result)
@@ -982,6 +996,7 @@ class Campaign:
             r = self.step('switch', '%s: composite install apply (loopback first, apps enabled last)' % label, self.hw_env(comp + ' --apply --enable-pktgen --manifest-out %s' % manifest))
             self.save(dest, 'install.log', r)
             self.record['bringups'].append({'label': label, 'fixture': fixture, 'arm': n, 'trial': i, 'master_port': port, 'padding': arm['padding'], 'T': arm['T'], 'manifest': manifest})
+            self.device_install_gate(label, dest, arm, manifest)
             self.step('switch', '%s: select T (0=Timing OFF, 1=Obfuscated)' % label, self.hw_env(self.switch_cmd('set_enabled.py', '--manifest %s --enabled %d' % (manifest, arm['T']))))
             self.snapshot(out_remote, label + '_before', preset=preset)
             state['before'] = True
@@ -991,7 +1006,7 @@ class Campaign:
                                        reconnect_port=port + c['scenarios'][unit['scenario']]['reconnect_port_offset']
                                        if unit.get('scenario') else None)
             vision = (vision.replace(runner.V_RUN, self.V).replace('sudo python3', RELAY_PYTHON)
-                      + self.endpoint_control_args() + self.endpoint_binary_arg() + self.pad_expect_arg(arm)
+                      + self.endpoint_control_args() + self.device_arg() + self.endpoint_binary_arg() + self.pad_expect_arg(arm)
                       + self.qualify_capture_arg(arm) + self.mirror_iface_arg())
             v = self.step('vision', '%s: traffic + capture on master port %d' % (label, port), vision, check=False)
             self.save(dest, 'vision_run.out', v)
@@ -1145,7 +1160,7 @@ class Campaign:
             telemetry=build.get('switch_telemetry') is not False,
             operate_count=installed * controls['OPERATE'])
         mirror_failures = self.diag_mirror_evidence(trial, dest)
-        device_failures = self.device_install_failures(label, dest, arm)
+        device_failures = self.device_install_failures(label, dest, arm) + self.device_result_failures(dest)
         failures = application_failures + failures + switch_failures + standards_failures + mirror_failures + device_failures
         if v is None or v.rc:
             failures.append('physical relay Vision workload failed')
@@ -1173,10 +1188,41 @@ class Campaign:
         except (OSError, ValueError) as error:
             return ['device install unverifiable: %s: %s' % (path, error)]
         servable = device_servable()
-        plan = servable.check(self.device, build_dir(self.cfg['builds'][arm['build']]))
+        try:
+            plan = servable.check(self.device, build_dir(self.cfg['builds'][arm['build']]))
+        except ValueError as error:
+            return ['device install unverifiable: %s' % error]
         problems = servable.installed_problems(plan, manifest, bool(arm['padding']))
         problems += servable.connection_problems(manifest, self.device['identity']['ip'])
         return ['device install: ' + p for p in problems]
+
+    def device_install_gate(self, label, dest, arm, manifest):
+        """Failure #3, before T and traffic: fetch the unit's read-back manifest and refuse (StepFailed) unless its
+        rows are the device's (device_install_failures). A block without a device runs no step."""
+        if self.device is None:
+            return
+        check = os.path.join(dest, 'install_check')
+        if not self.rn.dry:
+            os.makedirs(check, exist_ok=True)          # local steps are shlex-split, not run by a shell
+        self.step('local', '%s: fetch the bring-up manifest for the device check' % label,
+                  'scp -q %s:%s %s/' % (self.cfg['hosts']['switch'], manifest, q(check)))
+        if self.rn.dry:
+            return
+        problems = self.device_install_failures(label, check, arm)
+        if problems:
+            raise StepFailed('%s: installed rows are not the device\'s: %s' % (label, '; '.join(problems[:3])))
+
+    def device_result_failures(self, dest):
+        """Vision's result.json must name the block's device (file sha and relay IP): the master ran against it."""
+        if self.device is None:
+            return []
+        try:
+            got = json.loads((Path(dest) / 'result.json').read_text()).get('device') or {}
+        except (OSError, ValueError) as error:
+            return ['device unverifiable: result.json: %s' % error]
+        want = dict(sha256=self.cfg['device']['sha256'], relay_ip=self.device['identity']['ip'])
+        seen = {key: got.get(key) for key in want}
+        return [] if seen == want else ['device: Vision ran with %s; the block names %s' % (seen, want)]
 
     def verdict(self, trial, rec, label, dest, v, arm, fixture):
         return self.relay_verdict(trial, rec, label, dest, v, arm, fixture)

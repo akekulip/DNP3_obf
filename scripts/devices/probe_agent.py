@@ -248,8 +248,10 @@ def tcp_profile(segments, device, master_port):
     clock = None
     if len(ticks) >= 2 and ticks[-1]['t_ns'] > ticks[0]['t_ns']:
         span = (ticks[-1]['t_ns'] - ticks[0]['t_ns']) / 1e9
-        clock = dict(tsval_per_s=round(((ticks[-1]['tsval'] - ticks[0]['tsval']) & 0xFFFFFFFF) / span, 1),
-                     segments=len(ticks), span_s=round(span, 3))
+        delta = (ticks[-1]['tsval'] - ticks[0]['tsval']) & 0xFFFFFFFF          # a 32-bit wrap stays forward
+        clock = dict(tsval_per_s=round(delta / span, 1), segments=len(ticks), span_s=round(span, 3))
+        if delta >= 1 << 31:                                                  # half the space back: it decreased
+            clock.update(tsval_per_s=None, problem='TSval decreased')
     sent = [x for x in mine if x['dir'] == 'from_device']
     return dict(syn_ack=handshake('from_device', 0x12), syn=handshake('to_device', 0x02),
                 data_headers=dict(sorted(headers.items())), data_segments=len(data), ts_clock=clock,

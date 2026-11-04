@@ -16,8 +16,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'model'))
 import profile_rows  # noqa: E402
+sys.path.insert(0, str(HERE))
+import probe_agent  # noqa: E402      # object_header: the request objects as the master sends them
 
 CLASS_SHAPE = {'mixed': 'mixed', 'integrity': 'full'}       # device READ class -> build read_shapes key
+REQUEST = {'mixed': 'request_ranges', 'integrity': 'request_full'}   # device profile read key per class
 
 
 def table_sizes(build):
@@ -37,10 +40,20 @@ def check(device, build):
     natives = device['identity']['natives']
     refusals = []
     for cls, shape in CLASS_SHAPE.items():
-        served = (inputs.get('read_shapes') or {}).get(shape, {}).get('native_total')
+        declared = (inputs.get('read_shapes') or {}).get(shape, {})
+        served = declared.get('native_total')
         if natives[cls]['wire_octets'] != served:
             refusals.append('READ %s: build %s serves native %s octets; device %s has %d' % (
                 cls, build.name, served, device['identity']['ip'], natives[cls]['wire_octets']))
+        # beyond the total, what the build declares it parses: the native link LEN and the request objects
+        lens = [user + 5 for user in natives[cls]['frames']]
+        if 'native_link_len' in declared and lens != [declared['native_link_len']]:
+            refusals.append('READ %s: build %s parses native link LEN %s; device has %s' % (
+                cls, build.name, declared['native_link_len'], lens))
+        sent = b''.join(probe_agent.object_header(o) for o in device['profile']['read'][REQUEST[cls]]).hex()
+        if 'request_objects' in declared and sent != declared['request_objects']:
+            refusals.append('READ %s: request objects %s differ from the build\'s %s' % (
+                cls, sent, declared['request_objects']))
     sbo = (inputs.get('native_lengths') or {}).get('SELECT_OPERATE')
     if natives['select_operate']['wire_octets'] != sbo:
         refusals.append('SELECT/OPERATE: build %s serves native %s octets; device has %d' % (
@@ -83,12 +96,15 @@ def connection_problems(manifest, device_ip):
     """Every installed row keyed on an IP pair must name the device: a row for another outstation means the unit
     was installed for the wrong relay (failure #3)."""
     want = int(ipaddress.IPv4Address(device_ip))
-    problems = []
+    problems, named = [], 0
     for op in manifest['installed']:
         key = {f: v for f, v, _m in op.get('key') or ()}
         if 'hdr.ip.src' not in key or 'hdr.ip.dst' not in key or key['hdr.ip.src'] == 0:
             continue
+        named += want in (key['hdr.ip.src'], key['hdr.ip.dst'])
         if want not in (key['hdr.ip.src'], key['hdr.ip.dst']):
             names = ' -> '.join(str(ipaddress.IPv4Address(key[f])) for f in ('hdr.ip.src', 'hdr.ip.dst'))
             problems.append('%s row names %s, not the device %s' % (op['table'], names, device_ip))
+    if not named:
+        problems.append('no installed IP-keyed row names the device %s' % device_ip)
     return problems

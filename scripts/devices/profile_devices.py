@@ -118,8 +118,9 @@ def select_operate_size(workload):
     return 10 + user + 2 * -(-user // 16)
 
 
-def build_profile(obs, workload, planner=None):
-    """One device's profile from its observation; profile=None when the device admitted no DNP3 session."""
+def build_profile(obs, workload, planner=None, profiled=None):
+    """One device's profile from its observation; profile=None when the device admitted no DNP3 session. profiled:
+    the observation's date (build passes it), so rebuilding the same observation gives the same file."""
     if planner is None:
         import padding_planner as planner
     mac = obs.get('mac', '')
@@ -162,7 +163,8 @@ def build_profile(obs, workload, planner=None):
         identity['object_map'] = []
         problems.append('class 0 object map: %s' % error)
     profile = copy.deepcopy(workload)
-    profile['device'] = '%s %s at %s (profiled %s)' % (identity['vendor'], mac, obs['ip'], time.strftime('%Y-%m-%d'))
+    profile['device'] = '%s %s at %s (profiled %s)' % (identity['vendor'], mac, obs['ip'],
+                                                       profiled or time.strftime('%Y-%m-%d'))
     natives, images, responses = {}, {}, []
     for name in ('mixed', 'integrity'):
         wire, app, p = native(reads.get(name, []))
@@ -202,13 +204,20 @@ def file_name(result):
     return '%s_%s.json' % (result['identity']['vendor'], mac)
 
 
-def build(observations, output, workload=None):
+def build(observations, output, workload=None, source=None):
+    """One device file per observed device. source: the observations file, recorded in each profile with its sha256
+    so a freeze can bind it."""
+    import hashlib
     workload = workload or json.loads(WORKLOAD.read_text())
+    origin = None if source is None else dict(observations=str(Path(source).resolve().relative_to(ROOT)),
+                                              sha256=hashlib.sha256(Path(source).read_bytes()).hexdigest())
     output.mkdir(parents=True, exist_ok=True)
     index = []
     names = set()
     for obs in observations['observations']:
-        result = build_profile(obs, workload)
+        result = build_profile(obs, workload, profiled=(observations.get('started') or '')[:10] or None)
+        if origin is not None:
+            result['source'] = origin
         name = file_name(result)
         if name in names:
             raise SystemExit('two devices map to %s (the same MAC on two addresses?)' % name)
@@ -257,8 +266,9 @@ def probe(output):
     observations['provenance'] = provenance()
     output.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y%m%dT%H%M%S')
-    (output / ('observations_%s.json' % stamp)).write_text(json.dumps(observations, indent=1) + '\n')
-    return build(observations, output, workload)
+    path = output / ('observations_%s.json' % stamp)
+    path.write_text(json.dumps(observations, indent=1) + '\n')
+    return build(observations, output, workload, source=path)
 
 
 def main(argv=None):
@@ -270,7 +280,8 @@ def main(argv=None):
     b.add_argument('observations', type=Path)
     b.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
-    index = probe(args.output) if args.command == 'probe' else build(json.loads(args.observations.read_text()), args.output)
+    index = probe(args.output) if args.command == 'probe' else build(json.loads(args.observations.read_text()), args.output,
+                                                                     source=args.observations)
     for row in index:
         print('%-15s %-17s %s %s' % (row['ip'], row['mac'], 'defendable' if row['defendable'] else 'NOT defendable',
                                      '; '.join(row['problems'])))

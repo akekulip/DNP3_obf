@@ -82,3 +82,24 @@ def test_relay_check_refuses_a_capture_from_another_physical_device():
     wrong = relay_check.analyze(run, port, relay_mac=SEL787['identity']['mac'])
     assert not any('Ethernet source' in f for f in right['failures'])
     assert any('Ethernet source 00:30:a7:02:4c:a2 differs from the device 00:30:a7:23:2f:ea' in f for f in wrong['failures'])
+
+
+def test_device_mode_reports_traffic_with_other_relay_leg_hosts(monkeypatch):
+    """Review M2 / failure #16: the device-mode capture filter keeps the whole relay leg, so segments between the master
+    and any other host there are counted and reported, never silently dropped. Legacy reports are unchanged."""
+    import glob
+    sys.path[:0] = [str(ROOT / 'scripts/checks')]
+    import relay_check
+    import wire_check
+    run = glob.glob(str(ROOT / 'results/hardware/blocks/lin_b12_qual_20261104_02_02_d5_reference/physical_relay/off/*_t0'))[0]
+    port = __import__('json').loads((Path(run) / 'result.json').read_text())['master_port']
+    assert 'other_hosts' not in relay_check.analyze(run, port)
+    assert relay_check.analyze(run, port, relay_ip='192.168.10.7')['other_hosts'] == {}
+    real = wire_check.parse
+
+    def with_idle_relay(path):
+        segments, rest = real(path)
+        extra = dict(segments[0], src='192.168.10.8', dst='192.168.10.1') if path.name == 'in.pcap' else None
+        return segments + ([extra] if extra else []), rest
+    monkeypatch.setattr(wire_check, 'parse', with_idle_relay)
+    assert relay_check.analyze(run, port, relay_ip='192.168.10.7')['other_hosts'] == {'192.168.10.8': 1}

@@ -175,3 +175,15 @@ def test_provenance_names_the_command_head_and_tool_hashes():
         (ROOT / 'scripts/devices/probe_agent.py').read_bytes()).hexdigest()
     assert set(record['sha256']) == {'scripts/devices/probe_agent.py', 'scripts/devices/profile_devices.py',
                                      'scripts/model/device_profile.json'}
+
+
+def test_a_built_device_file_names_its_observation(tmp_path):
+    """Review M3: the freeze can bind the observation a profile was built from only if the profile names it."""
+    import hashlib
+    source = ROOT / 'devices/observations_20261104T174111.json'
+    observations = json.loads(source.read_text())
+    pd.build(observations, tmp_path, WORKLOAD, source=source)
+    for path in tmp_path.glob('schweitzer_*.json'):
+        record = json.loads(path.read_text())['source']
+        assert record == dict(observations='devices/observations_20261104T174111.json',
+                              sha256=hashlib.sha256(source.read_bytes()).hexdigest())

@@ -222,11 +222,13 @@ def capture_filter(master_ip, relay):
 def port_in_use(ss_output, master_ip, port):
     """True when a socket with this LOCAL address exists in `ss -tan` output. Only the local-address column counts:
     a peer that happens to use the same port number (block 10 t2, 4 Nov) is not this master's socket."""
-    local = '%s:%d' % (master_ip, port)
+    hosts = (master_ip, '0.0.0.0', '*', '[::]', '::', '[::ffff:%s]' % master_ip)   # a wildcard listener counts
     for line in ss_output.splitlines()[1:]:
         fields = line.split()
-        if len(fields) >= 5 and fields[3] == local:
-            return True
+        if len(fields) >= 5 and ':' in fields[3]:
+            host, _, number = fields[3].rpartition(':')
+            if number == str(port) and host in hosts:
+                return True
     return False
 
 

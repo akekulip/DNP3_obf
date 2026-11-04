@@ -117,7 +117,21 @@ def test_the_freeze_binds_the_block_device_file(tmp_path):
     cfg = config_for(SEL787)
     path = tmp_path / 'block.json'
     path.write_text(json.dumps(cfg))
-    assert SEL787 in freeze_gate.config_closure([path])
+    closure = freeze_gate.config_closure([path])
+    assert {SEL787, 'scripts/devices/registry.py', 'scripts/devices/servable.py'} <= set(closure)
+    source = json.loads((ROOT / SEL787).read_text())['source']['observations']      # its observation (review M3)
+    assert source in closure and (ROOT / source).is_file()
     plain = tmp_path / 'plain.json'
     plain.write_text(C72_CONFIG.read_text())
     assert not any(f.startswith('devices/') for f in freeze_gate.config_closure([plain]))
+
+
+def test_a_device_block_binds_the_registry_and_servable_in_the_run_identity():
+    sys.path[:0] = [str(ROOT / 'scripts/hardware')]
+    import campaign_base
+    legacy = campaign_base.Campaign(json.loads(C72_CONFIG.read_text()), campaign_base.DryRunner(), 'offline_fixture')
+    assert not any(k.startswith('scripts/devices/') for k in legacy.runner_identity)
+    c = campaign_base.Campaign(config_for(SEL787), campaign_base.DryRunner(), 'offline_fixture')
+    extra = {k for k in c.runner_identity if k.startswith('scripts/devices/')}
+    assert extra == {'scripts/devices/registry.py', 'scripts/devices/servable.py'}
+    assert set(c.runner_identity) - extra == set(legacy.runner_identity)

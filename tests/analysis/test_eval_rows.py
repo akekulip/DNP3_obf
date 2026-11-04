@@ -191,3 +191,12 @@ def test_watchdog_flags_a_block_that_names_a_device():
     cfg['device'] = dict(file='devices/schweitzer_0030a7232fea.json', sha256='0' * 64)
     (message,) = eval_watchdog.device_anomalies(cfg)
     assert 'schweitzer_0030a7232fea' in message and 'SEL-751' in message
+
+
+def test_a_device_block_is_labelled_by_its_device_file_not_its_ip():
+    """Review L1: nothing is inferred from an IP; a re-addressed relay keeps its label. Legacy blocks (no device file)
+    keep their configured outstation IP, which endpoint_profiles requires to be the SEL-751's."""
+    assert eval_rows.block_device(dict(endpoints=dict(outstation_ip='192.168.10.7'))) == '192.168.10.7'
+    named = dict(endpoints=dict(outstation_ip='192.168.10.8'),
+                 device=dict(file='devices/schweitzer_0030a7232fea.json', sha256='0' * 64))
+    assert eval_rows.block_device(named) == 'devices/schweitzer_0030a7232fea.json'

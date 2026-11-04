@@ -529,7 +529,9 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
     root = Path(root)
     master = json.loads((root / 'master.json').read_text())
     result = json.loads((root / 'result.json').read_text())
+    device_mode = relay_ip is not None                         # the capture then holds the whole relay leg
     relay_ip = RELAY_IP if relay_ip is None else relay_ip      # the block device's outstation (registry)
+    other_hosts = {}
     failures = master_checks(master, master_port, expected, schedule, select_only=select_only,
                              **({'strict_cycle': True} if strict_cycle else {}), padding=padding,
                              relay_ip=relay_ip, read_schemas=read_schemas)
@@ -537,6 +539,10 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
     for direction, src, dst, sport, dport in [('out', MASTER_IP, relay_ip, master_port, RELAY_PORT),
                                             ('in', relay_ip, MASTER_IP, RELAY_PORT, master_port)]:
         segments, _ = wc.parse(root / (direction + '.pcap'))
+        for seg in segments:                                   # failure #16: another relay-leg host, reported
+            peer = seg['dst'] if seg['src'] == MASTER_IP else seg['src']
+            if device_mode and peer != relay_ip:
+                other_hosts[peer] = other_hosts.get(peer, 0) + 1
         segments = [s for s in segments if (s['src'], s['dst'], s['sport'], s['dport']) == (src, dst, sport, dport)]
         if relay_mac is not None and direction == 'in':
             # the right physical device behind the IP: the switch preserves the relay's Ethernet source address
@@ -605,6 +611,8 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
                 independent_packet_boundary_calibration=False, same_packet_preservation_proven=False,
                 artifacts={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
                            [root / 'out.pcap', root / 'in.pcap', root / 'master.json', root / 'result.json']})
+    if device_mode:
+        report['other_hosts'] = other_hosts
     try:
         validate_tcp_observation(report)
     except (ValueError, KeyError, TypeError) as error:

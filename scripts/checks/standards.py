@@ -197,10 +197,26 @@ def _sel751_emission_required(context):
                 (config.get('standards') or {}).get('packet_boundary_required'))
 
 
+def _context_device(context):
+    """The trial config's device through the registry (endpoint_profiles.device_for), or None for the SEL-751."""
+    import endpoint_profiles
+    return endpoint_profiles.device_for((context or {}).get('config') or {})
+
+
+def _device_kwargs(device):
+    """relay_check arguments for the block's device, as relay_verdict passes them; {} keeps today's SEL-751 calls."""
+    if device is None:
+        return {}, {}
+    import registry                                # on sys.path once device_for has loaded a device
+    master = dict(relay_ip=device['identity']['ip'], read_schemas=registry.read_schemas(device))
+    return master, dict(master, relay_mac=device['identity']['mac'])
+
+
 def _context_images(context, padded):
-    """Class wire lengths of the trial's arm (expected and observed sides use the same)."""
+    """Class wire lengths of the trial's arm (expected and observed sides use the same), from the device if named."""
     config = context.get('config') or {}
-    return sel751_images(_build(config, context.get('arm') or _first_config_arm(config)), padded)
+    return sel751_images(_build(config, context.get('arm') or _first_config_arm(config)), padded,
+                         _context_device(context))
 
 
 def _context_padding(context, padded):
@@ -278,10 +294,12 @@ def _sel751_observed(context, captures, expected):
         if not isinstance(port, int) or isinstance(port, bool) or not 0 < port < 65536:
             raise ValueError('master_port missing or malformed: %r' % (port,))
         master = json.loads((root / 'master.json').read_text())
+        master_device, wire_device = _device_kwargs(_context_device(context))
         findings = relay_check.master_checks(master, port, planned, expected['read_schedule'], select_only=select_only,
-                                             **strict, padding=padding)
+                                             **strict, padding=padding, **master_device)
         report = relay_check.analyze(root, port, planned, expected['read_schedule'], select_only=select_only,
-                                     **(dict(strict, images=images) if strict else {}), padding=padding)
+                                     **(dict(strict, images=images) if strict else {}), padding=padding,
+                                     **wire_device)
         if report['failures'][:len(findings)] != findings:
             raise ValueError('relay_check failure order differs from its master checks')
         # the select-only and strict-cycle wire findings (an OPERATE on the wire, a wrong transaction order or binding)

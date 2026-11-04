@@ -101,3 +101,11 @@ def test_restore_rebuilds_rules_from_the_recorded_ip_and_reads_old_state_as_the_
     (tmp_path / 'bad.json').write_text(json.dumps(bad))
     result = relay_loss.restore_owned(tmp_path / 'bad.json', run=lambda argv: None)
     assert not result['restored'] and 'names master' in result['errors'][0]
+
+
+def test_a_wildcard_listener_on_the_master_port_counts_as_busy():
+    """Review L3: the old substring check caught 0.0.0.0:PORT / [::]:PORT listeners; the local-address check must too."""
+    for local in ('0.0.0.0:40011', '*:40011', '[::]:40011', '[::ffff:192.168.10.1]:40011'):
+        ss = 'State Recv-Q Send-Q Local Address:Port Peer Address:Port\nLISTEN 0 1 %s 0.0.0.0:*\n' % local
+        assert vision_run.port_in_use(ss, '192.168.10.1', 40011), local
+    assert not vision_run.port_in_use('h\nLISTEN 0 1 10.10.54.19:40011 0.0.0.0:*\n', '192.168.10.1', 40011)

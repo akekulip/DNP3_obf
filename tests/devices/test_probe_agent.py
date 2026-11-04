@@ -224,3 +224,14 @@ def test_tcp_options_refuse_nothing_and_name_unknown_kinds():
     assert pa.tcp_options(bytes([0x01, 0x00, 0xFF])) == [('nop',), ('eol',)]          # EOL ends the list
     assert pa.tcp_options(bytes([0x1e, 0x04, 0xab, 0xcd])) == [('kind30', 'abcd')]
     assert pa.tcp_options(bytes([0x02, 0x09, 0x05])) == [('malformed', '020905')]     # length past the end
+
+
+def test_a_timestamp_that_goes_backwards_gives_no_clock():
+    """Review L4: a TSval that decreases is not a 4.29e9-per-second clock; the clock is withheld and flagged."""
+    seg = dict(device='192.168.10.8', master_port=40000, dir='from_device', flags=0x10, len=0, ip_hl=20, tcp_hl=32,
+               opts='', win=8688, ttl=64, df=True)
+    segs = [dict(seg, t_ns=0, tsval=1000), dict(seg, t_ns=10**9, tsval=999)]
+    prof = pa.tcp_profile(segs, '192.168.10.8', 40000)
+    assert prof['ts_clock'] == dict(tsval_per_s=None, segments=2, span_s=1.0, problem='TSval decreased')
+    wrapped = [dict(seg, t_ns=0, tsval=0xFFFFFF00), dict(seg, t_ns=10**9, tsval=0x100)]
+    assert pa.tcp_profile(wrapped, '192.168.10.8', 40000)['ts_clock']['tsval_per_s'] == 512.0

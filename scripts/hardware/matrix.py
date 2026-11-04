@@ -339,6 +339,7 @@ def native_probe(build, output, label, port, apply=False):
     engine = campaign_base.Campaign.__new__(campaign_base.Campaign)
     engine.cfg, engine.R, engine.V = cfg, cfg['hosts']['switch_remote_dir'], cfg['hosts']['vision_run_dir']
     engine.root, engine.record, engine.out = str(output), {}, print
+    engine.device = None          # the native preflight is the SEL-751 path (no device file; step 3 adds one)
     engine.rn = campaign_base.ShellRunner(cfg['hosts']) if apply else campaign_base.DryRunner()
     guard = evaluation_campaign.testbed_guard(output, {'evidence_kind':'hardware'}, {'kind':'block'}) if apply else nullcontext(None)
     with guard as ownership:

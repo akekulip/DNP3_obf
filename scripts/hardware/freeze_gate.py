@@ -310,7 +310,10 @@ def config_closure(configs):
         cfg=campaign_base.load_config(path)
         files += [rel(p)for p in endpoint_profiles.native_observation_files(cfg)]
         if cfg.get('device') is not None:                 # the block's device profile (registry, step 2 T3)
-            files.append(cfg['device']['file'])
+            files += [cfg['device']['file'], 'scripts/devices/registry.py', 'scripts/devices/servable.py']
+            source = (json.loads((REPO / cfg['device']['file']).read_text()).get('source') or {}).get('observations')
+            if source:                                    # the observation the profile was built from
+                files.append(source)
     return files
 
 

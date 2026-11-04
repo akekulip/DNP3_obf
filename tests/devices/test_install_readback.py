@@ -66,7 +66,9 @@ def test_a_changed_missing_or_extra_profile_row_is_named():
 def test_connection_rows_must_name_the_device_ip():
     assert servable.connection_problems(manifest(), SEL751['identity']['ip']) == []
     wrong = servable.connection_problems(manifest(), SEL787['identity']['ip'])
-    assert wrong and all('192.168.10.7' in p and '192.168.10.8' in p for p in wrong)
+    rows, last = wrong[:-1], wrong[-1]
+    assert rows and all('192.168.10.7' in p and '192.168.10.8' in p for p in rows)
+    assert last == 'no installed IP-keyed row names the device 192.168.10.8'
     assert any('p0.n_Ingress.connection' in p for p in wrong)
 
 
@@ -124,3 +126,68 @@ def test_the_unit_verdict_hook_reads_the_fetched_manifest():
     assert len(missing) == 1 and 'unverifiable' in missing[0]
     legacy = campaign_base.Campaign(plain, campaign_base.DryRunner(), 'offline_fixture')
     assert legacy.device is None and legacy.device_install_failures('nolabel', str(ROOT / 'tests'), arms['off']) == []
+
+
+def test_connection_rows_must_exist_not_just_be_absent_of_wrong_ips():
+    """Review M1: an install with no IP-keyed row names no device, so it cannot pass."""
+    assert servable.connection_problems(dict(installed=[]), SEL751['identity']['ip'])
+
+
+def test_servable_compares_the_declared_link_len_and_request_objects_not_only_sizes():
+    """Review M1: same totals are not enough; the build declares each READ shape's native link LEN and request
+    objects (response_only.inputs.json read_shapes)."""
+    refusals = servable.check(SEL787, B12)['refusals']
+    assert any('integrity' in r and 'link LEN' in r and '119' in r and '115' in r for r in refusals), refusals
+    other = copy.deepcopy(SEL751)
+    other['profile']['read']['request_full'] = list(reversed(other['profile']['read']['request_full']))
+    refusals = servable.check(other, B12)['refusals']
+    assert any('integrity' in r and 'request objects' in r for r in refusals), refusals
+
+
+class FetchRunner:
+    """Not dry; 'scp' of the manifest copies a local file into the check directory, every other step succeeds."""
+    dry = False
+
+    def __init__(self, source):
+        self.source, self.calls = source, []
+
+    def run(self, where, cmd, cwd=None, timeout=None, label=None):
+        import shutil
+        import campaign_base
+        self.calls.append((where, cmd))
+        if where == 'local' and 'install_check' in cmd:
+            target = Path(cmd.split()[-1])
+            assert target.is_dir()                              # the gate creates it before the scp
+            shutil.copy(self.source, target / Path(cmd.split()[-2].split(':')[-1]).name)
+        return campaign_base.Result(0, '', '')
+
+
+def test_the_install_gate_refuses_before_traffic(tmp_path):
+    """Review M1 / failure #3: right after the install apply, the read-back manifest is fetched and checked; a
+    mismatch raises StepFailed before T or traffic. A block without a device runs no extra step."""
+    import hashlib
+    import campaign_base
+    cfg = json.loads((ROOT / 'results/hardware/campaigns/lin_b12_qual_20261104_02/configs/02_d5_reference.json')
+                     .read_text())
+    arm = next(a for a in cfg['arms'] if a['name'] == 'combined')
+    real = Path(next(m for m in MANIFESTS if '/combined/' in m))
+    label = real.parent.name
+    remote = '/remote/bringup_manifest_%s.json' % label
+    legacy = campaign_base.Campaign(cfg, FetchRunner(real), 'offline_fixture')
+    legacy.device_install_gate(label, str(tmp_path / 'legacy'), arm, remote)
+    assert legacy.rn.calls == []
+    rel = 'devices/schweitzer_0030a7024ca2.json'
+    cfg['device'] = dict(file=rel, sha256=hashlib.sha256((ROOT / rel).read_bytes()).hexdigest())
+    good = campaign_base.Campaign(cfg, FetchRunner(real), 'offline_fixture')
+    good.device_install_gate(label, str(tmp_path / 'good'), arm, remote)
+    assert len(good.rn.calls) == 1 and remote in good.rn.calls[0][1]
+    import shlex
+    argv = shlex.split(good.rn.calls[0][1])                    # ShellRunner runs local steps without a shell
+    assert argv[0] == 'scp' and argv[-2].endswith(':' + remote) and '&&' not in argv
+    tampered = tmp_path / ('bringup_manifest_%s.json' % label)
+    data = json.loads(real.read_text())
+    data['installed'] = [op for op in data['installed'] if op.get('table') != 'p1.x_Egress.read_profile']
+    tampered.write_text(json.dumps(data))
+    bad = campaign_base.Campaign(cfg, FetchRunner(tampered), 'offline_fixture')
+    with pytest.raises(campaign_base.StepFailed, match='installed rows'):
+        bad.device_install_gate(label, str(tmp_path / 'bad'), arm, remote)
