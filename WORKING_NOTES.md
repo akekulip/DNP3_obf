@@ -338,3 +338,11 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - PRT waits on Philip: control points, unsolicited responses, physical loop.
 - Philip: CLRT only for now; PRT later (plan in docs/PRT_PLAN.md).
 - Defended plan step 1 done: device profiler (scripts/devices/, devices/), both relays defendable. Next: step 2 (multi-device profile rows + installer).
+- Step 2 of the defended two-relay plan (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md; direction in
+  docs/LIN_UNIT_PATTERN_NOTES.md):
+  - Done: the standing rule "nothing from memory" (b903bb593); the package-closure guard and the canonical sweep
+    (d1dfb5044); the corrected notes (003c58619); T1, the device registry (dda6b7fd3, qa-verifier running).
+  - Next: T4 (master and checkers take the device: IP filters, iptables state, integrity schema, per-device sizes),
+    then T2a, T3 and T6.
+  - Waiting on Philip: where the 147+147 = 294 integrity construction is. Not found in the repo, its history, the
+    local data or the c76 archive.
