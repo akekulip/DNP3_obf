@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 PROFILE = HERE / 'device_profile.json'
 TCP_IP_HEADERS = 52            # IPv4 20 + TCP 20 + timestamps 12: N's and x's parsers require exactly this layout
 DNP3_CRC_RESIDUE = 0x993a      # CRC-DNP over a block plus its own CRC: a property of the algorithm, not the device
+READ_IMAGE_ACTIONS = {'mixed': 'x_Egress.pad_mx', 'integrity': 'x_Egress.pad_full'}   # x's prefix actions
 
 
 def load(path=PROFILE):
@@ -116,9 +117,14 @@ def rows(profile=None):
                 tuple(('hdr.rd_req_mx.o%d' % (i + 1), int.from_bytes(o, 'big')) for i, o in enumerate(ranges)),
                 'n_Ingress.eligible', (), None))
 
-    # READ responses: first object header of each supported response; N matches it, x pads it (prefix frame)
+    # READ responses: first object header of each supported response; N matches it, x pads it (prefix frame). Each
+    # response is paired with its image action by name; an unnamed or unknown response is refused, never dropped.
     first = rd['response_first_object']
-    for prio, (shape, action) in enumerate(zip(rd['responses'], ('x_Egress.pad_mx', 'x_Egress.pad_full'))):
+    for prio, shape in enumerate(rd['responses']):
+        if shape.get('name') not in READ_IMAGE_ACTIONS:
+            raise ValueError('READ response %r has no image action (known: %s)'
+                             % (shape.get('name'), ', '.join(sorted(READ_IMAGE_ACTIONS))))
+        action = READ_IMAGE_ACTIONS[shape['name']]
         dl_len = 5 + shape['user_octets']              # link LEN: 5 link-body octets + user data
         out.append(('p0.n_Ingress.read_response_profile',
                     (('hdr.dl.magic', start), ('hdr.dl.len', dl_len), ('hdr.dl.ctrl', ctrl_o),

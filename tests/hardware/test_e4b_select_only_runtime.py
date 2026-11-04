@@ -47,7 +47,10 @@ GOLDEN_TRIAL_RECORD = {'Campaign': '818ca5dc7795580eea616de23b6a2aafb7c5eb0812cf
                        # re-pinned 4 Nov 2026 (Lin-lane merge): the record differs from the previous pin bab1fc4a...
                        # only in candidate_source_identity -- new hashes of cp.py, bringup_composite.py and
                        # sealed_profile.py, and the installer's new profile_rows.py and device_profile.json
-                       'CandidateCampaign': 'a1e47732e676173f37118597e145125e2c5f988cc6bca7e93eefad3c369b3f68'}
+                       # re-pinned again (step 2, T2a): differs from a1e47732... only in candidate_source_identity's
+                       # hash of scripts/model/profile_rows.py (explicit READ response pairing), verified by
+                       # substituting the previous commit's hash, which reproduces a1e47732... exactly
+                       'CandidateCampaign': 'f63d31165f752e717aed5e84a52979df48a4d19ec835c12c91bdd5b9b8eb4c78'}
 GOLDEN_ENDPOINT_CONTROLS = dict(read_pause_ms=25, run_sbo=True, close_grace_ms=0, sbo_cycles=64,
                                 read_schedule='mixed_full')
 # vision_run.main -> run_connection keyword arguments at ca0db02d1
