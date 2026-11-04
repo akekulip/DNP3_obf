@@ -5,7 +5,10 @@
 \section{Evaluation}
 \label{sec:evaluation}
 
-We evaluate NOMAD against the three research objectives of Section~\ref{sec:overview}. For RO1, we measure whether the timing that the master observes equals the configured values; for RO2, we measure response sizes and protocol conformance; and for RO3, we measure the delay and the switch resources NOMAD needs. Because the objectives exist to defeat fingerprinting, we also measure what the classifier of Formby et al.~\cite{formby2016} learns from the obfuscated traffic.
+We evaluate NOMAD against the three research objectives of Section~\ref{sec:overview}. For RO1, we measure whether the timing that the master observes equals the configured values; for RO2, we measure response sizes and protocol conformance; and for RO3, we measure the delay and the switch resources NOMAD needs. \textbf{[Placeholder: device-fingerprinting result pending.]}
+% REMOVED 2026-11-04 (Philip): the classifier results that stood here targeted the operation (READ/SELECT/OPERATE),
+% which is not the Formby et al. threat model (device fingerprinting). Superseded; text in git history.
+% Pending: device-fingerprinting evaluation, device as the label (SEL-751 vs. OpenDNP3 outstation), CLRT per operation.
 
 \subsection{Testbed and Methodology}
 
@@ -15,7 +18,9 @@ We evaluate NOMAD against the three research objectives of Section~\ref{sec:over
 
 \textbf{Workload and campaign.} Each experiment block runs every configuration once, in an order that rotates between blocks, with 65 READ polls and 64 select-before-operate cycles each; we count the SELECT and the OPERATE of a cycle as two transactions. The campaign ran 154 blocks without failure, including pilot and feasibility blocks, and its 128 main blocks produced 98,816 DNP3 transactions, 16 blocks per setting. The first 8 blocks of each setting train the attackers and the last 8 test them, so no tested transaction was seen in training.
 
-\textbf{Attacker.} We use the classifier of Formby et al.~\cite{formby2016}, a multinomial naive Bayes over 200-bin histograms of CLRT, and apply it to operations rather than device types. Its histograms have a last bin that collects every value above a threshold $H$, which we set to 1.05 times the largest training CLRT. Because the adversary reads function codes (Section~\ref{sec:overview}), it groups the CLRT values of one operation into windows of $K$ = 8, 32 and 64 transactions and classifies each window as READ, SELECT or OPERATE. Following our threat model, the attacker is trained on unobfuscated traffic captured before NOMAD is deployed and is applied afterwards. To bound what it can learn once NOMAD is in place, we also retrain the same classifier on the traffic of each configuration. In both cases, the classifier is trained on the first 8 blocks of a setting and tested on the last 8. We report balanced accuracy, for which chance among three operations is 1/3, and, for the reduction from No obfuscation to Timing+Size at $D$ = 10~ms and $J$ = 2.4~ms, a 95\% interval from 10,000 paired bootstrap resamples of the 8 test blocks. % C8, C11, C15
+% REMOVED 2026-11-04 (Philip): the classifier results that stood here targeted the operation (READ/SELECT/OPERATE),
+% which is not the Formby et al. threat model (device fingerprinting). Superseded; text in git history.
+% Pending: device-fingerprinting evaluation, device as the label (SEL-751 vs. OpenDNP3 outstation), CLRT per operation.
 
 \subsection{RO1: Timing Replaced by Configured Values}
 
@@ -74,16 +79,10 @@ Table~\ref{tab:delivery} summarizes every response of the campaign. Without Stra
 \subsection{Resistance to Fingerprinting}
 \label{sec:eval:attack}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/nomad_eval/fig_formby_nb}
-\caption{Balanced accuracy of the classifier of Formby et al.\ per configuration and window size $K$, (a) trained before deployment and (b) retrained after deployment. Markers give the mean over the eight settings, bars the range, and the dashed line is chance.}
-\label{fig:formby}
-\end{figure}
-
-\textbf{Attacker trained before deployment.} Fig.~\ref{fig:formby}(a) shows the attacker of our threat model. Without obfuscation, it identifies the operation of a window with a balanced accuracy of 0.55--0.60 on average over the eight settings, and Size alone leaves it near that level, because response sizes do not change CLRT. Under Timing and Timing+Size, it falls to 0.333 at every $K$ and in every setting, because every obfuscated window lies outside the histograms it learned from the device. At the primary setting, the reduction is 0.271 at $K$ = 8 and 32 and 0.292 at $K$ = 64, with 95\% intervals of [0.135, 0.396], [0.146, 0.396] and [0.167, 0.417]. However, a constant delay produces the same result. In a post hoc check, shifting the unobfuscated CLRT by 1~ms, or onto the median of Timing+Size, drives the same classifier to 0.33--0.36 on average over the settings. This attacker therefore fails on any timing it did not see in training, and its drop does not show that NOMAD removes operation information; the retrained attacker below is the meaningful test. % C8, C8b
-
-\textbf{Attacker retrained after deployment.} Fig.~\ref{fig:formby}(b) shows the same classifier retrained on the traffic of each configuration. Under Timing+Size, it averages 0.454, 0.531 and 0.557 at $K$ = 8, 32 and 64, against 0.553, 0.591 and 0.604 without obfuscation, and at the primary setting the reductions are 0.130, 0.000 and $-$0.042, with intervals that include zero. Consequently, an attacker that collects labeled CLRT after NOMAD is deployed learns about as much as it learned without NOMAD in our testbed. We believe two factors explain this result. First, the unobfuscated CLRT of our software outstation barely differs between operations (Fig.~\ref{fig:clrt}), so its histograms carry little operation information to begin with. Second, the 20--29~$\mu$s offset at $D$ = 10~ms (Fig.~\ref{fig:bias}) leaves a difference that a retrained histogram can learn. Each estimate rests on 192, 48 and 24 test windows per setting at $K$ = 8, 32 and 64. % C11
+% REMOVED 2026-11-04 (Philip): the classifier results that stood here targeted the operation (READ/SELECT/OPERATE),
+% which is not the Formby et al. threat model (device fingerprinting). Superseded; text in git history.
+% Pending: device-fingerprinting evaluation, device as the label (SEL-751 vs. OpenDNP3 outstation), CLRT per operation.
+\textbf{[Placeholder: device-fingerprinting evaluation pending (SEL-751 vs.\ OpenDNP3 outstation; CLRT classifier with the device as the label, trained before and retrained after deployment).]}
 
 \subsection{RO3: Overhead}
 
@@ -110,4 +109,4 @@ Table~\ref{tab:delivery} summarizes every response of the campaign. Without Stra
 
 \subsection{Limitations}
 
-Our endpoints are OpenDNP3 software processes behind one switch, and the outstation answers after a fixed delay; physical relays answer with a wider timing spread, which Strategy~1 should replace the same way but which we did not measure on this build. The results are transaction-class identification by the classifier of Formby et al., which uses CLRT, not device identification. Because the adversary reads function codes, the operation of a window is already visible; the classification measures how much operation information CLRT carries, which a device fingerprint built on the same histograms would use, not information the adversary otherwise lacks. Response sizes and device-specific content such as object groups, point counts and status bits remain readable in plain text. With one outstation of nearly constant service time, RO1's independence from how fast a device serves a request follows from the design (Section~\ref{sec:strategies}), and we did not test it across devices. A device that piggybacks its acknowledgment, like the ION7550, would follow the $p_b$ path, and its master-visible timing would differ from that of a device that acknowledges separately. Our outstation sends no unsolicited responses, so we did not measure PRT, and the OPERATE hold was evaluated only on the acknowledgment and response it shapes. Holding OPERATE delays the physical execution of a command by $J$, which an operator must weigh against the timing requirements of protection functions. NOMAD leaves requests native, and their sizes alone separate READ from select-before-operate. The cause of the operation-dependent offset at $D$ = 10~ms is not established, and the guards of the envelope are margins chosen for the experiments rather than proven bounds.
+Our endpoints are OpenDNP3 software processes behind one switch, and the outstation answers after a fixed delay; physical relays answer with a wider timing spread, which Strategy~1 should replace the same way but which we did not measure on this build. Response sizes and device-specific content such as object groups, point counts and status bits remain readable in plain text. With one outstation of nearly constant service time, RO1's independence from how fast a device serves a request follows from the design (Section~\ref{sec:strategies}), and we did not test it across devices. A device that piggybacks its acknowledgment, like the ION7550, would follow the $p_b$ path, and its master-visible timing would differ from that of a device that acknowledges separately. Our outstation sends no unsolicited responses, so we did not measure PRT, and the OPERATE hold was evaluated only on the acknowledgment and response it shapes. Holding OPERATE delays the physical execution of a command by $J$, which an operator must weigh against the timing requirements of protection functions. NOMAD leaves requests native, and their sizes alone separate READ from select-before-operate. The cause of the operation-dependent offset at $D$ = 10~ms is not established, and the guards of the envelope are margins chosen for the experiments rather than proven bounds.
