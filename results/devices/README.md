@@ -5,7 +5,9 @@
 Philip's decision 1 asks that padded responses be identical across relays in size **and framing**. This sweep asks
 whether Dr. Lin's planner (`lin/padding_planner.py`, sha256 recorded in the JSON) can achieve that.
 - **Method:** `plan_padding(native, target, placement='canonical')`, which re-frames the whole fragment, for every
-  target from 141 to 420 (integrity) and 92 to 420 (mixed).
+  target from 141 to 420 (integrity) and 92 to 420 (mixed). Script: `scripts/devices/canonical_sweep.py` (the JSON
+  records its command and every input sha256). The first version came from an inline script; the committed script
+  reproduces its records exactly from the current device files.
 - **Inputs:** both relays' profiled natives (`devices/schweitzer_*.json`, sha256 in the JSON).
 - **Comparison:** each valid output's frame split (link LEN − 5 per frame) and object headers, between the relays.
 
