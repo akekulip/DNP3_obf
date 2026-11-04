@@ -31,8 +31,9 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(ROOT / 'lin')]
+sys.path[:0] = [str(HERE), str(ROOT / 'lin'), str(ROOT / 'scripts/model')]
 import probe_agent  # noqa: E402
+from profile_rows import TCP_IP_HEADERS  # noqa: E402      # IPv4 20 + TCP 20 + timestamps 12, the N/x parsers'
 
 WORKLOAD = ROOT / 'scripts/model/device_profile.json'
 TARGETS = {'mixed': 293, 'integrity': 294}               # common per class for every device (Philip, 4 Nov)
@@ -143,6 +144,14 @@ def build_profile(obs, workload, planner=None):
     if identity['ack_case'] != 'A':
         problems.append('ACK case %s: T releases at the separate ACK, which this device does not send'
                         % identity['ack_case'])
+    identity['tcp_profile'] = obs.get('tcp_profile')
+    if identity['tcp_profile'] is None:
+        problems.append('no TCP profile recorded (the observation predates probe_agent.tcp_profile)')
+    else:
+        layouts = sorted(identity['tcp_profile'].get('data_headers') or {})
+        if layouts != [str(TCP_IP_HEADERS)]:
+            problems.append('data segments carry %s octets of IPv4+TCP headers; the N/x parsers require %d '
+                            '(IPv4 20 + TCP 20 + timestamps 12)' % ('/'.join(layouts) or 'no', TCP_IP_HEADERS))
     if len(exchanges) != sent:
         problems.append('%d exchanges classified for %d READs sent' % (len(exchanges), sent))
     _w, class0, p0 = native(reads.get('class0', []))
@@ -212,6 +221,20 @@ def build(observations, output, workload=None):
     return index
 
 
+def provenance(argv=None):
+    """What produced an observation file: the command, the checkout's HEAD and whether the tool files differ from it,
+    and the sha256 of the agent, this profiler and the READ workload."""
+    import hashlib
+    files = [HERE / 'probe_agent.py', Path(__file__).resolve(), WORKLOAD]
+    git = ['git', '-C', str(ROOT)]
+    head = subprocess.run(git + ['rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(git + ['status', '--porcelain', '--'] + [str(f) for f in files], capture_output=True,
+                           text=True).stdout.split('\n')
+    return dict(command=' '.join(argv if argv is not None else sys.argv), git_head=head,
+                tool_files_modified=[line[3:] for line in dirty if line.strip()],
+                sha256={str(f.relative_to(ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+
+
 def probe(output):
     """Hold the testbed lock while the agent runs on Vision; save raw observations, then build."""
     workload = json.loads(WORKLOAD.read_text())
@@ -231,6 +254,7 @@ def probe(output):
         raise SystemExit('probe agent failed (rc %d): %s' % (run.returncode, run.stderr.decode()[-500:]))
     observations = json.loads(run.stdout)
     observations['switch'] = dict(bf_switchd=switch.stdout.decode().strip(), rc=switch.returncode)
+    observations['provenance'] = provenance()
     output.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y%m%dT%H%M%S')
     (output / ('observations_%s.json' % stamp)).write_text(json.dumps(observations, indent=1) + '\n')

@@ -179,3 +179,46 @@ def test_a_reset_mid_probe_is_a_close_not_a_crash(monkeypatch):
     monkeypatch.setattr(pa.socket, 'socket', lambda *a, **k: fake)
     obs = pa.probe_device(dict(pa.DEFAULT_CONFIG, pause_s=0), '192.168.10.8')
     assert 'closed_by_device_ms' in obs and obs.get('link_address') is None
+
+
+# ---- TCP profile (step-2 plan T0b, R9): header layout and handshake options per device ----
+B12_OFF = sorted((ROOT / 'results/hardware/blocks/lin_b12_qual_20261104_02_02_d5_reference/physical_relay/off')
+                 .glob('*_t0'))
+
+
+def real_segments():
+    """The b12 'off' unit's Vision-side frames (SEL-751 through the switch) parsed by the agent's own parser."""
+    sys.path.insert(0, str(ROOT / 'scripts/checks'))
+    import wire_check as wc
+    net = __import__('ipaddress').ip_network('192.168.10.0/24')
+    out = []
+    for pcap in ('out.pcap', 'in.pcap'):
+        frames, _ = wc.parse(B12_OFF[0] / pcap)
+        out += [pa.segment(s['frame'], s['timestamp_ns'], '192.168.10.1', net, 20000) for s in frames]
+    return sorted((s for s in out if s), key=lambda s: s['t_ns'])
+
+
+def test_the_sel751_syn_ack_options_are_decoded_from_its_real_frame():
+    syn_ack = next(s for s in real_segments() if s['dir'] == 'from_device' and s['flags'] & 0x12 == 0x12)
+    assert (syn_ack['ip_hl'], syn_ack['tcp_hl'], syn_ack['win'], syn_ack['ttl'], syn_ack['df']) == (20, 44, 8688, 64, False)
+    names = [o[0] for o in pa.tcp_options(bytes.fromhex(syn_ack['opts']))]
+    assert names == ['mss', 'nop', 'wscale', 'nop', 'nop', 'sack_ok', 'nop', 'nop', 'ts']
+    assert pa.tcp_options(bytes.fromhex(syn_ack['opts']))[0] == ('mss', 1460)
+    assert syn_ack['tsval'] == 0x85510b78
+
+
+def test_tcp_profile_summarizes_the_handshake_data_headers_and_timestamp_clock():
+    segs = real_segments()
+    port = next(s['master_port'] for s in segs)
+    prof = pa.tcp_profile(segs, '192.168.10.7', port)
+    assert prof['syn_ack']['tcp_header'] == 44 and prof['syn_ack']['options'][0] == ('mss', 1460)
+    assert prof['syn']['options']                      # the master's own SYN, for context
+    data = [s for s in segs if s['dir'] == 'from_device' and s['len']]
+    assert prof['data_headers'] == {'52': len(data)} and len(data) > 100
+    assert prof['ts_clock']['segments'] > 100 and prof['ts_clock']['tsval_per_s'] > 0
+
+
+def test_tcp_options_refuse_nothing_and_name_unknown_kinds():
+    assert pa.tcp_options(bytes([0x01, 0x00, 0xFF])) == [('nop',), ('eol',)]          # EOL ends the list
+    assert pa.tcp_options(bytes([0x1e, 0x04, 0xab, 0xcd])) == [('kind30', 'abcd')]
+    assert pa.tcp_options(bytes([0x02, 0x09, 0x05])) == [('malformed', '020905')]     # length past the end

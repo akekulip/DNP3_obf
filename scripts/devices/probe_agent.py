@@ -12,6 +12,9 @@ sends only:
 Never SELECT, OPERATE, WRITE, restart or enable-unsolicited. Confirming an event response clears that event from the
 relay's buffer, so the contact is read-only for data but not quite stateless.
 
+Per device it also records, from its own capture, the TCP profile: SYN-ACK header lengths and options, the header
+octets of every data segment, and the TCP timestamp clock (tcp_profile).
+
 It probes only addresses inside the configured subnet, and stops at an overall deadline (`deadline_s`) so it
 cannot outlive the caller's testbed lock. It prints one JSON document of raw observations; the profile is built
 locally from it. Timestamps are kernel software receive times (SO_TIMESTAMPNS), so the NIC's interrupt coalescing
@@ -163,6 +166,93 @@ def discover(cfg):
 
 
 # ---- capture and ACK classification ----
+def tcp_options(raw):
+    """TCP options in order: ('nop',), ('eol',), ('mss', n), ('wscale', n), ('sack_ok',), ('ts', tsval, tsecr);
+    any other kind as ('kind<N>', body hex); a length that cannot be right as ('malformed', rest hex). EOL ends it."""
+    out, p = [], 0
+    while p < len(raw):
+        kind = raw[p]
+        if kind == 0:
+            out.append(('eol',))
+            break
+        if kind == 1:
+            out.append(('nop',))
+            p += 1
+            continue
+        if p + 1 >= len(raw) or raw[p + 1] < 2 or p + raw[p + 1] > len(raw):
+            out.append(('malformed', raw[p:].hex()))
+            break
+        length = raw[p + 1]
+        body = raw[p + 2:p + length]
+        if kind == 2 and length == 4:
+            out.append(('mss', struct.unpack('!H', body)[0]))
+        elif kind == 3 and length == 3:
+            out.append(('wscale', body[0]))
+        elif kind == 4 and length == 2:
+            out.append(('sack_ok',))
+        elif kind == 8 and length == 10:
+            out.append(('ts',) + struct.unpack('!II', body))
+        else:
+            out.append(('kind%d' % kind, body.hex()))
+        p += length
+    return out
+
+
+def segment(data, ts, master, net, port):
+    """One captured Ethernet frame as a segment record, or None unless it is IPv4/TCP between the master and the
+    subnet on the DNP3 port. Header lengths, options, window, TTL, DF and the TCP timestamp value are kept for the
+    device's TCP profile."""
+    if len(data) < 34 or data[12:14] != b'\x08\x00' or data[23] != 6:
+        return None
+    ip = data[14:]
+    ihl = (ip[0] & 0x0F) * 4
+    src, dst = socket.inet_ntoa(ip[12:16]), socket.inet_ntoa(ip[16:20])
+    outgoing = src == master
+    peer = dst if outgoing else src
+    if (dst if not outgoing else src) != master or ipaddress.ip_address(peer) not in net:
+        return None
+    tcp = ip[ihl:]
+    sport, dport, seq, ack = struct.unpack('!HHII', tcp[:12])
+    if port not in (sport, dport):
+        return None
+    doff = (tcp[12] >> 4) * 4
+    total = struct.unpack('!H', ip[2:4])[0]
+    payload = ip[ihl + doff:total]
+    opts = tcp[20:doff]
+    stamp = next((o for o in tcp_options(opts) if o[0] == 'ts'), None)
+    return dict(t_ns=ts, dir='to_device' if outgoing else 'from_device', device=peer,
+                master_port=sport if outgoing else dport, seq=seq, ack=ack, flags=tcp[13],
+                len=len(payload), head=payload[:16].hex(), ip_hl=ihl, tcp_hl=doff, opts=opts.hex(),
+                win=struct.unpack('!H', tcp[14:16])[0], ttl=ip[8], df=bool(ip[6] & 0x40),
+                tsval=stamp[1] if stamp else None)
+
+
+def tcp_profile(segments, device, master_port):
+    """The device's TCP profile on one connection: its SYN-ACK (header lengths, options, window, TTL, DF), the
+    master's SYN for context, the IPv4+TCP header octets of every data segment it sent, and its TCP timestamp clock
+    (TSval increase per second of kernel receive time) when it sends timestamps."""
+    mine = [x for x in segments if x['device'] == device and x['master_port'] == master_port]
+
+    def handshake(direction, flags):
+        x = next((x for x in mine if x['dir'] == direction and x['flags'] & 0x12 == flags), None)
+        return None if x is None else dict(ip_header=x['ip_hl'], tcp_header=x['tcp_hl'],
+                                           options=tcp_options(bytes.fromhex(x['opts'])), window=x['win'],
+                                           ttl=x['ttl'], df=x['df'])
+    data = [x for x in mine if x['dir'] == 'from_device' and x['len']]
+    headers = {}
+    for x in data:
+        key = str(x['ip_hl'] + x['tcp_hl'])
+        headers[key] = headers.get(key, 0) + 1
+    ticks = [x for x in mine if x['dir'] == 'from_device' and x['tsval'] is not None and x['t_ns'] is not None]
+    clock = None
+    if len(ticks) >= 2 and ticks[-1]['t_ns'] > ticks[0]['t_ns']:
+        span = (ticks[-1]['t_ns'] - ticks[0]['t_ns']) / 1e9
+        clock = dict(tsval_per_s=round(((ticks[-1]['tsval'] - ticks[0]['tsval']) & 0xFFFFFFFF) / span, 1),
+                     segments=len(ticks), span_s=round(span, 3))
+    return dict(syn_ack=handshake('from_device', 0x12), syn=handshake('to_device', 0x02),
+                data_headers=dict(sorted(headers.items())), data_segments=len(data), ts_clock=clock)
+
+
 class Capture(threading.Thread):
     """Every IPv4/TCP segment between the master and the subnet on the DNP3 port, with kernel receive timestamps."""
 
@@ -188,23 +278,9 @@ class Capture(threading.Thread):
                 if level == socket.SOL_SOCKET and kind == SO_TIMESTAMPNS:
                     sec, nsec = struct.unpack('qq', value[:16])
                     ts = sec * 1000000000 + nsec
-            ip = data[14:]
-            ihl = (ip[0] & 0x0F) * 4
-            src, dst = socket.inet_ntoa(ip[12:16]), socket.inet_ntoa(ip[16:20])
-            outgoing = src == self.master
-            peer = dst if outgoing else src
-            if (dst if not outgoing else src) != self.master or ipaddress.ip_address(peer) not in self.net:
-                continue
-            tcp = ip[ihl:]
-            sport, dport, seq, ack = struct.unpack('!HHII', tcp[:12])
-            if self.port not in (sport, dport):
-                continue
-            doff = (tcp[12] >> 4) * 4
-            total = struct.unpack('!H', ip[2:4])[0]
-            payload = ip[ihl + doff:total]
-            self.segments.append(dict(t_ns=ts, dir='to_device' if outgoing else 'from_device', device=peer,
-                                      master_port=sport if outgoing else dport, seq=seq, ack=ack, flags=tcp[13],
-                                      len=len(payload), head=payload[:16].hex()))
+            seg = segment(data, ts, self.master, self.net, self.port)
+            if seg is not None:
+                self.segments.append(seg)
 
 
 def classify_exchanges(segments, device, master_port):
@@ -409,6 +485,7 @@ def main():
     for obs in observations:
         if obs.get('master_port'):
             obs['exchanges'] = classify_exchanges(cap.segments, obs['ip'], obs['master_port'])
+            obs['tcp_profile'] = tcp_profile(cap.segments, obs['ip'], obs['master_port'])
     print(json.dumps(dict(schema='device-observations-v1', started=started, config=cfg, discovered=devices,
                           timestamps='kernel software receive (SO_TIMESTAMPNS); NIC coalescing quantizes sub-0.1 ms gaps',
                           observations=observations, segments_captured=len(cap.segments))))

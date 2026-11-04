@@ -42,7 +42,8 @@ def observation(device, reads=3, kind='separate'):
     class0 = fragment_from_app(bytes.fromhex(MAPS[device]['reads']['class0'][0]['app_hex']))
     return dict(ip=ip, mac=mac, tcp='accepted', link_address=0, link_scan=[dict(dst=0, answered=True)],
                 reads=dict(class0=[class0], mixed=[mixed] * reads, integrity=[integrity] * reads),
-                exchanges=[dict(kind=kind, request_retransmitted=False)] * (1 + 2 * reads))
+                exchanges=[dict(kind=kind, request_retransmitted=False)] * (1 + 2 * reads),
+                tcp_profile=dict(data_headers={'52': 1 + 2 * reads}, data_segments=1 + 2 * reads))  # synthetic
 
 
 def test_sel751_profile_reproduces_device_profile_and_b12_images():
@@ -149,3 +150,28 @@ def test_two_devices_with_one_mac_are_refused(tmp_path):
     b['ip'] = '192.168.10.9'
     with pytest.raises(SystemExit, match='same MAC'):
         pd.build(dict(started='t', observations=[a, b]), tmp_path, WORKLOAD)
+
+
+def test_the_tcp_profile_is_recorded_and_a_header_layout_the_parsers_refuse_is_a_problem():
+    """The N/x parsers require IPv4 20 + TCP 20 + timestamps 12 = 52 octets (profile_rows.TCP_IP_HEADERS); a device
+    whose data segments differ, or whose observation has no TCP profile, is profiled but not defendable (R9)."""
+    obs = observation('SEL-751')
+    assert pd.build_profile(obs, WORKLOAD)['identity']['tcp_profile'] == obs['tcp_profile']
+    other = copy.deepcopy(obs)
+    other['tcp_profile']['data_headers'] = {'40': 3}
+    result = pd.build_profile(other, WORKLOAD)
+    assert not result['defendable'] and any('52' in p and '40' in p for p in result['problems'])
+    none = copy.deepcopy(obs)
+    del none['tcp_profile']
+    result = pd.build_profile(none, WORKLOAD)
+    assert not result['defendable'] and any('TCP profile' in p for p in result['problems'])
+
+
+def test_provenance_names_the_command_head_and_tool_hashes():
+    import hashlib
+    record = pd.provenance(['profile_devices.py', 'probe'])
+    assert record['command'] == 'profile_devices.py probe' and len(record['git_head']) == 40
+    assert record['sha256']['scripts/devices/probe_agent.py'] == hashlib.sha256(
+        (ROOT / 'scripts/devices/probe_agent.py').read_bytes()).hexdigest()
+    assert set(record['sha256']) == {'scripts/devices/probe_agent.py', 'scripts/devices/profile_devices.py',
+                                     'scripts/model/device_profile.json'}
