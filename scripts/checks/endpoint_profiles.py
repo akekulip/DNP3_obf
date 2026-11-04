@@ -12,15 +12,31 @@ def is_relay(cfg):
     return cfg.get('endpoint_profile') == 'sel751'
 
 
+def device_for(cfg):
+    """The device profile a config names (scripts/devices/registry.py), or None for the legacy SEL-751 identity. The
+    registry is imported only when a device is named, so hosts that never see one need not carry it."""
+    if 'device' not in cfg:
+        return None
+    import sys
+    sys.path.insert(0, str(PROJECT_ROOT / 'scripts/devices'))
+    import registry
+    return registry.for_config(cfg, PROJECT_ROOT)
+
+
 def validate(cfg):
     profile = cfg.get('endpoint_profile')
     if profile != 'sel751':
         raise ValueError('current hardware requires endpoint_profile sel751')
-    wanted = dict(master_ip=MASTER_IP, outstation_ip=RELAY_IP, outstation_port=RELAY_PORT,
-                  read_src=1, read_dst=0)
+    device = device_for(cfg)
+    relay_ip = device['identity']['ip'] if device else RELAY_IP
+    relay_address = device['identity']['link_address'] if device else 0
+    wanted = dict(master_ip=MASTER_IP, outstation_ip=relay_ip, outstation_port=RELAY_PORT,
+                  read_src=1, read_dst=relay_address)
     if any(type(cfg.get('endpoints', {}).get(k)) is not type(v) or cfg.get('endpoints', {}).get(k) != v
            for k, v in wanted.items()):
-        raise ValueError('sel751 requires master .1/address1 -> relay .7:20000/address0')
+        raise ValueError('sel751 requires master .1/address1 -> relay .7:20000/address0' if device is None else
+                         'device %s requires master .1/address1 -> relay %s:20000/address%d'
+                         % (cfg['device']['file'], relay_ip, relay_address))
     if any(cfg.get('ports_map', {}).get(k) != v for k, v in dict(master_dev=9, relay_dev=64).items()):
         raise ValueError('sel751 requires master dev9 and relay dev64')
     if any(type(cfg.get('endpoint', {}).get(k)) is not type(v) or cfg.get('endpoint', {}).get(k) != v
