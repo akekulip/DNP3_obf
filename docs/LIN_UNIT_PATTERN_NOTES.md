@@ -53,7 +53,7 @@ Where a statement is my interpretation and not a quotation or a measurement, it 
 | Packets | TCP segments carrying DNP3 link frames |
 | Units | Link frames, transport segments and object blocks of one application fragment, plus the relay's TCP ACK |
 | Fragmentation, undone by the receiver's reassembly | Re-framing a response into more or differently sized link frames or TCP segments. The master's DNP3 transport and TCP reassembly undo it |
-| Insertion of fake packets, discarded before the receiver | Padding objects at reserved indices from 1024, value 0x00. The master's point map ignores them |
+| Insertion of fake packets, discarded before the receiver | Additional declared padding points at reserved indices from 1024 (value 0x00); the original measurements are preserved. **Whether a master ignores reserved-index points is UNVERIFIED.** Reserved indices do not guarantee it, so receiver acceptance must be qualified on each master |
 
 Under Securitas's threat model, the features to equalize are packet sizes, directions and timing, not DNP3 content.
 Formby's adversary uses CLRT/PRT (`CLAUDE.md`).
@@ -64,8 +64,8 @@ Formby's adversary uses CLRT/PRT (`CLAUDE.md`).
 
 | Class | Natives | Can one pattern serve both relays? |
 |---|---|---|
-| Mixed READ | 91 = 91, identical objects | Already identical; no size change is needed to hide the device |
-| Integrity READ | 134 against 140 (21 against 23 analog points) | Re-framing gives an identical frame split at 232 common sizes. The object headers never match, because each relay's real analog range stays visible |
+| Mixed READ | 91 = 91, identical object layout | Native sizes and object layouts match. That alone does **not** establish that the devices cannot be told apart: values, timing and other features can still differ |
+| Integrity READ | 134 against 140 (21 against 23 analog points) | The planner's canonical serializer gives an identical frame split at 232 common sizes; the object headers never match, because each relay's real analog range stays visible. That serializer fills frames to the maximum, so its failure to reach exactly 293/294 is a property of that rule, **not** a protocol-wide impossibility |
 
 **Mimicry,** SEL-751 → SEL-787's 140-octet pattern:
 - With padding at reserved indices, it is unreachable: prefix "framing gap: no link frame is exactly 6 octets
@@ -76,9 +76,36 @@ Formby's adversary uses CLRT/PRT (`CLAUDE.md`).
   reserved-index contract".
 - So an exact mimic means changing the planner's contract, and making synthetic points look real.
 
-## Open question for Philip and Dr. Lin
+## Direction (Philip, 4 Nov, after reading these notes)
 
-Should b13 equalize the integrity READ's size pattern with reserved-index padding and re-framing, keeping each relay's
-real point count visible in the plaintext content? That matches Securitas's side-channel model. Or should it make the
-SEL-751's content mimic the SEL-787's (synthetic points 21–22 inside its real range), which changes what the master
-reads?
+Proceed with protocol-aware padding and repacking before timing. Original measurements are preserved, and synthetic
+points stay in the approved reserved ranges.
+- **Explanation, from Dr. Lin's board:** packets → protocol units → strategy-guided reconstruction → new packets →
+  timing control. This relates to Securitas §5.1's strategy and transformation abstraction.
+- **Policies:** deterministic, random and device-pattern mimicry are all possible. Implement the agreed
+  deterministic common pattern first.
+- **No fictitious analog points:** points 21–22 are not added to reproduce another relay's real point map.
+
+Order:
+1. Correct these notes. Done: the receiver behaviour at reserved indices is UNVERIFIED; matching mixed-READ layouts
+   do not establish indistinguishability; the canonical result is a property of the serializer.
+2. Complete the device-profile plumbing: registry, master and checkers, configuration binding, explicit capability
+   checks, and per-device analysis inputs.
+3. Dr. Lin's construction procedure:
+   - inventory existing objects;
+   - calculate the required encoded growth, including framing and CRCs;
+   - search existing object types first, and add another approved type only when necessary;
+   - serialize and validate independently;
+   - keep the common targets and the original measurements.
+4. Validate common framing before P4. Reproduce the 147 + 147 = 294 integrity construction for both relays
+   independently, and qualify receiver acceptance. (Its software evidence was not found in this repository on 4 Nov;
+   location asked of Philip.)
+5. Implement and qualify b13.
+   - Padding, framing, lengths and CRCs are finished before T.
+   - ACK + D keeps its meaning, and all four configurations stay.
+   - Compile, verify the initialization and readback plans, and run model and receiver regressions for both device
+     profiles.
+6. Keep multi-packet completion an explicit, separate gate.
+   - Two link frames in one TCP payload do not qualify a response that spans several TCP pieces.
+   - Preserve ordering and stream mapping.
+   - Measure first-response timing, completion timing and the gaps between pieces, without restarting D.
