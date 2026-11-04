@@ -24,3 +24,26 @@ whether Dr. Lin's planner (`lin/padding_planner.py`, sha256 recorded in the JSON
   differs to make up the size (at target 292: 1024–1156 against 1024–1152).
 - **What equal headers would need:** the SEL-751's response claiming analog points 21–22 inside its normal index
   range. Philip decided against this on 4 Nov: no fictitious points that reproduce another relay's real point map.
+
+## Observer view of today's images (`observer_view_20261104.json` / `.md`, 4 Nov 2026)
+
+`scripts/devices/observer_view.py` puts, per relay, every feature a passive observer can read from the device files
+(`devices/schweitzer_*.json`, built from `devices/observations_20261104T174111.json`), with a `differs` flag:
+native and padded wire octets, link-frame sizes and object headers per READ class (the padded image is the device
+file's own prefix plan, rebuilt and checked against it), plus the TCP/IP header fields from `tcp_profile`. Command
+and input sha256 are in the JSON's `provenance`.
+
+| Feature | SEL-751 (.7) | SEL-787 (.8) | Hidden by today's padding? |
+|---|---|---|---|
+| Mixed READ: size, frames, object headers | 293; 202+91; same objects | same | yes, identical |
+| Integrity READ size | 294 | 294 | yes |
+| Integrity READ link frames (wire octets) | 160 + 134 | 154 + 140 | **no** |
+| Integrity READ padding object (g30v4) | 1024–1085 | 1024–1083 | **no** |
+| Integrity READ analog range (g30v4) | 0–20 | 0–22 | **no** (Philip: no fictitious points) |
+| SYN-ACK options, window, TTL, data header octets | same | same | not needed |
+| IP DF bit, every segment | clear | set | **no** |
+| TCP timestamp value | ~2.27 x 10^9 | ~1.98 x 10^7 | **no** |
+
+The last two are outside the DNP3 payload, so no padding or timing policy changes them; hiding them would need the
+switch to rewrite DF and the TCP timestamps on every segment (and the master's echoes back). That is a scope
+decision for Philip before b13 is designed, not something assumed here.
