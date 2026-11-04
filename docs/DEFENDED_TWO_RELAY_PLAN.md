@@ -94,3 +94,9 @@ commit + D) does not depend on the device.
 
 Build order: 1 (profiler) → 2 (rows and installer) → 3 (b13 and its gates) → 4 (hardware). Each step is test-first,
 and each ends with its own verification before the next starts.
+
+## Status
+
+- **Step 1, device profiler: done (4 Nov).** `scripts/devices/probe_agent.py` and `profile_devices.py`, 22 tests,
+  cold-reviewed and fixed. The live run on the relay leg profiled both relays as defendable (`devices/README.md`).
+- **Step 2, multi-device profile rows and installer:** next.

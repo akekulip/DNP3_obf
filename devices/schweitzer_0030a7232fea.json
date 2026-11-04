@@ -1,0 +1,305 @@
+{
+ "schema": "device-profile-v1",
+ "identity": {
+  "ip": "192.168.10.8",
+  "mac": "00:30:a7:23:2f:ea",
+  "vendor": "schweitzer",
+  "tcp": "accepted",
+  "link_address": 0,
+  "ack_case": "A",
+  "object_map": [
+   {
+    "group": 1,
+    "variation": 2,
+    "qualifier": "0x00",
+    "start": 0,
+    "stop": 15
+   },
+   {
+    "group": 10,
+    "variation": 2,
+    "qualifier": "0x00",
+    "start": 0,
+    "stop": 31
+   },
+   {
+    "group": 30,
+    "variation": 4,
+    "qualifier": "0x00",
+    "start": 0,
+    "stop": 22
+   }
+  ],
+  "natives": {
+   "mixed": {
+    "wire_octets": 91,
+    "frames": [
+     71
+    ],
+    "native_hex": "05644c4401000000bb94d7c1818000010200000f810101010101936b010101010101010101011e0100000701e7080000000001000000000100000000010034e7000000010000000001000000000100006eaf00000100000000f9dc"
+   },
+   "integrity": {
+    "wire_octets": 140,
+    "frames": [
+     114
+    ],
+    "native_hex": "05647744010000007414dbc5818000010200000f8101010101015113010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001600000000000000000000000001cd00000000000000000000000000000000ffff00000000000000000000000000000a008e8b3c00a08b"
+   },
+   "select_operate": {
+    "wire_octets": 49,
+    "derived": "the response echoes the guarded CROB request; no SELECT was sent"
+   }
+  }
+ },
+ "defendable": true,
+ "problems": [],
+ "profile": {
+  "device": "schweitzer 00:30:a7:23:2f:ea at 192.168.10.8 (profiled 2026-11-04)",
+  "link": {
+   "start": "0x0564",
+   "ctrl_master": "0xc4",
+   "ctrl_outstation": "0x44"
+  },
+  "fir_fin": {
+   "transport": 3,
+   "application": "0xc"
+  },
+  "select_operate": {
+   "request_funcs": [
+    3,
+    4
+   ],
+   "response_func": "0x81",
+   "object": {
+    "group": 12,
+    "variation": 1,
+    "qualifier": "0x17",
+    "count": 2
+   },
+   "crobs": [
+    {
+     "index": 1,
+     "code": 1,
+     "count": 1,
+     "on_ms": 200,
+     "off_ms": 0
+    },
+    {
+     "index": 3,
+     "code": 1,
+     "count": 1,
+     "on_ms": 200,
+     "off_ms": 0
+    }
+   ]
+  },
+  "read": {
+   "func": 1,
+   "response_func": "0x81",
+   "request_full": [
+    {
+     "group": 60,
+     "variation": 2,
+     "qualifier": "0x06"
+    },
+    {
+     "group": 60,
+     "variation": 3,
+     "qualifier": "0x06"
+    },
+    {
+     "group": 60,
+     "variation": 4,
+     "qualifier": "0x06"
+    },
+    {
+     "group": 60,
+     "variation": 1,
+     "qualifier": "0x06"
+    }
+   ],
+   "request_ranges": [
+    {
+     "group": 1,
+     "variation": 2,
+     "qualifier": "0x00",
+     "start": 0,
+     "stop": 15
+    },
+    {
+     "group": 30,
+     "variation": 1,
+     "qualifier": "0x00",
+     "start": 0,
+     "stop": 7
+    }
+   ],
+   "response_first_object": {
+    "group": 1,
+    "variation": 2,
+    "qualifier": "0x00",
+    "start": 0,
+    "stop": 15
+   },
+   "responses": [
+    {
+     "name": "mixed",
+     "user_octets": 71
+    },
+    {
+     "name": "integrity",
+     "user_octets": 114
+    }
+   ]
+  }
+ },
+ "images": {
+  "mixed": {
+   "target": 293,
+   "padding_octet": 0,
+   "status": "valid",
+   "construction": "prefix-switch",
+   "switch": {
+    "prefix_link_len": 175,
+    "native_link_len": 76,
+    "link_crc_delta": 11485,
+    "prefix_octets": 202,
+    "prefix_user_octets": 170,
+    "synthetic_octets": 169,
+    "block0_synthetic_hex": "0102010004a10400000000",
+    "prefix_blocks": [
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     }
+    ],
+    "continuation_slot_hex": "00000000",
+    "image_total": 293,
+    "image_ip_len": 345,
+    "native_ip_len": 143,
+    "len_delta": 202,
+    "e_first_object_hex": "0102010004",
+    "frames": [
+     202,
+     91
+    ],
+    "parity_ok": true
+   },
+   "reason": null
+  },
+  "integrity": {
+   "target": 294,
+   "padding_octet": 0,
+   "status": "valid",
+   "construction": "prefix-switch",
+   "switch": {
+    "prefix_link_len": 133,
+    "native_link_len": 119,
+    "link_crc_delta": 2576,
+    "prefix_octets": 154,
+    "prefix_user_octets": 128,
+    "synthetic_octets": 127,
+    "block0_synthetic_hex": "1e040100043b0400000000",
+    "prefix_blocks": [
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     },
+     {
+      "data_hex": "00000000000000000000000000000000",
+      "crc_field": 65535,
+      "all_zero": true
+     }
+    ],
+    "continuation_slot_hex": "00000000",
+    "image_total": 294,
+    "image_ip_len": 346,
+    "native_ip_len": 192,
+    "len_delta": 154,
+    "e_first_object_hex": "1e04010004",
+    "frames": [
+     154,
+     140
+    ],
+    "parity_ok": true
+   },
+   "reason": null
+  }
+ },
+ "targets": {
+  "mixed": 293,
+  "integrity": 294
+ }
+}

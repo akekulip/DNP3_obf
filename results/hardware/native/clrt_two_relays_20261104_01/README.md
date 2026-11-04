@@ -68,6 +68,14 @@ Chance is 0.5 on both. Sources: `analysis/device_fingerprint/device_fingerprint.
   - Formby's substation devices had stable CLRTs of tens to hundreds of milliseconds, where two moments sufficed.
     These two relays differ mainly in the shape of a multimodal distribution, which the 200-bin histogram captures.
 
+**Timestamp resolution.** The timestamps are Vision's kernel software receive times (SO_TIMESTAMPNS). The NIC
+batches receive interrupts (adaptive coalescing, about 50 us; `scripts/hardware/restore_baseline/vision_rx_coalesce.json`),
+so an ACK and a response that arrive within one batch get almost the same time.
+- The near-zero mode is real: the response follows the ACK within one coalescing window.
+- Its exact values below about 0.1 ms are quantized and are not a device property.
+- The 200-bin signature's bins are wider than that (H / 199, about 0.15 ms or more), so the classifier is not
+  resolving the quantization.
+
 **What it does not show.**
 - **Sample:** this is one 4-minute collection per relay, through the switch's production program, on a single READ
   type (class 0).

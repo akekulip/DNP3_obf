@@ -337,3 +337,4 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - Record and figure: results/hardware/native/clrt_two_relays_20261104_01/.
   - PRT waits on Philip: control points, unsolicited responses, physical loop.
 - Philip: CLRT only for now; PRT later (plan in docs/PRT_PLAN.md).
+- Defended plan step 1 done: device profiler (scripts/devices/, devices/), both relays defendable. Next: step 2 (multi-device profile rows + installer).
