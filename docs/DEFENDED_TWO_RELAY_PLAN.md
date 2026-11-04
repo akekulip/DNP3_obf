@@ -105,6 +105,14 @@ commit + D) does not depend on the device.
 Build order: 1 (profiler) → 2 (rows and installer) → 3 (b13 and its gates) → 4 (hardware). Each step is test-first,
 and each ends with its own verification before the next starts.
 
+Decisions after step 2 (Philip, 4 Nov 2026, answering the T0b findings):
+- **Normalize DF and the TCP timestamp in b13.** One DF value for every relay (IP checksum updated); TSval
+  rewritten with a per-connection offset, undone on the master's TSecr echo. Without both, a single packet names the
+  relay (`results/devices/README.md`). Tofino feasibility of the TSval offset is measured by compiling, not assumed.
+- **Integrity image: equal size and equal frame split.** Validate a common split (e.g. 147 + 147 = 294) in software,
+  with receiver acceptance qualified, before any P4. Original points stay and no fictitious points are added, so the
+  object headers (g30v4 0-20 vs 0-22, padding ranges) remain a stated, measured difference.
+
 ## Status
 
 - **Step 1, device profiler: done (4 Nov).** `scripts/devices/probe_agent.py` and `profile_devices.py`, 22 tests,
