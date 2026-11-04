@@ -1,0 +1,867 @@
+{
+  "application_byte_mapping": [
+    {
+      "native_application_interval": [
+        0,
+        4
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        11,
+        15
+      ],
+      "output_application_interval": [
+        0,
+        4
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        11,
+        15
+      ]
+    },
+    {
+      "native_application_interval": [
+        4,
+        15
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        15,
+        26
+      ],
+      "output_application_interval": [
+        173,
+        184
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        217,
+        228
+      ]
+    },
+    {
+      "native_application_interval": [
+        15,
+        31
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        28,
+        44
+      ],
+      "output_application_interval": [
+        184,
+        200
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        230,
+        246
+      ]
+    },
+    {
+      "native_application_interval": [
+        31,
+        47
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        46,
+        62
+      ],
+      "output_application_interval": [
+        200,
+        216
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        248,
+        264
+      ]
+    },
+    {
+      "native_application_interval": [
+        47,
+        63
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        64,
+        80
+      ],
+      "output_application_interval": [
+        216,
+        232
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        266,
+        282
+      ]
+    },
+    {
+      "native_application_interval": [
+        63,
+        70
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        82,
+        89
+      ],
+      "output_application_interval": [
+        232,
+        239
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        284,
+        291
+      ]
+    }
+  ],
+  "bounds": {
+    "framing": "canonical 249-application-octet segments",
+    "index_allocation": "ascending contiguous reserved indices, separately for each group/variation",
+    "max_additional_headers": 3,
+    "max_app_bytes": 2048,
+    "max_contiguous_extensions_per_type": 1,
+    "max_frames": 9,
+    "max_points": 256,
+    "object_placement": "switch prefix frame before the native objects",
+    "permitted_types": [
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        2
+      ],
+      [
+        30,
+        3
+      ],
+      [
+        30,
+        4
+      ],
+      [
+        30,
+        5
+      ]
+    ],
+    "placement": "prefix",
+    "qualifiers": [
+      0,
+      1
+    ],
+    "reserved_range": [
+      1024,
+      4095
+    ]
+  },
+  "byte_accounting": {
+    "native": {
+      "application": 70,
+      "data_block_crcs": 10,
+      "link_headers_including_header_crcs": 10,
+      "tcp_payload": 91,
+      "transport_headers": 1
+    },
+    "prepared": {
+      "application": 239,
+      "data_block_crcs": 32,
+      "link_headers_including_header_crcs": 20,
+      "tcp_payload": 293,
+      "transport_headers": 2
+    }
+  },
+  "catalogue": [
+    {
+      "group": 1,
+      "point_octets": 1,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 10,
+      "point_octets": 1,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 20,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 1
+    },
+    {
+      "group": 20,
+      "point_octets": 3,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 30,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 1
+    },
+    {
+      "group": 30,
+      "point_octets": 3,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 30,
+      "point_octets": 4,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00000000",
+      "value_rule": "zero value",
+      "variation": 3
+    },
+    {
+      "group": 30,
+      "point_octets": 2,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000",
+      "value_rule": "zero value",
+      "variation": 4
+    },
+    {
+      "group": 30,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 5
+    }
+  ],
+  "construction": "prefix-switch",
+  "frames": [
+    {
+      "application_interval": [
+        0,
+        169
+      ],
+      "child": 0,
+      "data_crcs": [
+        {
+          "crc_hex": "03d9",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            0,
+            16
+          ],
+          "verified": true,
+          "wire_interval": [
+            26,
+            28
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            16,
+            32
+          ],
+          "verified": true,
+          "wire_interval": [
+            44,
+            46
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            32,
+            48
+          ],
+          "verified": true,
+          "wire_interval": [
+            62,
+            64
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            48,
+            64
+          ],
+          "verified": true,
+          "wire_interval": [
+            80,
+            82
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            64,
+            80
+          ],
+          "verified": true,
+          "wire_interval": [
+            98,
+            100
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            80,
+            96
+          ],
+          "verified": true,
+          "wire_interval": [
+            116,
+            118
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            96,
+            112
+          ],
+          "verified": true,
+          "wire_interval": [
+            134,
+            136
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            112,
+            128
+          ],
+          "verified": true,
+          "wire_interval": [
+            152,
+            154
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            128,
+            144
+          ],
+          "verified": true,
+          "wire_interval": [
+            170,
+            172
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            144,
+            160
+          ],
+          "verified": true,
+          "wire_interval": [
+            188,
+            190
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 10,
+          "provenance": "new",
+          "user_interval": [
+            160,
+            170
+          ],
+          "verified": true,
+          "wire_interval": [
+            200,
+            202
+          ]
+        }
+      ],
+      "header_crc": {
+        "crc_hex": "9749",
+        "provenance": "new",
+        "verified": true
+      },
+      "index": 0,
+      "link_header_hex": "0564af4401000000",
+      "transport": {
+        "fin": false,
+        "fir": true,
+        "sequence": 16
+      },
+      "user_octets": 170,
+      "wire_interval": [
+        0,
+        202
+      ],
+      "wire_octets": 202
+    },
+    {
+      "application_interval": [
+        169,
+        239
+      ],
+      "child": 0,
+      "data_crcs": [
+        {
+          "crc_hex": "8689",
+          "data_octets": 16,
+          "provenance": "updated",
+          "user_interval": [
+            0,
+            16
+          ],
+          "verified": true,
+          "wire_interval": [
+            228,
+            230
+          ]
+        },
+        {
+          "crc_hex": "e708",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            16,
+            32
+          ],
+          "verified": true,
+          "wire_interval": [
+            246,
+            248
+          ]
+        },
+        {
+          "crc_hex": "4317",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            32,
+            48
+          ],
+          "verified": true,
+          "wire_interval": [
+            264,
+            266
+          ]
+        },
+        {
+          "crc_hex": "684b",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            48,
+            64
+          ],
+          "verified": true,
+          "wire_interval": [
+            282,
+            284
+          ]
+        },
+        {
+          "crc_hex": "ed51",
+          "data_octets": 7,
+          "provenance": "retained",
+          "user_interval": [
+            64,
+            71
+          ],
+          "verified": true,
+          "wire_interval": [
+            291,
+            293
+          ]
+        }
+      ],
+      "header_crc": {
+        "crc_hex": "bb94",
+        "provenance": "retained",
+        "verified": true
+      },
+      "index": 1,
+      "link_header_hex": "05644c4401000000",
+      "transport": {
+        "fin": true,
+        "fir": false,
+        "sequence": 17
+      },
+      "user_octets": 71,
+      "wire_interval": [
+        202,
+        293
+      ],
+      "wire_octets": 91
+    }
+  ],
+  "insertions": [
+    {
+      "extended_object_index": null,
+      "first_index": 1024,
+      "group": 1,
+      "header_hex": "0102010004a104",
+      "kind": "append",
+      "last_index": 1185,
+      "new_type": false,
+      "point_count": 162,
+      "point_octets": 1,
+      "qualifier": 1,
+      "synthetic_point_hex": "00",
+      "variation": 2
+    }
+  ],
+  "inventory": {
+    "application_header_hex": "c0818000",
+    "application_octets": 70,
+    "frames": [
+      {
+        "application_interval": [
+          0,
+          70
+        ],
+        "child": 0,
+        "data_crcs": [
+          {
+            "crc_hex": "56a8",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              0,
+              16
+            ],
+            "verified": true,
+            "wire_interval": [
+              26,
+              28
+            ]
+          },
+          {
+            "crc_hex": "e708",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              16,
+              32
+            ],
+            "verified": true,
+            "wire_interval": [
+              44,
+              46
+            ]
+          },
+          {
+            "crc_hex": "4317",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              32,
+              48
+            ],
+            "verified": true,
+            "wire_interval": [
+              62,
+              64
+            ]
+          },
+          {
+            "crc_hex": "684b",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              48,
+              64
+            ],
+            "verified": true,
+            "wire_interval": [
+              80,
+              82
+            ]
+          },
+          {
+            "crc_hex": "ed51",
+            "data_octets": 7,
+            "provenance": "input",
+            "user_interval": [
+              64,
+              71
+            ],
+            "verified": true,
+            "wire_interval": [
+              89,
+              91
+            ]
+          }
+        ],
+        "header_crc": {
+          "crc_hex": "bb94",
+          "provenance": "input",
+          "verified": true
+        },
+        "index": 0,
+        "link_header_hex": "05644c4401000000",
+        "transport": {
+          "fin": true,
+          "fir": true,
+          "sequence": 16
+        },
+        "user_octets": 71,
+        "wire_interval": [
+          0,
+          91
+        ],
+        "wire_octets": 91
+      }
+    ],
+    "native_total": 91,
+    "objects": [
+      {
+        "application_interval": [
+          4,
+          25
+        ],
+        "data_interval": [
+          9,
+          25
+        ],
+        "first_index": 0,
+        "group": 1,
+        "header_hex": "010200000f",
+        "last_index": 15,
+        "original_hex": "010200000f81010101010101010101010101010101",
+        "point_count": 16,
+        "point_octets": 1,
+        "qualifier": 0,
+        "variation": 2
+      },
+      {
+        "application_interval": [
+          25,
+          70
+        ],
+        "data_interval": [
+          30,
+          70
+        ],
+        "first_index": 0,
+        "group": 30,
+        "header_hex": "1e01000007",
+        "last_index": 7,
+        "original_hex": "1e01000007010200000001090000000102000000010500000001080000000105000000010e000000013c000000",
+        "point_count": 8,
+        "point_octets": 5,
+        "qualifier": 0,
+        "variation": 1
+      }
+    ],
+    "piece_lengths": [
+      91
+    ],
+    "sequence": 16,
+    "status": "valid"
+  },
+  "mapping_scope": "relative TCP payload boundaries and exact retained application-byte spans; not a TCP ACK-translation implementation",
+  "native_application_octets": 70,
+  "native_piece_lengths": [
+    91
+  ],
+  "native_sha256": "6c3800b64e4d247162f194b465a9673905193ffd0f75d5168b6f66ac831b8667",
+  "native_total": 91,
+  "objective": {
+    "additional_frames": 1,
+    "additional_object_headers": 1,
+    "final_tie": "lexicographic application encoding",
+    "new_types": 0,
+    "synthetic_points": 162
+  },
+  "output_application_octets": 239,
+  "output_hex": "0564af4401000000974950c08180000102010004a1040000000003d900000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000ffff05644c4401000000bb949100000000010200000f8101010101018689010101010101010101011e0100000701e70802000000010900000001020000000105431700000001080000000105000000010e00684b0000013c000000ed51",
+  "output_piece_hex": [
+    "0564af4401000000974950c08180000102010004a1040000000003d900000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000ffff05644c4401000000bb949100000000010200000f8101010101018689010101010101010101011e0100000701e70802000000010900000001020000000105431700000001080000000105000000010e00684b0000013c000000ed51"
+  ],
+  "output_piece_lengths": [
+    293
+  ],
+  "output_sha256": "317a1e3fea57b4f650d0f0efc0d4c2aa8f28de2e551b8dc6fdf1e7f46e8456c8",
+  "output_total": 293,
+  "status": "valid",
+  "stream_mapping": [
+    {
+      "child": 0,
+      "expansion": 202,
+      "native_interval": [
+        0,
+        91
+      ],
+      "output_interval": [
+        0,
+        293
+      ]
+    }
+  ],
+  "switch": {
+    "block0_synthetic_hex": "0102010004a10400000000",
+    "continuation_slot_hex": "00000000",
+    "e_first_object_hex": "0102010004",
+    "frames": [
+      202,
+      91
+    ],
+    "image_ip_len": 345,
+    "image_total": 293,
+    "len_delta": 202,
+    "link_crc_delta": 11485,
+    "native_ip_len": 143,
+    "native_link_len": 76,
+    "parity_ok": true,
+    "prefix_blocks": [
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000"
+      }
+    ],
+    "prefix_link_len": 175,
+    "prefix_octets": 202,
+    "prefix_user_octets": 170,
+    "synthetic_octets": 169
+  },
+  "target": 293,
+  "validation": {
+    "all_lengths_and_crcs_valid": true,
+    "checked_by": "scripts/model/dnp3_std.py",
+    "hardware_qualification": "not tested",
+    "original_bytes_stay_in_children": true,
+    "original_object_headers_unchanged": true,
+    "original_point_bytes_preserved": true,
+    "p4_qualification": "not tested",
+    "receiver_acceptance": "not tested",
+    "single_application_header": true
+  }
+}

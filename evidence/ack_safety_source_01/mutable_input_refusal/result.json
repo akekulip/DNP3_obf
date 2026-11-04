@@ -1,0 +1,24 @@
+{
+  "schema": "split-read-ack-source-audit-v1",
+  "status": "FAIL",
+  "software_only": true,
+  "started_utc": "2026-11-03T05:28:23.289955+00:00",
+  "audit_script_sha256": "2e2baa116418c51a51b93f2f9e566db50a066168a73ca634dab84fac2f3e590b",
+  "policies": {
+    "native_unexpanded": "identity within released native extent; shared arithmetic for off/timing-only",
+    "split409_padded": "0..315 -> 0; 316..408 -> 292; 409 -> 377; shared arithmetic for size-only/combined",
+    "first_only": "released extent is 292 native, or 316 padded",
+    "both": "released extent is 377 native, or 409 padded"
+  },
+  "limits": [
+    "Only genuine cumulative ACKs within the released extent are enumerated; no beyond-end ACK claim.",
+    "Source-table evaluation and selected arithmetic are not compiled P4 execution or model evidence.",
+    "No kernel/endpoint progress, window/loss liveness, hardware timing, or deployment qualification.",
+    "Legacy one-child profiles and historical prefix-only 377->401 are not tested by this audit.",
+    "No coverage claim for arbitrary TCP cuts, application-fragment series, or other profiles.",
+    "T and x are hash-pinned context only; this audit executes neither control."
+  ],
+  "checks": {},
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Philip\\OneDrive - University of Rhode Island\\Documents\\ChatGPT\\ONR Slide\\build\\lin_offline\\source\\lin\\ack_safety_audit.py\", line 319, in main\n    report[\"verified_input_sha256\"] = verify_inputs()\n                                      ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Philip\\OneDrive - University of Rhode Island\\Documents\\ChatGPT\\ONR Slide\\build\\lin_offline\\source\\lin\\ack_safety_audit.py\", line 49, in verify_inputs\n    require(actual == PINS, {\"input_hash_mismatch\": {\n  File \"C:\\Users\\Philip\\OneDrive - University of Rhode Island\\Documents\\ChatGPT\\ONR Slide\\build\\lin_offline\\source\\lin\\ack_safety_audit.py\", line 40, in require\n    raise AssertionError(detail)\nAssertionError: {'input_hash_mismatch': {'p4/response_only_split_e_functional.p4': {'expected': 'd2f8c76854e1d07177c1fc2e63fc336c66c596761df56597ee431ade6064db18', 'actual': '8f3a52f1ba9e858690cf860019f31e0c9253f47dd852dc1c016a352527d230fe'}}}\n",
+  "finished_utc": "2026-11-03T05:28:23.295955+00:00"
+}

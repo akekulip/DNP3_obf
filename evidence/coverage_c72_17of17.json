@@ -1,0 +1,2321 @@
+{
+ "schema": "lin-coverage-audit-v1",
+ "build_out": "results/builds/c72/compile_local/out",
+ "logs": [
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_abandon_c72_ref_01/model_20261103_095715.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_abort_c72_ref_01/model_20261103_095735.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_contention_c72_ref_01/model_20261103_100036.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_control_timing_c72_ref_01/model_20261103_100850.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_dup_c72_ref_01/model_20261103_101150.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_repeat_c72_ref_01/model_20261103_101551.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_response_ready_c72_ref_01/model_20261103_101827.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_select_lifecycle_c72_ref_01/model_20261103_102352.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_smoke_c72_ref_01/model_20261103_102454.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_smoke_sizeoff_c72_ref_01/model_20261103_102511.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_01/results/models/c72_ref/model_two_read_robust_c72_ref_01/model_20261103_102529.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_fin_busy_c72_ref_01/model_20261103_102831.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_packets_c72_ref_01/model_20261103_102915.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_policy_boundary_c72_ref_01/model_20261103_103320.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_policy_c72_ref_01/model_20261103_103219.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_rearm_c72_ref_01/model_20261103_103551.log",
+  "/home/philip/Projects/DNP3-lin-offline-validation/gate_c72_ref_02/results/models/c72_ref/model_relay_sbo_c72_ref_01/model_20261103_103748.log"
+ ],
+ "tables": {
+  "p0:egress_reset_invalidated_checksum_fields_0": {
+   "direction": "egress",
+   "actions": [
+    "__reset_invalidated_checksum_fields__"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "__reset_invalidated_checksum_fields__": 2196
+   }
+  },
+  "p0:egress_reset_invalidated_checksum_fields_1": {
+   "direction": "egress",
+   "actions": [
+    "__reset_invalidated_checksum_fields__"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "__reset_invalidated_checksum_fields__": 2196
+   }
+  },
+  "p0:egresshdr.ip.checksum_encode_update_condition_4_egress": {
+   "direction": "egress",
+   "actions": [
+    "_set_checksum_update_",
+    "__nop_"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8399,
+   "actions_executed": {
+    "_set_checksum_update_": 33596,
+    "__nop_": 0
+   }
+  },
+  "p0:egresshdr.tcp.checksum_encode_update_condition_5_egress": {
+   "direction": "egress",
+   "actions": [
+    "_set_checksum_update_",
+    "__nop_"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8399,
+   "actions_executed": {
+    "_set_checksum_update_": 33596,
+    "__nop_": 0
+   }
+  },
+  "p0:leff_t_0$precompute": {
+   "direction": "egress",
+   "actions": [
+    "$precompute"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "$precompute": 16798
+   }
+  },
+  "p0:n_IgParser.$PORT_METADATA": {
+   "direction": "ingress",
+   "actions": [
+    "set_port_metadata"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "set_port_metadata": 0
+   }
+  },
+  "p0:n_Ingress.ack_native_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.ack_native"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.ack_native": 20698
+   }
+  },
+  "p0:n_Ingress.application_state_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.store_control_state",
+    "n_Ingress.store_read_state",
+    "n_Ingress.compare_control_state",
+    "n_Ingress.compare_read_state",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 2873,
+   "actions_executed": {
+    "n_Ingress.store_control_state": 551,
+    "n_Ingress.store_read_state": 385,
+    "n_Ingress.compare_control_state": 1136,
+    "n_Ingress.compare_read_state": 801,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.busy_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.busy_pass",
+    "n_Ingress.busy_drop",
+    "n_Ingress.busy_retry",
+    "n_Ingress.busy_retry_next",
+    "n_Ingress.busy_retry_rst",
+    "n_Ingress.busy_retry_rst_next",
+    "n_Ingress.busy_retry_ack",
+    "n_Ingress.busy_exhausted",
+    "n_Ingress.retry_stale"
+   ],
+   "stages": [],
+   "applied": 648,
+   "hit": 648,
+   "actions_executed": {
+    "n_Ingress.busy_pass": 0,
+    "n_Ingress.busy_drop": 0,
+    "n_Ingress.busy_retry": 181,
+    "n_Ingress.busy_retry_next": 275,
+    "n_Ingress.busy_retry_rst": 5,
+    "n_Ingress.busy_retry_rst_next": 134,
+    "n_Ingress.busy_retry_ack": 53,
+    "n_Ingress.busy_exhausted": 0,
+    "n_Ingress.retry_stale": 0
+   }
+  },
+  "p0:n_Ingress.client_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.load_client",
+    "n_Ingress.store_client"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 1160,
+   "actions_executed": {
+    "n_Ingress.load_client": 19538,
+    "n_Ingress.store_client": 1160
+   }
+  },
+  "p0:n_Ingress.committed_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.committed_to_t",
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 944,
+   "hit": 944,
+   "actions_executed": {
+    "n_Ingress.committed_to_t": 944,
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:n_Ingress.compare_operate_inputs_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.compare_operate_inputs",
+    "n_Ingress.compare_operate_store_inputs"
+   ],
+   "stages": [],
+   "applied": 1056,
+   "hit": 264,
+   "actions_executed": {
+    "n_Ingress.compare_operate_inputs": 792,
+    "n_Ingress.compare_operate_store_inputs": 264
+   }
+  },
+  "p0:n_Ingress.compare_response_inputs_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.compare_response_inputs"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.compare_response_inputs": 2495
+   }
+  },
+  "p0:n_Ingress.compare_select_inputs_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.compare_select_inputs"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.compare_select_inputs": 1252
+   }
+  },
+  "p0:n_Ingress.connection": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.forward_flow",
+    "n_Ingress.reverse_flow",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 21649,
+   "actions_executed": {
+    "n_Ingress.forward_flow": 13148,
+    "n_Ingress.reverse_flow": 8501,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.continuation_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.next_stage",
+    "n_Ingress.carry_current",
+    "n_Ingress.abort_work",
+    "n_Ingress.emit_tev",
+    "n_Ingress.deny",
+    "n_Ingress.terminal_open",
+    "n_Ingress.terminal_synack",
+    "n_Ingress.commit_before_t",
+    "n_Ingress.terminal_abort",
+    "n_Ingress.terminal_ack",
+    "n_Ingress.terminal_strip"
+   ],
+   "stages": [],
+   "applied": 14247,
+   "hit": 14244,
+   "actions_executed": {
+    "n_Ingress.next_stage": 2793,
+    "n_Ingress.carry_current": 5189,
+    "n_Ingress.abort_work": 1514,
+    "n_Ingress.emit_tev": 1643,
+    "n_Ingress.deny": 35,
+    "n_Ingress.terminal_open": 224,
+    "n_Ingress.terminal_synack": 223,
+    "n_Ingress.commit_before_t": 944,
+    "n_Ingress.terminal_abort": 757,
+    "n_Ingress.terminal_ack": 946,
+    "n_Ingress.terminal_strip": 11
+   }
+  },
+  "p0:n_Ingress.control_state_delta_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.control_state_delta"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.control_state_delta": 1136
+   }
+  },
+  "p0:n_Ingress.crc_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.crc_head",
+    "n_Ingress.crc_head_first",
+    "n_Ingress.crc_head_first_shallow",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 10138,
+   "actions_executed": {
+    "n_Ingress.crc_head": 2393,
+    "n_Ingress.crc_head_first": 5944,
+    "n_Ingress.crc_head_first_shallow": 1801,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.data_connection": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.configure",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 5944,
+   "hit": 5944,
+   "actions_executed": {
+    "n_Ingress.configure": 5944,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.epoch_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.load_epoch",
+    "n_Ingress.diff_epoch",
+    "n_Ingress.store_epoch"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 5993,
+   "actions_executed": {
+    "n_Ingress.load_epoch": 5769,
+    "n_Ingress.diff_epoch": 14705,
+    "n_Ingress.store_epoch": 224
+   }
+  },
+  "p0:n_Ingress.first_event": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.count_refused",
+    "n_Ingress.count_resent",
+    "n_Ingress.count_replay_refused",
+    "NoAction",
+    "n_Ingress.first_close_qualified",
+    "n_Ingress.first_close_ack_qualified",
+    "n_Ingress.close_forward",
+    "n_Ingress.first_close_ack",
+    "n_Ingress.first_syn",
+    "n_Ingress.first_synack",
+    "n_Ingress.first_ack",
+    "n_Ingress.first_close",
+    "n_Ingress.first_select",
+    "n_Ingress.first_response",
+    "n_Ingress.first_operate",
+    "n_Ingress.first_read_request",
+    "n_Ingress.first_read_ack",
+    "n_Ingress.first_read_response",
+    "n_Ingress.first_response_op",
+    "n_Ingress.first_replay",
+    "n_Ingress.forward_original",
+    "n_Ingress.forward_retry_duplicate",
+    "n_Ingress.first_operate_dup",
+    "n_Ingress.first_request_dup",
+    "n_Ingress.first_response_dup"
+   ],
+   "stages": [],
+   "applied": 5121,
+   "hit": 4347,
+   "actions_executed": {
+    "n_Ingress.count_refused": 15,
+    "n_Ingress.count_resent": 0,
+    "n_Ingress.count_replay_refused": 0,
+    "NoAction": 353966,
+    "n_Ingress.first_close_qualified": 341,
+    "n_Ingress.first_close_ack_qualified": 123,
+    "n_Ingress.close_forward": 0,
+    "n_Ingress.first_close_ack": 0,
+    "n_Ingress.first_syn": 224,
+    "n_Ingress.first_synack": 223,
+    "n_Ingress.first_ack": 222,
+    "n_Ingress.first_close": 0,
+    "n_Ingress.first_select": 305,
+    "n_Ingress.first_response": 305,
+    "n_Ingress.first_operate": 246,
+    "n_Ingress.first_read_request": 385,
+    "n_Ingress.first_read_ack": 666,
+    "n_Ingress.first_read_response": 379,
+    "n_Ingress.first_response_op": 244,
+    "n_Ingress.first_replay": 0,
+    "n_Ingress.forward_original": 612,
+    "n_Ingress.forward_retry_duplicate": 0,
+    "n_Ingress.first_operate_dup": 8,
+    "n_Ingress.first_request_dup": 24,
+    "n_Ingress.first_response_dup": 25
+   }
+  },
+  "p0:n_Ingress.guard": {
+   "direction": "ingress",
+   "actions": [
+    "NoAction",
+    "n_Ingress.go_new",
+    "n_Ingress.go_keep",
+    "n_Ingress.go_ret_work",
+    "n_Ingress.go_ret_nowork",
+    "n_Ingress.refuse_n_ack_return",
+    "n_Ingress.go_ret_abort",
+    "n_Ingress.go_retry",
+    "n_Ingress.go_stale"
+   ],
+   "stages": [],
+   "applied": 20711,
+   "hit": 20698,
+   "actions_executed": {
+    "NoAction": 353966,
+    "n_Ingress.go_new": 4748,
+    "n_Ingress.go_keep": 394,
+    "n_Ingress.go_ret_work": 14247,
+    "n_Ingress.go_ret_nowork": 682,
+    "n_Ingress.refuse_n_ack_return": 0,
+    "n_Ingress.go_ret_abort": 0,
+    "n_Ingress.go_retry": 627,
+    "n_Ingress.go_stale": 0
+   }
+  },
+  "p0:n_Ingress.input_tail_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.input_tail",
+    "n_Ingress.tail_crc_bad"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.input_tail": 3444,
+    "n_Ingress.tail_crc_bad": 4
+   }
+  },
+  "p0:n_Ingress.native_end_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.store_native_end",
+    "n_Ingress.compare_native_end",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 4803,
+   "hit": 1374,
+   "actions_executed": {
+    "n_Ingress.store_native_end": 551,
+    "n_Ingress.compare_native_end": 823,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.network": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.network_accept",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 24789,
+   "actions_executed": {
+    "n_Ingress.network_accept": 24789,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.next_seq_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.next_seq",
+    "n_Ingress.next_control",
+    "n_Ingress.next_response",
+    "n_Ingress.next_read_request",
+    "n_Ingress.next_read_response",
+    "n_Ingress.next_read_len"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 8207,
+   "actions_executed": {
+    "n_Ingress.next_seq": 12491,
+    "n_Ingress.next_control": 2308,
+    "n_Ingress.next_response": 2495,
+    "n_Ingress.next_read_request": 0,
+    "n_Ingress.next_read_response": 0,
+    "n_Ingress.next_read_len": 3404
+   }
+  },
+  "p0:n_Ingress.owner_command": {
+   "direction": "ingress",
+   "actions": [
+    "NoAction",
+    "n_Ingress.close_owner",
+    "n_Ingress.claim_syn",
+    "n_Ingress.claim_synack",
+    "n_Ingress.claim_ack",
+    "n_Ingress.publish_syn",
+    "n_Ingress.publish_synack",
+    "n_Ingress.publish_ack",
+    "n_Ingress.close_pending",
+    "n_Ingress.close_free",
+    "n_Ingress.quarantine_abort",
+    "n_Ingress.claim_select",
+    "n_Ingress.publish_select",
+    "n_Ingress.claim_response",
+    "n_Ingress.publish_response",
+    "n_Ingress.publish_response_failure",
+    "n_Ingress.claim_operate",
+    "n_Ingress.publish_operate",
+    "n_Ingress.claim_read",
+    "n_Ingress.publish_read",
+    "n_Ingress.claim_read_rsp",
+    "n_Ingress.publish_read_rsp",
+    "n_Ingress.claim_response_op",
+    "n_Ingress.publish_response_op"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 5524,
+   "actions_executed": {
+    "NoAction": 353966,
+    "n_Ingress.close_owner": 458,
+    "n_Ingress.claim_syn": 224,
+    "n_Ingress.claim_synack": 223,
+    "n_Ingress.claim_ack": 222,
+    "n_Ingress.publish_syn": 224,
+    "n_Ingress.publish_synack": 223,
+    "n_Ingress.publish_ack": 222,
+    "n_Ingress.close_pending": 0,
+    "n_Ingress.close_free": 0,
+    "n_Ingress.quarantine_abort": 0,
+    "n_Ingress.claim_select": 305,
+    "n_Ingress.publish_select": 305,
+    "n_Ingress.claim_response": 305,
+    "n_Ingress.publish_response": 301,
+    "n_Ingress.publish_response_failure": 4,
+    "n_Ingress.claim_operate": 246,
+    "n_Ingress.publish_operate": 246,
+    "n_Ingress.claim_read": 385,
+    "n_Ingress.publish_read": 385,
+    "n_Ingress.claim_read_rsp": 379,
+    "n_Ingress.publish_read_rsp": 379,
+    "n_Ingress.claim_response_op": 244,
+    "n_Ingress.publish_response_op": 244
+   }
+  },
+  "p0:n_Ingress.owner_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.owner_read",
+    "n_Ingress.owner_cas",
+    "n_Ingress.owner_check"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 11293,
+   "actions_executed": {
+    "n_Ingress.owner_read": 5769,
+    "n_Ingress.owner_cas": 5524,
+    "n_Ingress.owner_check": 9405
+   }
+  },
+  "p0:n_Ingress.ports": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.route",
+    "n_Ingress.normalize_ack",
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 24835,
+   "actions_executed": {
+    "n_Ingress.route": 21695,
+    "n_Ingress.normalize_ack": 3140,
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:n_Ingress.profile": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.eligible",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 3448,
+   "hit": 3444,
+   "actions_executed": {
+    "n_Ingress.eligible": 10131,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.rd_request_two_crc_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.rd_request_full_crc",
+    "n_Ingress.rd_request_mx_crc",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 2393,
+   "hit": 2393,
+   "actions_executed": {
+    "n_Ingress.rd_request_full_crc": 532,
+    "n_Ingress.rd_request_mx_crc": 1861,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_connection": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.read_configure",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 4194,
+   "hit": 4194,
+   "actions_executed": {
+    "n_Ingress.read_configure": 4194,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_input_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.read_request_input",
+    "n_Ingress.read_request_full_input",
+    "n_Ingress.read_request_mx_input",
+    "n_Ingress.read_response_input",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 3404,
+   "actions_executed": {
+    "n_Ingress.read_request_input": 0,
+    "n_Ingress.read_request_full_input": 360,
+    "n_Ingress.read_request_mx_input": 1247,
+    "n_Ingress.read_response_input": 1797,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_request_full_profile": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.eligible",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 532,
+   "hit": 532,
+   "actions_executed": {
+    "n_Ingress.eligible": 10131,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_request_mx_profile": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.eligible",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 1861,
+   "hit": 1861,
+   "actions_executed": {
+    "n_Ingress.eligible": 10131,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_response_profile": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.eligible",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 1801,
+   "hit": 1799,
+   "actions_executed": {
+    "n_Ingress.eligible": 10131,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.read_shallow_admit_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.read_shallow_admit"
+   ],
+   "stages": [],
+   "applied": 1801,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.read_shallow_admit": 1801
+   }
+  },
+  "p0:n_Ingress.real_links_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.store_native_start",
+    "n_Ingress.store_real_links",
+    "n_Ingress.compare_real_links",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 4803,
+   "hit": 1374,
+   "actions_executed": {
+    "n_Ingress.store_native_start": 246,
+    "n_Ingress.store_real_links": 305,
+    "n_Ingress.compare_real_links": 823,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.real_tcp_dst_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.store_real_tcp_dst",
+    "n_Ingress.compare_real_tcp_dst",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 4803,
+   "hit": 1128,
+   "actions_executed": {
+    "n_Ingress.store_real_tcp_dst": 305,
+    "n_Ingress.compare_real_tcp_dst": 823,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.reset_boundary": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.reset_continue",
+    "n_Ingress.emit_reset",
+    "n_Ingress.reset_wait",
+    "n_Ingress.reset_restart_master",
+    "n_Ingress.reset_restart_out",
+    "n_Ingress.terminal_abort"
+   ],
+   "stages": [],
+   "applied": 682,
+   "hit": 682,
+   "actions_executed": {
+    "n_Ingress.reset_continue": 335,
+    "n_Ingress.emit_reset": 335,
+    "n_Ingress.reset_wait": 6,
+    "n_Ingress.reset_restart_master": 3,
+    "n_Ingress.reset_restart_out": 3,
+    "n_Ingress.terminal_abort": 757
+   }
+  },
+  "p0:n_Ingress.response_crct_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.response_crct",
+    "n_Ingress.tail_crc_bad"
+   ],
+   "stages": [],
+   "applied": 2496,
+   "hit": 2496,
+   "actions_executed": {
+    "n_Ingress.response_crct": 2496,
+    "n_Ingress.tail_crc_bad": 4
+   }
+  },
+  "p0:n_Ingress.response_profile": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.eligible",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 2496,
+   "hit": 2495,
+   "actions_executed": {
+    "n_Ingress.eligible": 10131,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.response_status_crc_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.response_status_good",
+    "n_Ingress.response_status_bad"
+   ],
+   "stages": [],
+   "applied": 2496,
+   "hit": 2496,
+   "actions_executed": {
+    "n_Ingress.response_status_good": 2496,
+    "n_Ingress.response_status_bad": 0
+   }
+  },
+  "p0:n_Ingress.retry_epoch_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.retry_epoch_check",
+    "n_Ingress.retry_epoch_note",
+    "n_Ingress.retry_epoch_clear",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 1094,
+   "actions_executed": {
+    "n_Ingress.retry_epoch_check": 654,
+    "n_Ingress.retry_epoch_note": 224,
+    "n_Ingress.retry_epoch_clear": 216,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.retry_valid_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.retry_mark_stale",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 24835,
+   "actions_executed": {
+    "n_Ingress.retry_mark_stale": 0,
+    "NoAction": 353966
+   }
+  },
+  "p0:n_Ingress.sequence_diff": {
+   "direction": "ingress",
+   "actions": [
+    "NoAction",
+    "n_Ingress.diff_syn",
+    "n_Ingress.diff_synack",
+    "n_Ingress.diff_forward",
+    "n_Ingress.diff_reverse",
+    "n_Ingress.diff_reset_forward",
+    "n_Ingress.diff_reset_reverse",
+    "n_Ingress.diff_response",
+    "n_Ingress.diff_read_response"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 20698,
+   "actions_executed": {
+    "NoAction": 353966,
+    "n_Ingress.diff_syn": 908,
+    "n_Ingress.diff_synack": 904,
+    "n_Ingress.diff_forward": 11291,
+    "n_Ingress.diff_reverse": 3300,
+    "n_Ingress.diff_reset_forward": 3,
+    "n_Ingress.diff_reset_reverse": 0,
+    "n_Ingress.diff_response": 2495,
+    "n_Ingress.diff_read_response": 1797
+   }
+  },
+  "p0:n_Ingress.server_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.load_server",
+    "n_Ingress.store_server"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 1151,
+   "actions_executed": {
+    "n_Ingress.load_server": 19547,
+    "n_Ingress.store_server": 1151
+   }
+  },
+  "p0:n_Ingress.snapshot_t": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.snapshot",
+    "n_Ingress.snapshot_lap",
+    "n_Ingress.snapshot_epoch_zero",
+    "n_Ingress.snapshot_retry",
+    "n_Ingress.snapshot_lap_retry"
+   ],
+   "stages": [],
+   "applied": 5121,
+   "hit": 3356,
+   "actions_executed": {
+    "n_Ingress.snapshot": 1765,
+    "n_Ingress.snapshot_lap": 3111,
+    "n_Ingress.snapshot_epoch_zero": 0,
+    "n_Ingress.snapshot_retry": 240,
+    "n_Ingress.snapshot_lap_retry": 5
+   }
+  },
+  "p0:n_Ingress.work.dispatch": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.work.claim_work",
+    "n_Ingress.work.return_work",
+    "n_Ingress.work.read_work",
+    "n_Ingress.work.inspect_work",
+    "n_Ingress.work.unavailable_work"
+   ],
+   "stages": [],
+   "applied": 20698,
+   "hit": 19622,
+   "actions_executed": {
+    "n_Ingress.work.claim_work": 5375,
+    "n_Ingress.work.return_work": 14247,
+    "n_Ingress.work.read_work": 1076,
+    "n_Ingress.work.inspect_work": 0,
+    "n_Ingress.work.unavailable_work": 0
+   }
+  },
+  "p0:r_Egress.acct_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_acct_arm",
+    "r_Egress.do_acct_try",
+    "r_Egress.do_acct_grow",
+    "r_Egress.do_acct_rev",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 4017,
+   "actions_executed": {
+    "r_Egress.do_acct_arm": 223,
+    "r_Egress.do_acct_try": 910,
+    "r_Egress.do_acct_grow": 797,
+    "r_Egress.do_acct_rev": 2087,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.classify_fwd": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.out_commit",
+    "r_Egress.out_translate",
+    "r_Egress.out_zero",
+    "r_Egress.out_drop",
+    "r_Egress.out_replay",
+    "r_Egress.out_stale",
+    "r_Egress.out_reset_front_rd",
+    "r_Egress.out_zero_img_60",
+    "r_Egress.out_zero_img_61",
+    "r_Egress.out_zero_img_141",
+    "r_Egress.out_zero_img_158"
+   ],
+   "stages": [],
+   "applied": 1741,
+   "hit": 1740,
+   "actions_executed": {
+    "r_Egress.out_commit": 910,
+    "r_Egress.out_translate": 797,
+    "r_Egress.out_zero": 0,
+    "r_Egress.out_drop": 1,
+    "r_Egress.out_replay": 25,
+    "r_Egress.out_stale": 0,
+    "r_Egress.out_reset_front_rd": 6,
+    "r_Egress.out_zero_img_60": 0,
+    "r_Egress.out_zero_img_61": 0,
+    "r_Egress.out_zero_img_141": 1,
+    "r_Egress.out_zero_img_158": 1
+   }
+  },
+  "p0:r_Egress.classify_rev": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.rev_translate",
+    "r_Egress.rev_withhold_zero",
+    "r_Egress.rev_withhold_open",
+    "r_Egress.rev_drop"
+   ],
+   "stages": [],
+   "applied": 2908,
+   "hit": 2893,
+   "actions_executed": {
+    "r_Egress.rev_translate": 2135,
+    "r_Egress.rev_withhold_zero": 0,
+    "r_Egress.rev_withhold_open": 758,
+    "r_Egress.rev_drop": 15
+   }
+  },
+  "p0:r_Egress.conn": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.fwd_conn",
+    "r_Egress.rev_conn",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8389,
+   "actions_executed": {
+    "r_Egress.fwd_conn": 1974,
+    "r_Egress.rev_conn": 6415,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.crc_ctl_tail2_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.tail_sequence_crc",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 552,
+   "hit": 552,
+   "actions_executed": {
+    "r_Egress.tail_sequence_crc": 552,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.ctl_pad_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.ctl_eligible"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.ctl_eligible": 549
+   }
+  },
+  "p0:r_Egress.ctl_profile": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.ctl_shape",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 552,
+   "hit": 551,
+   "actions_executed": {
+    "r_Egress.ctl_shape": 551,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.derive_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.derive_end"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.derive_end": 8374
+   }
+  },
+  "p0:r_Egress.envelope_result": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.commit_return",
+    "r_Egress.strip_provenance",
+    "r_Egress.normalization_return",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 4080,
+   "actions_executed": {
+    "r_Egress.commit_return": 944,
+    "r_Egress.strip_provenance": 4300,
+    "r_Egress.normalization_return": 3136,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.finish_forward_sequence_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.finish_forward_sequence"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.finish_forward_sequence": 1741
+   }
+  },
+  "p0:r_Egress.front_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_front_arm",
+    "r_Egress.do_front_step",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 1964,
+   "actions_executed": {
+    "r_Egress.do_front_arm": 223,
+    "r_Egress.do_front_step": 1741,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.fwd_prep_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.fwd_prep_read",
+    "r_Egress.fwd_prep_ctl",
+    "r_Egress.fwd_prep_native"
+   ],
+   "stages": [],
+   "applied": 1741,
+   "hit": 937,
+   "actions_executed": {
+    "r_Egress.fwd_prep_read": 386,
+    "r_Egress.fwd_prep_ctl": 551,
+    "r_Egress.fwd_prep_native": 804
+   }
+  },
+  "p0:r_Egress.img_end_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_end_arm",
+    "r_Egress.do_end_commit",
+    "r_Egress.do_end_fwd",
+    "r_Egress.do_end_rev",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 7915,
+   "actions_executed": {
+    "r_Egress.do_end_arm": 223,
+    "r_Egress.do_end_commit": 910,
+    "r_Egress.do_end_fwd": 831,
+    "r_Egress.do_end_rev": 5951,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.img_start_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_start_arm",
+    "r_Egress.do_start_commit",
+    "r_Egress.do_start_fwd",
+    "r_Egress.do_start_rev",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 7915,
+   "actions_executed": {
+    "r_Egress.do_start_arm": 223,
+    "r_Egress.do_start_commit": 910,
+    "r_Egress.do_start_fwd": 831,
+    "r_Egress.do_start_rev": 5951,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.img_wend_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_wend_arm",
+    "r_Egress.do_wend_commit",
+    "r_Egress.do_wend_fwd",
+    "r_Egress.do_wend_rev",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8127,
+   "hit": 7915,
+   "actions_executed": {
+    "r_Egress.do_wend_arm": 223,
+    "r_Egress.do_wend_commit": 910,
+    "r_Egress.do_wend_fwd": 831,
+    "r_Egress.do_wend_rev": 5951,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.in_cb0_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.in_cb0"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.in_cb0": 552
+   }
+  },
+  "p0:r_Egress.in_ct_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.tail_status_crc",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 552,
+   "hit": 552,
+   "actions_executed": {
+    "r_Egress.tail_status_crc": 552,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.in_dl_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.in_dl"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.in_dl": 3828
+   }
+  },
+  "p0:r_Egress.ina_img_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.set_ina",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 937,
+   "actions_executed": {
+    "r_Egress.set_ina": 937,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.isn_access": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.open_isn",
+    "r_Egress.check_isn",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 3360,
+   "actions_executed": {
+    "r_Egress.open_isn": 224,
+    "r_Egress.check_isn": 3136,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.leff_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.leff_off",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8399,
+   "actions_executed": {
+    "r_Egress.leff_off": 8399,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.lifecycle_access": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.normalize_epoch",
+    "r_Egress.check_epoch",
+    "r_Egress.open_epoch",
+    "r_Egress.first_epoch",
+    "r_Egress.reject_lifetime",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8399,
+   "actions_executed": {
+    "r_Egress.normalize_epoch": 3136,
+    "r_Egress.check_epoch": 4791,
+    "r_Egress.open_epoch": 224,
+    "r_Egress.first_epoch": 223,
+    "r_Egress.reject_lifetime": 15,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.mode_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.do_mode_arm_map",
+    "r_Egress.do_mode_arm_nat",
+    "r_Egress.do_mode_read",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 8374,
+   "actions_executed": {
+    "r_Egress.do_mode_arm_map": 223,
+    "r_Egress.do_mode_arm_nat": 224,
+    "r_Egress.do_mode_read": 7927,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.normalization_ack_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.capture_normalization_ack",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.capture_normalization_ack": 3140,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.normalization_result": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.normalization_stamp"
+   ],
+   "stages": [],
+   "applied": 3136,
+   "hit": 3,
+   "actions_executed": {
+    "r_Egress.normalization_stamp": 3136
+   }
+  },
+  "p0:r_Egress.odd_ip_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.odd_conn",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.odd_conn": 0,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.prep_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.qualified_wire_ack",
+    "r_Egress.prep_syn",
+    "r_Egress.prep_ack"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 2908,
+   "actions_executed": {
+    "r_Egress.qualified_wire_ack": 2225,
+    "r_Egress.prep_syn": 683,
+    "r_Egress.prep_ack": 5491
+   }
+  },
+  "p0:r_Egress.prepare_open_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.prepare_open",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.prepare_open": 224,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.read_pad_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.read_eligible"
+   ],
+   "stages": [],
+   "applied": 386,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.read_eligible": 386
+   }
+  },
+  "p0:r_Egress.read_profile": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.read_shape",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 386,
+   "hit": 386,
+   "actions_executed": {
+    "r_Egress.read_shape": 386,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.reverse_gap_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.reverse_gap"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.reverse_gap": 2908
+   }
+  },
+  "p0:r_Egress.reverse_window_base_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.reverse_window_base"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.reverse_window_base": 2908
+   }
+  },
+  "p0:r_Egress.settle_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.drop_odd",
+    "r_Egress.native",
+    "r_Egress.armed_map",
+    "r_Egress.armed_nat",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 467,
+   "actions_executed": {
+    "r_Egress.drop_odd": 0,
+    "r_Egress.native": 241,
+    "r_Egress.armed_map": 226,
+    "r_Egress.armed_nat": 0,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.shape_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.set_shape"
+   ],
+   "stages": [],
+   "applied": 8399,
+   "hit": 8397,
+   "actions_executed": {
+    "r_Egress.set_shape": 8399
+   }
+  },
+  "p0:r_Egress.status_crc_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.status_crc",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 552,
+   "hit": 552,
+   "actions_executed": {
+    "r_Egress.status_crc": 552,
+    "NoAction": 353966
+   }
+  },
+  "p0:r_Egress.window_t": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.window_exact",
+    "r_Egress.window_clamp",
+    "r_Egress.window_zero"
+   ],
+   "stages": [],
+   "applied": 758,
+   "hit": 758,
+   "actions_executed": {
+    "r_Egress.window_exact": 617,
+    "r_Egress.window_clamp": 0,
+    "r_Egress.window_zero": 141
+   }
+  },
+  "p0:tbl_deny": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:tbl_deny_0": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:tbl_deny_1": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:tbl_deny_2": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:tbl_deny_3": {
+   "direction": "ingress",
+   "actions": [
+    "n_Ingress.deny"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "n_Ingress.deny": 35
+   }
+  },
+  "p0:tbl_drop_lifetime": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.drop_lifetime"
+   ],
+   "stages": [],
+   "applied": 15,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.drop_lifetime": 15
+   }
+  },
+  "p0:tbl_drop_lifetime_0": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.drop_lifetime"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.drop_lifetime": 15
+   }
+  },
+  "p0:tbl_drop_lifetime_1": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.drop_lifetime"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.drop_lifetime": 15
+   }
+  },
+  "p0:tbl_response_only1254": {
+   "direction": "egress",
+   "actions": [
+    "response_only1254"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1254": 0
+   }
+  },
+  "p0:tbl_response_only1255": {
+   "direction": "egress",
+   "actions": [
+    "response_only1255"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1255": 0
+   }
+  },
+  "p0:tbl_response_only1256": {
+   "direction": "egress",
+   "actions": [
+    "response_only1256"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1256": 16748
+   }
+  },
+  "p0:tbl_response_only1256_0": {
+   "direction": "egress",
+   "actions": [
+    "response_only1256_0"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1256_0": 16748
+   }
+  },
+  "p0:tbl_response_only1256_1": {
+   "direction": "egress",
+   "actions": [
+    "response_only1256_2"
+   ],
+   "stages": [],
+   "applied": 8374,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1256_2": 16748
+   }
+  },
+  "p0:tbl_response_only1256_2": {
+   "direction": "egress",
+   "actions": [
+    "response_only1256_1"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only1256_1": 0
+   }
+  },
+  "p0:tbl_response_only531": {
+   "direction": "ingress",
+   "actions": [
+    "response_only531"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 0,
+   "actions_executed": {
+    "response_only531": 49670
+   }
+  },
+  "p0:tbl_response_only531_0": {
+   "direction": "ingress",
+   "actions": [
+    "response_only531_0"
+   ],
+   "stages": [],
+   "applied": 24835,
+   "hit": 0,
+   "actions_executed": {
+    "response_only531_0": 49670
+   }
+  },
+  "p0:tbl_response_only539": {
+   "direction": "ingress",
+   "actions": [
+    "response_only539"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only539": 0
+   }
+  },
+  "p0:tbl_response_only566": {
+   "direction": "ingress",
+   "actions": [
+    "response_only566"
+   ],
+   "stages": [],
+   "applied": 5121,
+   "hit": 0,
+   "actions_executed": {
+    "response_only566": 10242
+   }
+  },
+  "p0:tbl_strip_provenance": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.strip_provenance"
+   ],
+   "stages": [],
+   "applied": 6,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.strip_provenance": 4300
+   }
+  },
+  "p0:tbl_unbound_normalization": {
+   "direction": "egress",
+   "actions": [
+    "r_Egress.unbound_normalization"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "r_Egress.unbound_normalization": 4
+   }
+  },
+  "p1:egresshdr.ip.checksum_encode_update_condition_6_egress": {
+   "direction": "egress",
+   "actions": [
+    "_set_checksum_update_",
+    "__nop_"
+   ],
+   "stages": [],
+   "applied": 25119,
+   "hit": 953,
+   "actions_executed": {
+    "_set_checksum_update_": 2694,
+    "__nop_": 97782
+   }
+  },
+  "p1:egresshdr.tcp.checksum_encode_update_condition_7_egress": {
+   "direction": "egress",
+   "actions": [
+    "_set_checksum_update_",
+    "__nop_"
+   ],
+   "stages": [],
+   "applied": 25119,
+   "hit": 394,
+   "actions_executed": {
+    "_set_checksum_update_": 2694,
+    "__nop_": 97782
+   }
+  },
+  "p1:t_Ingress.ack_completion_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.read_ack_completion",
+    "t_Ingress.try_ack_completion"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.read_ack_completion": 19475,
+    "t_Ingress.try_ack_completion": 5682
+   }
+  },
+  "p1:t_Ingress.ack_go_check": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.set_ack_go"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 335,
+   "actions_executed": {
+    "t_Ingress.set_ack_go": 25157
+   }
+  },
+  "p1:t_Ingress.child_seen0_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.read_seen0",
+    "t_Ingress.try_seen0",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 22635,
+   "actions_executed": {
+    "t_Ingress.read_seen0": 21682,
+    "t_Ingress.try_seen0": 346,
+    "NoAction": 58188
+   }
+  },
+  "p1:t_Ingress.clock": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.clock_sample"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.clock_sample": 25157
+   }
+  },
+  "p1:t_Ingress.commit_at_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.mark_ack_commit_at",
+    "t_Ingress.read_gap_delta",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 16287,
+   "actions_executed": {
+    "t_Ingress.mark_ack_commit_at": 333,
+    "t_Ingress.read_gap_delta": 15952,
+    "NoAction": 58188
+   }
+  },
+  "p1:t_Ingress.commit_generation_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.mark_ack_commit_gen",
+    "t_Ingress.read_commit_gen",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 16287,
+   "actions_executed": {
+    "t_Ingress.mark_ack_commit_gen": 333,
+    "t_Ingress.read_commit_gen": 15952,
+    "NoAction": 58188
+   }
+  },
+  "p1:t_Ingress.gen_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.live_gen",
+    "t_Ingress.bad_gen",
+    "t_Ingress.duplicate_close_gen",
+    "t_Ingress.live_admit_gen",
+    "t_Ingress.live_reset_gen"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 25136,
+   "actions_executed": {
+    "t_Ingress.live_gen": 24224,
+    "t_Ingress.bad_gen": 28,
+    "t_Ingress.duplicate_close_gen": 119,
+    "t_Ingress.live_admit_gen": 346,
+    "t_Ingress.live_reset_gen": 440
+   }
+  },
+  "p1:t_Ingress.held_verdict": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.stop_blocking",
+    "t_Ingress.stop_blocking_tmo",
+    "t_Ingress.release_ack_commit",
+    "t_Ingress.stop_blocking_stale",
+    "t_Ingress.release_response_counted",
+    "t_Ingress.keep_blocking",
+    "t_Ingress.drop_tin",
+    "t_Ingress.rewait_ack",
+    "t_Ingress.flush_ack_stale",
+    "t_Ingress.drop_duplicate_response",
+    "t_Ingress.rewait_response",
+    "t_Ingress.flush_response_stale",
+    "t_Ingress.drop_old_epoch"
+   ],
+   "stages": [],
+   "applied": 21650,
+   "hit": 21621,
+   "actions_executed": {
+    "t_Ingress.stop_blocking": 6,
+    "t_Ingress.stop_blocking_tmo": 0,
+    "t_Ingress.release_ack_commit": 333,
+    "t_Ingress.stop_blocking_stale": 4,
+    "t_Ingress.release_response_counted": 324,
+    "t_Ingress.keep_blocking": 0,
+    "t_Ingress.drop_tin": 2,
+    "t_Ingress.rewait_ack": 5343,
+    "t_Ingress.flush_ack_stale": 0,
+    "t_Ingress.drop_duplicate_response": 0,
+    "t_Ingress.rewait_response": 15609,
+    "t_Ingress.flush_response_stale": 0,
+    "t_Ingress.drop_old_epoch": 34
+   }
+  },
+  "p1:t_Ingress.lifetime_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.open_epoch",
+    "t_Ingress.read_epoch",
+    "t_Ingress.match_epoch",
+    "t_Ingress.close_epoch",
+    "t_Ingress.reject_open"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 24782,
+   "actions_executed": {
+    "t_Ingress.open_epoch": 224,
+    "t_Ingress.read_epoch": 375,
+    "t_Ingress.match_epoch": 24222,
+    "t_Ingress.close_epoch": 336,
+    "t_Ingress.reject_open": 0
+   }
+  },
+  "p1:t_Ingress.params": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.set_params"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.set_params": 25157
+   }
+  },
+  "p1:t_Ingress.response_completion_access": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.response_done_wait",
+    "t_Ingress.response_done_blocker_ready",
+    "t_Ingress.response_done_commit",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 16937,
+   "actions_executed": {
+    "t_Ingress.response_done_wait": 16611,
+    "t_Ingress.response_done_blocker_ready": 2,
+    "t_Ingress.response_done_commit": 324,
+    "NoAction": 58188
+   }
+  },
+  "p1:t_Ingress.tin_verdict": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.passthrough_tev_relay",
+    "t_Ingress.passthrough_tev_forward",
+    "t_Ingress.admit_request",
+    "t_Ingress.passthrough_request_dup",
+    "t_Ingress.passthrough_operate_dup",
+    "t_Ingress.drop_tin",
+    "t_Ingress.hold_ack",
+    "t_Ingress.drop_duplicate_response",
+    "t_Ingress.admit_response",
+    "t_Ingress.drop_old_epoch",
+    "t_Ingress.drop_exhausted",
+    "t_Ingress.drop_request_duplicate"
+   ],
+   "stages": [],
+   "applied": 3151,
+   "hit": 3146,
+   "actions_executed": {
+    "t_Ingress.passthrough_tev_relay": 1015,
+    "t_Ingress.passthrough_tev_forward": 1076,
+    "t_Ingress.admit_request": 342,
+    "t_Ingress.passthrough_request_dup": 18,
+    "t_Ingress.passthrough_operate_dup": 6,
+    "t_Ingress.drop_tin": 2,
+    "t_Ingress.hold_ack": 338,
+    "t_Ingress.drop_duplicate_response": 0,
+    "t_Ingress.admit_response": 339,
+    "t_Ingress.drop_old_epoch": 34,
+    "t_Ingress.drop_exhausted": 4,
+    "t_Ingress.drop_request_duplicate": 8
+   }
+  },
+  "p1:t_Ingress.token_verdict": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.seed_ack_blocker",
+    "t_Ingress.seed_resp_blocker",
+    "t_Ingress.drop_timer_stale_read"
+   ],
+   "stages": [],
+   "applied": 4,
+   "hit": 3,
+   "actions_executed": {
+    "t_Ingress.seed_ack_blocker": 2,
+    "t_Ingress.seed_resp_blocker": 0,
+    "t_Ingress.drop_timer_stale_read": 2
+   }
+  },
+  "p1:t_IngressParser.$PORT_METADATA": {
+   "direction": "ingress",
+   "actions": [
+    "set_port_metadata"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "set_port_metadata": 0
+   }
+  },
+  "p1:tbl_drop_clone": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.drop_clone"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.drop_clone": 344
+   }
+  },
+  "p1:tbl_drop_foreign": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.drop_foreign"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.drop_foreign": 8
+   }
+  },
+  "p1:tbl_held_offsets": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.held_offsets"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.held_offsets": 25157
+   }
+  },
+  "p1:tbl_read_lgen_diff": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.read_lgen_diff"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.read_lgen_diff": 25157
+   }
+  },
+  "p1:tbl_response_only2025": {
+   "direction": "ingress",
+   "actions": [
+    "response_only2025"
+   ],
+   "stages": [],
+   "applied": 25157,
+   "hit": 0,
+   "actions_executed": {
+    "response_only2025": 50314
+   }
+  },
+  "p1:tbl_response_only2047": {
+   "direction": "ingress",
+   "actions": [
+    "response_only2047"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only2047": 692
+   }
+  },
+  "p1:tbl_response_only2071": {
+   "direction": "ingress",
+   "actions": [
+    "response_only2071"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "response_only2071": 60
+   }
+  },
+  "p1:tbl_token_diffs": {
+   "direction": "ingress",
+   "actions": [
+    "t_Ingress.token_diffs"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "t_Ingress.token_diffs": 4
+   }
+  },
+  "p1:x_Egress.crc_co_c0_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.crc_co_c0"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.crc_co_c0": 394
+   }
+  },
+  "p1:x_Egress.crc_pl_uc2_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.crc_pl_uc2"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.crc_pl_uc2": 394
+   }
+  },
+  "p1:x_Egress.crc_pl_uc_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.crc_pl_uc"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.crc_pl_uc": 394
+   }
+  },
+  "p1:x_Egress.in_rb0_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.in_rb0"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.in_rb0": 394
+   }
+  },
+  "p1:x_Egress.p1_conn": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.p1_pad_ok",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 394,
+   "hit": 393,
+   "actions_executed": {
+    "x_Egress.p1_pad_ok": 393,
+    "NoAction": 58188
+   }
+  },
+  "p1:x_Egress.prefix_full_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.prefix_full"
+   ],
+   "stages": [],
+   "applied": 88,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.prefix_full": 88
+   }
+  },
+  "p1:x_Egress.prefix_mx_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.prefix_mx"
+   ],
+   "stages": [],
+   "applied": 0,
+   "hit": 0,
+   "actions_executed": {
+    "x_Egress.prefix_mx": 305
+   }
+  },
+  "p1:x_Egress.read_profile": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.pad_mx",
+    "x_Egress.pad_full",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 393,
+   "hit": 393,
+   "actions_executed": {
+    "x_Egress.pad_mx": 305,
+    "x_Egress.pad_full": 88,
+    "NoAction": 58188
+   }
+  },
+  "p1:x_Egress.set_tp_t": {
+   "direction": "egress",
+   "actions": [
+    "x_Egress.set_tp",
+    "NoAction"
+   ],
+   "stages": [],
+   "applied": 394,
+   "hit": 394,
+   "actions_executed": {
+    "x_Egress.set_tp": 394,
+    "NoAction": 58188
+   }
+  }
+ },
+ "never_applied": [
+  "p0:egress_reset_invalidated_checksum_fields_0",
+  "p0:egress_reset_invalidated_checksum_fields_1",
+  "p0:leff_t_0$precompute",
+  "p0:n_IgParser.$PORT_METADATA",
+  "p0:n_Ingress.compare_response_inputs_t",
+  "p0:n_Ingress.compare_select_inputs_t",
+  "p0:n_Ingress.control_state_delta_t",
+  "p0:n_Ingress.input_tail_t",
+  "p0:r_Egress.ctl_pad_t",
+  "p0:r_Egress.finish_forward_sequence_t",
+  "p0:r_Egress.in_cb0_t",
+  "p0:r_Egress.in_dl_t",
+  "p0:r_Egress.normalization_ack_t",
+  "p0:r_Egress.odd_ip_t",
+  "p0:r_Egress.prepare_open_t",
+  "p0:r_Egress.reverse_gap_t",
+  "p0:r_Egress.reverse_window_base_t",
+  "p0:tbl_deny",
+  "p0:tbl_deny_0",
+  "p0:tbl_deny_1",
+  "p0:tbl_deny_2",
+  "p0:tbl_deny_3",
+  "p0:tbl_drop_lifetime_0",
+  "p0:tbl_drop_lifetime_1",
+  "p0:tbl_response_only1254",
+  "p0:tbl_response_only1255",
+  "p0:tbl_response_only1256",
+  "p0:tbl_response_only1256_2",
+  "p0:tbl_response_only539",
+  "p0:tbl_unbound_normalization",
+  "p1:t_Ingress.ack_completion_access",
+  "p1:t_IngressParser.$PORT_METADATA",
+  "p1:tbl_drop_clone",
+  "p1:tbl_drop_foreign",
+  "p1:tbl_response_only2047",
+  "p1:tbl_response_only2071",
+  "p1:tbl_token_diffs",
+  "p1:x_Egress.crc_co_c0_t",
+  "p1:x_Egress.crc_pl_uc2_t",
+  "p1:x_Egress.crc_pl_uc_t",
+  "p1:x_Egress.in_rb0_t",
+  "p1:x_Egress.prefix_mx_t"
+ ],
+ "applied_never_hit": [
+  "p0:n_Ingress.ack_native_t",
+  "p0:n_Ingress.read_shallow_admit_t",
+  "p0:r_Egress.derive_t",
+  "p0:r_Egress.read_pad_t",
+  "p0:tbl_drop_lifetime",
+  "p0:tbl_response_only1256_0",
+  "p0:tbl_response_only1256_1",
+  "p0:tbl_response_only531",
+  "p0:tbl_response_only531_0",
+  "p0:tbl_response_only566",
+  "p0:tbl_strip_provenance",
+  "p1:t_Ingress.clock",
+  "p1:t_Ingress.params",
+  "p1:tbl_held_offsets",
+  "p1:tbl_read_lgen_diff",
+  "p1:tbl_response_only2025",
+  "p1:x_Egress.prefix_full_t"
+ ],
+ "actions_never_executed": [
+  "p0:__nop_",
+  "p0:n_Ingress.busy_drop",
+  "p0:n_Ingress.busy_exhausted",
+  "p0:n_Ingress.busy_pass",
+  "p0:n_Ingress.close_forward",
+  "p0:n_Ingress.close_free",
+  "p0:n_Ingress.close_pending",
+  "p0:n_Ingress.count_replay_refused",
+  "p0:n_Ingress.count_resent",
+  "p0:n_Ingress.diff_reset_reverse",
+  "p0:n_Ingress.first_close",
+  "p0:n_Ingress.first_close_ack",
+  "p0:n_Ingress.first_replay",
+  "p0:n_Ingress.forward_retry_duplicate",
+  "p0:n_Ingress.go_ret_abort",
+  "p0:n_Ingress.go_stale",
+  "p0:n_Ingress.next_read_request",
+  "p0:n_Ingress.next_read_response",
+  "p0:n_Ingress.quarantine_abort",
+  "p0:n_Ingress.read_request_input",
+  "p0:n_Ingress.refuse_n_ack_return",
+  "p0:n_Ingress.response_status_bad",
+  "p0:n_Ingress.retry_mark_stale",
+  "p0:n_Ingress.retry_stale",
+  "p0:n_Ingress.snapshot_epoch_zero",
+  "p0:n_Ingress.work.inspect_work",
+  "p0:n_Ingress.work.unavailable_work",
+  "p0:r_Egress.armed_nat",
+  "p0:r_Egress.drop_odd",
+  "p0:r_Egress.odd_conn",
+  "p0:r_Egress.out_stale",
+  "p0:r_Egress.out_zero",
+  "p0:r_Egress.out_zero_img_60",
+  "p0:r_Egress.out_zero_img_61",
+  "p0:r_Egress.rev_withhold_zero",
+  "p0:r_Egress.window_clamp",
+  "p0:response_only1254",
+  "p0:response_only1255",
+  "p0:response_only1256_1",
+  "p0:response_only539",
+  "p0:set_port_metadata",
+  "p1:set_port_metadata",
+  "p1:t_Ingress.drop_duplicate_response",
+  "p1:t_Ingress.flush_ack_stale",
+  "p1:t_Ingress.flush_response_stale",
+  "p1:t_Ingress.keep_blocking",
+  "p1:t_Ingress.reject_open",
+  "p1:t_Ingress.seed_resp_blocker",
+  "p1:t_Ingress.stop_blocking_tmo"
+ ]
+}

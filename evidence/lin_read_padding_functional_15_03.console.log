@@ -1,0 +1,15 @@
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name read_padding_functional
+Binding with p4_name read_padding_functional successful!!
+Received read_padding_functional on GetForwarding on client 1, device 0
+Traceback (most recent call last):
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 492, in <module>
+    main()
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 486, in main
+    result = (run_sdk(args.point_octet, args.functional, args.receiver_fixture) if args.sdk_run
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 454, in run_sdk
+    raise AssertionError(case['name'] + ': actual egress bytes/count differ')
+AssertionError: receiver0-pad0-child0: actual egress bytes/count differ
+driver exit code 1
+hugepages free after run: HugePages_Free: 196

@@ -1,0 +1,284 @@
+# Current execution journal
+
+Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
+
+## 2026-10-26 — approved repository simplification and stage-cut work
+
+Current target:N<=10/E<=10, behavior preserved, then17models and one fresh2440-exchange matrix. Source promotion
+verified byte-exact to c69. Immutable source/compiler comparison bundle copied to results/builds/c69_baseline.
+Root navigation now describes only the current task. Paper relocation, current packaging/models and the raw-wire
+status checker repair run as separate owned slices; no bulk source archival until their active dependencies detach.
+No new hardware traffic. Per-slice results are under results/analysis/.
+
+Repository migration is now complete:212,662 historical files moved by original tracked/local status; every move
+verified. Archive inventory records242,403,444,964 logical bytes. All508 adjacent XZ/raw comparisons matched;
+70,817,137,063 duplicate raw bytes pruned, with compressed copies and SHA proofs retained. Paper builds alone;
+scientific prose/assets unchanged. Current checker derives CROB status from captured bytes and rejects forged claims.
+
+Final comment-clean source97812585…83d887e compiles atN10/E10/T8/p1egress4 (c72_ne_14). Pipe0 physical savings:
+12SRAM,7TCAM,4Map RAM,2stateful ALUs,7PHV containers; pipe1 unchanged. Raw state decreases64bits, with no extra
+passes. The last cuts fused sequence classification and return-phase dispatch into existing keyed decisions.
+Final named c72 package/model gate now being prepared. Lint caught missing visible-CLRT report definitions before
+hardware; the checker owner is repairing them. No model or new hardware verdict yet. No commit/push in this task.
+
+User requested pause until tomorrow. c72 smoke02 passed30/30; first attempt failed during SDK startup before
+packets. Full17-model gate/hardware/reproduction/commits remain. Owned SDK processes/namespaces are stopped;
+hugepages196 returned. Launcher config portability and conservative stdout retention edits need final checks
+before smoke03. Read HANDOVER.md for exact resume instructions. No new hardware contact, commit or push.
+
+Pause-time hook audit: remove make_conf.py's unused --offline vendor-check bypass. The only active caller runs
+it on the switch and already checks PCI vendor identity. Lock missing/mismatched-vendor refusal and successful
+verified generation with regression tests; make no model/hardware launches and keep the broader task paused.
+Audit resolved while paused: removed unused make_conf.py --offline option and bypass guidance. Missing or
+incorrect switch PCI vendor identity refuses config generation. RED: bypass regression failed; GREEN:30 targeted
+hardware/config tests passed, pyflakes clean. No model or hardware launch; broader work remains paused.
+
+## 2026-10-27 — resumed: harness closed, 17-driver model gate PASSED
+
+Harness edits closed test-first (retention stdout rules, private model config): 6/6 mutations caught, suite 177/177,
+paper 16/16 (results/analysis/harness_close_red_green.log). Smoke attempt03 PASS 30/30. Gate: 16/17 first pass; abandon
+attempt01 FAILED only under ABANDON_T=1, an uncommitted relocation-time coverage change (committed gate and c69 ran
+T=0).
+A/B: c72 T=0 PASS 12/12; c69 T=1 control invalid (historical fixture path). Philip chose original T=0 coverage; abandon
+attempt02 PASS 12/12; model_summary --enforce model_gate_passed. T-enabled abandoned-SELECT behavior is UNCHARACTERIZED
+(results/analysis/abandon_ab/). Next: hardware per PLAN step 2, approved to proceed by Philip 2026-10-27.
+Hardware started. Native READ c72_native_20261027_01 PASS (2 READs OK, IIN 80 00, production unchanged, owner released
+safe). Campaign _01 refused at dry-run: persistence --fixtures default separate_ack; lab.json also lacked c69's
+--reconnect-policy protected. Both restored test-first (suite 178/178). Campaign rc01_hw_c72_20261027_02: freeze-check
+10/10, exact-argv dry-run 10/10, 2,440 exchanges; controller launched. Results: results/hardware/campaigns/.
+
+## 2026-10-28 — evaluation campaign complete
+
+Qualification matrix 9/10 (block 10 loss_full t3 FAIL: relay select-window race, restoration verified). Evaluation
+campaign 64/64 blocks, 49,408 exchanges, sufficiency gate PASS; analysis, figures, captions and report under
+results/analysis/evaluation/ (REPORT.md). Two independent reviews (code, figures) fixed before delivery. Findings to
+decide: first-request loss vs RO3; exploratory SELECT/OPERATE tail residual under Timing+Size. See HANDOVER.md.
+
+## 2026-10-28 — final checks before commit
+
+Third figure review and a numbers audit (both independent): figure and caption defects fixed, REPORT/HANDOVER wording
+corrected (CROB count, size-only latency at D5, KS test count, first-request evidence). Figures are byte-stable.
+Replay pre-check: the frozen replay.py cannot replay qualification blocks 06-08 (scenario.json, not result.json);
+fixing it breaks the bound checker hash, so it was reverted; decision in HANDOVER open item 3. Tests: repository 199,
+analysis 32, paper 16.
+Shaded std bands removed from the histogram, signature and CDF figures at Philip's request (lines only); spread
+stays in the box plots, F7, the bootstrap intervals and T1.
+Committed b2634701d (layout, tooling, qualification) and 4e76d9f1f (evaluation), local only. Clean-checkout
+reproduction of 4e76d9f1f: compile and model gate reproduced, frozen replay 2,242/2,440 (HANDOVER).
+
+## 2026-10-28 — figure redesign (P4USE style)
+
+Philip found the grid figures crowded and supplied two reference papers (Archive/papers/). Approved plan: 8 main
+figures (fig01-fig08, at most two panels, D as x-axis, D = 5 ms for distributions) and 39 per-D supplementary figures
+(S01-S12), P4USE colours, legend below, no bands, captions with one result sentence. New modules fig_style.py,
+figs_main.py, figs_supp.py; eval_figures.py is now the driver. Tables, verdicts and REPORT_NUMBERS byte-identical;
+figures byte-stable across runs. Tests: repository 199, analysis 35, paper 16.
+
+## 2026-10-28 — handover update and push
+
+An independent review of the redesigned figures fixed the Fig. 7/REPORT pause wording (26.6-26.8 ms after READ,
+0.8-1.0 ms after SELECT/OPERATE) and added the joint-feature residual to the Fig. 4 caption; committed 986320d0a.
+HANDOVER, PLAN, current.json and these notes updated; Philip asked for main to be pushed to origin.
+
+## 2026-10-28 — audit correction-and-validation pass (plan: ~/.claude/plans/we-were-on-tract-expressive-planet.md)
+
+Philip's order: A/B/C plus read-only D1 now; then the observation path (D2-D3), recovery (E), confirmation (F).
+Done so far:
+- A1/A1b frozen-tree replay: original stops at 1,934; the adapter accounts for 2,440 with block 10 still FAIL.
+- A4 figure-input binding refuses a mismatched classifier artifact.
+- A5 coverage report: abandon ran only with ABANDON_T=0.
+- A6 tshark decode: 49,408 and 2,440 responses identical in both parsers. tshark cannot reassemble the 63->0
+  transport wrap; 384 padded responses go through a control copy.
+- D1: no tap or SPAN; dev 10 is very likely Vision enp59s0f1np1 (LLDP cadence); to be confirmed in D3.
+Then:
+- A2/A3 reassembly v3: 0 differences over 290 connections, with a frozen-v2 control.
+- B classifier v2: CLRT unchanged; joint 0.667-0.875 under Timing+Size; ack/rt show no reduction.
+- C padding: size-only BA 0.667 under every attainable assignment except a full merge; frames +6.4%.
+- Independent code review: 0 critical/high. Its 5 medium findings are fixed (report statuses, summary wording,
+  reassembly guard tests, replay audit buckets, wrap-test bytes), plus the cheap low ones.
+Tests: repository 202, analysis 75, paper 16. Next: D2 diagnostic mirror build, after Philip confirms.
+
+Philip (2026-10-28, later): proceed with D2, then the gated capture and preservation experiments. 7cec084b4 is not yet
+independently inspected by him, so its results are reported, not reviewed.
+- Independent-decode wording separates TShark reassembly, failures at 63->0 and content agreement.
+- opendnp3 (pydnp3) replay of the exact retained READ wrap responses: 128/128 reassembled, 8,320/8,320 READ delivered,
+  renumbered control equal, a bad second segment rejected. SELECT/OPERATE wraps (256) not replayed: the subagent
+  stopped on a safety check; reported to Philip, not attempted another way.
+- Padding summary: +2.91 B/txn is a workload average; each affected mixed READ +17 B; full merge not proposed.
+- E3 recovery as three single-block definitions (recovery_r1/r2/r3) so a failed block cannot leave the others unrun.
+  The three-block campaign dir rc01_hw_c72_recovery_20261028_01 is superseded and was never initialised.
+Committed 115592bd7. Tests: repository 209, analysis 75 (research Python; overhead_v2 needs scapy 2.7), opendnp3 9.
+- D2 c72_diag_mirror committed c78363905: 13 insertions, pipe 0 only, stages as c72; model fidelity on/off/absent
+  passes; all 17 c72 drivers identical with sessions absent. Freeze gate refuses it (non-canonical source, no
+  model_gate_passed by construction); a narrow diagnostic admission is being built.
+- E1 preservation checker committed a7de5b039 (synthetic tests only so far).
+- E4: editing model_abandon.py blocked the c72 gate closure; restored byte-for-byte and the T=1 scenario moved to
+  model_abandon_t1.py (f2c32cf2a). c72 model T=1 abandoned SELECT 14/14 (attempts 01, 02). The gate's earlier T=1
+  attempt model_abandon_c72_01 (no relay SELECT ACK in the stimulus) failed 6/12 and stays recorded.
+- D3/E1/E2 registered before traffic: results/analysis/diag_mirror_d3/DESIGN.json (8+8 mirror on/off, 32 E2).
+Next: freeze-gate admission + diag definitions, runtime hooks (installer --diag-mirror, Vision mirror capture),
+D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (diag build).
+- 2026-10-29 E3 done (c72): r1 D20 combined 5/6 SUCCESS (t3 TIMEOUT: OPERATE request itself retransmitted +214 ms),
+  r2 D20 size_only 6/6, r3 D5 combined 5/6 (t2 TIMEOUT, single OPERATE copy at 1004.7 ms). Relay retransmits the
+  dropped SELECT response at 998-1023 ms in every trial, so OPERATE leaves ~1.0 s after the
+  SELECT request (relay timeout not read).
+  results/analysis/recovery_e3/SUMMARY.md. TODO after hardware: move scratch e3_extract.py to
+  scripts/analysis/recovery_e3.py and regenerate e3_trials.json (must be identical).
+- D3 first trial: dev10 -> Vision enp59s0f1np1 (i40e 0000:3b:00.1) CONFIRMED; off-arm copies byte-identical
+  (198/198 requests, 389/389 responses). TODO after the diag campaigns: fix copy-direction attribution in
+  diag_mirror_capture.py (src == master MAC -> egress, else ingress): a third device (70:49:a2:6b:6c:89) broadcasts
+  DHCP Discover on the relay segment and was counted as egress (D3c 200 vs 199). Do not edit scripts/ before then.
+- 2026-10-29 d3on done (diag build, 8/8 trials ok, restore ok). Preliminary (pre-fix analysis): D3a 8/8; D3b off arm
+  1,173/1,173 copies byte-identical; E1 772/772 responses and 772/772 requests content-identical after removing the
+  declared padding, translation 776/776. combined t0: original FIRST REQUEST reached the switch (dev9 RX) but left
+  no egress copy (dev64 TX one lower); master retransmitted at 217.7 ms -> loss INSIDE the switch. off t1: handshake
+  final ACK also dropped inside the switch. E1's 3 "header differences" in combined t0 pair the original request
+  with the relay-side copy of the retransmission (ip.id/TSval) -> fix E1 pairing after the campaigns.
+- d3off done (8/8 ok; sessions off -> 0 copies in every trial). D3d (pre-fix tool): delivery and response sizes
+  identical on vs off in every arm/class; timed-arm median CLRT (relay ACK -> complete response) differs by -231..+142.5
+  us, 4 of 8 timed cells over the REGISTERED 50 us bound -> D3d FAILS as registered. Context: c72 eval D=20 timed arms
+  have repetition-median spans of 266-1,085 us over 16 reps (IQR 1.3-1.6 ms), so the bound was tighter than the
+  system's own block-to-block variation; no mirror effect detectable, no equivalence claimed. D3d gates mirror TIMING
+  use only; E1 (content) and E2 (copy presence/order) stay usable.
+- 2026-10-29 Part 1 DONE. E2 complete (32/32); analysis fixed (master-MAC direction, IP-ID pairing, explained missing
+  copies, counter narrowing) -> 04e29045d. E4b applied with review M1/M2 tests (563b9efee) and run 6/6 (3bd4baefb).
+  results/analysis/validation/REPORT.md answers the four questions; HANDOVER rewritten. Next: tag
+  c72-validation-final, then Part 2 (purge + c73 in worktree; inventories in the scratchpad SUMMARY_FOR_PART2.md files).
+
+- Correction 2026-10-29: the connection-start drops are 5 final handshake ACKs (d3on off t1 and size_only t0; E2 t0,
+  t17, t27) plus 3 first requests = 8 of 40 mirror-on fresh connections (earlier notes and commit 04e29045d said 4
+  and 7: the size_only t0 case was missed because completeness is gated only in the off arm). fig_validation.py
+  counts it from the retained captures.
+- Part 2: Python purge committed cafc0adcd (scripts/ 32,692 -> 31,087 lines; c72 gate still passes; tests 471/138).
+  c73 (optimised P4, variant D2 cumulative) running in the detached worktree scratchpad/c73_wt; merge after its
+  17-driver model gate and the comparison with c72.
+- 2026-10-29 Part 2 DONE: purge cafc0adcd + review follow-up 3897ea9df; c73 candidate 4ff48b19c (model 17/17,
+  identical verdicts; independent P4 review: behaviour-preserving). c72 stays canonical; results/builds/c73/
+  canonical_switch.patch switches after Philip approves hardware qualification. Final checks: repository 474, build 48,
+  c72 live gate passed. Running: offline investigation of the connection-start drop (E2 mechanism), scratch only.
+- 2026-10-29 evening: Step 0 record corrections committed 1433c5c31. Step 5 (SELECT/OPERATE wrap replay): a safety
+  check stopped the work again; not attempted further, handed to Philip (HANDOVER open item 3). Probe fact: the
+  opendnp3 master writes the SELECT CROB header with qualifier 0x28 (recorded SEL-751 traffic uses 0x17).
+  Strict-workload builder and model-reproduction agent stopped on the usage limit (reset 21:50); resume then.
+- 2026-10-29 night, Philip: run overnight and finish. Plan updated (Step 4b): before/after padding pcaps from the
+  retained diag mirror evidence (mirror.pcap ingress = native relay frames; in.pcap = padded at the master), then the
+  same for c74. Order: pcaps now; at 21:50 resume strict-workload builder + model reproduction; baseline runs; fix;
+  gate; integration; SEL-751 confirmation; report. Step 5 stays stopped.
+- Step 4b curated pcap script: stopped by a safety check; not attempted again. The retained captures already hold
+  before/after per trial: relay side = mirror.pcap (diag d3on trials), master side = in.pcap/out.pcap.
+- Philip: he will share the P4 and the master/run scripts -> plan Step 6 (last, after hardware): READMEs, entry
+  points, lab-specific strings. Inventory (no secrets found): testbed IPs 192.168.10.1/.7 in sbo_driver.py:36,
+  installer_base.py:90, campaign_base.py:704, vision_run.py:404; SDE paths with user names in build.py:20,
+  matrix.py:203, installer_base.py:75; Vision run-dir default campaign_base.py:462; host addresses/users only in
+  lab.json common.hosts. P4 "token" hits are generator tokens, not secrets.
+- Step 2 DONE 5979e3654: H1 (READ busy_drop), H2/H2r (late ACK -> first_event default NoAction, code 255 ->
+  abort) reproduced by genuine processing for both READ lengths; collision rule reproduced (non-causal setup);
+  H1' forced control separate. Step 3 (c74 fix: request retry + narrow late-ACK acceptance, regressions, 17-driver
+  gate) running in worktree scratchpad/c74_wt. Strict-workload builder still running on main.
+- 2026-10-30 01:5x: strict workload + ordered-transaction gate committed 87b1184cb (review: no crit/high; 14/14
+  mutants killed; tests 604). c72 baselines running sequentially (stop on unverified restoration):
+  rc01_hw_c72_sc20_20261030_01, rc01_hw_c72_sc5_20261030_01 (strict, combined arm, 4 trials each),
+  rc01_hw_c72diag_e2c_20261030_01 (32 combined-arm fresh connections, mirror). c74 fix in worktree c74_wt.
+- c74 (worktree c74_wt) model-qualified: const-entry rows only (busy_t retries for READ/SELECT/OPERATE; guard
+  go_retry rows; 4 first_event forward_original rows for a late handshake ACK); resources identical to c72; gate
+  17/17 identical verdicts over 6,339 cases; 40-case regression (25 fixed vs c72, 11 unchanged). DECISION FOR PHILIP:
+  H2 rows also forward R1 (old ACK delayed behind the next READ; c72 drops it) and R2 (pure ACK at ISN-1 / ISN+3, not
+  produced by a conforming master); excluding them needs new state (new binary). Proceeding with c74 as built.
+  Running: independent P4 review; c74 integration + c74_diag_mirror + confirmation definitions in the worktree.
+- 2026-10-30 c72 baselines DONE (results/analysis/strict_cycle/SUMMARY_c72_baseline.md; counts from the new
+  scripts/analysis/confirmation_summary.py): strict d20/d5 8/8 trials, order 8/8, sizes 1,024/1,024, CROB 512/512,
+  CLRT medians at D; one first-request retransmission (sc20 t3, 212.5 ms). Combined-arm connection starts on
+  c72_diag_mirror: 5 of 32 (3 handshake ACKs t17-t19, 2 first requests t0/t30); off-arm E2 also 5 of 32
+  (c72_e2_off_starts.json). These are the comparison baselines for c74.
+- 2026-10-30 independent c74 P4 review (no critical findings): H1 (request retry) is correct and covers the 4 c72
+  first-request losses; resources byte-identical to c72 on an independent compile. HIGH H-1: the H2 rows forward the
+  late handshake ACK after the READ; the relay may answer it with an extra ACK that reaches T as an extra
+  response-ready ACK, which is untested in the model. c72's dropped handshake ACKs cost nothing (0 of 6
+  retransmitted). Decision: run c74 as built with a registered observable (relay and master pure ACKs before the
+  first response; c72 1/1 in 64/64 starts; late forward flag; first CLRT), and report any change as an H2-row defect.
+  An H1-only variant is the fallback. The integration agent has the README and DESIGN corrections; the tool update is
+  in 070440efc.
+- 2026-10-30 c74 merged to main as bffcf6339 (cherry-pick of the worktree commit): c74 canonical (source c7e37eff…),
+  c74_diag_mirror admitted as diagnostic against its own base, confirmation definitions and DESIGN
+  (results/analysis/c74_confirmation/DESIGN.json, with the late-ACK observable and frame-named falsifier). Ignored
+  compile outputs and model logs copied from the worktree. Agent-reported suites in the worktree: repository 646 + 2
+  path-bound failures, build 53, model 137, analysis 138; fidelity and gate compare pass. Running on main: suites,
+  then prepare/freeze/dry-run of 8 blocks (scratchpad c74_prepare.sh), then campaigns (c74_run.sh).
+- 2026-10-30 c74 SEL-751 runs. Suites on main before the runs: repository 648, analysis 145 (+2 skipped). Strict d20
+  and d5 (rc01_hw_c74_sc20/sc5_20261030_01): 8/8 trials, order 8/8, sizes 1,024/1,024, CROB 512/512, 0
+  retransmissions, CLRT medians at D, one master ACK before every first response. Combined-arm starts on
+  c74_diag_mirror (rc01_hw_c74diag_e2c_20261030_01): 0 of 32 start frames not forwarded (c72: 5 of 32), 0 of 32
+  first-request retransmissions (c72: 2 of 32), 32/32 trials ok. Late handshake ACK forwarded in 4 of 32 (t4, t7,
+  t12, t15); the relay answered each with a second ACK (H-1 confirmed on hardware); the master still received one ACK
+  and the first CLRT stayed at D. Mirror completeness 31/32 (t11: one non-connection copy not made by the switch).
+- STOPPED 11:25: the block's final restore failed. switch_swap.sh SIGTERM did not stop bf_switchd (pid 3735291,
+  c74_diag_mirror t31 composite, still serving :50052 at 15:27 UTC); production case4_response_path never launched;
+  port replay, relay slot and ping failed after it. ownership.json: unsafe_restoration true. Remaining 5 blocks not
+  run (off-arm starts, recovery r1-r3, E4b). No hardware writes since. Restoration needs Philip's decision.
+- 2026-10-30 restoration of rc01_hw_c74diag_e2c_20261030_01 (Philip: SIGKILL fallback, recorded repair, reviewed
+  reconcile path). switch_process_repair.py (c67e08018, 1386493e2, d9cd7132f; three independent reviews, 66 tests):
+  first --apply (switch_process_repair_20261030T155946Z): pid 3735291 re-identified, pre-signal state saved, SIGTERM
+  rc 0 but no exit in 61 s, SIGKILL ended it in 0.76 s; production launch, port replay and relay slot rc 0; the
+  re-run Vision restore exited 1 (its baseline was consumed by the runner's passed restore; my design error), ping
+  not run. Independent reverify_20261030T160235Z: every current check passes. Tool limited to the four failed steps;
+  --complete (switch_process_repair_20261030T160918Z) ran the ping on production, bound to the first record. Philip
+  approved reconcile on that basis; reconcile_..._20261030T161214Z cleared the flag. The never-run _01 preparations
+  of e2o, recovery r1-r3 and e4b are superseded (stale freezes, not committed); the five blocks run as _02 with fresh
+  freezes and dry-runs.
+- 2026-10-30 c74 hardware DONE (e540da881). Off-arm starts 0 of 32 lost (c72 5), one forwarded late ACK whose relay
+  reply reached the master as a duplicate ACK (t24, registered falsifier fired). E3 13/18 vs c72 16/18, same recovery
+  path, TIMEOUTs in the ~1.0 s band where both outcomes occur: open. E4b identical to c72. Exact binary: 0 of 32
+  first-request retransmissions (c72 1). Testbed released safe. Records updated: c74_confirmation/SUMMARY.md,
+  validation/REPORT.md section 5, HANDOVER, PLAN. Decisions for Philip: forward vs drop the late handshake ACK; the
+  E3 difference.
+- 2026-10-30 Philip's review of c08c66fac -> new phase (plan rewritten, approved): c75 = c72 + request retries only
+  (no late-ACK rows), explicit ACK-behaviour tests on c72/c74/c75 (obsolete ACK = seq, ack, window and options all
+  covered by a later forwarded segment; window updates incl. zero-window, keepalives, timing on/off, endpoint
+  progress), offline bound of the E3 difference (relay TSval 30 ms ticks: OPERATE 34 ticks after SELECT in 34/36
+  trials whatever the outcome), expected-outcome stop policy for recovery blocks, then the eight blocks on c75.
+  Wrap replay stays Philip's item (safety stop). Model track running in worktree scratchpad/c75_wt. Step 0 record
+  corrections done (c74 README status, 62/64 completeness, classifier = c72 only, wrap coverage precise, stop rule).
+- 2026-10-30 evening: model track done and cherry-picked (0e13d7030..b4f5c1013). c75 source 5ca9168d (c72 lines
+  519/529 changed; c74 lines 404/405 restored), compiled once, resources identical to c72, gate model_gate_passed with
+  verdicts identical to c72, 40-case three-way as predicted (reconnect matches c74: B's READ takes the retry path).
+  ACK runs on c72/c74/c75: window update, zero window/reopen (READ outstanding) and keepalives suppressed on all
+  three builds (rule violation, inherited); no progress break, but the review showed the model gate cannot fire
+  for those (scripted relay ignores windows, no timers): not testable in the model, not cleared (14430daf3).
+  Retained hardware captures: 0 such master segments in 498 trials. No c76 (Philip's rule: fix only a demonstrated
+  break; no speculative rows). c75 made canonical in the tree; c75_diag_mirror derived and compiled (be52635641),
+  static checks pass, resource deltas = c74's; its model evidence (fidelity + 17 drivers) running from
+  scratchpad/c75/diag_overlay. Next: diag_gate_compare, README, integration commit, suites, D=date c75_prepare.sh
+  then c75_run.sh (scratchpad/c75/).
+- 2026-10-30 Philip's scope freeze: c75 is the final candidate; finish the mirror gate, commit c75 as the source
+  selected for testing (current_build status selected_for_testing; hardware_qualified only if the existing acceptance
+  criteria pass), run the eight blocks once, compare with the existing analysis, wrap replay BLOCKED with its exact
+  blocker, one FINAL_RECORD answering his five questions. Window updates/keepalives stay documented, unqualified.
+  c75_diag_mirror gate: 17/17 exit 0 first try, verdicts identical to c75 (gate_vs_c75_01.json); differences only the
+  T timestamp, re-wait and old-epoch classes of the c75-vs-c72 compare. Suites: 772 passed; analysis 161 passed, 2
+  skipped. Procedure scripts in results/analysis/c75_confirmation/procedure/ (E4b and first-request counters reproduce
+  the published c72/c74 numbers).
+- 2026-10-30 20:10 Philip stopped the c75 run ("scrub everything beyond c72 and lets stop"; chose: revert to c72,
+  keep history). Three blocks ran (122797910): strict D20/D5 pass; combined-arm starts 0/32 first requests lost (c72
+  2), 7 obsolete handshake ACKs suppressed, no extra relay ACK (c74 4). Run loop stopped after the running block
+  restored (verified). c72 restored in p4, current_build and the observation binding; c75 and freeze-gate diagnostic
+  tests moved to the historical c75 context. Suites 772 passed; analysis 161 passed, 2 skipped. Closing note in
+  results/analysis/c75_confirmation/CLOSING_NOTE.md.
+- 2026-10-30 evening: pushed at Philip's request (origin/main c08c66fac -> 1a4cacd74; tag c72-validation-final
+  unchanged). HANDOVER rewritten for the stop: c72 is the build, c75 section, open items (wrap replay BLOCKED with
+  both causes; window updates/keepalives documented, unqualified). No task open.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-10-31T01:16:23Z -->
+### Compaction handoff — 2026-10-31T01:16:23Z
+- Git: branch `main`, 10 uncommitted file(s): results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/hardware/campaigns/rc01_hw_c74_e4b_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r1_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r2_20261030_01/ results/hardware/campaigns/rc01_hw_c74_recovery_r3_20261030_01/ results/hardware/campaigns/rc01_hw_c74diag_e2o_20261030_01/ 
+- Last verification run recorded: 2026-10-31T00:22:23Z	cd /home/philip/.claude/projects/-home-philip-Projects-DNP3/memory && sed -i 's/origin\/main = 1a4cacd74 (c72 restored a
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+- 2026-11-02 Philip opened c76: c72 with the READ padding points ONLINE (flags octet 0x01, value 0) instead of
+  0x00, so a passive observer cannot pick the padding out by its Offline flag; the master ignores points >= 1024 by
+  index. Scope: derive from results/builds/c72/response_only.p4 (pipe-1 egress only: plu.padobj2, plz w0-w2 with
+  their block CRCs, the 4 continuation points written over rh appctrl/func/iin, the 32w0 inputs of crc_pl_uc and
+  crc_co_c0, and the mixed checksum constant folded into m.len_delta); new constants
+  tests/fixtures/vectors/constants_two_read_relay_online.json (never edit existing vectors, profile.py, build.py or
+  the template: they are every build's package closure); read_policy_expect.construct takes the continuation points
+  from the constants. Then package, compile once (SDK 9.13.2), pin, 17-driver model gate, compare with c72.
+  Hardware NOT in this step: dnp3_codec.py:391 (requires 00) sits in the bound checker closure and needs Philip's
+  go, as does any SEL-751 run. Before/after pcaps for c72: results/builds/c72/padding_pcaps/ (untracked).

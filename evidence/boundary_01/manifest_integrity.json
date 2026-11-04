@@ -1,0 +1,944 @@
+{
+  "application_byte_mapping": [
+    {
+      "native_application_interval": [
+        0,
+        4
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        11,
+        15
+      ],
+      "output_application_interval": [
+        0,
+        4
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        11,
+        15
+      ]
+    },
+    {
+      "native_application_interval": [
+        4,
+        15
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        15,
+        26
+      ],
+      "output_application_interval": [
+        135,
+        146
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        175,
+        186
+      ]
+    },
+    {
+      "native_application_interval": [
+        15,
+        31
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        28,
+        44
+      ],
+      "output_application_interval": [
+        146,
+        162
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        188,
+        204
+      ]
+    },
+    {
+      "native_application_interval": [
+        31,
+        47
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        46,
+        62
+      ],
+      "output_application_interval": [
+        162,
+        178
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        206,
+        222
+      ]
+    },
+    {
+      "native_application_interval": [
+        47,
+        63
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        64,
+        80
+      ],
+      "output_application_interval": [
+        178,
+        194
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        224,
+        240
+      ]
+    },
+    {
+      "native_application_interval": [
+        63,
+        79
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        82,
+        98
+      ],
+      "output_application_interval": [
+        194,
+        210
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        242,
+        258
+      ]
+    },
+    {
+      "native_application_interval": [
+        79,
+        95
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        100,
+        116
+      ],
+      "output_application_interval": [
+        210,
+        226
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        260,
+        276
+      ]
+    },
+    {
+      "native_application_interval": [
+        95,
+        109
+      ],
+      "native_child": 0,
+      "native_wire_interval": [
+        118,
+        132
+      ],
+      "output_application_interval": [
+        226,
+        240
+      ],
+      "output_child": 0,
+      "output_wire_interval": [
+        278,
+        292
+      ]
+    }
+  ],
+  "bounds": {
+    "framing": "canonical 249-application-octet segments",
+    "index_allocation": "ascending contiguous reserved indices, separately for each group/variation",
+    "max_additional_headers": 3,
+    "max_app_bytes": 2048,
+    "max_contiguous_extensions_per_type": 1,
+    "max_frames": 9,
+    "max_points": 256,
+    "object_placement": "switch prefix frame before the native objects",
+    "permitted_types": [
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        2
+      ],
+      [
+        30,
+        3
+      ],
+      [
+        30,
+        4
+      ],
+      [
+        30,
+        5
+      ]
+    ],
+    "placement": "prefix",
+    "qualifiers": [
+      0,
+      1
+    ],
+    "reserved_range": [
+      1024,
+      4095
+    ]
+  },
+  "byte_accounting": {
+    "native": {
+      "application": 109,
+      "data_block_crcs": 14,
+      "link_headers_including_header_crcs": 10,
+      "tcp_payload": 134,
+      "transport_headers": 1
+    },
+    "prepared": {
+      "application": 240,
+      "data_block_crcs": 32,
+      "link_headers_including_header_crcs": 20,
+      "tcp_payload": 294,
+      "transport_headers": 2
+    }
+  },
+  "catalogue": [
+    {
+      "group": 1,
+      "point_octets": 1,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 10,
+      "point_octets": 1,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 20,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 1
+    },
+    {
+      "group": 20,
+      "point_octets": 3,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 30,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 1
+    },
+    {
+      "group": 30,
+      "point_octets": 3,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 2
+    },
+    {
+      "group": 30,
+      "point_octets": 4,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "00000000",
+      "value_rule": "zero value",
+      "variation": 3
+    },
+    {
+      "group": 30,
+      "point_octets": 2,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000",
+      "value_rule": "zero value",
+      "variation": 4
+    },
+    {
+      "group": 30,
+      "point_octets": 5,
+      "qualifiers": [
+        0,
+        1
+      ],
+      "synthetic_point_hex": "0000000000",
+      "value_rule": "zero value; declared flags",
+      "variation": 5
+    }
+  ],
+  "construction": "prefix-switch",
+  "frames": [
+    {
+      "application_interval": [
+        0,
+        131
+      ],
+      "child": 0,
+      "data_crcs": [
+        {
+          "crc_hex": "9aa5",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            0,
+            16
+          ],
+          "verified": true,
+          "wire_interval": [
+            26,
+            28
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            16,
+            32
+          ],
+          "verified": true,
+          "wire_interval": [
+            44,
+            46
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            32,
+            48
+          ],
+          "verified": true,
+          "wire_interval": [
+            62,
+            64
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            48,
+            64
+          ],
+          "verified": true,
+          "wire_interval": [
+            80,
+            82
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            64,
+            80
+          ],
+          "verified": true,
+          "wire_interval": [
+            98,
+            100
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            80,
+            96
+          ],
+          "verified": true,
+          "wire_interval": [
+            116,
+            118
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            96,
+            112
+          ],
+          "verified": true,
+          "wire_interval": [
+            134,
+            136
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 16,
+          "provenance": "new",
+          "user_interval": [
+            112,
+            128
+          ],
+          "verified": true,
+          "wire_interval": [
+            152,
+            154
+          ]
+        },
+        {
+          "crc_hex": "ffff",
+          "data_octets": 4,
+          "provenance": "new",
+          "user_interval": [
+            128,
+            132
+          ],
+          "verified": true,
+          "wire_interval": [
+            158,
+            160
+          ]
+        }
+      ],
+      "header_crc": {
+        "crc_hex": "ccd3",
+        "provenance": "new",
+        "verified": true
+      },
+      "index": 0,
+      "link_header_hex": "0564894401000000",
+      "transport": {
+        "fin": false,
+        "fir": true,
+        "sequence": 17
+      },
+      "user_octets": 132,
+      "wire_interval": [
+        0,
+        160
+      ],
+      "wire_octets": 160
+    },
+    {
+      "application_interval": [
+        131,
+        240
+      ],
+      "child": 0,
+      "data_crcs": [
+        {
+          "crc_hex": "125f",
+          "data_octets": 16,
+          "provenance": "updated",
+          "user_interval": [
+            0,
+            16
+          ],
+          "verified": true,
+          "wire_interval": [
+            186,
+            188
+          ]
+        },
+        {
+          "crc_hex": "fee8",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            16,
+            32
+          ],
+          "verified": true,
+          "wire_interval": [
+            204,
+            206
+          ]
+        },
+        {
+          "crc_hex": "bbc3",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            32,
+            48
+          ],
+          "verified": true,
+          "wire_interval": [
+            222,
+            224
+          ]
+        },
+        {
+          "crc_hex": "c30d",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            48,
+            64
+          ],
+          "verified": true,
+          "wire_interval": [
+            240,
+            242
+          ]
+        },
+        {
+          "crc_hex": "db60",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            64,
+            80
+          ],
+          "verified": true,
+          "wire_interval": [
+            258,
+            260
+          ]
+        },
+        {
+          "crc_hex": "fefb",
+          "data_octets": 16,
+          "provenance": "retained",
+          "user_interval": [
+            80,
+            96
+          ],
+          "verified": true,
+          "wire_interval": [
+            276,
+            278
+          ]
+        },
+        {
+          "crc_hex": "e2c5",
+          "data_octets": 14,
+          "provenance": "retained",
+          "user_interval": [
+            96,
+            110
+          ],
+          "verified": true,
+          "wire_interval": [
+            292,
+            294
+          ]
+        }
+      ],
+      "header_crc": {
+        "crc_hex": "1a59",
+        "provenance": "retained",
+        "verified": true
+      },
+      "index": 1,
+      "link_header_hex": "0564734401000000",
+      "transport": {
+        "fin": true,
+        "fir": false,
+        "sequence": 18
+      },
+      "user_octets": 110,
+      "wire_interval": [
+        160,
+        294
+      ],
+      "wire_octets": 134
+    }
+  ],
+  "insertions": [
+    {
+      "extended_object_index": null,
+      "first_index": 1024,
+      "group": 30,
+      "header_hex": "1e040100043d04",
+      "kind": "append",
+      "last_index": 1085,
+      "new_type": false,
+      "point_count": 62,
+      "point_octets": 2,
+      "qualifier": 1,
+      "synthetic_point_hex": "0000",
+      "variation": 4
+    }
+  ],
+  "inventory": {
+    "application_header_hex": "c1818000",
+    "application_octets": 109,
+    "frames": [
+      {
+        "application_interval": [
+          0,
+          109
+        ],
+        "child": 0,
+        "data_crcs": [
+          {
+            "crc_hex": "c28b",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              0,
+              16
+            ],
+            "verified": true,
+            "wire_interval": [
+              26,
+              28
+            ]
+          },
+          {
+            "crc_hex": "fee8",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              16,
+              32
+            ],
+            "verified": true,
+            "wire_interval": [
+              44,
+              46
+            ]
+          },
+          {
+            "crc_hex": "bbc3",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              32,
+              48
+            ],
+            "verified": true,
+            "wire_interval": [
+              62,
+              64
+            ]
+          },
+          {
+            "crc_hex": "c30d",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              48,
+              64
+            ],
+            "verified": true,
+            "wire_interval": [
+              80,
+              82
+            ]
+          },
+          {
+            "crc_hex": "db60",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              64,
+              80
+            ],
+            "verified": true,
+            "wire_interval": [
+              98,
+              100
+            ]
+          },
+          {
+            "crc_hex": "fefb",
+            "data_octets": 16,
+            "provenance": "input",
+            "user_interval": [
+              80,
+              96
+            ],
+            "verified": true,
+            "wire_interval": [
+              116,
+              118
+            ]
+          },
+          {
+            "crc_hex": "e2c5",
+            "data_octets": 14,
+            "provenance": "input",
+            "user_interval": [
+              96,
+              110
+            ],
+            "verified": true,
+            "wire_interval": [
+              132,
+              134
+            ]
+          }
+        ],
+        "header_crc": {
+          "crc_hex": "1a59",
+          "provenance": "input",
+          "verified": true
+        },
+        "index": 0,
+        "link_header_hex": "0564734401000000",
+        "transport": {
+          "fin": true,
+          "fir": true,
+          "sequence": 17
+        },
+        "user_octets": 110,
+        "wire_interval": [
+          0,
+          134
+        ],
+        "wire_octets": 134
+      }
+    ],
+    "native_total": 134,
+    "objects": [
+      {
+        "application_interval": [
+          4,
+          25
+        ],
+        "data_interval": [
+          9,
+          25
+        ],
+        "first_index": 0,
+        "group": 1,
+        "header_hex": "010200000f",
+        "last_index": 15,
+        "original_hex": "010200000f81010101010101010101010101010101",
+        "point_count": 16,
+        "point_octets": 1,
+        "qualifier": 0,
+        "variation": 2
+      },
+      {
+        "application_interval": [
+          25,
+          62
+        ],
+        "data_interval": [
+          30,
+          62
+        ],
+        "first_index": 0,
+        "group": 10,
+        "header_hex": "0a0200001f",
+        "last_index": 31,
+        "original_hex": "0a0200001f0101010101010101010101010101010101010101010101010101010101010101",
+        "point_count": 32,
+        "point_octets": 1,
+        "qualifier": 0,
+        "variation": 2
+      },
+      {
+        "application_interval": [
+          62,
+          109
+        ],
+        "data_interval": [
+          67,
+          109
+        ],
+        "first_index": 0,
+        "group": 30,
+        "header_hex": "1e04000014",
+        "last_index": 20,
+        "original_hex": "1e040000140200090002000500080005000e003c0010001100110011001d0000000000000009000000000000000000",
+        "point_count": 21,
+        "point_octets": 2,
+        "qualifier": 0,
+        "variation": 4
+      }
+    ],
+    "piece_lengths": [
+      134
+    ],
+    "sequence": 17,
+    "status": "valid"
+  },
+  "mapping_scope": "relative TCP payload boundaries and exact retained application-byte spans; not a TCP ACK-translation implementation",
+  "native_application_octets": 109,
+  "native_piece_lengths": [
+    134
+  ],
+  "native_sha256": "8c266011483e97126e7943b2e2c3a13e8c38746a72e7b91234af19044caa3b18",
+  "native_total": 134,
+  "objective": {
+    "additional_frames": 1,
+    "additional_object_headers": 1,
+    "final_tie": "lexicographic application encoding",
+    "new_types": 0,
+    "synthetic_points": 62
+  },
+  "output_application_octets": 240,
+  "output_hex": "0564894401000000ccd351c18180001e040100043d04000000009aa500000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000ffff05647344010000001a599200000000010200000f810101010101125f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020009000200050008000500db600e003c0010001100110011001d000000fefb0000000009000000000000000000e2c5",
+  "output_piece_hex": [
+    "0564894401000000ccd351c18180001e040100043d04000000009aa500000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000000000000000000000000000ffff00000000ffff05647344010000001a599200000000010200000f810101010101125f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020009000200050008000500db600e003c0010001100110011001d000000fefb0000000009000000000000000000e2c5"
+  ],
+  "output_piece_lengths": [
+    294
+  ],
+  "output_sha256": "f51015125357c3518566706e2433a2c6f069c29193637348fa450feab64a7450",
+  "output_total": 294,
+  "status": "valid",
+  "stream_mapping": [
+    {
+      "child": 0,
+      "expansion": 160,
+      "native_interval": [
+        0,
+        134
+      ],
+      "output_interval": [
+        0,
+        294
+      ]
+    }
+  ],
+  "switch": {
+    "block0_synthetic_hex": "1e040100043d0400000000",
+    "continuation_slot_hex": "00000000",
+    "e_first_object_hex": "1e04010004",
+    "frames": [
+      160,
+      134
+    ],
+    "image_ip_len": 346,
+    "image_total": 294,
+    "len_delta": 160,
+    "link_crc_delta": 54922,
+    "native_ip_len": 186,
+    "native_link_len": 115,
+    "parity_ok": true,
+    "prefix_blocks": [
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000000000000000000000000000"
+      },
+      {
+        "all_zero": true,
+        "crc_field": 65535,
+        "data_hex": "00000000"
+      }
+    ],
+    "prefix_link_len": 137,
+    "prefix_octets": 160,
+    "prefix_user_octets": 132,
+    "synthetic_octets": 131
+  },
+  "target": 294,
+  "validation": {
+    "all_lengths_and_crcs_valid": true,
+    "checked_by": "scripts/model/dnp3_std.py",
+    "hardware_qualification": "not tested",
+    "original_bytes_stay_in_children": true,
+    "original_object_headers_unchanged": true,
+    "original_point_bytes_preserved": true,
+    "p4_qualification": "not tested",
+    "receiver_acceptance": "not tested",
+    "single_application_header": true
+  }
+}

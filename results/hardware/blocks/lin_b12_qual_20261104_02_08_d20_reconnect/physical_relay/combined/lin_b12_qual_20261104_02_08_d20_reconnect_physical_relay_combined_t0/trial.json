@@ -1,0 +1,289 @@
+{
+  "fixture": "physical_relay",
+  "label": "lin_b12_qual_20261104_02_08_d20_reconnect_physical_relay_combined_t0",
+  "master_port": 59959,
+  "reads": 20,
+  "ok": true,
+  "failures": [],
+  "max_token_stale": 0,
+  "reconnect_policy": "protected",
+  "diagnostic": false,
+  "preset": "shape_59570",
+  "conditions": {
+    "delay_ms": 0,
+    "gap_ms": 0,
+    "start_delay_ms": 0,
+    "start_seed": 12345
+  },
+  "generation_headroom": {
+    "current": {
+      "read": 0
+    },
+    "max_generation": 65534,
+    "ok": true,
+    "registers": {
+      "read": "p1.t_Ingress.gen_alloc_reg"
+    },
+    "remaining_after_reserve": {
+      "read": 65446
+    },
+    "remaining_before_reserve": {
+      "read": 65534
+    },
+    "reserve": {
+      "read": 88
+    },
+    "reserves": {
+      "read": 88
+    },
+    "snapshot": {
+      "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+      "errors": {},
+      "program": "response_only",
+      "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+          "action_name": null,
+          "is_default_entry": false,
+          "t_Ingress.gen_alloc_reg.f1": [
+            0
+          ]
+        }
+      },
+      "software_read_fallbacks": [],
+      "time": 1793803733.95415,
+      "timing_contract": "response_ready_ack_d_no_j_v3",
+      "valid": true
+    },
+    "time": 1793803733.9614882,
+    "budget": {
+      "reads": 20,
+      "sbo_cycles": 1,
+      "cancelled_selects": 0,
+      "connections": 3,
+      "control_timed": true,
+      "timed": true,
+      "open_close_per_connection": 2,
+      "margin": 16,
+      "read_lane_per_connection": 22,
+      "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+    },
+    "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_08_d20_reconnect_physical_relay_combined_t0_before_generation_headroom.json"
+  },
+  "observed": {
+    "connections": {
+      "c1": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18331.0,
+            "median_us": 19996.0,
+            "max_us": 20982.0,
+            "values_us": [
+              18331.0,
+              18904.0,
+              19118.0,
+              19526.0,
+              19802.0,
+              20190.0,
+              20547.0,
+              20730.0,
+              20861.0,
+              20982.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18084.0,
+            "median_us": 19613.0,
+            "max_us": 21095.0,
+            "values_us": [
+              18084.0,
+              18674.0,
+              19473.0,
+              19508.0,
+              19610.0,
+              19616.0,
+              20011.0,
+              20165.0,
+              20496.0,
+              21095.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19327.0,
+            "median_us": 19327.0,
+            "max_us": 19327.0,
+            "values_us": [
+              19327.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 20190.0,
+            "median_us": 20190.0,
+            "max_us": 20190.0,
+            "values_us": [
+              20190.0
+            ]
+          }
+        }
+      },
+      "c2": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 44.0,
+            "median_us": 2483.0,
+            "max_us": 21271.0,
+            "values_us": [
+              44.0,
+              44.0,
+              105.0,
+              2285.0,
+              2341.0,
+              2625.0,
+              4845.0,
+              5184.0,
+              6158.0,
+              21271.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 2110.0,
+            "median_us": 4560.5,
+            "max_us": 7424.0,
+            "values_us": [
+              2110.0,
+              2191.0,
+              2629.0,
+              2890.0,
+              4287.0,
+              4834.0,
+              4938.0,
+              5308.0,
+              5589.0,
+              7424.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 2014.0,
+            "median_us": 2014.0,
+            "max_us": 2014.0,
+            "values_us": [
+              2014.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 5776.0,
+            "median_us": 5776.0,
+            "max_us": 5776.0,
+            "values_us": [
+              5776.0
+            ]
+          }
+        }
+      },
+      "c3": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 17745.0,
+            "median_us": 19300.0,
+            "max_us": 21820.0,
+            "values_us": [
+              17745.0,
+              18041.0,
+              18720.0,
+              18902.0,
+              18932.0,
+              19668.0,
+              19699.0,
+              19996.0,
+              21256.0,
+              21820.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18734.0,
+            "median_us": 19483.5,
+            "max_us": 21523.0,
+            "values_us": [
+              18734.0,
+              19000.0,
+              19047.0,
+              19211.0,
+              19432.0,
+              19535.0,
+              20036.0,
+              20835.0,
+              21012.0,
+              21523.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19644.0,
+            "median_us": 19644.0,
+            "max_us": 19644.0,
+            "values_us": [
+              19644.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 20191.0,
+            "median_us": 20191.0,
+            "max_us": 20191.0,
+            "values_us": [
+              20191.0
+            ]
+          }
+        }
+      }
+    },
+    "switch": {
+      "outcomes": "no switch telemetry in this build",
+      "pktgen": {
+        "READ": {
+          "triggers": 44,
+          "pkts": 176
+        }
+      },
+      "token_stale_bound": "unknown: no switch telemetry in this build",
+      "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+      }
+    }
+  },
+  "endpoint_profile": "sel751",
+  "dimension_verdicts": {
+    "application": true,
+    "switch": true,
+    "standards": true
+  }
+}

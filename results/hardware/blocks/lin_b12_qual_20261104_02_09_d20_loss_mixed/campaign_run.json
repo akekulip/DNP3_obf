@@ -1,0 +1,2545 @@
+{
+ "run_id": "lin_b12_qual_20261104_02_09_d20_loss_mixed",
+ "ok": false,
+ "failure": null,
+ "arms": [
+  {
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "T": 1,
+   "padding": 1,
+   "build": "current",
+   "trials": [
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+     "master_port": 59952,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12345
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793803967.681924,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793803967.6889565,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 18452.0,
+          "median_us": 20492.0,
+          "max_us": 22642.0,
+          "values_us": [
+           18452.0,
+           18903.0,
+           19295.0,
+           19386.0,
+           19403.0,
+           19493.0,
+           19562.0,
+           19757.0,
+           20009.0,
+           20264.0,
+           20720.0,
+           20812.0,
+           21060.0,
+           21222.0,
+           21311.0,
+           21364.0,
+           21399.0,
+           21408.0,
+           21560.0,
+           22642.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19729.0,
+          "median_us": 19729.0,
+          "max_us": 19729.0,
+          "values_us": [
+           19729.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 21728.0,
+          "median_us": 21728.0,
+          "max_us": 21728.0,
+          "values_us": [
+           21728.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "request_mixed",
+      "n": 3,
+      "occurrence": 1,
+      "base": "request_mixed",
+      "dir": "M>O",
+      "ip_len": 77,
+      "flags": "ACK,PSH",
+      "length_only": false,
+      "ns": "ns_vepa_b",
+      "chain": "OUTPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59952 --dport 20000 -m length --length 77 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x8530385f -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4R7169b8b37958d70f  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59952 --dport 20000 -m length --length 77 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x8530385f -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 77
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 77
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 77,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "request_mixed:3:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "request_mixed",
+       "n": 3,
+       "dir": "M>O",
+       "ip_len": 77,
+       "flags": "ACK,PSH",
+       "occurrence": 1,
+       "chain": "OUTPUT",
+       "base": "request_mixed",
+       "operation": "READ",
+       "index": 2,
+       "frontier": "request",
+       "length_only": false,
+       "target": "identity",
+       "match": "SEQ",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351227.529834] D4R7169b8b37958d70f IN= OUT=enp59s0f0np0 SRC=192.168.10.1 DST=192.168.10.7 LEN=77 TOS=0x00 PREC=0x00 TTL=64 ID=53992 DF PROTO=TCP SPT=59952 DPT=20000 SEQ=2234529887 ACK=51234928 WINDOW=501 RES=0x00 ACK PSH URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 77,
+       "SPT": 59952,
+       "DPT": 20000,
+       "SEQ": 2234529887,
+       "ACK": 51234928,
+       "SRC": "192.168.10.1",
+       "DST": "192.168.10.7"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P OUTPUT ACCEPT"
+       ],
+       "after": [
+        "-P OUTPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host OUTPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "SEQ",
+       "value": 2234529887,
+       "master_isn": 2234529836,
+       "relay_isn": 51234341,
+       "operation": "READ",
+       "index": 2,
+       "error": null,
+       "arm_ns": 34704833
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+     "master_port": 59953,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12346
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804042.6204784,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804042.6279058,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 18483.0,
+          "median_us": 20057.0,
+          "max_us": 21757.0,
+          "values_us": [
+           18483.0,
+           18688.0,
+           19001.0,
+           19170.0,
+           19209.0,
+           19474.0,
+           19576.0,
+           19614.0,
+           19701.0,
+           20025.0,
+           20089.0,
+           20287.0,
+           20335.0,
+           20571.0,
+           20770.0,
+           20909.0,
+           21010.0,
+           21188.0,
+           21496.0,
+           21757.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20567.0,
+          "median_us": 20567.0,
+          "max_us": 20567.0,
+          "values_us": [
+           20567.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20526.0,
+          "median_us": 20526.0,
+          "max_us": 20526.0,
+          "values_us": [
+           20526.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "ack_sep",
+      "n": 3,
+      "occurrence": 1,
+      "base": "ack_sep",
+      "dir": "O>M",
+      "ip_len": 52,
+      "flags": "ACK",
+      "length_only": false,
+      "ns": "ns_vepa_a",
+      "chain": "INPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59953 -m length --length 52 --tcp-flags SYN,RST,ACK,FIN,PSH ACK -m u32 --u32 0>>22&0x3C@8=0xc5874dd3 -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4R07eb889035fbb576  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59953 -m length --length 52 --tcp-flags SYN,RST,ACK,FIN,PSH ACK -m u32 --u32 0>>22&0x3C@8=0xc5874dd3 -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 52
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 52
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 52,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "ack_sep:3:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "ack_sep",
+       "n": 3,
+       "dir": "O>M",
+       "ip_len": 52,
+       "flags": "ACK",
+       "occurrence": 1,
+       "chain": "INPUT",
+       "base": "ack_sep",
+       "operation": "READ",
+       "index": 2,
+       "frontier": "request_ack",
+       "length_only": false,
+       "target": "identity",
+       "match": "ACK",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351302.444011] D4R07eb889035fbb576 IN=enp59s0f0np0 OUT= MAC=3c:fd:fe:cc:5d:c0:00:30:a7:02:4c:a2:08:00 SRC=192.168.10.7 DST=192.168.10.1 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=19484 PROTO=TCP SPT=20000 DPT=59953 SEQ=70132259 ACK=3313978835 WINDOW=8613 RES=0x00 ACK URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 52,
+       "SPT": 20000,
+       "DPT": 59953,
+       "SEQ": 70132259,
+       "ACK": 3313978835,
+       "SRC": "192.168.10.7",
+       "DST": "192.168.10.1"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P INPUT ACCEPT"
+       ],
+       "after": [
+        "-P INPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host INPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "ACK",
+       "value": 3313978835,
+       "master_isn": 3313978759,
+       "relay_isn": 70131672,
+       "operation": "READ",
+       "index": 2,
+       "error": null,
+       "arm_ns": 32761892
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+     "master_port": 59954,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12347
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804117.188257,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804117.1958623,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 18314.0,
+          "median_us": 20519.5,
+          "max_us": 21730.0,
+          "values_us": [
+           18314.0,
+           18824.0,
+           18951.0,
+           19584.0,
+           19810.0,
+           19951.0,
+           20018.0,
+           20026.0,
+           20357.0,
+           20500.0,
+           20539.0,
+           20566.0,
+           20575.0,
+           20602.0,
+           20720.0,
+           20969.0,
+           21012.0,
+           21280.0,
+           21611.0,
+           21730.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19819.0,
+          "median_us": 19819.0,
+          "max_us": 19819.0,
+          "values_us": [
+           19819.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19501.0,
+          "median_us": 19501.0,
+          "max_us": 19501.0,
+          "values_us": [
+           19501.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "read_resp_padded",
+      "n": 3,
+      "occurrence": 1,
+      "base": "read_resp_padded",
+      "dir": "O>M",
+      "ip_len": 345,
+      "flags": "ACK,PSH",
+      "length_only": false,
+      "ns": "ns_vepa_a",
+      "chain": "INPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59954 -m length --length 345 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x054cbfa5 -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4Rbcd8287f3d4afe1f  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59954 -m length --length 345 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x054cbfa5 -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 345
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 345
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 345,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "read_resp_padded:3:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "read_resp_padded",
+       "n": 3,
+       "dir": "O>M",
+       "ip_len": 345,
+       "flags": "ACK,PSH",
+       "occurrence": 1,
+       "chain": "INPUT",
+       "base": "read_resp_padded",
+       "operation": "READ",
+       "index": 2,
+       "frontier": "response",
+       "length_only": false,
+       "target": "identity",
+       "match": "SEQ",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351377.035414] D4Rbcd8287f3d4afe1f IN=enp59s0f0np0 OUT= MAC=3c:fd:fe:cc:5d:c0:00:30:a7:02:4c:a2:08:00 SRC=192.168.10.7 DST=192.168.10.1 LEN=345 TOS=0x00 PREC=0x00 TTL=64 ID=19532 PROTO=TCP SPT=20000 DPT=59954 SEQ=88915877 ACK=4002755403 WINDOW=8613 RES=0x00 ACK PSH URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 345,
+       "SPT": 20000,
+       "DPT": 59954,
+       "SEQ": 88915877,
+       "ACK": 4002755403,
+       "SRC": "192.168.10.7",
+       "DST": "192.168.10.1"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P INPUT ACCEPT"
+       ],
+       "after": [
+        "-P INPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host INPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "SEQ",
+       "value": 88915877,
+       "master_isn": 4002755327,
+       "relay_isn": 88915290,
+       "operation": "READ",
+       "index": 2,
+       "error": null,
+       "arm_ns": 34997762
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+     "master_port": 59955,
+     "reads": 20,
+     "ok": false,
+     "failures": [
+      "single: master records/counts/plan differ from frozen expected denominators",
+      "single: complete planned master denominators missing or failed",
+      "single: master transaction failed: OPERATE",
+      "single: OPERATE application: point 1 status TIMEOUT",
+      "single: OPERATE application: point 3 status TIMEOUT",
+      "single: standards: application: master records/counts/plan differ from frozen expected denominators",
+      "single: standards: application: complete planned master denominators missing or failed",
+      "single: standards: application: master transaction failed: OPERATE",
+      "single: standards: application: OPERATE application: point 1 status TIMEOUT",
+      "single: standards: application: OPERATE application: point 3 status TIMEOUT",
+      "single: standards: application: OPERATE captured CROB not successful: [[1, 'TIMEOUT'], [3, 'TIMEOUT']]; point 1 status TIMEOUT; point 3 status TIMEOUT",
+      "single: standards: observed.operate_success is False, expected True",
+      "single: standards: observed.aggregate_verdict is False, expected True",
+      "physical relay Vision workload failed"
+     ],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12348
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804192.9043856,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804192.9118629,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": false,
+        "master_acceptance": false,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 18476.0,
+          "median_us": 20281.5,
+          "max_us": 21938.0,
+          "values_us": [
+           18476.0,
+           18697.0,
+           18780.0,
+           18797.0,
+           18957.0,
+           19025.0,
+           19602.0,
+           19727.0,
+           20039.0,
+           20198.0,
+           20365.0,
+           20490.0,
+           20618.0,
+           20949.0,
+           21148.0,
+           21314.0,
+           21338.0,
+           21464.0,
+           21588.0,
+           21938.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20076.0,
+          "median_us": 20076.0,
+          "max_us": 20076.0,
+          "values_us": [
+           20076.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19185.0,
+          "median_us": 19185.0,
+          "max_us": 19185.0,
+          "values_us": [
+           19185.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": false,
+      "switch": true,
+      "standards": false,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "select_resp_padded",
+      "n": 1,
+      "occurrence": 1,
+      "base": "select_resp_padded",
+      "dir": "O>M",
+      "ip_len": 112,
+      "flags": "ACK,PSH",
+      "length_only": false,
+      "ns": "ns_vepa_a",
+      "chain": "INPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59955 -m length --length 112 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x066fce4b -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4R1e356bf791a31f3c  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59955 -m length --length 112 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x066fce4b -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 112
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 112
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 112,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "select_resp_padded:1:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "select_resp_padded",
+       "n": 1,
+       "dir": "O>M",
+       "ip_len": 112,
+       "flags": "ACK,PSH",
+       "occurrence": 1,
+       "chain": "INPUT",
+       "base": "select_resp_padded",
+       "operation": "SELECT",
+       "index": 0,
+       "frontier": "response",
+       "length_only": false,
+       "target": "identity",
+       "match": "SEQ",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351453.767851] D4R1e356bf791a31f3c IN=enp59s0f0np0 OUT= MAC=3c:fd:fe:cc:5d:c0:00:30:a7:02:4c:a2:08:00 SRC=192.168.10.7 DST=192.168.10.1 LEN=112 TOS=0x00 PREC=0x00 TTL=64 ID=19616 PROTO=TCP SPT=20000 DPT=59955 SEQ=107990603 ACK=669121354 WINDOW=8143 RES=0x00 ACK PSH URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 112,
+       "SPT": 20000,
+       "DPT": 59955,
+       "SEQ": 107990603,
+       "ACK": 669121354,
+       "SRC": "192.168.10.7",
+       "DST": "192.168.10.1"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P INPUT ACCEPT"
+       ],
+       "after": [
+        "-P INPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host INPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "SEQ",
+       "value": 107990603,
+       "master_isn": 669120808,
+       "relay_isn": 107984742,
+       "operation": "SELECT",
+       "index": 0,
+       "error": null,
+       "arm_ns": 31305501
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+     "master_port": 59956,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12349
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804268.5698597,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804268.577301,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 18301.0,
+          "median_us": 20139.0,
+          "max_us": 22049.0,
+          "values_us": [
+           18301.0,
+           18395.0,
+           18457.0,
+           18559.0,
+           18620.0,
+           18831.0,
+           18959.0,
+           19009.0,
+           19154.0,
+           20107.0,
+           20171.0,
+           20197.0,
+           20243.0,
+           20308.0,
+           21025.0,
+           21313.0,
+           21325.0,
+           21715.0,
+           21743.0,
+           22049.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19704.0,
+          "median_us": 19704.0,
+          "max_us": 19704.0,
+          "values_us": [
+           19704.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 18335.0,
+          "median_us": 18335.0,
+          "max_us": 18335.0,
+          "values_us": [
+           18335.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "operate_req",
+      "n": 1,
+      "occurrence": 1,
+      "base": "operate_req",
+      "dir": "M>O",
+      "ip_len": 97,
+      "flags": "ACK,PSH",
+      "length_only": false,
+      "ns": "ns_vepa_b",
+      "chain": "OUTPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59956 --dport 20000 -m length --length 97 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x76758b13 -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4Ra41c087f33b0d93a  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59956 --dport 20000 -m length --length 97 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x76758b13 -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 97
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 97
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 97,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "operate_req:1:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "operate_req",
+       "n": 1,
+       "dir": "M>O",
+       "ip_len": 97,
+       "flags": "ACK,PSH",
+       "occurrence": 1,
+       "chain": "OUTPUT",
+       "base": "operate_req",
+       "operation": "OPERATE",
+       "index": 0,
+       "frontier": "request",
+       "length_only": false,
+       "target": "identity",
+       "match": "SEQ",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351529.362895] D4Ra41c087f33b0d93a IN= OUT=enp59s0f0np0 SRC=192.168.10.1 DST=192.168.10.7 LEN=97 TOS=0x00 PREC=0x00 TTL=64 ID=7211 DF PROTO=TCP SPT=59956 DPT=20000 SEQ=1987414803 ACK=127071516 WINDOW=501 RES=0x00 ACK PSH URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 97,
+       "SPT": 59956,
+       "DPT": 20000,
+       "SEQ": 1987414803,
+       "ACK": 127071516,
+       "SRC": "192.168.10.1",
+       "DST": "192.168.10.7"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P OUTPUT ACCEPT"
+       ],
+       "after": [
+        "-P OUTPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host OUTPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "SEQ",
+       "value": 1987414803,
+       "master_isn": 1987414257,
+       "relay_isn": 127065595,
+       "operation": "OPERATE",
+       "index": 0,
+       "error": null,
+       "arm_ns": 32113092
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+     "master_port": 59957,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12350
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804343.478093,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804343.4850602,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 17791.0,
+          "median_us": 20194.0,
+          "max_us": 21840.0,
+          "values_us": [
+           17791.0,
+           19045.0,
+           19351.0,
+           19753.0,
+           19840.0,
+           19951.0,
+           20011.0,
+           20165.0,
+           20180.0,
+           20189.0,
+           20199.0,
+           20234.0,
+           20489.0,
+           20504.0,
+           20626.0,
+           20932.0,
+           20981.0,
+           21499.0,
+           21589.0,
+           21840.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19603.0,
+          "median_us": 19603.0,
+          "max_us": 19603.0,
+          "values_us": [
+           19603.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19396.0,
+          "median_us": 19396.0,
+          "max_us": 19396.0,
+          "values_us": [
+           19396.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "operate_resp_padded",
+      "n": 1,
+      "occurrence": 1,
+      "base": "operate_resp_padded",
+      "dir": "O>M",
+      "ip_len": 112,
+      "flags": "ACK,PSH",
+      "length_only": false,
+      "ns": "ns_vepa_a",
+      "chain": "INPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59957 -m length --length 112 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x08b2eb76 -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4R9372da549ff239cd  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.7 -d 192.168.10.1 --sport 20000 --dport 59957 -m length --length 112 --tcp-flags SYN,RST,ACK,FIN,PSH ACK,PSH -m u32 --u32 0>>22&0x3C@4=0x08b2eb76 -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 112
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 112
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 112,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P INPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "operate_resp_padded:1:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "operate_resp_padded",
+       "n": 1,
+       "dir": "O>M",
+       "ip_len": 112,
+       "flags": "ACK,PSH",
+       "occurrence": 1,
+       "chain": "INPUT",
+       "base": "operate_resp_padded",
+       "operation": "OPERATE",
+       "index": 0,
+       "frontier": "response",
+       "length_only": false,
+       "target": "identity",
+       "match": "SEQ",
+       "response_payload": null
+      },
+      "kernel_log": [
+       "[1351604.304365] D4R9372da549ff239cd IN=enp59s0f0np0 OUT= MAC=3c:fd:fe:cc:5d:c0:00:30:a7:02:4c:a2:08:00 SRC=192.168.10.7 DST=192.168.10.1 LEN=112 TOS=0x00 PREC=0x00 TTL=64 ID=19713 PROTO=TCP SPT=20000 DPT=59957 SEQ=145943414 ACK=2191170943 WINDOW=8098 RES=0x00 ACK PSH URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 112,
+       "SPT": 20000,
+       "DPT": 59957,
+       "SEQ": 145943414,
+       "ACK": 2191170943,
+       "SRC": "192.168.10.7",
+       "DST": "192.168.10.1"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P INPUT ACCEPT"
+       ],
+       "after": [
+        "-P INPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host INPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "SEQ",
+       "value": 145943414,
+       "master_isn": 2191170352,
+       "relay_isn": 145937493,
+       "operation": "OPERATE",
+       "index": 0,
+       "error": null,
+       "arm_ns": 34640713
+      }
+     }
+    },
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+     "master_port": 59958,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12351
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65494
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 40
+      },
+      "reserves": {
+       "read": 40
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793804419.1707978,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793804419.1785104,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 1,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "single": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 20,
+          "piggyback": 0,
+          "min_us": 17561.0,
+          "median_us": 20009.5,
+          "max_us": 21509.0,
+          "values_us": [
+           17561.0,
+           18327.0,
+           18503.0,
+           19150.0,
+           19506.0,
+           19585.0,
+           19586.0,
+           19870.0,
+           19887.0,
+           20006.0,
+           20013.0,
+           20014.0,
+           20016.0,
+           20136.0,
+           20259.0,
+           20587.0,
+           20761.0,
+           20780.0,
+           20803.0,
+           21509.0
+          ]
+         },
+         "READ integrity": {
+          "n": 0,
+          "piggyback": 0,
+          "min_us": null,
+          "median_us": null,
+          "max_us": null,
+          "values_us": []
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19894.0,
+          "median_us": 19894.0,
+          "max_us": 19894.0,
+          "values_us": [
+           19894.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20138.0,
+          "median_us": 20138.0,
+          "max_us": 20138.0,
+          "values_us": [
+           20138.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 22,
+         "pkts": 88
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "loss_timing": "capture includes intentionally dropped attempts"
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true,
+      "loss_target": true
+     },
+     "loss": {
+      "class": "master_ack_of_padded_data",
+      "n": 1,
+      "occurrence": 1,
+      "base": "master_ack_of_padded_data",
+      "dir": "M>O",
+      "ip_len": 52,
+      "flags": "ACK",
+      "length_only": false,
+      "ns": "ns_vepa_b",
+      "chain": "OUTPUT",
+      "mode": "identity u32 one-shot (limit-burst-1)",
+      "rules": [
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59958 --dport 20000 -m length --length 52 --tcp-flags SYN,RST,ACK,FIN,PSH ACK -m u32 --u32 0>>22&0x3C@8=0x09d5c1a3 -m limit --limit 1/hour --limit-burst 1 -j LOG --log-prefix D4Rc14db7e6aa7b8fa8  --log-tcp-sequence",
+       "-p tcp -s 192.168.10.1 -d 192.168.10.7 --sport 59958 --dport 20000 -m length --length 52 --tcp-flags SYN,RST,ACK,FIN,PSH ACK -m u32 --u32 0>>22&0x3C@8=0x09d5c1a3 -m limit --limit 1/hour --limit-burst 1 -j DROP"
+      ],
+      "counters": [
+       {
+        "pos": 1,
+        "target": "LOG",
+        "pkts": 1,
+        "bytes": 52
+       },
+       {
+        "pos": 2,
+        "target": "DROP",
+        "pkts": 1,
+        "bytes": 52
+       }
+      ],
+      "counter_error": null,
+      "dropped_packets": 1,
+      "dropped_bytes": 52,
+      "earlier_matches": 0,
+      "exact": true,
+      "removed": true,
+      "remove_errors": [],
+      "state_before": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_after": [
+       "-P OUTPUT ACCEPT"
+      ],
+      "state_restored": true,
+      "spec": {
+       "text": "master_ack_of_padded_data:1:identity",
+       "schedule": "mixed",
+       "padding": 1,
+       "read_image": 293,
+       "class": "master_ack_of_padded_data",
+       "n": 1,
+       "dir": "M>O",
+       "ip_len": 52,
+       "flags": "ACK",
+       "occurrence": 1,
+       "chain": "OUTPUT",
+       "base": "master_ack_of_padded_data",
+       "operation": "READ",
+       "index": 0,
+       "frontier": "response_ack",
+       "length_only": false,
+       "target": "identity",
+       "match": "ACK",
+       "response_payload": 293
+      },
+      "kernel_log": [
+       "[1351678.908015] D4Rc14db7e6aa7b8fa8 IN= OUT=enp59s0f0np0 SRC=192.168.10.1 DST=192.168.10.7 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=7414 DF PROTO=TCP SPT=59958 DPT=20000 SEQ=3440844275 ACK=165003683 WINDOW=501 RES=0x00 ACK URGP=0 "
+      ],
+      "kernel_packet": {
+       "LEN": 52,
+       "SPT": 59958,
+       "DPT": 20000,
+       "SEQ": 3440844275,
+       "ACK": 165003683,
+       "SRC": "192.168.10.1",
+       "DST": "192.168.10.7"
+      },
+      "log_rc": 0,
+      "restoration": {
+       "applied": true,
+       "errors": [],
+       "restored": true,
+       "before": [
+        "-P OUTPUT ACCEPT"
+       ],
+       "after": [
+        "-P OUTPUT ACCEPT"
+       ]
+      },
+      "observation_point": "master host OUTPUT",
+      "switch_sides_observed": false,
+      "iptables_version": "iptables v1.8.10 (nf_tables)",
+      "identity": {
+       "armed": true,
+       "key": "ACK",
+       "value": 165003683,
+       "master_isn": 3440844249,
+       "relay_isn": 165003389,
+       "operation": "READ",
+       "index": 0,
+       "error": null,
+       "arm_ns": 32801039
+      }
+     }
+    }
+   ],
+   "achieved_shaping": null
+  }
+ ],
+ "restore": [
+  {
+   "step": "cold-swap bf_switchd back to the observed production program",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "replay the pre-run $PORT snapshot on the production program",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "reinstall the relay slot",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "Vision: fixture off, namespace profile and NIC flag restored",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "ping through the restored switch path",
+   "rc": 0,
+   "ok": true
+  }
+ ],
+ "bringups": [
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 0,
+   "master_port": 59952,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 1,
+   "master_port": 59953,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 2,
+   "master_port": 59954,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 3,
+   "master_port": 59955,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 4,
+   "master_port": 59956,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 5,
+   "master_port": 59957,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5.json"
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 6,
+   "master_port": 59958,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6.json"
+  }
+ ],
+ "collections": [
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  }
+ ],
+ "candidate_source_identity": {
+  "scripts/model/cp.py": "80851decbf1b6af99b082632ea885411cacebad34b8eae3342165a7969b3ff62",
+  "scripts/model/profile_rows.py": "df54250d90d16362b027e736de10d375538ddab5bd571839136f0e44778ab13a",
+  "scripts/model/device_profile.json": "2880388024279cd8f5375f58066b0e9cc5660802496cab0c520aae6fd8b51d2a",
+  "scripts/hardware/bringup_composite.py": "658221ac83984c31b7e0c0f7ce0ae4e57116bdcdbd265964197229e4165e0fb2",
+  "scripts/hardware/snapshot_counters.py": "aa1df70e834e0dd8d8c59100156a4d68ff41a76a6586ac3d70adab398fc73dbe",
+  "scripts/hardware/sealed_profile.py": "147974ae89e5a947e8ee16fac15528e83ac59b9e645b83a3418089b8ed0f67b5",
+  "scripts/hardware/generation_headroom.py": "6ffabb6daf8be30aa81deab7349b451183315d0ef8b9a5c6c1a59dd32bfa58ed",
+  "scripts/hardware/mau_snapshot.py": "163778145a272a52d686d6e700068f5e4524c520e981f6312cf3aaa2567330f4"
+ },
+ "endpoint_observed": {
+  "endpoint_profile": "sel751",
+  "source_hashes": {
+   "vision_run.py": "ee83e012223cc6adb898b63e72b803a1ccf10bcda0d370b7f3bca6a61f44e24c",
+   "relay_master.py": "a5b89d4072fb20831b86beebe4038a9d5b4935ea29e245b8a2ece0d99e9d42ca",
+   "loss.py": "6fb62e9181e2908452a689c5da2e3cd820bbc2d8a5ff5ff4bcfa6ea988eb9f84",
+   "capture_observation.py": "e73cd90b5f5f183ce89fe48be25b8a93386f2a10fd724a0113ac2051a95ae36a",
+   "relay_loss.py": "435e1fb4e78c717ef63b131e9c9748866e28ca679b71a28c97e19fc8f5d88b73",
+   "standards.py": "4cb38b967d2ed36ca59d4c8f7ce8a006fcfa6acf97f1684e9251ed45fa4e6d67",
+   "relay_check.py": "761a0f0d34f2768ad93c0de6d9408236c951800c6fbe3a81de2f2b06f91388da",
+   "replay.py": "cde752df44b245f6e7fa1d19b34aada0cf6391c03817137698a9baf8e98f11c9",
+   "endpoint_profiles.py": "e270013d378dd45f428dc4fe926a5a669f3ea7dce412d4a52374b1cdfdd412af",
+   "pcaptk.py": "83bff77d927f6d4e4df2d8a1104747823579a63026be1aaaf3da4c34cd661123",
+   "checks.py": "3614cd3cbfe7101c4a7c41266e4f075bf38adcf2243d43a6522f1db7dec42022",
+   "wire_check.py": "1c479b2c0d8eb12ee6bb1c9bc51982f2f63f2e8bd0b12314d3d1d88ae2caec40",
+   "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "active_harness/read_requests.py": "b0bed2bad9b1e6be2a0b628e5c0d991d92096ad30dacbc9e18c3b819dd628a43",
+   "active_harness/event_clear.py": "9c60cc6d9738e8eaf9f1dbcb822fb6cdfc5550ef4427ad0f103443c53a5e4976",
+   "active_harness/sbo_driver.py": "f7b9297497cc11e441762aab5f46a73dab65e9c2ed481030c5958dc09c439e1b",
+   "active_harness/wire_builders.py": "92654dc553fc86fd2941c085684f820a27ef030dd6455796843c37933303f5a2",
+   "active_harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "active_harness/dnp3_codec.py": "783da19a0fa73e6adf444b275288c0eab5b2c993c5b15297410ea33eea11ae84",
+   "active_harness/guarded_builders.py": "378d4075c8a2dade54aa60f9348860340374c5283768bcdfc09d2c079a702485",
+   "active_harness/session.py": "652700dc50daf4cdd52ffa4ecf2d3ca8c70e8ee1a1288c11d19f0ac17a38fa48"
+  },
+  "master_ip": "192.168.10.1",
+  "relay_ip": "192.168.10.7"
+ },
+ "relay_helper_preflight": {
+  "rc": 0,
+  "stdout": "{\"ok\": true, \"endpoint_profile\": \"sel751\", \"control_request_lengths\": [45, 45], \"socket_opened\": false}\n",
+  "stderr": ""
+ },
+ "candidate_profile_identity": {
+  "current": {
+   "profile/response_only.p4": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+   "profile/response_only.inputs.json": "9ab048b7824975d9db4bb07f5876b51b0756cae7f7af3b4b83d071da6714a184",
+   "profile/supported_profile.json": "ffead8457b795610e8fef77a29100441046c49a1a7fa43f1503a8c7dbfa78dda",
+   "profile/compile_local/manifest.json": "02c7e7d30d3aaee90af12f88c755b5b08653b7b4d08bc8747e3a272d9806f0f7"
+  }
+ },
+ "pre_run_program": "case4_response_path",
+ "vision_offload_baseline_sha256": "c184f7a53b9e777274b506c365810092747a8c683f3cd5ec730c8036727af985",
+ "fixture": {
+  "mode": "physical_relay",
+  "emulated": false
+ },
+ "generation_headroom": [
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t0",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t1",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t2",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t4",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t5",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  },
+  {
+   "label": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t6",
+   "ok": true,
+   "reserve": {
+    "read": 40
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65494
+   },
+   "dry_run": false,
+   "error": null
+  }
+ ],
+ "state_touched": {
+  "switch": true,
+  "vision": true
+ },
+ "effective": {
+  "timing_params_ns": {
+   "budget": 240000,
+   "enabled": 1,
+   "gap": 20000000
+  },
+  "timing_contract": "response_ready_ack_d_no_j_v3",
+  "qualification_dimensions": {},
+  "k": 2,
+  "shaping_requested": {
+   "preset": "shape_59570",
+   "hold_pps": {
+    "ack": 59570,
+    "resp": 59570
+   },
+   "block_pps": {
+    "ack": 59570,
+    "resp": 59570
+   },
+   "block_burst": 64
+  },
+  "fixture": {
+   "delay_ms": 0,
+   "jitter_ms": 0,
+   "modes": [
+    "physical_relay"
+   ]
+  },
+  "trials": {
+   "reads_per_trial": 20,
+   "trials_per_arm": 1
+  },
+  "traffic": {
+   "close_grace_ms": 0,
+   "gap_ms": 0,
+   "master_port_range": {
+    "first": 59952,
+    "last": 59958
+   },
+   "range": 8,
+   "read_pause_ms": 25,
+   "read_schedule": "mixed",
+   "run_sbo": true,
+   "start_delay_ms": 0
+  },
+  "ports_map": {
+   "held_return": 182,
+   "master_dev": 9,
+   "n_ack_return": 48,
+   "recirc": 68,
+   "relay_dev": 64,
+   "stat_ports": "9,64",
+   "t_in": 180
+  },
+  "endpoints": {
+   "master_ip": "192.168.10.1",
+   "outstation_ip": "192.168.10.7",
+   "outstation_port": 20000,
+   "read_dst": 0,
+   "read_src": 1
+  },
+  "evaluation": {},
+  "reconnect_policy": "characterize",
+  "max_token_stale": {
+   "current": 0
+  },
+  "endpoint_identity": {
+   "code": 1,
+   "count": 1,
+   "master": "active_harness",
+   "off_ms": 0,
+   "on_ms": 200,
+   "points": [
+    1,
+    3
+   ]
+  },
+  "vision_run_dir": "/home/decps/sel751_guarded_20261024"
+ },
+ "config_sha256": "cbcadb0b08f76c052b961c1cd1976ec093b4c5e49f0a0d84a51f596b58f7137a",
+ "config_file_sha256": "acfe1b51747d0b517145f449e0fb44730c957d6209539e7b7400a867f1f147ce",
+ "source_identity": {
+  "runner_files": {
+   "scripts/checks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scripts/checks/checks.py": "3614cd3cbfe7101c4a7c41266e4f075bf38adcf2243d43a6522f1db7dec42022",
+   "scripts/checks/endpoint_profiles.py": "e270013d378dd45f428dc4fe926a5a669f3ea7dce412d4a52374b1cdfdd412af",
+   "scripts/checks/pcaptk.py": "83bff77d927f6d4e4df2d8a1104747823579a63026be1aaaf3da4c34cd661123",
+   "scripts/checks/relay_check.py": "761a0f0d34f2768ad93c0de6d9408236c951800c6fbe3a81de2f2b06f91388da",
+   "scripts/checks/replay.py": "cde752df44b245f6e7fa1d19b34aada0cf6391c03817137698a9baf8e98f11c9",
+   "scripts/checks/standards.py": "4cb38b967d2ed36ca59d4c8f7ce8a006fcfa6acf97f1684e9251ed45fa4e6d67",
+   "scripts/checks/wire_check.py": "1c479b2c0d8eb12ee6bb1c9bc51982f2f63f2e8bd0b12314d3d1d88ae2caec40",
+   "scripts/hardware/relay_master.py": "a5b89d4072fb20831b86beebe4038a9d5b4935ea29e245b8a2ece0d99e9d42ca",
+   "scripts/hardware/relay_loss.py": "435e1fb4e78c717ef63b131e9c9748866e28ca679b71a28c97e19fc8f5d88b73",
+   "scripts/hardware/loss.py": "6fb62e9181e2908452a689c5da2e3cd820bbc2d8a5ff5ff4bcfa6ea988eb9f84",
+   "scripts/hardware/active_harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scripts/hardware/active_harness/dnp3_codec.py": "783da19a0fa73e6adf444b275288c0eab5b2c993c5b15297410ea33eea11ae84",
+   "scripts/hardware/active_harness/event_clear.py": "9c60cc6d9738e8eaf9f1dbcb822fb6cdfc5550ef4427ad0f103443c53a5e4976",
+   "scripts/hardware/active_harness/guarded_builders.py": "378d4075c8a2dade54aa60f9348860340374c5283768bcdfc09d2c079a702485",
+   "scripts/hardware/active_harness/read_requests.py": "b0bed2bad9b1e6be2a0b628e5c0d991d92096ad30dacbc9e18c3b819dd628a43",
+   "scripts/hardware/active_harness/sbo_driver.py": "f7b9297497cc11e441762aab5f46a73dab65e9c2ed481030c5958dc09c439e1b",
+   "scripts/hardware/active_harness/session.py": "652700dc50daf4cdd52ffa4ecf2d3ca8c70e8ee1a1288c11d19f0ac17a38fa48",
+   "scripts/hardware/active_harness/wire_builders.py": "92654dc553fc86fd2941c085684f820a27ef030dd6455796843c37933303f5a2",
+   "scripts/hardware/campaign.py": "2a36f78200b0accc8c19eab5ac44158ca129690953bc6929c1723cd73fbc65d0",
+   "scripts/hardware/campaign_base.py": "e64c106fb4abaa9ed1030d791b28d450cfb8170b0fc2e879a2185713d6fc756e",
+   "scripts/hardware/vision_run.py": "ee83e012223cc6adb898b63e72b803a1ccf10bcda0d370b7f3bca6a61f44e24c"
+  },
+  "build_sources": {
+   "current": {
+    "source_sha256": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+    "source_files": {
+     "response_only.p4": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929"
+    },
+    "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14"
+   }
+  }
+ },
+ "builds": {
+  "current": {
+   "bfrt.json": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+   "p0/tofino.bin": "049af31a3fde00772892d65c5f2e8b778e53279575243b1b2bd3cd3077aaf1e5",
+   "p1/tofino.bin": "0c0864486e2f557e0d57c5459d013b116d6f1148bf35f6fbe744b824bf8aff32",
+   "p1/response_only.bfa": "0a92817fecbddd673743548b26bb65c6595d179afd59b6061d6dae9f323315cb"
+  }
+ },
+ "paired_block": null,
+ "time": 1793804485.4161222,
+ "soft_failures": [
+  "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3"
+ ],
+ "gate_ok": false
+}

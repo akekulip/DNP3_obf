@@ -1,0 +1,32 @@
+{
+  "pid": 916672,
+  "command": [
+    "env",
+    "-u",
+    "PORT_MAP",
+    "-u",
+    "MODEL_NO_PORTMAP",
+    "-u",
+    "MODEL_INT_PORT_LOOP",
+    "-u",
+    "MODEL_EXTRA",
+    "MODEL_SDE=/home/philip/bf-sde-9.13.2",
+    "bash",
+    "scripts/model/launch_model.sh",
+    "-p",
+    "/home/philip/Projects/DNP3-lin-offline-validation/lin_read_padding_functional_13_package/compile_local/out",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_13_01",
+    "-P",
+    "9 180",
+    "-d",
+    "lin/model_read_padding.py",
+    "--",
+    "--sdk-run",
+    "--functional",
+    "--point-octet",
+    "0"
+  ],
+  "driver_sha256": "26921d90b39a2d37b69de0424cc0e08979dad6d6f466b772726bac406efc0f4b",
+  "started_utc": "2026-11-03T03:44:10.116702Z"
+}

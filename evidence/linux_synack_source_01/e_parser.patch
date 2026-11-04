@@ -1,0 +1,20 @@
+--- p4/response_only_split_e_functional.p4
++++ p4/response_only_split_e_functional.p4.linux40-proposed
+@@ -824,8 +824,15 @@
+         tcp_old.subtract({hdr.tcp.seq, hdr.tcp.ack, hdr.tcp.window, hdr.tcp.checksum});
+         tcp_old.subtract_all_and_deposit(m.r_residual);
+         transition select(hdr.tcp.offset) {
+-            4w8: dl_len; 4w10: syn_ts; 4w11: synack_ts; default: tcp_odd; }
+-    }
++            4w8: dl_len; 4w10: syn40_dispatch; 4w11: synack_ts; default: tcp_odd; }
++    }
++    state syn40_dispatch { transition select(hdr.tcp.flags) { 8w18: linux_synack_length; default: syn_ts; } }
++    state linux_synack_length { transition select(hdr.ip.len) { 16w60: linux_synack_fields; default: tcp_odd; } }
++    state linux_synack_fields { transition select(hdr.tcp.reserved,hdr.tcp.urgent) { (4w0,16w0): linux_synack_ts; default: tcp_odd; } }
++    state linux_synack_ts { pkt.extract(hdr.mss); pkt.extract(hdr.tso); pkt.extract(hdr.oa); m.has_mss=1w1; transition linux_synack_mss; }
++    state linux_synack_mss { transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.mss) { (8w2,8w4,16w1460): linux_synack_word; default: tcp_odd; } }
++    state linux_synack_word { transition select(hdr.tso.a) { 32w0x0402080a: linux_synack_ws; default: tcp_odd; } }
++    state linux_synack_ws { transition select(hdr.oa.v) { 32w0x01030300: accept; default: tcp_odd; } }
+     state split_ts12 { pkt.extract(hdr.tso); transition select(hdr.tso.a) {
+         32w0x0101080a: accept; default: reject; } }
+     /* Preserve the same timestamp extraction on malformed-flag rejection. */

@@ -1,0 +1,128 @@
+{
+  "schema": "lin-compact19-resources-v1",
+  "candidate_sha256": "7e0dc50895b512d71b17237e3077010301edb89b78803975d0e26802850fd866",
+  "build": "/home/philip/Projects/DNP3-lin-offline-validation/gate_compact19_quick_01/results/builds/compact19/compile_local/out",
+  "stages": {
+    "c72": {
+      "N": 10,
+      "E": 10,
+      "T": 8,
+      "p1_egress": 4
+    },
+    "compact19": {
+      "N": 10,
+      "E": 10,
+      "T": 8,
+      "p1_egress": 4
+    }
+  },
+  "phv_normal_containers_occupied": {
+    "c72": {
+      "p0": [
+        [
+          8,
+          39
+        ],
+        [
+          16,
+          71
+        ],
+        [
+          32,
+          64
+        ]
+      ],
+      "p1": [
+        [
+          8,
+          14
+        ],
+        [
+          16,
+          39
+        ],
+        [
+          32,
+          27
+        ]
+      ]
+    },
+    "compact19": {
+      "p0": [
+        [
+          8,
+          32
+        ],
+        [
+          16,
+          55
+        ],
+        [
+          32,
+          64
+        ]
+      ],
+      "p1": [
+        [
+          8,
+          55
+        ],
+        [
+          16,
+          71
+        ],
+        [
+          32,
+          56
+        ]
+      ]
+    }
+  },
+  "mau_delta": {
+    "p0": {
+      "Exact Match Input xbar": 9,
+      "Ternary Match Input xbar": -9,
+      "Hash Bit": 22,
+      "Hash Dist Unit": 0,
+      "Gateway": 6,
+      "SRAM": 1,
+      "Map RAM": 0,
+      "TCAM": -1,
+      "VLIW Instr": 0,
+      "Meter ALU": 0,
+      "Stats ALU": 0,
+      "Stash": -2,
+      "Exact Match Search Bus": 5,
+      "Exact Match Result Bus": -1,
+      "Tind Result Bus": 2,
+      "Action Data Bus Bytes": -12,
+      "8-bit Action Slots": 0,
+      "16-bit Action Slots": 0,
+      "32-bit Action Slots": 0,
+      "Logical TableID": 2
+    },
+    "p1": {
+      "Exact Match Input xbar": 48,
+      "Ternary Match Input xbar": 21,
+      "Hash Bit": 64,
+      "Hash Dist Unit": 2,
+      "Gateway": 12,
+      "SRAM": 3,
+      "Map RAM": 0,
+      "TCAM": 6,
+      "VLIW Instr": 5,
+      "Meter ALU": 0,
+      "Stats ALU": 0,
+      "Stash": 3,
+      "Exact Match Search Bus": 12,
+      "Exact Match Result Bus": 5,
+      "Tind Result Bus": 8,
+      "Action Data Bus Bytes": 18,
+      "8-bit Action Slots": 0,
+      "16-bit Action Slots": 0,
+      "32-bit Action Slots": 0,
+      "Logical TableID": 15
+    }
+  },
+  "note": "PHV capacity per pipe on Tofino-1: 64 x 8b, 96 x 16b, 64 x 32b normal containers"
+}

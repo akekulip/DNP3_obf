@@ -1,0 +1,756 @@
+{
+  "schema": "lin-c72-timing-cost-reproduction-v1",
+  "status": "PASS",
+  "candidate_hardware": false,
+  "data_origin": "Retained c72 hardware rows; fresh offline arithmetic only",
+  "inputs": {
+    "rows_sha256": "29b028228c69245e73c3472ec662ba53f77f144632920a8b8f9e9aeb69ba3c75",
+    "retained_evidence_sha256": "7f407058b4010f5cb6a8b6ac95b324844c9065ba3cd06a771027cf4330620da3"
+  },
+  "analysis_source_sha256": "b4dc16966ebd7f6224fa49735395325f45964b75c7b2fe1651f2e78cd9d61f60",
+  "numpy_version": "2.3.5",
+  "c72_response_tcp_piece_counts": [
+    1
+  ],
+  "response_size_original": {
+    "path": "assets/evaluation/originals/fig03_response_size.png",
+    "sha256": "c8b36108b4ecb3defc7d65dc52c7e9763605ef386fdae34b4bd5ef3f886877f8"
+  },
+  "centre_definition": "Mean of non-overlapping eight-exchange window means, grouped within block/arm/operation; ddof=1 variance; both READ classes together.",
+  "centres": {
+    "10": {
+      "combined": {
+        "OPERATE": {
+          "mean_window_mean_ms": 9.952127929687501,
+          "mean_log10_window_variance": -0.10696715304618848
+        },
+        "READ": {
+          "mean_window_mean_ms": 10.05123828125,
+          "mean_log10_window_variance": -0.06284012685157737
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 10.065787109375002,
+          "mean_log10_window_variance": -0.11872805278286294
+        }
+      },
+      "off": {
+        "OPERATE": {
+          "mean_window_mean_ms": 3.689099609375,
+          "mean_log10_window_variance": 0.7032422355018166
+        },
+        "READ": {
+          "mean_window_mean_ms": 3.551931640625,
+          "mean_log10_window_variance": 0.8342153724043105
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 2.7661767578124996,
+          "mean_log10_window_variance": 0.7657969044680175
+        }
+      }
+    },
+    "15": {
+      "combined": {
+        "OPERATE": {
+          "mean_window_mean_ms": 15.006666015625001,
+          "mean_log10_window_variance": -0.06674561106192023
+        },
+        "READ": {
+          "mean_window_mean_ms": 15.0434052734375,
+          "mean_log10_window_variance": -0.03552910239984231
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 15.048177734375,
+          "mean_log10_window_variance": -0.12165742375594113
+        }
+      },
+      "off": {
+        "OPERATE": {
+          "mean_window_mean_ms": 3.6285253906249997,
+          "mean_log10_window_variance": 0.7039227827742713
+        },
+        "READ": {
+          "mean_window_mean_ms": 3.4466650390625,
+          "mean_log10_window_variance": 0.7782315883495079
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 2.61714453125,
+          "mean_log10_window_variance": 0.7106671828923299
+        }
+      }
+    },
+    "20": {
+      "combined": {
+        "OPERATE": {
+          "mean_window_mean_ms": 20.0111220703125,
+          "mean_log10_window_variance": -0.02855987005850539
+        },
+        "READ": {
+          "mean_window_mean_ms": 20.0570625,
+          "mean_log10_window_variance": -0.08021037617381202
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 20.044848632812503,
+          "mean_log10_window_variance": -0.09892515271487612
+        }
+      },
+      "off": {
+        "OPERATE": {
+          "mean_window_mean_ms": 3.5955703125,
+          "mean_log10_window_variance": 0.7161989510913351
+        },
+        "READ": {
+          "mean_window_mean_ms": 3.5108349609375002,
+          "mean_log10_window_variance": 0.7895256805821887
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 2.7530830078124997,
+          "mean_log10_window_variance": 0.7191900289379929
+        }
+      }
+    },
+    "5": {
+      "combined": {
+        "OPERATE": {
+          "mean_window_mean_ms": 5.006265625,
+          "mean_log10_window_variance": -0.16563079282094487
+        },
+        "READ": {
+          "mean_window_mean_ms": 5.047677734375,
+          "mean_log10_window_variance": -0.1386882051701044
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 5.0546484375,
+          "mean_log10_window_variance": -0.16385282108312876
+        }
+      },
+      "off": {
+        "OPERATE": {
+          "mean_window_mean_ms": 3.679685546875,
+          "mean_log10_window_variance": 0.7879974601179701
+        },
+        "READ": {
+          "mean_window_mean_ms": 3.4377900390625,
+          "mean_log10_window_variance": 0.747961465828591
+        },
+        "SELECT": {
+          "mean_window_mean_ms": 2.7310820312499997,
+          "mean_log10_window_variance": 0.7352644291531146
+        }
+      }
+    }
+  },
+  "absolute_response_ms": {
+    "5": {
+      "off": {
+        "p50_ms": 6.019,
+        "p95_ms": 11.960949999999999,
+        "p99_ms": 18.019510000000015
+      },
+      "timing_only": {
+        "p50_ms": 10.92,
+        "p95_ms": 16.472449999999995,
+        "p99_ms": 23.239890000000017
+      },
+      "size_only": {
+        "p50_ms": 6.0905000000000005,
+        "p95_ms": 11.3743,
+        "p99_ms": 17.27204
+      },
+      "combined": {
+        "p50_ms": 10.7725,
+        "p95_ms": 16.754649999999998,
+        "p99_ms": 23.65536000000002
+      }
+    },
+    "10": {
+      "off": {
+        "p50_ms": 6.071,
+        "p95_ms": 12.188249999999998,
+        "p99_ms": 18.24051
+      },
+      "timing_only": {
+        "p50_ms": 15.993,
+        "p95_ms": 21.3506,
+        "p99_ms": 27.837050000000033
+      },
+      "size_only": {
+        "p50_ms": 6.0975,
+        "p95_ms": 12.054599999999997,
+        "p99_ms": 17.90406000000001
+      },
+      "combined": {
+        "p50_ms": 15.9585,
+        "p95_ms": 21.607,
+        "p99_ms": 28.2803
+      }
+    },
+    "15": {
+      "off": {
+        "p50_ms": 5.9495000000000005,
+        "p95_ms": 11.529699999999993,
+        "p99_ms": 18.06051
+      },
+      "timing_only": {
+        "p50_ms": 20.7975,
+        "p95_ms": 26.587949999999985,
+        "p99_ms": 33.38215000000002
+      },
+      "size_only": {
+        "p50_ms": 6.0794999999999995,
+        "p95_ms": 11.953399999999993,
+        "p99_ms": 18.418970000000016
+      },
+      "combined": {
+        "p50_ms": 20.8425,
+        "p95_ms": 27.62865,
+        "p99_ms": 33.505810000000004
+      }
+    },
+    "20": {
+      "off": {
+        "p50_ms": 6.0024999999999995,
+        "p95_ms": 11.764349999999986,
+        "p99_ms": 17.571590000000004
+      },
+      "timing_only": {
+        "p50_ms": 25.777,
+        "p95_ms": 30.93219999999999,
+        "p99_ms": 36.9426
+      },
+      "size_only": {
+        "p50_ms": 6.0405,
+        "p95_ms": 11.427949999999976,
+        "p99_ms": 17.837620000000044
+      },
+      "combined": {
+        "p50_ms": 25.6615,
+        "p95_ms": 31.353499999999997,
+        "p99_ms": 37.742110000000025
+      }
+    }
+  },
+  "paired_added_response_ms": {
+    "5": {
+      "timing_only": {
+        "p50": {
+          "estimate": 4.917937500000001,
+          "lower": 4.7704265625,
+          "upper": 5.063440625000001
+        },
+        "p95": {
+          "estimate": 4.579712500000001,
+          "lower": 4.068341562500004,
+          "upper": 5.045127187499999
+        },
+        "p99": {
+          "estimate": 5.1338449999999956,
+          "lower": 4.045343500000002,
+          "upper": 6.206831249999986
+        }
+      },
+      "size_only": {
+        "p50": {
+          "estimate": 0.07843749999999988,
+          "lower": 0.0018093749999999855,
+          "upper": 0.1702515624999999
+        },
+        "p95": {
+          "estimate": -0.30393749999999986,
+          "lower": -0.7829024999999981,
+          "upper": 0.22765062499999744
+        },
+        "p99": {
+          "estimate": -1.2226075000000038,
+          "lower": -2.6098758124999915,
+          "upper": 0.18569081249999275
+        }
+      },
+      "combined": {
+        "p50": {
+          "estimate": 4.7387500000000005,
+          "lower": 4.639559375,
+          "upper": 4.8381875
+        },
+        "p95": {
+          "estimate": 5.2267124999999925,
+          "lower": 4.4354387499999985,
+          "upper": 5.960547499999989
+        },
+        "p99": {
+          "estimate": 5.513514999999984,
+          "lower": 4.277288062499968,
+          "upper": 6.6216840000000134
+        }
+      }
+    },
+    "10": {
+      "timing_only": {
+        "p50": {
+          "estimate": 9.9006875,
+          "lower": 9.7411140625,
+          "upper": 10.075276562500001
+        },
+        "p95": {
+          "estimate": 9.277799999999997,
+          "lower": 8.6149665625,
+          "upper": 9.865664374999994
+        },
+        "p99": {
+          "estimate": 9.698064999999955,
+          "lower": 8.65700449999997,
+          "upper": 10.705799312499929
+        }
+      },
+      "size_only": {
+        "p50": {
+          "estimate": 0.030687499999999923,
+          "lower": -0.09388125000000015,
+          "upper": 0.1593828124999999
+        },
+        "p95": {
+          "estimate": -0.159299999999999,
+          "lower": -1.1681512499999969,
+          "upper": 0.8540231249999972
+        },
+        "p99": {
+          "estimate": -0.1832125000000281,
+          "lower": -1.3916881250000077,
+          "upper": 1.12191431249998
+        }
+      },
+      "combined": {
+        "p50": {
+          "estimate": 9.931625,
+          "lower": 9.817328125,
+          "upper": 10.036384374999999
+        },
+        "p95": {
+          "estimate": 9.5602875,
+          "lower": 8.6684803125,
+          "upper": 10.330572187499996
+        },
+        "p99": {
+          "estimate": 10.495057499999977,
+          "lower": 9.370246999999983,
+          "upper": 11.585195874999965
+        }
+      }
+    },
+    "15": {
+      "timing_only": {
+        "p50": {
+          "estimate": 14.88025,
+          "lower": 14.75080625,
+          "upper": 15.031506250000001
+        },
+        "p95": {
+          "estimate": 15.023287499999999,
+          "lower": 14.384092187499999,
+          "upper": 15.611099374999995
+        },
+        "p99": {
+          "estimate": 15.507197499999982,
+          "lower": 14.161635062499993,
+          "upper": 16.8686116875
+        }
+      },
+      "size_only": {
+        "p50": {
+          "estimate": 0.11106249999999984,
+          "lower": -0.0058171875000000576,
+          "upper": 0.22779374999999955
+        },
+        "p95": {
+          "estimate": 0.19742499999999819,
+          "lower": -0.6391181250000004,
+          "upper": 1.0339887499999947
+        },
+        "p99": {
+          "estimate": 0.7203250000000083,
+          "lower": -0.8965256249999791,
+          "upper": 2.200445125000002
+        }
+      },
+      "combined": {
+        "p50": {
+          "estimate": 14.902000000000001,
+          "lower": 14.815434375000002,
+          "upper": 14.998440625
+        },
+        "p95": {
+          "estimate": 15.913162499999995,
+          "lower": 15.192616874999983,
+          "upper": 16.661434062500003
+        },
+        "p99": {
+          "estimate": 15.937690000000027,
+          "lower": 14.758772937500023,
+          "upper": 17.006560187500025
+        }
+      }
+    },
+    "20": {
+      "timing_only": {
+        "p50": {
+          "estimate": 19.7783125,
+          "lower": 19.6541859375,
+          "upper": 19.9043765625
+        },
+        "p95": {
+          "estimate": 19.277162500000003,
+          "lower": 18.704382187500006,
+          "upper": 19.8785325
+        },
+        "p99": {
+          "estimate": 19.061824999999978,
+          "lower": 17.726640062499985,
+          "upper": 20.3003601875
+        }
+      },
+      "size_only": {
+        "p50": {
+          "estimate": 0.03656249999999994,
+          "lower": -0.11144531250000002,
+          "upper": 0.17263124999999982
+        },
+        "p95": {
+          "estimate": -0.034512500000001944,
+          "lower": -0.8948234374999973,
+          "upper": 0.8540571874999933
+        },
+        "p99": {
+          "estimate": -0.6058325000000097,
+          "lower": -2.18430912500001,
+          "upper": 1.1502732499999697
+        }
+      },
+      "combined": {
+        "p50": {
+          "estimate": 19.6394375,
+          "lower": 19.530679687499997,
+          "upper": 19.735828125
+        },
+        "p95": {
+          "estimate": 19.547575,
+          "lower": 18.9963940625,
+          "upper": 20.043373437499994
+        },
+        "p99": {
+          "estimate": 19.908059999999992,
+          "lower": 18.481671749999975,
+          "upper": 21.220625749999996
+        }
+      }
+    }
+  },
+  "pooled_clrt_medians_ms": {
+    "5": {
+      "off": {
+        "READ": 2.548,
+        "SELECT": 2.223,
+        "OPERATE": 2.6814999999999998
+      },
+      "timing_only": {
+        "READ": 4.991,
+        "SELECT": 4.994,
+        "OPERATE": 4.9945
+      },
+      "size_only": {
+        "READ": 2.5045,
+        "SELECT": 2.1835,
+        "OPERATE": 2.7744999999999997
+      },
+      "combined": {
+        "READ": 4.984999999999999,
+        "SELECT": 4.992,
+        "OPERATE": 4.991
+      }
+    },
+    "10": {
+      "off": {
+        "READ": 2.5105,
+        "SELECT": 2.1965000000000003,
+        "OPERATE": 2.7664999999999997
+      },
+      "timing_only": {
+        "READ": 9.9825,
+        "SELECT": 10.005,
+        "OPERATE": 9.998
+      },
+      "size_only": {
+        "READ": 2.5305,
+        "SELECT": 2.233,
+        "OPERATE": 2.801
+      },
+      "combined": {
+        "READ": 10.015,
+        "SELECT": 10.002500000000001,
+        "OPERATE": 9.9865
+      }
+    },
+    "15": {
+      "off": {
+        "READ": 2.6870000000000003,
+        "SELECT": 2.21,
+        "OPERATE": 2.7855
+      },
+      "timing_only": {
+        "READ": 15.002500000000001,
+        "SELECT": 14.9815,
+        "OPERATE": 14.967
+      },
+      "size_only": {
+        "READ": 2.5629999999999997,
+        "SELECT": 2.197,
+        "OPERATE": 2.566
+      },
+      "combined": {
+        "READ": 15.008,
+        "SELECT": 15.005,
+        "OPERATE": 15.004
+      }
+    },
+    "20": {
+      "off": {
+        "READ": 2.5365,
+        "SELECT": 2.291,
+        "OPERATE": 2.69
+      },
+      "timing_only": {
+        "READ": 20.0285,
+        "SELECT": 20.0295,
+        "OPERATE": 20.005499999999998
+      },
+      "size_only": {
+        "READ": 2.59,
+        "SELECT": 2.222,
+        "OPERATE": 2.834
+      },
+      "combined": {
+        "READ": 20.019,
+        "SELECT": 20.017,
+        "OPERATE": 20.015
+      }
+    }
+  },
+  "maximum_combined_median_offset_us": 18.99999999999835,
+  "cadence_exchanges_per_s": {
+    "5": {
+      "off": {
+        "estimate": 62.48799781171567,
+        "lower": 62.26276830713176,
+        "upper": 62.70534426498031
+      },
+      "timing_only": {
+        "estimate": 47.353204135227855,
+        "lower": 46.83430829752986,
+        "upper": 47.815824153715475
+      },
+      "size_only": {
+        "estimate": 62.158483242778374,
+        "lower": 61.61169730320901,
+        "upper": 62.64450508152092
+      },
+      "combined": {
+        "estimate": 47.699822634009976,
+        "lower": 47.53320096725412,
+        "upper": 47.87731072872042
+      }
+    },
+    "10": {
+      "off": {
+        "estimate": 62.02899472933488,
+        "lower": 61.3850106198699,
+        "upper": 62.63584967593862
+      },
+      "timing_only": {
+        "estimate": 38.270162198885004,
+        "lower": 38.00571088288293,
+        "upper": 38.49859056882998
+      },
+      "size_only": {
+        "estimate": 61.189797576261654,
+        "lower": 60.71436614444452,
+        "upper": 61.65698543889434
+      },
+      "combined": {
+        "estimate": 38.03705747691169,
+        "lower": 37.79675001888903,
+        "upper": 38.2502550455943
+      }
+    },
+    "15": {
+      "off": {
+        "estimate": 62.357829982579304,
+        "lower": 61.42165460849522,
+        "upper": 63.15254925093085
+      },
+      "timing_only": {
+        "estimate": 32.1792151104213,
+        "lower": 32.01250505136048,
+        "upper": 32.31016918134265
+      },
+      "size_only": {
+        "estimate": 61.401138311337554,
+        "lower": 60.820014910084986,
+        "upper": 61.965645590735726
+      },
+      "combined": {
+        "estimate": 31.954633379262212,
+        "lower": 31.76142150575995,
+        "upper": 32.12907549780095
+      }
+    },
+    "20": {
+      "off": {
+        "estimate": 62.69527847813457,
+        "lower": 62.25966447956304,
+        "upper": 63.13728828971781
+      },
+      "timing_only": {
+        "estimate": 27.85270507835279,
+        "lower": 27.67913113890047,
+        "upper": 27.995341579802133
+      },
+      "size_only": {
+        "estimate": 62.17169550181316,
+        "lower": 61.70923517472747,
+        "upper": 62.63970255428931
+      },
+      "combined": {
+        "estimate": 27.817420951927453,
+        "lower": 27.703295684689884,
+        "upper": 27.931704829244214
+      }
+    }
+  },
+  "payload_bytes": {
+    "5": {
+      "off": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "timing_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "size_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      },
+      "combined": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      }
+    },
+    "10": {
+      "off": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "timing_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "size_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      },
+      "combined": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      }
+    },
+    "15": {
+      "off": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "timing_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "size_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      },
+      "combined": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      }
+    },
+    "20": {
+      "off": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "timing_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 336192,
+        "overhead_pct": 0.0
+      },
+      "size_only": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      },
+      "combined": {
+        "native_bytes": 336192,
+        "arm_bytes": 397408,
+        "overhead_pct": 18.20864268037312
+      }
+    }
+  },
+  "original_figures": {
+    "fig02_median_spread_vs_D": {
+      "path": "assets/revision/clrt_clusters/fig02_median_spread_vs_D.png",
+      "sha256": "baf768663515ed72eea3290cf6b026b2a08be1fe3b7cd98136168b364d6383db",
+      "matches_retained": true
+    },
+    "fig06_added_latency_vs_D": {
+      "path": "assets/revision/clrt_clusters/fig06_added_latency_vs_D.png",
+      "sha256": "aa322bdcd3481d38438fb75743ca668ccdefa722a2efbfe48063dcde0421019d",
+      "matches_retained": true
+    },
+    "fig07_rate_vs_D": {
+      "path": "assets/revision/clrt_clusters/fig07_rate_vs_D.png",
+      "sha256": "77b8fded8babb2b58afa0b026e2e8af82fb445e43c246ca61805ef3073244d5c",
+      "matches_retained": true
+    },
+    "S05_mean_variance_D10": {
+      "path": "assets/revision/clrt_clusters/S05_mean_variance_D10.png",
+      "sha256": "61c5712082bf30c7d762b14e9b61cc24928cddee7bd2ef39d21d6e02bbf5846b",
+      "matches_retained": true
+    },
+    "S05_mean_variance_D15": {
+      "path": "assets/revision/clrt_clusters/S05_mean_variance_D15.png",
+      "sha256": "bf3e97c5529cd789ff1bc6e15313c31567494f0f2d00b4fe0e1332901f8a7044",
+      "matches_retained": true
+    },
+    "S05_mean_variance_D20": {
+      "path": "assets/revision/clrt_clusters/S05_mean_variance_D20.png",
+      "sha256": "08e868a418684223d6abd3c3417f86fa593f32f2d490de15c482273fbc7d6929",
+      "matches_retained": true
+    },
+    "S05_mean_variance_D5": {
+      "path": "assets/revision/clrt_clusters/S05_mean_variance_D5.png",
+      "sha256": "078767c14c47afe279f3e5b21c6b7ed844f6d26745dec15a25f914846b305c7e",
+      "matches_retained": true
+    }
+  },
+  "retained_frame_cost_scope": "Arithmetic verified from frozen numerators; full hardware-PCAP re-extraction was not performed in this lane.",
+  "failures": []
+}

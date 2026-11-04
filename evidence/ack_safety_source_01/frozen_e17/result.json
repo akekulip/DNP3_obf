@@ -1,0 +1,272 @@
+{
+  "schema": "split-read-ack-source-audit-v1",
+  "status": "PASS",
+  "software_only": true,
+  "started_utc": "2026-11-03T05:31:29.351648+00:00",
+  "audit_script_sha256": "db9edaede233599f0fd26f8433744b3d3d16821e8fb7daf34cac5cb5a0d26012",
+  "e_source_selection": "frozen E17 source at p4/response_only_split_e_functional.p4",
+  "e_reference_selection": "immutable reviewed E16 source at results/builds/lin_e_functional_16/source/response_only_split_e_functional.p4",
+  "policies": {
+    "native_unexpanded": "identity within released native extent; shared arithmetic for off/timing-only",
+    "split409_padded": "0..315 -> 0; 316..408 -> 292; 409 -> 377; shared arithmetic for size-only/combined",
+    "first_only": "released extent is 292 native, or 316 padded",
+    "both": "released extent is 377 native, or 409 padded"
+  },
+  "limits": [
+    "Only genuine cumulative ACKs within the released extent are enumerated; no beyond-end ACK claim.",
+    "Source-table evaluation and selected arithmetic are not compiled P4 execution or model evidence.",
+    "No kernel/endpoint progress, window/loss liveness, hardware timing, or deployment qualification.",
+    "Legacy one-child profiles and historical prefix-only 377->401 are not tested by this audit.",
+    "No coverage claim for arbitrary TCP cuts, application-fragment series, or other profiles.",
+    "T and x are hash-pinned context only; this audit executes neither control."
+  ],
+  "checks": {
+    "e16_to_e17_parser_rebind": {
+      "status": "PASS",
+      "prefix_predicate_values_compared": 256,
+      "outside_allowed_parser_states_equal": true,
+      "scope": "source equivalence; lookahead consumes zero bytes and both branches still extract the IP header"
+    },
+    "e_inverse": {
+      "status": "PASS",
+      "table_evaluations": 34950,
+      "native_and_output_bases": [
+        0,
+        1,
+        4294967040,
+        4294967280,
+        2147483648
+      ]
+    },
+    "e_replay": {
+      "status": "PASS",
+      "replay_offset_comparisons": 50,
+      "states": [
+        "first released",
+        "both released",
+        "retired"
+      ],
+      "scope": "selected source rows and sequence arithmetic; not state-machine execution"
+    },
+    "n_ack_events": {
+      "status": "PASS",
+      "offset_phase_table_evaluations": 4194,
+      "completion_matches": 2,
+      "valid_boundary_table_evaluations": 18,
+      "descriptor_fault_table_evaluations": 54,
+      "scope": "provided descriptor/state inputs; descriptor RegisterActions are not executed"
+    },
+    "planner_original_byte_safety": {
+      "status": "PASS",
+      "fresh_archived_constructions": 32,
+      "retained_byte_partial_ack_comparisons": 4106560,
+      "outputs": [
+        {
+          "padding_octet": 0,
+          "sample_id": 0,
+          "native_sha256": "bf92bc79fac7605e4bd9de8b29793c784e37178c45ed4a69998cc6c44815c2f9",
+          "output_sha256": "3a826e05f6b8feaf682d1e2c42837a7a13c67932aa535b0af443eeeb04a5fb25"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 1,
+          "native_sha256": "9c283bdbb1d7e00b519241e0c555d357c4477d985670a0ca6de648025a235fab",
+          "output_sha256": "e0387d75b1a4f7e7d0ebd39c3acd5d88a3f775802ef0be6727bbde3dcbd38b4f"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 2,
+          "native_sha256": "66a58ca76b0e7e00b90f9ac1c9a5e09ee57f19f6e304a79579b852a280fe2287",
+          "output_sha256": "5c1a1b73d5d539f325e378434937b672902b115413aced88c417d9d4a04bf5cf"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 3,
+          "native_sha256": "6fb6bfff635575d2d54874c4ceb6e51b72ce57561eb16c2764bdd15291fe2ab9",
+          "output_sha256": "5954a9ffeb8af73fa96285dfa3108be3afd6e5bbb57e243940e97e1a57d2e639"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 4,
+          "native_sha256": "c716394a03c7bafbcffb74985390348973afd19d5201351764c51b834b56da34",
+          "output_sha256": "cd321303647cdb36b0075b26f1cf68f18652e9ff9720dff8e41ea953a7bf8604"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 5,
+          "native_sha256": "db35fad9f3cdcdb453f8843cd21a09d8485371d70a7f19fb0aacbe2572ec7cba",
+          "output_sha256": "8f69e7ff0a95c1afc6c40e0adf146622039b94f967d61a407577572f7e804f41"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 6,
+          "native_sha256": "862b7ce474517cb2999a48a917a307baa22a878da2df9c9e9b0a2d8f608ca71b",
+          "output_sha256": "bb801557f32b92345a4d613ce10cc19be4173a37f7eac31d30f17e38a1f6441d"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 7,
+          "native_sha256": "36dd5b8d0e95d800587d9e90f382b4184f86348bd193a92a0e9d5e247f2c3bee",
+          "output_sha256": "fc4e7d08e11c60290db6ffbf312c109378987a55255219054d27252c2ba79d11"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 8,
+          "native_sha256": "c5f610af75cbc645887cfd0d981cf5ad73ee48ddf84b7231c89707526611ca29",
+          "output_sha256": "01f330e5dfc7674d78630a7e331ba3444f751874b00acb1b667284af90380c6a"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 9,
+          "native_sha256": "7dceff1813a7fd456c8864c9dea9da35d7c9f88511cc6d2eca2f5e0761a5bacf",
+          "output_sha256": "c8fe62206bbabb34f2ebd1b077215981269d917f2103803943751abffe34b6d6"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 10,
+          "native_sha256": "2874526124e3fec08e75e0ca3eb1b8c735c12cc2789e692ca90fc2bc86a78484",
+          "output_sha256": "c11b512168a2a6350168a76017d4357b50b472df6c2aede03db2ade6fec2608f"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 11,
+          "native_sha256": "501c1c85bb07c4854b18690923b8df7034d92d2003d1e3c4791994885fae7ec1",
+          "output_sha256": "73c35ad309865819851433078b4e586101b0bf78c99b52433bb2eee7fd340ebe"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 12,
+          "native_sha256": "b606819e9a063763203715953f691f93920dec539152fbefd792af3609db72ee",
+          "output_sha256": "5bf03737af8c241aec26bffec3baa981600ddc22ff159af0b1094acc0dd1adf3"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 13,
+          "native_sha256": "d66e3991bea3ade2318a25acba17f953577fb14e740d818cd5514fea9c1f8e52",
+          "output_sha256": "65bb7f20289c9da9a40c95853b2d482c2088af480e90ff569ffb1cca059db0e0"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 14,
+          "native_sha256": "196766c7642e4e6482f5ab7c57668a49e5958170cadd52f8d26330290768b67d",
+          "output_sha256": "3094bcbe7aa9039f7a75419fa03fc506594ab18b7486579149e585304f30a9f6"
+        },
+        {
+          "padding_octet": 0,
+          "sample_id": 15,
+          "native_sha256": "2e96a8c0ac7fd6e0533ea282f9e195ff4bce2f94a2523dcc0f878fd404bc1843",
+          "output_sha256": "7f02448e25d411a1ba3654aa93b7961e4085330d01741eb2b93200c691b9ffaa"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 0,
+          "native_sha256": "bf92bc79fac7605e4bd9de8b29793c784e37178c45ed4a69998cc6c44815c2f9",
+          "output_sha256": "706155ad49005cf78685acbff45cab5b73b3fe4c41c8a41e465d4a14f83dd257"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 1,
+          "native_sha256": "9c283bdbb1d7e00b519241e0c555d357c4477d985670a0ca6de648025a235fab",
+          "output_sha256": "5da4ccf752d5a73d19bdb8d9ae462edd790b4d0b3ccfcbc8c8716675107eed6f"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 2,
+          "native_sha256": "66a58ca76b0e7e00b90f9ac1c9a5e09ee57f19f6e304a79579b852a280fe2287",
+          "output_sha256": "c936bce493dfa46fca828aad1e6aa53d19dc878317a437528361db600cfaa28b"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 3,
+          "native_sha256": "6fb6bfff635575d2d54874c4ceb6e51b72ce57561eb16c2764bdd15291fe2ab9",
+          "output_sha256": "00a6e638c25ce57f910e6ae91e9b255d054f4e2e75834baf32c46da10f8d593d"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 4,
+          "native_sha256": "c716394a03c7bafbcffb74985390348973afd19d5201351764c51b834b56da34",
+          "output_sha256": "a4b04c91e3287077a8f4dc7a520dbdd94259103b7f87edc7852d2a8687ac9d53"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 5,
+          "native_sha256": "db35fad9f3cdcdb453f8843cd21a09d8485371d70a7f19fb0aacbe2572ec7cba",
+          "output_sha256": "7ea41fdedc7f77ac43048fa2c7f24b258fbe0e58c146899949649b44293a2f9b"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 6,
+          "native_sha256": "862b7ce474517cb2999a48a917a307baa22a878da2df9c9e9b0a2d8f608ca71b",
+          "output_sha256": "1f1bdd36d90b09a924e0284208568b29fd3ca727e9b4ffaadbb4c64f8555d60b"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 7,
+          "native_sha256": "36dd5b8d0e95d800587d9e90f382b4184f86348bd193a92a0e9d5e247f2c3bee",
+          "output_sha256": "3f461637684ea65ee18e58d14e2c7e7398da5358de2c85c502d4a99447abcdec"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 8,
+          "native_sha256": "c5f610af75cbc645887cfd0d981cf5ad73ee48ddf84b7231c89707526611ca29",
+          "output_sha256": "b61e7ee4093436d3cfec2adf97117f93177adb22180ea1f716411560383e72dd"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 9,
+          "native_sha256": "7dceff1813a7fd456c8864c9dea9da35d7c9f88511cc6d2eca2f5e0761a5bacf",
+          "output_sha256": "4b31c9df0d277d14a65d275377f340a519776ff476b0dba570fb44843d63e51e"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 10,
+          "native_sha256": "2874526124e3fec08e75e0ca3eb1b8c735c12cc2789e692ca90fc2bc86a78484",
+          "output_sha256": "280a28f79e2e7edd3a883b7f74b99c4f3c76eaccd6e4c1fbc00038564aca75ca"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 11,
+          "native_sha256": "501c1c85bb07c4854b18690923b8df7034d92d2003d1e3c4791994885fae7ec1",
+          "output_sha256": "6b3362e2a6ae13ed46ca73a7a6b4d66f207a3fff58763dde71632134666daa7a"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 12,
+          "native_sha256": "b606819e9a063763203715953f691f93920dec539152fbefd792af3609db72ee",
+          "output_sha256": "b360490773b6756b44ddd64600c6430acdfbe6f4403e2c6e85e3327e9d75c5d8"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 13,
+          "native_sha256": "d66e3991bea3ade2318a25acba17f953577fb14e740d818cd5514fea9c1f8e52",
+          "output_sha256": "9cb54d031bf6c4b854f6be7928f870a1415d8cbd0e33f30900895ad46041155e"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 14,
+          "native_sha256": "196766c7642e4e6482f5ab7c57668a49e5958170cadd52f8d26330290768b67d",
+          "output_sha256": "6b137ba8cba0db4dc42fff2dd401e37cf0f20d07d7b89f10b79ee1c2a50f3a83"
+        },
+        {
+          "padding_octet": 1,
+          "sample_id": 15,
+          "native_sha256": "2e96a8c0ac7fd6e0533ea282f9e195ff4bce2f94a2523dcc0f878fd404bc1843",
+          "output_sha256": "99f58bca491ff43405bc918f1e44456f41226cf0466749a0bfffd77e956dad5d"
+        }
+      ],
+      "scope": "repeated software-fixture comparisons, not observed network exchanges"
+    }
+  },
+  "verified_input_sha256": {
+    "p4/response_only_split_n_functional.p4": "a8f55f21422b27dbdabf6aeb7c58a296bd7578309cab40c11112e88502d1e00e",
+    "p4/response_only_split_e_functional.p4": "8f3a52f1ba9e858690cf860019f31e0c9253f47dd852dc1c016a352527d230fe",
+    "results/builds/lin_e_functional_16/source/response_only_split_e_functional.p4": "d2f8c76854e1d07177c1fc2e63fc336c66c596761df56597ee431ade6064db18",
+    "p4/response_only_split_t_bound.p4": "502fc3fb45b24ceac73b9cb5e6af4bb8ebe8437d26fcde6113011cbf54bf5f4a",
+    "p4/response_only_split_x_functional.p4": "234ad71599ebe44e428c960ce68986c832a0d544e8e76ab7ef207cd16dc7ceb7",
+    "lin/padding_planner.py": "ead62712d95074e9873fd26fe5e8874312f9c34f2fdaf9f65fe6a558999b1931",
+    "scripts/model/dnp3_std.py": "31d3e1cc9ae68de346fa814d78bad896eefdc73cedb89a0ef6ecf56916f5c67a",
+    "lin/fixtures/split409_vectors_00.json": "aa98ed4c8bdea04128b7ea53a03ca2ab3f8f6d0c9c2859bcff1faab161feed71",
+    "lin/fixtures/split409_vectors_01.json": "05670be4433cfc833e3ceef2127f3fd44c83ead3123a6e45143d2f0f51072054"
+  },
+  "finished_utc": "2026-11-03T05:31:31.687300+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "bash",
+    "scripts/model/launch_model.sh",
+    "-p",
+    "/home/philip/Projects/DNP3-lin-offline-validation/lin_egress_packet_length_growth_01_package/compile_local/out",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/models/lin_egress_packet_length_growth_01_01",
+    "-P",
+    "9 48 64",
+    "-d",
+    "lin/model_egress_packet_length_growth.py",
+    "--",
+    "--sdk-run",
+    "--build",
+    "/home/philip/Projects/DNP3-lin-offline-validation/lin_egress_packet_length_growth_01_package",
+    "--parent-netns",
+    "net:[4026531840]",
+    "--driver-sha256",
+    "5928329a2ab64c40442eeef6f163c40378c90e2a54597d45d5931d1c70af80d1"
+  ],
+  "pid": 1066429,
+  "created_utc": "2026-11-03T08:15:15.398662+00:00",
+  "parent_network_namespace": "net:[4026531840]",
+  "environment_override": {
+    "MODEL_EXTRA": "--pkt-log-len 4096",
+    "WAIT": "60"
+  },
+  "hardware": false
+}

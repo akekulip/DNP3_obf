@@ -1,0 +1,71 @@
+{
+  "admission_qualified": false,
+  "cases": [
+    {
+      "ingress_growth_bytes": 0,
+      "input_sha256": "f33c3c6f9a4b41232f23bf9bd7cf212d15fdf8c0d1e98ef07af41d80c19d1c61",
+      "name": "public-native292",
+      "native_bytes": 292,
+      "port": 64,
+      "sent_bytes": 292
+    },
+    {
+      "ingress_growth_bytes": 0,
+      "input_sha256": "3c3e437765d4dbbedc53f23c43ccf0773602305aa4ec49f5e861b4e968963ddb",
+      "name": "public-truncated291",
+      "native_bytes": 291,
+      "port": 64,
+      "sent_bytes": 291
+    },
+    {
+      "ingress_growth_bytes": 4,
+      "input_sha256": "a0c171f74a6fc3142566ec06819919802103f0fd86e5ad6cd8f8e03342216313",
+      "name": "private-phase0-native292",
+      "native_bytes": 292,
+      "port": 48,
+      "sent_bytes": 293
+    },
+    {
+      "ingress_growth_bytes": 4,
+      "input_sha256": "7ca245a2d595ba703c72e9e9ba37616fa463beae1c89ff3273ddd883e413fa02",
+      "name": "private-phase0-truncated291",
+      "native_bytes": 291,
+      "port": 48,
+      "sent_bytes": 292
+    }
+  ],
+  "driver_sha256": "5928329a2ab64c40442eeef6f163c40378c90e2a54597d45d5931d1c70af80d1",
+  "fixture_sha256": "aa98ed4c8bdea04128b7ea53a03ca2ab3f8f6d0c9c2859bcff1faab161feed71",
+  "hardware": false,
+  "helper_sha256": {
+    "lin/model_crc_shared_probe.py": "f965578f82197cc92a8c9211d9920bfac0fe7ea96d076f26c3a61725712847b7",
+    "lin/model_egress_packet_length.py": "178bcf0db608c9838941befa2a961c58c361b9515ff3ad18428401513cba242d",
+    "lin/model_read_padding.py": "73868cec8c582f50a23336a0d15f5cf2d39f159551fe338e9f1c47d804e1086f",
+    "scripts/build.py": "8462fb9cc3e8866342d2412a61e8b6aeb70b51c53198a599c9890be2739f8a47",
+    "scripts/model/dnp3_std.py": "31d3e1cc9ae68de346fa814d78bad896eefdc73cedb89a0ef6ecf56916f5c67a",
+    "scripts/model/launch_model.sh": "4c0ec2674eba8d2ebcb75493b37e8ff6038213835af3190218befad75f4da0fe",
+    "scripts/model/model_config.py": "0d1c7e6bee69057735a5a418a3db613f2f0ae11c2e4ff64814587403a29625b9",
+    "scripts/model/model_driver.py": "57b80b149895ca3ab4ce7c8f75389223db2d538594ef4eaf24b75130965eee60",
+    "scripts/model/model_log_view.py": "f027e43ab4b6e394dd969742eeebaf5288e8d8c6ae6630178cd84c8256e8a730",
+    "scripts/model/reset_application_check.py": "716426bf91239b18f3d4e1e01c103d8bed1249c859397079489d707cf718075f"
+  },
+  "ingress_growth_bytes_by_port": {
+    "48": 4,
+    "64": 0
+  },
+  "known_ingress_prefix_hex": "4c504734",
+  "measurement_complete": false,
+  "model_execution": false,
+  "planned_case_count": 4,
+  "ports": [
+    9,
+    48,
+    64
+  ],
+  "protocol_qualified": false,
+  "representative_native_sha256": "f33c3c6f9a4b41232f23bf9bd7cf212d15fdf8c0d1e98ef07af41d80c19d1c61",
+  "schema": "egress-length-growth-measurement-v1",
+  "scope": "measurement only; no numerical length-offset, admission, TCP, timing, N or hardware qualification",
+  "source_sha256": "92aa9832f05cbe58e9528d8b2baa7cfec6eec602c636b0c6f0832313aa5964fb",
+  "status": "offline-preflight-only"
+}

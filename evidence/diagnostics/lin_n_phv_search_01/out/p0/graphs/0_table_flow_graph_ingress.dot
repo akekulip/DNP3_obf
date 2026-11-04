@@ -1,0 +1,1364 @@
+digraph ingress {
+tbl_response_only_split_n_functional758 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_response_only_split_n_functional758\l\l
+R:\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ m.expected\l
+ m.owner_diff\l
+ "];
+tbl_response_only_split_n_functional758_0 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_response_only_split_n_functional758_0\l\l
+R:\l
+ m.stage\l
+\lW:\l
+ m.expected_work_phase\l
+ "];
+input_context_0 [ shape=record, style="filled", fillcolor=cornsilk, label="input_context_0\l\l
+M:\l
+ hdr.origin.$valid\l
+ m.lap\l
+ m.committed\l
+\lR:\l
+ hdr.origin.wire_ack\l
+ hdr.origin.normalized_epoch\l
+ hdr.work_generation.generation\l
+ hdr.envelope.epoch\l
+\lW:\l
+ m.wire_ack\l
+ m.normalized_epoch\l
+ "];
+split_prepare_layout_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_prepare_layout_0\l\l
+M:\l
+ m.split_shape\l
+\lR:\l
+ hdr.eth.dst\l
+ hdr.eth.src\l
+ hdr.ip.tos\l
+ hdr.ip.len\l
+ hdr.ip.id\l
+ hdr.ip.flags\l
+ hdr.ip.frag\l
+ hdr.ip.ttl\l
+ hdr.ip.checksum\l
+ hdr.ip.src\l
+ hdr.ip.dst\l
+ hdr.tcp.seq\l
+ hdr.tcp.ack\l
+ hdr.tcp.flags\l
+ hdr.tcp.window\l
+ hdr.tcp.checksum\l
+ hdr.ip.version\l
+ hdr.ip.ihl\l
+ hdr.ip.proto\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+ hdr.tcp.offset\l
+ hdr.tcp.reserved\l
+ hdr.rts0.v\l
+ hdr.rts1.v\l
+ hdr.first.w0\l
+ hdr.first.w1\l
+ hdr.first.w2\l
+ hdr.first.w3\l
+ hdr.split_b1.w0\l
+ hdr.split_b1.w1\l
+ hdr.split_b1.w2\l
+ hdr.split_b1.w3\l
+ hdr.split_b2.before\l
+ hdr.split_b2.after\l
+\lW:\l
+ hdr.split_eth.dst\l
+ hdr.split_eth.src\l
+ hdr.split_ip.tos\l
+ hdr.split_ip.len\l
+ hdr.split_ip.id\l
+ hdr.split_ip.flags\l
+ hdr.split_ip.frag\l
+ hdr.split_ip.ttl\l
+ hdr.split_ip.checksum\l
+ hdr.split_ip.src\l
+ hdr.split_ip.dst\l
+ hdr.split_tcp.seq\l
+ hdr.split_tcp.ack\l
+ hdr.split_tcp.flags\l
+ hdr.split_tcp.window\l
+ hdr.split_tcp.checksum\l
+ m.split_checksum_version\l
+ m.split_checksum_ihl\l
+ m.split_checksum_proto\l
+ m.split_checksum_sport\l
+ m.split_checksum_dport\l
+ m.split_checksum_offset\l
+ m.split_checksum_reserved\l
+ m.split_checksum_ts0\l
+ m.split_checksum_ts1\l
+ m.tcp_length\l
+ hdr.split_tail_ip.tos\l
+ hdr.split_tail_ip.id\l
+ hdr.split_tail_ip.flags\l
+ hdr.split_tail_ip.frag\l
+ hdr.split_tail_ip.ttl\l
+ hdr.split_tail_ip.checksum\l
+ hdr.split_tail_ip.src\l
+ hdr.split_tail_ip.dst\l
+ hdr.split_tail_tcp.seq\l
+ hdr.split_tail_tcp.ack\l
+ hdr.split_tail_tcp.flags\l
+ hdr.split_tail_tcp.window\l
+ hdr.split_tail_tcp.checksum\l
+ hdr.split_u0.w0\l
+ hdr.split_u0.w1\l
+ hdr.split_u0.w2\l
+ hdr.split_u0.w3\l
+ hdr.split_u1.w0\l
+ hdr.split_u1.w1\l
+ hdr.split_u1.w2\l
+ hdr.split_u1.w3\l
+ hdr.split_b2_compact.before\l
+ hdr.split_b2_compact.after\l
+ hdr.split_tail_ip.len\l
+ "];
+normalization_scope_0 [ shape=record, style="filled", fillcolor=cornsilk, label="normalization_scope_0\l\l
+M:\l
+ m.lap\l
+ hdr.event.phase\l
+ hdr.event.reserved\l
+ hdr.event.code\l
+ m.packet_kind\l
+\lW:\l
+ m.same_syn\l
+ m.split_ack_proof\l
+ "];
+connection_0 [ shape=record, style="filled", fillcolor=cornsilk, label="connection_0\l\l
+M:\l
+ hdr.ip.src\l
+ hdr.ip.dst\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+ ig_intr_md.ingress_port\l
+\lW:\l
+ m.direction\l
+ m.output_port\l
+ "];
+retry_epoch_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="retry_epoch_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.retry\l
+ hdr.origin.normalized_epoch\l
+\lR:\l
+ hdr.envelope.epoch\l
+\lW:\l
+ m.retry\l
+ "];
+crc_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="crc_t_0\l\l
+M:\l
+ m.packet_kind\l
+ m.split_carrier\l
+ m.split_shape\l
+\lW:\l
+ m.hcrc\l
+ m.bcrc\l
+ m.tcp_sum\l
+ "];
+cond_66 [ shape=record, style="filled", fillcolor=cornsilk, label="m.split_shape != 0\l\l
+ "];
+split_public_constants_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_public_constants_0\l\l
+M:\l
+ hdr.eth.type\l
+ hdr.ip.version\l
+ hdr.ip.ihl\l
+ hdr.ip.proto\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+ hdr.tcp.offset\l
+ hdr.tcp.reserved\l
+ hdr.tcp.urgent\l
+ hdr.rts0.v\l
+ hdr.rts1.v\l
+\lW:\l
+ m.split_constants_ok\l
+ "];
+cond_68 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 5 || m.packet_kind == 6 || m.packet_kind == 7\l\l
+ "];
+cond_67 [ shape=record, style="filled", fillcolor=cornsilk, label="m.split_shape == 2\l\l
+ "];
+split_tail_crc_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_tail_crc_t_0\l\l
+W:\l
+ m.split_crc1\l
+ m.split_crc2\l
+ m.split_crc3\l
+ m.split_crc4\l
+ "];
+split_first_crc0_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_first_crc0_t_0\l\l
+M:\l
+ m.stage\l
+\lW:\l
+ m.split_crc1\l
+ "];
+split_tail_crc_guard_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_tail_crc_guard_0\l\l
+M:\l
+ m.split_crc1\l
+ m.split_crc2\l
+ m.split_crc3\l
+ m.split_crc4\l
+ hdr.split_b2.object_header\l
+ hdr.dl.dst\l
+ hdr.dl.src\l
+\lW:\l
+ m.badh\l
+ "];
+split_first_crc1_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_first_crc1_t_0\l\l
+M:\l
+ m.stage\l
+\lW:\l
+ m.split_crc2\l
+ "];
+split_first_crc2_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_first_crc2_t_0\l\l
+M:\l
+ m.stage\l
+\lW:\l
+ m.split_crc3\l
+ "];
+split_first_crc3_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_first_crc3_t_0\l\l
+M:\l
+ m.stage\l
+\lW:\l
+ m.split_crc4\l
+ "];
+split_first_crc_guard_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_first_crc_guard_0\l\l
+M:\l
+ m.split_crc1\l
+ m.split_crc2\l
+ m.split_crc3\l
+ m.split_crc4\l
+ hdr.split_first_blocks[0].w2\l
+ hdr.split_first_blocks[0].w3\l
+ hdr.split_first_tail.data\l
+\lW:\l
+ m.badh\l
+ "];
+data_connection_0 [ shape=record, style="filled", fillcolor=cornsilk, label="data_connection_0\l\l
+M:\l
+ hdr.ip.src\l
+ hdr.ip.dst\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+\lW:\l
+ m.enabled\l
+ "];
+cond_71 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 9 || m.packet_kind == 11\l\l
+ "];
+cond_69 [ shape=record, style="filled", fillcolor=cornsilk, label="m.response == 1\l\l
+ "];
+response_profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="response_profile_0\l\l
+M:\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.first.w0\l
+ hdr.first.w1\l
+ hdr.first.w2\l
+ hdr.first.w3\l
+ hdr.rtail.off\l
+ hdr.rtail.index2\l
+ hdr.rtail.code2\l
+ hdr.rtail.count2\l
+ hdr.rtail.on2\l
+ hdr.rtail.off2\l
+\lW:\l
+ m.profile\l
+ "];
+profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="profile_0\l\l
+M:\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.first.w0\l
+ hdr.first.w1\l
+ hdr.first.w2\l
+ hdr.first.w3\l
+ hdr.tail.off\l
+ hdr.tail.status\l
+ hdr.tail.index2\l
+ hdr.tail.code2\l
+ hdr.tail.count2\l
+ hdr.tail.on2\l
+ hdr.tail.off2\l
+ hdr.tail.status2\l
+\lW:\l
+ m.profile\l
+ "];
+cond_70 [ shape=record, style="filled", fillcolor=cornsilk, label="m.response == 1\l\l
+ "];
+response_crct_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="response_crct_t_0\l\l
+M:\l
+ hdr.rtail.status\l
+ hdr.rtail.crc\l
+\lW:\l
+ m.tcrc\l
+ "];
+input_tail_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="input_tail_t_0\l\l
+M:\l
+ hdr.tail.crc\l
+\lW:\l
+ m.tcrc\l
+ "];
+response_status_crc_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="response_status_crc_t_0\l\l
+M:\l
+ hdr.cstatus.status\l
+ hdr.cstatus.crc\l
+\lW:\l
+ m.crc1\l
+ "];
+ports_0 [ shape=record, style="filled", fillcolor=cornsilk, label="ports_0\l\l
+M:\l
+ ig_intr_md.ingress_port\l
+ hdr.ip.$valid\l
+ hdr.ip.proto\l
+ hdr.ip.src\l
+\lW:\l
+ m.port_valid\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ ig_intr_md_for_tm.bypass_egress\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+read_connection_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_connection_0\l\l
+M:\l
+ hdr.ip.src\l
+ hdr.ip.dst\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+\lW:\l
+ m.enabled\l
+ m.link_dst\l
+ m.link_src\l
+ "];
+cond_72 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 9\l\l
+ "];
+cond_73 [ shape=record, style="filled", fillcolor=cornsilk, label="hdr.rd_req_full.$valid == 1\l\l
+ "];
+cond_74 [ shape=record, style="filled", fillcolor=cornsilk, label="m.split_shape != 0\l\l
+ "];
+read_request_full_profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_request_full_profile_0\l\l
+M:\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.rd_req_full.tp\l
+ hdr.rd_req_full.app\l
+ hdr.rd_req_full.func\l
+ hdr.rd_req_full.o1\l
+ hdr.rd_req_full.o2\l
+ hdr.rd_req_full.o3\l
+ hdr.rd_req_full.o4\l
+\lW:\l
+ m.profile\l
+ "];
+read_request_mx_profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_request_mx_profile_0\l\l
+M:\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.rd_req_mx.tp\l
+ hdr.rd_req_mx.app\l
+ hdr.rd_req_mx.func\l
+ hdr.rd_req_mx.o1\l
+ hdr.rd_req_mx.o2\l
+\lW:\l
+ m.profile\l
+ "];
+rd_request_two_crc_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="rd_request_two_crc_t_0\l\l
+M:\l
+ hdr.rd_req_full.$valid\l
+\lW:\l
+ m.bcrc\l
+ "];
+cond_75 [ shape=record, style="filled", fillcolor=cornsilk, label="hdr.dl.dst != m.link_dst || hdr.dl.src != m.link_src\l\l
+ "];
+split_response_profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_response_profile_0\l\l
+M:\l
+ m.split_shape\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.first.w0\l
+ hdr.first.w0\l
+ hdr.first.w0\l
+ hdr.first.w1\l
+ hdr.first.w1\l
+ hdr.first.w1\l
+ hdr.first.w2\l
+ hdr.first.w2\l
+\lW:\l
+ m.profile\l
+ "];
+read_response_profile_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_response_profile_0\l\l
+M:\l
+ hdr.dl.magic\l
+ hdr.dl.len\l
+ hdr.dl.ctrl\l
+ hdr.first.w0\l
+ hdr.first.w0\l
+ hdr.first.w0\l
+ hdr.first.w1\l
+ hdr.first.w1\l
+ hdr.first.w1\l
+ hdr.first.w2\l
+ hdr.first.w2\l
+\lW:\l
+ m.profile\l
+ "];
+read_shallow_admit_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_shallow_admit_t_0\l\l
+R:\l
+ m.bcrc\l
+\lW:\l
+ m.crc1\l
+ m.tcrc\l
+ "];
+tbl_response_only_split_n_functional767 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_response_only_split_n_functional767\l\l
+W:\l
+ m.badh\l
+ "];
+network_0 [ shape=record, style="filled", fillcolor=cornsilk, label="network_0\l\l
+M:\l
+ m.parsed\l
+ m.kind\l
+ hdr.tcp.flags\l
+ m.ip_error\l
+ m.tcp_sum\l
+ hdr.ip.ttl\l
+ hdr.tcp.reserved\l
+ hdr.tcp.urgent\l
+\lW:\l
+ m.network_valid\l
+ "];
+retry_valid_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="retry_valid_t_0\l\l
+M:\l
+ m.retry\l
+ m.direction\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ m.retry\l
+ "];
+cond_76 [ shape=record, style="filled", fillcolor=cornsilk, label="m.split_shape != 0 && (m.profile == 0 || m.split_constants_ok == 0)\l\l
+ "];
+tbl_deny [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_77 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 1 && !(hdr.event.code == 9 && hdr.rd_req_full.$valid == 1 && hdr.expected_cell.expected_cell != 0)\l\l
+ "];
+committed_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="committed_t_0\l\l
+M:\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ hdr.expected_cell.expected_cell\l
+ hdr.rd_req_full.$valid\l
+\lR:\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ hdr.work_generation.generation\l
+ hdr.expected_cell.expected_cell\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_78 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 13\l\l
+ "];
+abort_t0_scope_0 [ shape=record, style="filled", fillcolor=cornsilk, label="abort_t0_scope_0\l\l
+M:\l
+ m.return_abort\l
+ m.split_private\l
+\lW:\l
+ hdr.t0.$valid\l
+ "];
+tbl_deny_0 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny_0\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_79 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 0 && (ig_intr_md.ingress_port == 68 && m.stage == 0 && m.retry == 0 || (ig_intr_md.ingress_port == 48 || ig_intr_md.ingress_port == 68) && ig_intr_md_for_tm.ucast_egress_port == 48)\l\l
+ "];
+tbl_deny_1 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny_1\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_80 [ shape=record, style="filled", fillcolor=cornsilk, label="m.port_valid == 1 && (m.network_valid == 1 || m.split_carrier == 1 && ig_intr_md.ingress_port == 68) && (m.stage == 0 || hdr.event.reserved[15:6] == 0 || m.split_carrier == 1 && hdr.event.reserved == 19539)\l\l
+ "];
+cond_81 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 1\l\l
+ "];
+cond_99 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 1 || m.stage != 0 || m.retry != 0\l\l
+ "];
+tbl_inspect_committed_read [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_inspect_committed_read\l\l
+W:\l
+ m.go\l
+ m.kind\l
+ m.work_op\l
+ "];
+cond_82 [ shape=record, style="filled", fillcolor=cornsilk, label="m.split_carrier == 1 && (m.network_valid == 0 || m.kind == 255)\l\l
+ "];
+cond_83 [ shape=record, style="filled", fillcolor=cornsilk, label="m.go == 1\l\l
+ "];
+tbl_go_ret_abort [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_go_ret_abort\l\l
+R:\l
+ hdr.work_generation.generation\l
+\lW:\l
+ m.go\l
+ m.kind\l
+ m.return_abort\l
+ m.generation\l
+ m.work_op\l
+ hdr.event.code\l
+ "];
+guard_0 [ shape=record, style="filled", fillcolor=cornsilk, label="guard_0\l\l
+M:\l
+ m.stage\l
+ m.packet_kind\l
+ m.kind\l
+ m.direction\l
+ m.shape_valid\l
+ m.enabled\l
+ m.profile\l
+ m.badh\l
+ m.hcrc\l
+ m.bcrc\l
+ m.crc1\l
+ m.tcrc\l
+ m.output_port\l
+ m.retry\l
+\lR:\l
+ hdr.work_generation.generation\l
+\lW:\l
+ m.go\l
+ m.kind\l
+ m.generation\l
+ m.work_op\l
+ m.return_abort\l
+ hdr.event.code\l
+ m.retry\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_84 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 5 || m.packet_kind == 6 || m.packet_kind == 7\l\l
+ "];
+cond_98 [ shape=record, style="filled", fillcolor=cornsilk, label="m.stage != 0\l\l
+ "];
+cond_85 [ shape=record, style="filled", fillcolor=cornsilk, label="m.response == 1\l\l
+ "];
+ack_native_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="ack_native_t_0\l\l
+R:\l
+ hdr.tcp.ack\l
+\lW:\l
+ m.ack_native\l
+ "];
+compare_response_inputs_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="compare_response_inputs_t_0\l\l
+R:\l
+ hdr.dl.src\l
+ hdr.dl.dst\l
+ hdr.ip.src\l
+ hdr.tcp.dport\l
+ hdr.tcp.sport\l
+ hdr.tcp.ack\l
+ hdr.tcp.seq\l
+ hdr.first.w0\l
+\lW:\l
+ m.compare_real_links\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.compare_native_start\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ m.compare_application\l
+ "];
+cond_86 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 5\l\l
+ "];
+compare_select_inputs_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="compare_select_inputs_t_0\l\l
+R:\l
+ hdr.dl.dst\l
+ hdr.dl.src\l
+ hdr.ip.dst\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+ hdr.tcp.seq\l
+ hdr.tcp.ack\l
+ hdr.first.w0\l
+\lW:\l
+ m.compare_real_links\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.compare_native_start\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ m.compare_application\l
+ "];
+compare_operate_inputs_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="compare_operate_inputs_t_0\l\l
+M:\l
+ m.stage\l
+\lR:\l
+ hdr.dl.dst\l
+ hdr.dl.src\l
+ hdr.ip.dst\l
+ hdr.tcp.sport\l
+ hdr.tcp.dport\l
+ hdr.tcp.seq\l
+ hdr.tcp.ack\l
+ hdr.first.w0\l
+\lW:\l
+ m.compare_real_links\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.compare_native_start\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ m.compare_application\l
+ "];
+read_input_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="read_input_t_0\l\l
+M:\l
+ m.packet_kind\l
+ hdr.rd_req_full.$valid\l
+ hdr.rd_req_mx.$valid\l
+ hdr.dl.len\l
+\lR:\l
+ hdr.rd_req.app\l
+ hdr.rd_req_full.app\l
+ hdr.rd_req_mx.app\l
+ hdr.first.w0\l
+\lW:\l
+ m.compare_read_app\l
+ "];
+cond_87 [ shape=record, style="filled", fillcolor=cornsilk, label="m.work_op == 1 && m.generation == 0\l\l
+ "];
+next_seq_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="next_seq_t_0\l\l
+M:\l
+ m.packet_kind\l
+ hdr.dl.len\l
+\lR:\l
+ hdr.tcp.seq\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ m.new_seq\l
+ m.next_owner_gen\l
+ "];
+work_dispatch [ shape=record, style="filled", fillcolor=cornsilk, label="work_dispatch\l\l
+M:\l
+ m.work_op\l
+ m.expected_work_phase\l
+\lR:\l
+ m.generation\l
+ m.expected_work_phase\l
+\lW:\l
+ m.work_phase\l
+ "];
+epoch_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="epoch_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.work_op\l
+\lR:\l
+ hdr.envelope.epoch\l
+ hdr.origin.normalized_epoch\l
+\lW:\l
+ m.epoch\l
+ m.epoch_diff\l
+ "];
+client_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="client_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.work_op\l
+ m.epoch_diff\l
+\lR:\l
+ m.new_seq\l
+\lW:\l
+ m.client\l
+ "];
+server_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="server_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.work_op\l
+ m.epoch_diff\l
+\lR:\l
+ m.new_seq\l
+\lW:\l
+ m.server\l
+ "];
+sequence_diff_0 [ shape=record, style="filled", fillcolor=cornsilk, label="sequence_diff_0\l\l
+M:\l
+ m.packet_kind\l
+ m.direction\l
+ hdr.tcp.flags\l
+\lR:\l
+ hdr.tcp.ack\l
+ m.new_seq\l
+ m.client\l
+ m.server\l
+ hdr.tcp.seq\l
+ m.ack_native\l
+\lW:\l
+ m.client_diff\l
+ m.server_diff\l
+ "];
+tbl_split_probes [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_split_probes\l\l
+R:\l
+ m.epoch\l
+ hdr.tcp.seq\l
+ hdr.tcp.ack\l
+ hdr.first.w0\l
+\lW:\l
+ m.split_probe_epoch\l
+ m.split_probe_start\l
+ m.split_probe_client\l
+ m.split_tp_expected\l
+ "];
+split_probe_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_probe_t_0\l\l
+M:\l
+ m.split_shape\l
+ m.packet_kind\l
+ m.split_ack_proof\l
+ hdr.rd_req_full.$valid\l
+\lR:\l
+ hdr.tcp.seq\l
+ hdr.first.w0\l
+ hdr.tcp.ack\l
+ m.split_proof_start\l
+\lW:\l
+ m.split_probe_start\l
+ m.split_tp_expected\l
+ m.split_probe_client\l
+ m.split_ack_span\l
+ "];
+split_write_inputs_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_write_inputs_t_0\l\l
+M:\l
+ m.packet_kind\l
+ m.stage\l
+ hdr.rd_req_full.$valid\l
+\lR:\l
+ hdr.work_generation.generation\l
+ hdr.tcp.ack\l
+ hdr.envelope.epoch\l
+ hdr.tcp.seq\l
+ m.new_seq\l
+ m.split_tp_expected\l
+\lW:\l
+ m.compare_real_links\l
+ m.compare_native_start\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ "];
+owner_command_0 [ shape=record, style="filled", fillcolor=cornsilk, label="owner_command_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.return_abort\l
+ hdr.rtail.status\l
+ hdr.cstatus.status\l
+ hdr.first.w1\l
+\lR:\l
+ hdr.expected_cell.expected_cell\l
+ hdr.origin.normalized_epoch\l
+ m.next_owner_gen\l
+\lW:\l
+ m.expected\l
+ m.desired\l
+ m.owner_op\l
+ "];
+tbl_split_sync_deltas [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_split_sync_deltas\l\l
+R:\l
+ hdr.origin.normalized_epoch\l
+ hdr.envelope.epoch\l
+\lW:\l
+ m.split_sync_epoch_diff\l
+ "];
+split_retire_command_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_retire_command_0\l\l
+M:\l
+ m.split_sync_return\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ hdr.expected_cell.expected_cell\l
+ hdr.t0.t0q\l
+ m.split_sync_epoch_diff\l
+\lW:\l
+ m.desired\l
+ m.owner_op\l
+ "];
+cond_88 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 0 && m.stage == 0 && m.work_phase == 4 && (m.work_op == 1 || m.kind == 4 && m.shape_valid == 1)\l\l
+ "];
+snapshot_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="snapshot_t_0\l\l
+M:\l
+ m.lap\l
+ m.epoch\l
+ m.retry\l
+ m.direction\l
+\lR:\l
+ m.generation\l
+ m.epoch\l
+ m.wire_ack\l
+ m.normalized_epoch\l
+\lW:\l
+ hdr.envelope.$valid\l
+ hdr.work_generation.$valid\l
+ hdr.expected_cell.$valid\l
+ hdr.event.$valid\l
+ hdr.work_generation.generation\l
+ hdr.envelope.epoch\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ hdr.event.reserved\l
+ hdr.origin.$valid\l
+ hdr.origin.wire_ack\l
+ hdr.origin.normalized_epoch\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ "];
+owner_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="owner_t_0\l\l
+M:\l
+ m.stage\l
+ m.owner_op\l
+\lR:\l
+ m.expected\l
+ m.desired\l
+\lW:\l
+ m.observed\l
+ m.owner_diff\l
+ "];
+cond_89 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 5 || m.packet_kind == 6 || m.packet_kind == 7\l\l
+ "];
+real_links_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="real_links_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+\lR:\l
+ m.kind\l
+ m.compare_real_links\l
+ m.compare_native_start\l
+ m.split_probe_start\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ m.diff_real_links\l
+ "];
+cond_90 [ shape=record, style="filled", fillcolor=cornsilk, label="m.packet_kind == 9 || m.packet_kind == 11 || m.packet_kind == 3 || m.kind == 10\l\l
+ "];
+real_tcp_dst_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="real_tcp_dst_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+\lR:\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.split_probe_epoch\l
+ hdr.tcp.seq\l
+\lW:\l
+ m.diff_real_tcp_dst\l
+ "];
+native_end_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="native_end_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+\lR:\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ m.split_probe_client\l
+ m.split_tp_expected\l
+\lW:\l
+ m.diff_native_end\l
+ "];
+application_state_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="application_state_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.committed\l
+\lR:\l
+ m.compare_read_app\l
+ m.kind\l
+ m.compare_application\l
+\lW:\l
+ m.diff_application\l
+ m.compare_read_app\l
+ m.matched\l
+ "];
+split_a_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_a_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.owner_diff\l
+ hdr.rd_req_full.$valid\l
+ m.committed\l
+\lR:\l
+ m.kind\l
+ m.compare_real_links\l
+ m.compare_native_start\l
+ m.split_probe_start\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ m.split_tag\l
+ "];
+split_b_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_b_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.owner_diff\l
+ hdr.rd_req_full.$valid\l
+ m.committed\l
+\lR:\l
+ m.compare_real_tcp_dst\l
+ m.compare_real_tcp_ports\l
+ m.split_probe_epoch\l
+ hdr.tcp.seq\l
+\lW:\l
+ m.split_epoch_ok\l
+ "];
+split_c_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_c_t_0\l\l
+M:\l
+ m.stage\l
+ m.kind\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.owner_diff\l
+ hdr.rd_req_full.$valid\l
+ m.observed\l
+ m.committed\l
+\lR:\l
+ m.compare_native_end\l
+ m.compare_server_start\l
+ m.split_probe_client\l
+ m.split_tp_expected\l
+\lW:\l
+ m.split_protocol_ok\l
+ "];
+retired_proof_scope_0 [ shape=record, style="filled", fillcolor=cornsilk, label="retired_proof_scope_0\l\l
+M:\l
+ m.stage\l
+ m.packet_kind\l
+ m.observed\l
+ m.split_ack_proof\l
+\lW:\l
+ m.split_ack_proof\l
+ "];
+cond_91 [ shape=record, style="filled", fillcolor=cornsilk, label="m.stage == 0 && m.work_phase == 4 && (m.kind == 5 || m.kind == 6 || m.kind == 7)\l\l
+ "];
+control_state_delta_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="control_state_delta_t_0\l\l
+R:\l
+ m.diff_application\l
+ m.compare_application\l
+\lW:\l
+ m.diff_application\l
+ "];
+cond_92 [ shape=record, style="filled", fillcolor=cornsilk, label="m.committed == 1\l\l
+ "];
+tbl_committed_read_deltas [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_committed_read_deltas\l\l
+R:\l
+ m.epoch\l
+ hdr.envelope.epoch\l
+\lW:\l
+ m.epoch_diff\l
+ "];
+cond_93 [ shape=record, style="filled", fillcolor=cornsilk, label="m.stage == 0\l\l
+ "];
+committed_read_guard_0 [ shape=record, style="filled", fillcolor=cornsilk, label="committed_read_guard_0\l\l
+M:\l
+ m.port_valid\l
+ m.network_valid\l
+ m.profile\l
+ m.badh\l
+ m.hcrc\l
+ m.tcrc\l
+ m.observed\l
+ m.epoch_diff\l
+ m.split_tag\l
+ m.split_epoch_ok\l
+ m.split_protocol_ok\l
+ m.matched\l
+\lR:\l
+ hdr.expected_cell.expected_cell\l
+\lW:\l
+ hdr.work_generation.generation\l
+ hdr.expected_cell.expected_cell\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+cond_94 [ shape=record, style="filled", fillcolor=cornsilk, label="m.work_phase == 4 && (m.work_op == 1 || m.kind == 4 && m.shape_valid == 1)\l\l
+ "];
+cond_97 [ shape=record, style="filled", fillcolor=cornsilk, label="m.kind == 4\l\l
+ "];
+tbl_response_only_split_n_functional796 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_response_only_split_n_functional796\l\l
+R:\l
+ m.observed\l
+\lW:\l
+ hdr.expected_cell.expected_cell\l
+ "];
+cond_95 [ shape=record, style="filled", fillcolor=cornsilk, label="m.work_op == 1 || m.retry == 2 || m.kind == 4 && m.shape_valid == 1\l\l
+ "];
+first_event_0 [ shape=record, style="filled", fillcolor=cornsilk, label="first_event_0\l\l
+M:\l
+ m.kind\l
+ m.matched\l
+ m.observed\l
+ m.client_diff\l
+ m.server_diff\l
+ m.direction\l
+ hdr.tcp.flags\l
+ m.new_seq\l
+ m.same_syn\l
+ m.retry\l
+ hdr.dl.len\l
+ m.diff_application\l
+ m.diff_real_links\l
+ m.diff_real_tcp_dst\l
+ m.diff_native_end\l
+ m.response\l
+ m.split_shape\l
+ hdr.rd_req_full.$valid\l
+ m.split_tag\l
+ m.split_epoch_ok\l
+ m.split_protocol_ok\l
+ m.split_ack_proof\l
+ m.split_ack_span\l
+\lR:\l
+ m.generation\l
+ m.split_tag\l
+ hdr.envelope.epoch\l
+ m.desired\l
+ m.output_port\l
+\lW:\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ hdr.t0.$valid\l
+ hdr.t0.t0q\l
+ hdr.origin.normalized_epoch\l
+ hdr.work_generation.generation\l
+ hdr.envelope.epoch\l
+ hdr.envelope.$valid\l
+ hdr.work_generation.$valid\l
+ hdr.expected_cell.$valid\l
+ hdr.event.$valid\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ "];
+split_mint_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_mint_t_0\l\l
+M:\l
+ m.packet_kind\l
+ m.split_shape\l
+ m.split_constants_ok\l
+ hdr.event.code\l
+\lW:\l
+ hdr.event.reserved\l
+ hdr.origin.$valid\l
+ "];
+busy_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="busy_t_0\l\l
+M:\l
+ m.kind\l
+ m.retry\l
+ hdr.expected_cell.expected_cell\l
+\lR:\l
+ m.epoch\l
+ m.generation\l
+ hdr.expected_cell.expected_cell\l
+ m.wire_ack\l
+ m.normalized_epoch\l
+\lW:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ hdr.envelope.epoch\l
+ hdr.work_generation.generation\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ hdr.event.reserved\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ hdr.expected_cell.expected_cell\l
+ hdr.origin.$valid\l
+ hdr.origin.wire_ack\l
+ hdr.origin.normalized_epoch\l
+ "];
+cond_96 [ shape=record, style="filled", fillcolor=cornsilk, label="m.kind == 4\l\l
+ "];
+tbl_deny_2 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny_2\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+reset_boundary_0 [ shape=record, style="filled", fillcolor=cornsilk, label="reset_boundary_0\l\l
+M:\l
+ m.stage\l
+ m.owner_op\l
+ m.owner_diff\l
+ m.epoch_diff\l
+ hdr.event.reserved\l
+ m.direction\l
+ hdr.tcp.flags\l
+\lR:\l
+ m.desired\l
+ hdr.event.phase\l
+ hdr.origin.wire_ack\l
+ m.direction\l
+ hdr.event.reserved\l
+ hdr.envelope.epoch\l
+\lW:\l
+ hdr.expected_cell.expected_cell\l
+ hdr.event.phase\l
+ hdr.event.reserved\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ hdr.work_generation.generation\l
+ hdr.origin.$valid\l
+ hdr.event.code\l
+ hdr.origin.normalized_epoch\l
+ hdr.envelope.$valid\l
+ hdr.work_generation.$valid\l
+ hdr.expected_cell.$valid\l
+ hdr.event.$valid\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+continuation_t_0 [ shape=record, style="filled", fillcolor=cornsilk, label="continuation_t_0\l\l
+M:\l
+ m.work_phase\l
+ m.epoch_diff\l
+ m.kind\l
+ m.stage\l
+ m.owner_op\l
+ m.owner_diff\l
+ m.direction\l
+ m.packet_kind\l
+ m.split_shape\l
+ hdr.rd_req_full.$valid\l
+ hdr.t0.t0q\l
+\lR:\l
+ hdr.t0.t0q\l
+ hdr.envelope.epoch\l
+ hdr.origin.wire_ack\l
+ m.output_port\l
+ hdr.event.phase\l
+ m.desired\l
+\lW:\l
+ hdr.expected_cell.expected_cell\l
+ hdr.work_generation.generation\l
+ hdr.event.phase\l
+ hdr.event.code\l
+ hdr.event.reserved\l
+ hdr.t0.$valid\l
+ hdr.origin.$valid\l
+ ig_intr_md_for_tm.ucast_egress_port\l
+ ig_intr_md_for_tm.bypass_egress\l
+ m.return_abort\l
+ hdr.envelope.$valid\l
+ hdr.work_generation.$valid\l
+ hdr.expected_cell.$valid\l
+ hdr.event.$valid\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+tbl_deny_3 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny_3\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+tbl_deny_4 [ shape=record, style="filled", fillcolor=cornsilk, label="tbl_deny_4\l\l
+W:\l
+ ig_intr_md_for_dprsr.drop_ctl\l
+ "];
+split_deparse_layout_0 [ shape=record, style="filled", fillcolor=cornsilk, label="split_deparse_layout_0\l\l
+M:\l
+ m.split_private\l
+ m.split_shape\l
+ hdr.event.phase\l
+ hdr.event.code\l
+\lW:\l
+ hdr.split_eth.$valid\l
+ hdr.eth.$valid\l
+ hdr.ip.$valid\l
+ hdr.tcp.$valid\l
+ hdr.mss.$valid\l
+ hdr.tso.$valid\l
+ hdr.hs0.$valid\l
+ hdr.hs1.$valid\l
+ hdr.hs2.$valid\l
+ hdr.oa.$valid\l
+ hdr.ob.$valid\l
+ hdr.rts0.$valid\l
+ hdr.rts1.$valid\l
+ hdr.split_ip.$valid\l
+ hdr.split_tcp.$valid\l
+ hdr.split_tail_ip.$valid\l
+ hdr.split_tail_tcp.$valid\l
+ hdr.split_u0.$valid\l
+ hdr.split_u1.$valid\l
+ hdr.split_b2_compact.$valid\l
+ hdr.dl.$valid\l
+ hdr.first.$valid\l
+ hdr.split_b1.$valid\l
+ hdr.split_b2.$valid\l
+ "];
+    PARSER -> tbl_response_only_split_n_functional758
+    tbl_response_only_split_n_functional758 -> tbl_response_only_split_n_functional758_0
+    tbl_response_only_split_n_functional758_0 -> input_context_0
+    input_context_0 -> split_prepare_layout_0
+    split_prepare_layout_0 -> normalization_scope_0
+    normalization_scope_0 -> connection_0
+    connection_0 -> retry_epoch_t_0
+    retry_epoch_t_0 -> crc_t_0
+    crc_t_0 -> cond_66
+    cond_66 -> split_public_constants_0
+    cond_66 -> cond_68
+    split_public_constants_0 -> cond_67
+    cond_67 -> split_tail_crc_t_0
+    cond_67 -> split_first_crc0_t_0
+    split_tail_crc_t_0 -> split_tail_crc_guard_0
+    split_tail_crc_guard_0 -> cond_68
+    split_first_crc0_t_0 -> split_first_crc1_t_0
+    split_first_crc1_t_0 -> split_first_crc2_t_0
+    split_first_crc2_t_0 -> split_first_crc3_t_0
+    split_first_crc3_t_0 -> split_first_crc_guard_0
+    split_first_crc_guard_0 -> cond_68
+    cond_68 -> data_connection_0
+    cond_68 -> cond_71
+    data_connection_0 -> cond_69
+    cond_69 -> response_profile_0
+    cond_69 -> profile_0
+    response_profile_0 -> cond_70
+    profile_0 -> cond_70
+    cond_70 -> response_crct_t_0
+    cond_70 -> input_tail_t_0
+    response_crct_t_0 -> response_status_crc_t_0
+    response_status_crc_t_0 -> ports_0
+    input_tail_t_0 -> ports_0
+    cond_71 -> read_connection_0
+    cond_71 -> ports_0
+    read_connection_0 -> cond_72
+    cond_72 -> cond_73
+    cond_72 -> cond_74
+    cond_73 -> read_request_full_profile_0
+    cond_73 -> read_request_mx_profile_0
+    read_request_full_profile_0 -> rd_request_two_crc_t_0
+    read_request_mx_profile_0 -> rd_request_two_crc_t_0
+    rd_request_two_crc_t_0 -> cond_75
+    cond_74 -> split_response_profile_0
+    cond_74 -> read_response_profile_0
+    read_response_profile_0 -> read_shallow_admit_t_0
+    split_response_profile_0 -> read_shallow_admit_t_0
+    read_shallow_admit_t_0 -> cond_75
+    cond_75 -> tbl_response_only_split_n_functional767
+    cond_75 -> ports_0
+    tbl_response_only_split_n_functional767 -> ports_0
+    ports_0 -> network_0
+    network_0 -> retry_valid_t_0
+    retry_valid_t_0 -> cond_76
+    cond_76 -> tbl_deny
+    cond_76 -> cond_77
+    cond_77 -> committed_t_0
+    cond_77 -> cond_78
+    committed_t_0 -> abort_t0_scope_0
+    cond_78 -> tbl_deny_0
+    cond_78 -> cond_79
+    tbl_deny_0 -> abort_t0_scope_0
+    cond_79 -> tbl_deny_1
+    cond_79 -> cond_80
+    tbl_deny_1 -> abort_t0_scope_0
+    cond_80 -> cond_81
+    cond_80 -> cond_99
+    cond_81 -> tbl_inspect_committed_read
+    cond_81 -> cond_82
+    tbl_inspect_committed_read -> cond_83
+    cond_82 -> tbl_go_ret_abort
+    cond_82 -> guard_0
+    tbl_go_ret_abort -> cond_83
+    guard_0 -> cond_83
+    cond_83 -> cond_84
+    cond_83 -> cond_98
+    cond_84 -> cond_85
+    cond_84 -> ack_native_t_0
+    cond_85 -> compare_response_inputs_t_0
+    cond_85 -> cond_86
+    compare_response_inputs_t_0 -> ack_native_t_0
+    cond_86 -> compare_select_inputs_t_0
+    cond_86 -> compare_operate_inputs_t_0
+    compare_select_inputs_t_0 -> ack_native_t_0
+    compare_operate_inputs_t_0 -> ack_native_t_0
+    ack_native_t_0 -> read_input_t_0
+    read_input_t_0 -> cond_87
+    cond_87 -> next_seq_t_0
+    cond_87 -> work_dispatch
+    work_dispatch -> next_seq_t_0
+    next_seq_t_0 -> epoch_t_0
+    epoch_t_0 -> client_t_0
+    client_t_0 -> server_t_0
+    server_t_0 -> sequence_diff_0
+    sequence_diff_0 -> tbl_split_probes
+    tbl_split_probes -> split_probe_t_0
+    split_probe_t_0 -> split_write_inputs_t_0
+    split_write_inputs_t_0 -> owner_command_0
+    owner_command_0 -> tbl_split_sync_deltas
+    tbl_split_sync_deltas -> split_retire_command_0
+    split_retire_command_0 -> cond_88
+    cond_88 -> snapshot_t_0
+    cond_88 -> owner_t_0
+    snapshot_t_0 -> owner_t_0
+    owner_t_0 -> cond_89
+    cond_89 -> real_links_t_0
+    cond_89 -> cond_90
+    real_links_t_0 -> real_tcp_dst_t_0
+    real_tcp_dst_t_0 -> native_end_t_0
+    native_end_t_0 -> application_state_t_0
+    cond_90 -> split_a_t_0
+    cond_90 -> application_state_t_0
+    split_a_t_0 -> split_b_t_0
+    split_b_t_0 -> split_c_t_0
+    split_c_t_0 -> application_state_t_0
+    application_state_t_0 -> retired_proof_scope_0
+    retired_proof_scope_0 -> cond_91
+    cond_91 -> control_state_delta_t_0
+    cond_91 -> cond_92
+    control_state_delta_t_0 -> cond_92
+    cond_92 -> tbl_committed_read_deltas
+    cond_92 -> cond_93
+    tbl_committed_read_deltas -> committed_read_guard_0
+    committed_read_guard_0 -> abort_t0_scope_0
+    cond_93 -> cond_94
+    cond_93 -> cond_97
+    cond_94 -> tbl_response_only_split_n_functional796
+    cond_94 -> cond_95
+    tbl_response_only_split_n_functional796 -> first_event_0
+    first_event_0 -> split_mint_t_0
+    split_mint_t_0 -> abort_t0_scope_0
+    cond_95 -> busy_t_0
+    cond_95 -> cond_96
+    busy_t_0 -> abort_t0_scope_0
+    cond_96 -> tbl_deny_2
+    cond_96 -> abort_t0_scope_0
+    tbl_deny_2 -> abort_t0_scope_0
+    cond_97 -> reset_boundary_0
+    cond_97 -> continuation_t_0
+    reset_boundary_0 -> abort_t0_scope_0
+    continuation_t_0 -> abort_t0_scope_0
+    cond_98 -> tbl_deny_3
+    cond_98 -> abort_t0_scope_0
+    tbl_deny_3 -> abort_t0_scope_0
+    cond_99 -> tbl_deny_4
+    cond_99 -> abort_t0_scope_0
+    tbl_deny_4 -> abort_t0_scope_0
+    tbl_deny -> abort_t0_scope_0
+    abort_t0_scope_0 -> split_deparse_layout_0
+    split_deparse_layout_0 -> DEPARSER
+}

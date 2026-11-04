@@ -1,0 +1,50 @@
+{
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\Philip\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "lin.test_egress_packet_length",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "tests.log",
+      "log_sha256": "a854b1270c369bee79500d99058b174d91efdc3e44217dd3fd6460d5ce20a6fb"
+    },
+    {
+      "command": [
+        "C:\\Users\\Philip\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "lin/model_egress_packet_length.py",
+        "--preflight-only"
+      ],
+      "exit_code": 2,
+      "log": "preflight.log",
+      "reason": "root used unsupported flag; retained failure",
+      "log_sha256": "9b010237435977a1b0ac1af014fe6b3eafcb8895d0a11f8a7ba96efc18d76540"
+    },
+    {
+      "command": [
+        "C:\\Users\\Philip\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "lin/model_egress_packet_length.py",
+        "--preflight"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.14100000000325963,
+      "log": "preflight_correct_flag.log",
+      "log_sha256": "f5a12cb1433b507c7562b9ddc54b6bd8c13eb40e960b9aff5da145d25909d7e2"
+    }
+  ],
+  "source_sha256": {
+    "p4/probes/egress_packet_length.p4": "098aced272ca2fdfdd1851c480975c349ca7f10015e78b53b6cf764d1775811d",
+    "lin/model_egress_packet_length.py": "178bcf0db608c9838941befa2a961c58c361b9515ff3ad18428401513cba242d",
+    "lin/test_egress_packet_length.py": "9bb0809112623db791cc19fd6a95d3f5c33e9e5efcc9ac8ecf1916fadf209a8c",
+    "lin/egress_packet_length_notes.md": "6162761809c801df3f91a0c6b3f2c120a1d2f2ec1f958c5c977f9f51c89a7892"
+  },
+  "model_execution": false,
+  "hardware": false,
+  "created_utc": "2026-11-03T08:04:28.508469+00:00"
+}

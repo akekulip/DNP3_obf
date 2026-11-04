@@ -1,0 +1,415 @@
+{
+  "artifact_sha256": {
+    "bfrt.json": "48093ce27bc7c7c6c84d5a2a2889ef3d813eba2366c3c5242be69cc0845bfae1",
+    "manifest.json": "53f3af7b0dc1d194c4f2d8cb54588fba5c28dcef676279b80c0b005984e87d38",
+    "p0/context.json": "140c1b0c01ed257fb9c49d7321ea321e1ffed39806f0ec16f57703b5611985ed",
+    "p0/response_only_split_x.bfa": "13a8a6b334cf08bda2ef1403659977088e06fc0cc7bf59d1308426640c63ab9b",
+    "p0/tofino.bin": "fedf2307b387f56fa90b75a0d61cbc82e2c25816b4270de9b3231c16197bcc90",
+    "p1/context.json": "ec3f5c23b3e5e8e6a17d6bf4e7df782284f375ec5ecae909b64ef4059c9d78cd",
+    "p1/response_only_split_x.bfa": "fa47cb3df9a5acbdf6ef4716432a2dc0f3ae05d4d247292e0b61a872284f6af0",
+    "p1/tofino.bin": "bdb5757059c9fba09eb30dfe42cb89c2594301ddc2f7af60006692d4d6dfb670",
+    "response_only_split_x.conf": "1149a08143a3e479a2d8d235106496d88c6c206fd38772b02235a1309e291ba8"
+  },
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_15/out",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_15/source/response_only_split_x.p4"
+  ],
+  "compile_log_sha256": "c8e71c1999f1492ab5740a66ecd5a0469c42265e7a551f940602714e88ff7cfa",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "compiler_path": "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "elapsed_seconds": 110.967,
+  "exit_code": 0,
+  "full_target": false,
+  "milestone": "primitive_compiled",
+  "resources": {
+    "critical_path": 10,
+    "pipes": {
+      "p0": {
+        "critical_path": 10,
+        "report_sha256": {
+          "p0/logs/mau.resources.log": "35566f1e9020bfc859e0bf5afbf49b41e1eeb6b98f98ce9e583aaa523b50bf40",
+          "p0/logs/phv.json": "101fcc147a7f0d4cea1ccfdead7854fe395e07e0e7870fc61090899c3c918623",
+          "p0/logs/phv_allocation_0.log": "48c7a4ee92460c755161069ad60e46e3dbe49e032b6a0f0500e406230a462759",
+          "p0/logs/phv_allocation_3.log": "48c7a4ee92460c755161069ad60e46e3dbe49e032b6a0f0500e406230a462759",
+          "p0/logs/phv_allocation_history_0.log": "e2abc8a41f00bf156478e27eb250408595020ba8b838700c7f3b91a9a563a37a",
+          "p0/logs/phv_allocation_history_3.log": "03a9ad0c503251a268ed1e26a957553cfb4504b62e4386397af7d7ef307384ff",
+          "p0/logs/phv_allocation_summary_0.log": "7b1de6af4de076db7e8f5c92b303a5644c9f594c0dc42dcc0889b91a9be75540",
+          "p0/logs/phv_allocation_summary_3.log": "2127ef7c0735c6417f36faf5dda4a7abd77c5b8ce53a5882b744874d02ceb88c",
+          "p0/logs/table_dependency_graph.log": "237979c0eac022b316590900c880a7bc5618fa9ff4b668fca0991ab5d26ff8ab",
+          "p0/logs/table_dependency_summary.log": "a286a979401ed2af8fcd97607c64e31cddec11440e8a6f5011d8d566caac6c90",
+          "p0/logs/table_summary.log": "4fef87c94d7c714c631d3ae380b2ab258c3bc9cff1b0c95421afac2531a9229d"
+        },
+        "stages": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "stateful_tables": [
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.retry_epoch",
+            "size": 1
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.epoch",
+            "size": 16
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.front",
+            "size": 16
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.master_isn",
+            "size": 16
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.counter",
+            "size": 1
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.mode",
+            "size": 16
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.acct",
+            "size": 16
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.work.work",
+            "size": 1
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.img_start",
+            "size": 16
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.img_end",
+            "size": 16
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.epoch",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.application_state",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.server",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.client",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.pair_native_end_server_start",
+            "size": 1
+          },
+          {
+            "direction": "egress",
+            "name": "r_Egress.img_wend",
+            "size": 16
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.pair_real_links_native_start",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "n_Ingress.owner",
+            "size": 1
+          }
+        ],
+        "tables_by_type": {
+          "action": 6,
+          "condition": 57,
+          "match": 105,
+          "stateful": 19
+        }
+      },
+      "p1": {
+        "critical_path": 8,
+        "report_sha256": {
+          "p1/logs/mau.resources.log": "675b2c1edb965f7414a9a6b46235b1b5fd910d720df0255daffc54734a711ee7",
+          "p1/logs/phv.json": "619c728b506ca6350d0bf9d782e715e70a06f20988e402e62f506a80b36590dc",
+          "p1/logs/phv_allocation_5.log": "b1abd30dc82c2bd7555c33065414328412c5a0272dba5ee03751b51f82ea7672",
+          "p1/logs/phv_allocation_history_5.log": "6540bad616b6ebce0f4c857398cc1631700ab18b9922c04637ecf09119dd2969",
+          "p1/logs/phv_allocation_summary_5.log": "32a9d915fc458ed272c9d693794bb531d6391e8d23045078eb408ddbf42d6b88",
+          "p1/logs/table_dependency_graph.log": "eb9819c8779efb348fd77bcce2dd45fe14a30d2d0fd1f08d6518b1a0baee4464",
+          "p1/logs/table_dependency_summary.log": "8520e58dec0b6ac617759b9e262680f852148f2c42301a2715b28921fc08d507",
+          "p1/logs/table_summary.log": "8c1585fbc2f01af198d9c2aa42ab8a4374b5bab85828232ca631218f56e05923"
+        },
+        "stages": {
+          "egress": 6,
+          "ingress": 8
+        },
+        "stateful_tables": [
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.cur_epoch_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.gen_alloc_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.child_seen0_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.ack_done_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.ack_commit_gen_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.ack_commit_at_reg",
+            "size": 1
+          },
+          {
+            "direction": "ingress",
+            "name": "t_Ingress.resp_done_reg",
+            "size": 1
+          }
+        ],
+        "tables_by_type": {
+          "action": 8,
+          "condition": 33,
+          "match": 49,
+          "stateful": 7
+        }
+      }
+    },
+    "report_sha256": {
+      "p0/logs/mau.resources.log": "35566f1e9020bfc859e0bf5afbf49b41e1eeb6b98f98ce9e583aaa523b50bf40",
+      "p0/logs/phv.json": "101fcc147a7f0d4cea1ccfdead7854fe395e07e0e7870fc61090899c3c918623",
+      "p0/logs/phv_allocation_0.log": "48c7a4ee92460c755161069ad60e46e3dbe49e032b6a0f0500e406230a462759",
+      "p0/logs/phv_allocation_3.log": "48c7a4ee92460c755161069ad60e46e3dbe49e032b6a0f0500e406230a462759",
+      "p0/logs/phv_allocation_history_0.log": "e2abc8a41f00bf156478e27eb250408595020ba8b838700c7f3b91a9a563a37a",
+      "p0/logs/phv_allocation_history_3.log": "03a9ad0c503251a268ed1e26a957553cfb4504b62e4386397af7d7ef307384ff",
+      "p0/logs/phv_allocation_summary_0.log": "7b1de6af4de076db7e8f5c92b303a5644c9f594c0dc42dcc0889b91a9be75540",
+      "p0/logs/phv_allocation_summary_3.log": "2127ef7c0735c6417f36faf5dda4a7abd77c5b8ce53a5882b744874d02ceb88c",
+      "p0/logs/table_dependency_graph.log": "237979c0eac022b316590900c880a7bc5618fa9ff4b668fca0991ab5d26ff8ab",
+      "p0/logs/table_dependency_summary.log": "a286a979401ed2af8fcd97607c64e31cddec11440e8a6f5011d8d566caac6c90",
+      "p0/logs/table_summary.log": "4fef87c94d7c714c631d3ae380b2ab258c3bc9cff1b0c95421afac2531a9229d",
+      "p1/logs/mau.resources.log": "675b2c1edb965f7414a9a6b46235b1b5fd910d720df0255daffc54734a711ee7",
+      "p1/logs/phv.json": "619c728b506ca6350d0bf9d782e715e70a06f20988e402e62f506a80b36590dc",
+      "p1/logs/phv_allocation_5.log": "b1abd30dc82c2bd7555c33065414328412c5a0272dba5ee03751b51f82ea7672",
+      "p1/logs/phv_allocation_history_5.log": "6540bad616b6ebce0f4c857398cc1631700ab18b9922c04637ecf09119dd2969",
+      "p1/logs/phv_allocation_summary_5.log": "32a9d915fc458ed272c9d693794bb531d6391e8d23045078eb408ddbf42d6b88",
+      "p1/logs/table_dependency_graph.log": "eb9819c8779efb348fd77bcce2dd45fe14a30d2d0fd1f08d6518b1a0baee4464",
+      "p1/logs/table_dependency_summary.log": "8520e58dec0b6ac617759b9e262680f852148f2c42301a2715b28921fc08d507",
+      "p1/logs/table_summary.log": "8c1585fbc2f01af198d9c2aa42ab8a4374b5bab85828232ca631218f56e05923"
+    },
+    "stages": {
+      "egress": 10,
+      "ingress": 10
+    },
+    "stateful_tables": [
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.retry_epoch",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.epoch",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.front",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.master_isn",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.counter",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.mode",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.acct",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.work.work",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.img_start",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.img_end",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.epoch",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.application_state",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.server",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.client",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.pair_native_end_server_start",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "egress",
+        "name": "r_Egress.img_wend",
+        "pipeline": "p0",
+        "size": 16
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.pair_real_links_native_start",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "n_Ingress.owner",
+        "pipeline": "p0",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.cur_epoch_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.gen_alloc_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.child_seen0_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.ack_done_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.ack_commit_gen_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.ack_commit_at_reg",
+        "pipeline": "p1",
+        "size": 1
+      },
+      {
+        "direction": "ingress",
+        "name": "t_Ingress.resp_done_reg",
+        "pipeline": "p1",
+        "size": 1
+      }
+    ],
+    "tables_by_type": {
+      "action": 14,
+      "condition": 90,
+      "match": 154,
+      "stateful": 26
+    }
+  },
+  "source": "/home/philip/Projects/DNP3-lin-offline/p4/response_only_split_x.p4",
+  "source_files": {
+    "response_only_split_x.p4": "31ea08b8887d9659119788f31f74b90078b3923f1ac55b32e313aa9f2609b665"
+  },
+  "source_sha256": "31ea08b8887d9659119788f31f74b90078b3923f1ac55b32e313aa9f2609b665",
+  "timeout_seconds": 600
+}

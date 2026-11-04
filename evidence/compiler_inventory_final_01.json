@@ -1,0 +1,4304 @@
+{
+  "schema": "lin-compiler-inventory-v1",
+  "created_utc": "2026-11-03T00:30:28.039885+00:00",
+  "generator_sha256": "328cd06cb9f509006f2ff8097aba6dfab979f6fbf1e45a2a546195b35f946ece",
+  "scope": "compiler evidence and final resource comparison; not model or hardware qualification",
+  "baseline_manifest_sha256": "210da0637250363903ae8a7ab7808281941738ebbb7ece4096b011ce8cf4b33b",
+  "stage_limits_from_baseline": {
+    "p0": {
+      "egress": 10,
+      "ingress": 10
+    },
+    "p1": {
+      "egress": 4,
+      "ingress": 8
+    }
+  },
+  "attempts": [
+    {
+      "manifest": "results/builds/c72/compile_local/manifest.json",
+      "manifest_sha256": "210da0637250363903ae8a7ab7808281941738ebbb7ece4096b011ce8cf4b33b",
+      "source_sha256": "97812585d64146dd5de65b8fd42d19c1471e2c5d80da85dacaae68b4083d887e",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3/results/builds/c72/compile_local/out",
+        "/home/philip/Projects/DNP3/results/builds/c72/compile_local/source/response_only.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "pass",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 74,
+        "match": 138,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_ack_compact_01/manifest.json",
+      "manifest_sha256": "6d009bc2d7e6803c64b78cdb7f5391436f153561522c36abd2a2a0ef0e658ad7",
+      "source_sha256": "8118721fb5c23ebfc73a7bb5430e62805f2854e47b7b814236a3eca151c732d8",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_ack_compact_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_ack_compact_01/source/response_only_ack_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "pass",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 74,
+        "match": 137,
+        "stateful": 25
+      }
+    },
+    {
+      "manifest": "results/builds/lin_pair_return_probe_01/manifest.json",
+      "manifest_sha256": "c5d696a7ed9ae33e7186e95ae17e8e6c32eb783be0d4473cef7048f716df7f62",
+      "source_sha256": "267f0b7142522cc74bdcd9f866c7386f8a516ea96d45931fe15698014530f544",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_pair_return_probe_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_pair_return_probe_01/source/split_t_pair_return.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_checkpoint_01/manifest.json",
+      "manifest_sha256": "13dce85f11bc09ba0a356e094fc669bb10684fa3826783b75918be90f151b34e",
+      "source_sha256": "7bc0c0198da8e84bc5ec1cf1c598ccbc907e8083eba3fb98bab3c980f5d8febd",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_01/source/response_only_sbo_pre_t.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_checkpoint_02/manifest.json",
+      "manifest_sha256": "1eb887dd558092ed31c161043d2d099b02b42a0f996a91940286b4073098055a",
+      "source_sha256": "99bcc59da37a29b141f2115d59eefbef322ec39b7812076e3e0ee2356e01a4b4",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_02/source/response_only_sbo_pre_t.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_checkpoint_03/manifest.json",
+      "manifest_sha256": "b358d0d6b8c848b1f29480d715474ce6edc8de7d976d96bba5f0cb3e47ab2634",
+      "source_sha256": "a6394c0f2246696d498d5cf5eec811e32c212faf40cc79ce9900e883a534fe76",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_checkpoint_03/source/response_only_sbo_pre_t.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_01/manifest.json",
+      "manifest_sha256": "44383882f6efe571d8fb44dcdb5c5dc33ad67aeded23ce7a77e9fa5ee3ac3fb2",
+      "source_sha256": "6736efb0eccd46184ea3493ea48c13443ecbba7d4b6dcd8f09d3056d1263755d",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_01/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_02/manifest.json",
+      "manifest_sha256": "cd568e5fcb8545f8a601d1b08c5bdc6f34051bc27284e55cbde9effcea288352",
+      "source_sha256": "8b5dfeb172765870c4282bb27ffe347329325432019eb009d00eca5436d22a94",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_02/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_03/manifest.json",
+      "manifest_sha256": "b328fa97838c5655e1673a512dd82ae298b8763467fab9b80852302fa40fa372",
+      "source_sha256": "a60d37a87ba99d78572a7112e14b10de3786839f0d7457b7619be4cd100b7108",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_03/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_04/manifest.json",
+      "manifest_sha256": "e2c8a0c02cb314728f2986f4f4201c0858ff992b752c6e8fa87c9bc49125e456",
+      "source_sha256": "a17643badee66ca51cbbd52a4a6b9ed064f20e72a45f6157cffdb4993440a828",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_04/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_04/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_05/manifest.json",
+      "manifest_sha256": "3d434c65d00689a49e52df5493ebc7b3c90571876a7d67317f69fa3c99dc4464",
+      "source_sha256": "a22ddd9e83943dc9abe58ae0a4b66f3c0074abfff6c55f851c277ddbfa0c7064",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_05/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_05/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_06/manifest.json",
+      "manifest_sha256": "0068178b27758c9293cbb634b56b8544cb87204e8da7cdccb1b6cb850bc45169",
+      "source_sha256": "00dc7efde10e39bb94cc118ebc807dad242311c244ed9e370644d248535ed264",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_06/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_06/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_07/manifest.json",
+      "manifest_sha256": "6dc0ed7038af0a4f99fd2e359d18ad5897e5f0d49838f31b3f17a27a59403c53",
+      "source_sha256": "9ef60f262c4d2983958668625766c60f27319f8a5201f1741a07a4f182d2e57b",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_07/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_07/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 2,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_08/manifest.json",
+      "manifest_sha256": "2c54f38dbbcab1f7253fce2e81eb144b4f89b141ec561ebd061b2bb9b395d1d4",
+      "source_sha256": "6e63fb31d50b6928656def39d445beaa16cf0bb8514c3e3a5f57aa72a2b80df6",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_08/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_08/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_09/manifest.json",
+      "manifest_sha256": "7391b0cde2677fac4f318af316bf8c2267f560b15897f96f10a6c3165d0ca3ff",
+      "source_sha256": "0b4f45b5f28e85bc4027c5a9bb33e06303ec83bddefdc692f223a1af54162213",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_09/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_09/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 12,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 9,
+          "ingress": 9
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 12,
+        "condition": 91,
+        "match": 155,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_10/manifest.json",
+      "manifest_sha256": "7ab3040c5f5e764a25a2bd449e68355a59b0a638cc1aefe3696c62d57dac606a",
+      "source_sha256": "87f4fa5945fc24bf873bd8bb359922b4e9e48d6408e805720db49eb49287dfef",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_10/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_10/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 12,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 9,
+          "ingress": 9
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 12,
+        "condition": 91,
+        "match": 155,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_11/manifest.json",
+      "manifest_sha256": "7b7d5290a041e7e0982eef201f6bd90a03743b625e10d078c7fd4fa25a568249",
+      "source_sha256": "fa615d8d288a692888d943ce8cd0ff169edb5a01a89e7825e7e904c71e3b425a",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_11/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_11/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_12/manifest.json",
+      "manifest_sha256": "52e7812863f610087bce803bade319efe69bf8a6f4edcdc5f94c877ab0f64bdc",
+      "source_sha256": "8646c4132f4edf6d7d0a6280a463056adf3c76212804e0544c526269bf3b6622",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_12/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_12/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 2,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_13/manifest.json",
+      "manifest_sha256": "161c20f6c6f5efae6824919ad56da2887a4454da1946fcddbccaeaf7f1cf39c7",
+      "source_sha256": "1fdf69d7bb6d574f8758e0e622ab9da1d35ba7550b866d8cb9cb0e0f59fd3a5b",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_13/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_13/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 11,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 6,
+          "ingress": 9
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 12,
+        "condition": 92,
+        "match": 154,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_sbo_compact_14/manifest.json",
+      "manifest_sha256": "b0f198e4ce9d323c497539a5f8bf686f64852727c60235fdec4b93aa94e99fa3",
+      "source_sha256": "acb7a821691fbcb53bad2845d8b375e91f0f0708cdb40aa450ef082b261a191f",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_14/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_sbo_compact_14/source/response_only_sbo_compact_view.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 11,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 6,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 12,
+        "condition": 91,
+        "match": 153,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_split_e_context_01/manifest.json",
+      "manifest_sha256": "4e9075d67df66ec5a6d6d6817f2044c6a87a987706a232fab58dd2d372e9020e",
+      "source_sha256": "014cc01a13a023a5321b044b8afc14e6756b256a7149673c37951ccc1055ea3b",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_context_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_context_01/source/response_only_split_e_context.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_01/manifest.json",
+      "manifest_sha256": "3f674d76005c00de01c91181f93cb1f103af9c0df5e5e2bf8ec3df77583b8a72",
+      "source_sha256": "8373a7d55a82ac29e0d737c50b1f9b6db3e25560cc77f96ed46ec3b356795562",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_01/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_02/manifest.json",
+      "manifest_sha256": "ce5fea683a24a88a13e0f77711a5d439a736b9461dbe00c7b89f35a6fccdf1d9",
+      "source_sha256": "7f19738f4582417f6e52f03a6b946872c6d19f54e13b371a3c56ef05db2a6c8d",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_02/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_03/manifest.json",
+      "manifest_sha256": "bf4f3e7caf3d935930077aab9bca8171f57b7abdc3debe0f03a5b84846e7652a",
+      "source_sha256": "a0630b8dc69ae95fd16b1b8f5e790c03ba302bf4fc51b194a9b8430bbb1c8e77",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_03/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_04/manifest.json",
+      "manifest_sha256": "399b1ed1fb7f3847304eeb28baf881961fafe6ba57521f835d1ae37099523d85",
+      "source_sha256": "f6ebfc74f5f62105d01e002b68171639e0621c9993798f3649a89823e54c4a03",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_04/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_04/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_05/manifest.json",
+      "manifest_sha256": "898ca9048fcc7c080b5e59a786e3466cf87223dfd8399595bf48151c8cf80134",
+      "source_sha256": "b80615eecd02b6fa6cb0b511863c8e7706e85c131a9cd645633c6698daac7b0c",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_05/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_05/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_06/manifest.json",
+      "manifest_sha256": "98ba040fe848c229a7b340b235a34e56f64f78e0b87c4b03abf8066a2d748300",
+      "source_sha256": "4120881dac6582524dbc5cccf9e98f7d0140044528560389b3abcfb41f645757",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_06/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_06/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 4,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_07/manifest.json",
+      "manifest_sha256": "06cb797ad656022d81ac27d218f5f868a7fe054ebb2e4b717c402afe858a76fc",
+      "source_sha256": "3e71f89393d6b2b9b844eb4a48ecb7570a7ec4dac776132ba86bed72bb2b5425",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_07/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_07/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_08/manifest.json",
+      "manifest_sha256": "04f44b092be87d23e915cfb846ba31d3550e5ac7c4adc860cda99495bb59f554",
+      "source_sha256": "22d49f4ce48041b809af908be6f6c4aafcbae4f0cb8f2727c3645cbda162151b",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_08/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_08/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_09/manifest.json",
+      "manifest_sha256": "457fb5e2e7c7b179c2edf4cfb8fb61cac074f4a8c57cf68b70e161b42097205a",
+      "source_sha256": "6488d66c434e9620033dc6ffd04a5a59c9aa7775fb6f8b2ae391f9314a621d4a",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_09/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_09/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_10/manifest.json",
+      "manifest_sha256": "cca6f58045083cc08ffa36c71a62496909d11d4d6c44d2629a450bc2a2b7a875",
+      "source_sha256": "0f637e1153732ae08a50489d00872c961cd475e5d4ceb660ea99ea950cc267cc",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_10/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_10/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_guarded_11/manifest.json",
+      "manifest_sha256": "6f2dd57daf3497c3e40088440b1edaf0654633579efd950c93bcf208b84f02bc",
+      "source_sha256": "03e782887204c09e017a6a72ffa4831384fa9b707c55ca64193ce071e8f89aad",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_11/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_guarded_11/source/response_only_split_e_guarded.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_e_probe_01/manifest.json",
+      "manifest_sha256": "2cfc7c2fef94c82423655649d92dd37808428eacdc8d922d09ef5ed07114974b",
+      "source_sha256": "ea17304752352a69ff6a546ad8a8bd73b87447aef939b3d1284b7bda21dc3981",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_probe_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_e_probe_01/source/response_only_split_e.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_01/manifest.json",
+      "manifest_sha256": "e4d00443c4fbf9ce7584049134eaf00835ef8123cb42219bc490da26a57881d9",
+      "source_sha256": "68f601da0042d5cfaf0a80eddf3ff7bb8f2dd7c7293c1317bf15b27bb02249ee",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_01/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_02/manifest.json",
+      "manifest_sha256": "afc3600684d8dba415f57dcb8cf39d5377d6682130474e71261d281a13527b5e",
+      "source_sha256": "ea3e015323e49014c6157319746c06b6515e28841fc0c78609a3171ef81bbe87",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_02/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_03/manifest.json",
+      "manifest_sha256": "0d28c29cbf9f601319737d5b6afa832f1eb7af0108d17eea932a0595f0b02f73",
+      "source_sha256": "cd46eafced1e736772b794ef2c88f1482800060ffc4c4db359c80b8377ac7b16",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_03/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_04/manifest.json",
+      "manifest_sha256": "e87d9d3b64bf82d53a3888a7047b38ed8e50fadcb646009504ab8c94fa2b4acb",
+      "source_sha256": "4fbaf1af276d9099b880dc51c2704542f5b41a81847d4543d723a2afd12736c7",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_04/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_04/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 4,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_05/manifest.json",
+      "manifest_sha256": "7a1bf4b7fa60c9f6454892b572ce072ea25ac58180c7bcd4ea5de4b04a7fcf78",
+      "source_sha256": "36a24c136c647dde734e2267b68d206010ed628fa4f74e95018dbb04ce2d4841",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_05/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_05/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_06/manifest.json",
+      "manifest_sha256": "e30d0532e236353fc07d7b6c498a3a5d9cd46337335631f2d4d5691994a4336d",
+      "source_sha256": "edc29056ed5d2d633c0525b8d319be374840907c28620ae6676c72b0a601568a",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_06/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_06/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_07/manifest.json",
+      "manifest_sha256": "182366343c3b3c270d976864088bd486fc42fecac226b19ef1a30255877231a5",
+      "source_sha256": "4c1fe06b74f0507770158bc47fb915875ac8a21b3a453e8b182d85c0ace56dc4",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_07/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_07/source/response_only_split_n.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_quick_01/manifest.json",
+      "manifest_sha256": "e850b666b840b0d969207bfd199cd70cb82f0c8b9b90ede4105303d3de30eed7",
+      "source_sha256": "76ad72dd2d52b8c2b699c7ba4a6448f59ce953dfecceaeec780af45559605f05",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_quick_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_quick_01/source/response_only_split_n_quick.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_01/manifest.json",
+      "manifest_sha256": "0960c1cd6bfe9b125f1d05f619b883a59a964b8182ac2d840236feee3f06112d",
+      "source_sha256": "a4cfdc0e911e0ea9b8c09cc9cfdeb62ecd80a52cfa78fe39bab08cd2e0ee1814",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_01/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_02/manifest.json",
+      "manifest_sha256": "ca452a04ba8b6b726e5c92c27c83e383fef87d05f478ba8f810dfa76985725d7",
+      "source_sha256": "8c4b81843c4a27fe2036c1068f700d4a150ef6c9b03208ab8901bf65f9643820",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_02/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_03/manifest.json",
+      "manifest_sha256": "50651dfce035184c603c945cd4746f7ea8a25a2ab7a895595b3b188aebd602b2",
+      "source_sha256": "cba9a156c88967d40c1cc2b10adc7503502f98b4618e32e1afbcff81a9a3e3eb",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_03/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_04/manifest.json",
+      "manifest_sha256": "781c39f4ba02fe867ef82c4b06f17ba892974d62d80454da7f3acafa78e230c9",
+      "source_sha256": "7864992a23e7030bb7a1e0e4a5a2e79fe84b8ec57ebe0fd301d07014cc10b705",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_04/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_04/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_05/manifest.json",
+      "manifest_sha256": "83485fc8a7b32fe6d8b187100803440bd0e47502f7ffbed7b0d7208f6c0a72b7",
+      "source_sha256": "c26e29261d4069b808e2ef252b9a3bb25a57c1cbf9d0cb6a657cf029cdc46a39",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_05/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_05/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_n_tail_06/manifest.json",
+      "manifest_sha256": "72e4209fb6d1484d367438ffa535628e502caf70fde77e0bcc4bbba284fa82c1",
+      "source_sha256": "bac8b25c95608568162df55c1767d2b259ad95ad9698b60569472d88984f7734",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_06/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_n_tail_06/source/response_only_split_n_compact.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 124,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_t_biased_01/manifest.json",
+      "manifest_sha256": "9ff71e0ecf5ca59c4859e8aecb8765392d64f007e011a7534ca2245a9f0c26a3",
+      "source_sha256": "d7437e24aaa9573b6ac3f16b5d53c698ba8772f7fc8ee467c8b50d998f6a1236",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_biased_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_biased_01/source/response_only_split_t_biased.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 10
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen1_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 76,
+        "match": 145,
+        "stateful": 27
+      }
+    },
+    {
+      "manifest": "results/builds/lin_split_t_bound_01/manifest.json",
+      "manifest_sha256": "67ba2d233b0ad81a63f42e276d4bc9e2fa2d5073d7c304230a52483c84c08c8a",
+      "source_sha256": "4c2409bb984b9d566a9caa1f582c76908d654e6c51cf0d89de9a8b94b4800549",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_01/source/response_only_split_t_bound.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_t_bound_02/manifest.json",
+      "manifest_sha256": "08f8851d7db803cc90c0d557d402c56d968c4ca45b8217cbdcd077d397a4a8b6",
+      "source_sha256": "0d38a825b0aabaa5ad85a677720956963b5bd8e05a5bdc432d6fc12f3531d30f",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_02/source/response_only_split_t_bound.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_t_bound_03/manifest.json",
+      "manifest_sha256": "eb399ebdb6549194ca9ea36bcd3846b5d675c4e7e194e8b454637324a4c606f6",
+      "source_sha256": "502fc3fb45b24ceac73b9cb5e6af4bb8ebe8437d26fcde6113011cbf54bf5f4a",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_bound_03/source/response_only_split_t_bound.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 10
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.request_tag_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen1_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 75,
+        "match": 145,
+        "stateful": 28
+      }
+    },
+    {
+      "manifest": "results/builds/lin_split_t_resource_01/manifest.json",
+      "manifest_sha256": "ae3265c4f4823518991c604b19a9f13bb09149191b5fb473c4e0dc27454f711f",
+      "source_sha256": "31587b92dbdb17f8da0369ab196c3635162a3b2178ac3b13582afe807054cf33",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_01/source/response_only_split_t_resource.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_t_resource_02/manifest.json",
+      "manifest_sha256": "3d9e7ef6031d15b9833db53d3a46053add631e3dfa409fe595f4614eeb5e78d7",
+      "source_sha256": "43d9355bb334757cdd4eb2b69589ef759d365bb1827b2102769b7b04b885b849",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_02/source/response_only_split_t_resource.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_t_resource_03/manifest.json",
+      "manifest_sha256": "a9e648acf9b14df198bced46b51cb811731071955c1a1ca51d218445dc436fcd",
+      "source_sha256": "dfa2d933d4f7b3c14f489028391886e65e4a556c5c9fca0ed5c5eb08867a45b0",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_t_resource_03/source/response_only_split_t_resource.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_00/manifest.json",
+      "manifest_sha256": "66c139f746632d65bdffe5d099f28dd7a70a55be29dac889807b2470fa6ad1b7",
+      "source_sha256": "49b38bdb78b6e267157627a320b60308e59ce5d05b72fe002d2b950dd80a6edf",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_00/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_00/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_01/manifest.json",
+      "manifest_sha256": "77597c1b3856eae3bb15deca927331d0e2c323f161ad377f7787c4fcc96a9f02",
+      "source_sha256": "49b38bdb78b6e267157627a320b60308e59ce5d05b72fe002d2b950dd80a6edf",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-DLIN_SPLIT_PADDING_ONLINE=1",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_01/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_02/manifest.json",
+      "manifest_sha256": "c967f2cf0d48dfe182d0e60845b36e11359fac0e55669ea1434811dc1d08579b",
+      "source_sha256": "a0152dcb8660e1a6f71625167013e2d978f9f8f4edd4147fbbcca6ff2d29fa6d",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_02/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 1,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_03/manifest.json",
+      "manifest_sha256": "4879fd643ec4cb008eec34884e30bfc1ac8b04519f8e118a6db212383236a51e",
+      "source_sha256": "34ed1f7c8b2315e5fa4636b57cabdc28a49fa9495e68a609fb51d001a547fb63",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_03/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_04/manifest.json",
+      "manifest_sha256": "9ff49ae494f75d43b917e50c7408b3eb7ad12607cecdb5369db5f5c0c648c581",
+      "source_sha256": "34ed1f7c8b2315e5fa4636b57cabdc28a49fa9495e68a609fb51d001a547fb63",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-DLIN_SPLIT_PADDING_ONLINE=1",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_04/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_04/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_05/manifest.json",
+      "manifest_sha256": "62700f93ee538334b03ca58420297be7b4a253cf98dd1405bb17350b9f068a8a",
+      "source_sha256": "f5df523adcd9daf08c78e96f8f2212dfb1d6cbb0e16745ae220b249dd2ef4de0",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_05/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_05/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_06/manifest.json",
+      "manifest_sha256": "144d544abbdbbdc3b6c3db93c3c6b0bd96223465f0737d9c8493265c84827121",
+      "source_sha256": "f5df523adcd9daf08c78e96f8f2212dfb1d6cbb0e16745ae220b249dd2ef4de0",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-DLIN_SPLIT_PADDING_ONLINE=1",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_06/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_06/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_07/manifest.json",
+      "manifest_sha256": "7c92296d05b01d9dc42d85524a8c4592613584243a24e5c3a81b67c44b687bad",
+      "source_sha256": "a58ddd45c4c6c0346394edd71882de8970853aaf1ac9dbc4cd23e84fb38d7441",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_07/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_07/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_08/manifest.json",
+      "manifest_sha256": "531a4b0e94241d59982a5f396ca366cdb3520f2c73568529e45d8709b0c90c75",
+      "source_sha256": "a58ddd45c4c6c0346394edd71882de8970853aaf1ac9dbc4cd23e84fb38d7441",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-DLIN_SPLIT_PADDING_ONLINE=1",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_08/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_08/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_09/manifest.json",
+      "manifest_sha256": "320009f8a71701a06d2a4f79f0fff284d3f33f440cf806e8814da8a2c5c07401",
+      "source_sha256": "358b53af3b9bf4a4f0ce2f282a16078d0750699ae79bdb5c15da39549ce2e7db",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_09/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_09/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 4,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_10/manifest.json",
+      "manifest_sha256": "0ee0c4575aaeab8c960c93a1a75a5fd29a1fda244208d548b3683970c616c148",
+      "source_sha256": "ad6ef5d529048e080e76af4409a776d2b5eec0b76dbf74376d1dfee8094bbb93",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_10/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_10/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 2,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_11/manifest.json",
+      "manifest_sha256": "ff41f0ec421b588e33c81ed703387c0adc43608993982ba121abea4cffcbe6bb",
+      "source_sha256": "5ab93cad212d2c04e93c56ed97d4f7b56d1afbbc67dc52e3927c8c648d6cb622",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_11/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_11/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_12/manifest.json",
+      "manifest_sha256": "9021ac3f98bcd5530d629a646a4031d5a40963d6f37a643db7aaee36fcc03ae6",
+      "source_sha256": "bf7355c1e574c00d5a6a5955e1e8789f8462d540536d69b67b62c758d7959546",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_12/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_12/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_13/manifest.json",
+      "manifest_sha256": "52c4aa75cfbd1d757c88edc548ca93f6a3a2fc11e4bc3858b9620fc2f141f586",
+      "source_sha256": "3c6b8bf888b07923ccdffeb90cd3709c0ae533b2ec87c0026487a01e85c3ec10",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_13/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_13/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_14/manifest.json",
+      "manifest_sha256": "98af1eb7916fe41bd10b058bedc5068523d9869fa3e0c8451ef6158a6af16f1c",
+      "source_sha256": "0d8821ec5010389ee856677f35aebaadc52d9df7afd276cb65a067df2b11dd75",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_14/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_14/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 3,
+      "compile_log_verified": true,
+      "stages": {},
+      "stage_gate": "not_reached"
+    },
+    {
+      "manifest": "results/builds/lin_split_x_15/manifest.json",
+      "manifest_sha256": "2c0958656412a017f415494c814a7807d675a65e552bf6822a58fb9e65814e0b",
+      "source_sha256": "31ea08b8887d9659119788f31f74b90078b3923f1ac55b32e313aa9f2609b665",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_15/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_15/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 6,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 14,
+        "condition": 90,
+        "match": 154,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_split_x_16/manifest.json",
+      "manifest_sha256": "7c0865fbb944286fe00b5ae778b15e16e0e62a086bf0b23de9ff8c0372df9f9b",
+      "source_sha256": "8025157cb3b6b1baf370731104c5654b0be59a43d7951abe1e9aeb067c1fe4e8",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_16/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_16/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 5,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 14,
+        "condition": 90,
+        "match": 154,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_split_x_17/manifest.json",
+      "manifest_sha256": "ccd91f78bcac85f2d23f0f1f29963ac211919412fa226a14aac87bd8f240c0c6",
+      "source_sha256": "7bb5f0dd80c2b47aaf6061127eae25bf97d6df671fd13454744c34203314eebb",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_17/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_x_17/source/response_only_split_x.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 5,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 16,
+        "condition": 90,
+        "match": 154,
+        "stateful": 26
+      }
+    },
+    {
+      "manifest": "results/builds/lin_t_checkpoint_01/manifest.json",
+      "manifest_sha256": "23e1769e2cd449962539fc5f80b559bafed40bddf6db953a63936588ddd1aa06",
+      "source_sha256": "f516764e50febb7dbe0c23273123f96f513b7c7996c8ded09ba9b04d112acc46",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_01/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_01/source/response_only_two_piece.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 9
+        }
+      },
+      "stage_gate": "fail",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen1_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_released0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 80,
+        "match": 143,
+        "stateful": 28
+      }
+    },
+    {
+      "manifest": "results/builds/lin_t_checkpoint_02/manifest.json",
+      "manifest_sha256": "433a06eec791f70955e4a5b7eadf1267929f19aa1e47e4b36351ca0758a6bdd0",
+      "source_sha256": "4dfb77e5779bc93384e3ef91c6562b36aad2258abc3935063b317c9e2741013d",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_02/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_02/source/response_only_two_piece.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "pass",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen1_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 80,
+        "match": 143,
+        "stateful": 27
+      }
+    },
+    {
+      "manifest": "results/builds/lin_t_checkpoint_03/manifest.json",
+      "manifest_sha256": "9e53da453d759607a00f8ffca091d48c1a6e1500335649d46fb63bebace3155f",
+      "source_sha256": "340885b1ddb808c3646b9089cebcdb11a7bc05ff9200dc3b1abc5614efabebc1",
+      "source_snapshot_verified": true,
+      "command": [
+        "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+        "--target",
+        "tofino",
+        "--arch",
+        "tna",
+        "-g",
+        "-o",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_03/out",
+        "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_t_checkpoint_03/source/response_only_two_piece.p4"
+      ],
+      "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+      "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+      "exit_code": 0,
+      "compile_log_verified": true,
+      "stages": {
+        "p0": {
+          "egress": 10,
+          "ingress": 10
+        },
+        "p1": {
+          "egress": 4,
+          "ingress": 8
+        }
+      },
+      "stage_gate": "pass",
+      "compiled_evidence_verification": {
+        "source_matches": true,
+        "snapshots_match": true,
+        "compiler_matches": true,
+        "compiled_artifacts_verified": true,
+        "full_target": false
+      },
+      "stateful_tables": [
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.retry_epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.epoch",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.front",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.master_isn",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.counter",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.mode",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.acct",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.work.work",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_start",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_end",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.epoch",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.application_state",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.server",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.client",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_native_end_server_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "egress",
+          "name": "r_Egress.img_wend",
+          "pipeline": "p0",
+          "size": 16
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.pair_real_links_native_start",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "n_Ingress.owner",
+          "pipeline": "p0",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.cur_epoch_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.gen_alloc_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen0_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.child_seen1_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_gen_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.ack_commit_at_reg",
+          "pipeline": "p1",
+          "size": 1
+        },
+        {
+          "direction": "ingress",
+          "name": "t_Ingress.resp_done_reg",
+          "pipeline": "p1",
+          "size": 1
+        }
+      ],
+      "tables_by_type": {
+        "action": 11,
+        "condition": 80,
+        "match": 143,
+        "stateful": 27
+      }
+    }
+  ]
+}

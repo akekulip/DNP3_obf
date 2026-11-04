@@ -1,0 +1,30 @@
+{
+  "command": [
+    "bash",
+    "scripts/model/launch_model.sh",
+    "-p",
+    "/home/philip/Projects/DNP3-lin-offline-validation/lin_split_crc_alias_lifetime_probe_01_package/compile_local/out",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/models/lin_crc_alias_lifetime_probe_01_01",
+    "-P",
+    "9 48 64",
+    "-d",
+    "lin/model_crc_alias_probe.py",
+    "--",
+    "--sdk-run",
+    "--build",
+    "/home/philip/Projects/DNP3-lin-offline-validation/lin_split_crc_alias_lifetime_probe_01_package",
+    "--parent-netns",
+    "net:[4026531840]",
+    "--driver-sha256",
+    "ab29c7247cd2040e8c8523c6d0e0f7c330d00510dff85cf13c8c7660d85c8d24"
+  ],
+  "pid": 1071595,
+  "created_utc": "2026-11-03T08:22:28.824799+00:00",
+  "parent_network_namespace": "net:[4026531840]",
+  "environment_override": {
+    "MODEL_EXTRA": "--pkt-log-len 4096",
+    "WAIT": "60"
+  },
+  "hardware": false
+}

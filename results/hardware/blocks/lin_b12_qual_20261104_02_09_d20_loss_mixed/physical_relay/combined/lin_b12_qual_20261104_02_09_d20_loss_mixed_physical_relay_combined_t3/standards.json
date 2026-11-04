@@ -1,0 +1,120 @@
+{
+  "schema_version": "dnp3-standards-sel751-v1",
+  "scope": "sel751_receiver_visible",
+  "run": {
+    "run_id": "lin_b12_qual_20261104_02_09_d20_loss_mixed",
+    "trial": "lin_b12_qual_20261104_02_09_d20_loss_mixed_physical_relay_combined_t3",
+    "connection": "primary",
+    "arm": "combined"
+  },
+  "identity": {
+    "candidate_source_sha256": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+    "build": "current",
+    "build_hashes": {
+      "bfrt.json": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+      "p0/tofino.bin": "049af31a3fde00772892d65c5f2e8b778e53279575243b1b2bd3cd3077aaf1e5",
+      "p1/tofino.bin": "0c0864486e2f557e0d57c5459d013b116d6f1148bf35f6fbe744b824bf8aff32",
+      "p1/response_only.bfa": "0a92817fecbddd673743548b26bb65c6595d179afd59b6061d6dae9f323315cb"
+    },
+    "profile": "sel751_current",
+    "profile_hash": "3e8cd1901fe47749f1c8aaa26626b41eb81ed909522e9627beefed4691494ed8",
+    "effective_config_sha256": "cbcadb0b08f76c052b961c1cd1976ec093b4c5e49f0a0d84a51f596b58f7137a"
+  },
+  "checker": {
+    "version": "6b8200f784d9745e26ca9cb97076bb65cb774014dbd533e5a1381681d1dee417",
+    "dependency_closure_sha256": "6b8200f784d9745e26ca9cb97076bb65cb774014dbd533e5a1381681d1dee417"
+  },
+  "expected": {
+    "counts": {
+      "READ": 20,
+      "SELECT": 1,
+      "OPERATE": 1
+    },
+    "lengths": {
+      "READ": [
+        293
+      ],
+      "SELECT": [
+        60
+      ],
+      "OPERATE": [
+        60
+      ]
+    },
+    "read_classes": {
+      "mixed": {
+        "count": 20,
+        "image": 293
+      }
+    },
+    "read_schedule": "mixed",
+    "padded": true,
+    "planned_exchanges": 22
+  },
+  "captures": {
+    "capture_offloads": {
+      "sha256": "38956ea541157eb21fbf9405852271edb20154f2ccf177562890bcbb90a4de6f"
+    },
+    "in": {
+      "sha256": "c16edb597b753dc4d11e72afb471d39ccd0e7a32a847065521dc7e5f91a602cd"
+    },
+    "master": {
+      "sha256": "808ea51d4cc4cc4d0210bc470638aefa1bf4ff4fdb9feaa323d204e388785be4"
+    },
+    "out": {
+      "sha256": "4354a2d3a4ce95c25be9340f7c4ca499f7da1d0bb235b216187614f852444ff7"
+    },
+    "relay_wire": {
+      "sha256": "306046c0eca5e27219a68315003a3df127c02f89025b3ebff756c59445ec0cd5"
+    },
+    "run_result": {
+      "sha256": "e831eda151cfc1f81bd96094b9b91e10a090833b38f8c27303f6fe3b21ae37d8"
+    }
+  },
+  "observed": {
+    "exchanges": {
+      "READ:mixed": {
+        "count": 20,
+        "ok": 20,
+        "resp_len": [
+          293
+        ]
+      },
+      "SELECT": {
+        "count": 1,
+        "ok": 1,
+        "resp_len": [
+          60
+        ]
+      },
+      "OPERATE": {
+        "count": 1,
+        "ok": 0,
+        "resp_len": [
+          60
+        ]
+      }
+    },
+    "transport_failures": [],
+    "application_failures": [
+      "master records/counts/plan differ from frozen expected denominators",
+      "complete planned master denominators missing or failed",
+      "master transaction failed: OPERATE",
+      "OPERATE application: point 1 status TIMEOUT",
+      "OPERATE application: point 3 status TIMEOUT",
+      "OPERATE captured CROB not successful: [[1, 'TIMEOUT'], [3, 'TIMEOUT']]; point 1 status TIMEOUT; point 3 status TIMEOUT"
+    ],
+    "size_failures": [],
+    "transport_ok": true,
+    "select_authorizes_operate": true,
+    "operate_success": false,
+    "size_ok": true,
+    "aggregate_verdict": false,
+    "not_evaluated": {
+      "switch_emitted_boundaries": "NOT EVALUATED",
+      "departure_timing": "NOT EVALUATED",
+      "physical_event_protection": "NOT EVALUATED"
+    },
+    "trial_level_checks": "TCP header/options are recomputed from the captures; FIN/RST close proof is also required by the applicable trial gate (relay_wire.json is bound by hash)"
+  }
+}

@@ -1,0 +1,10 @@
+--- BEGIN PHV ALLOCATION ----------------------------------------------------
+Add @pa_container_size that: 86:ingress::m.expected_work_phase<32> ^x ^x meta solitary(pragma_solitary pragma_container_size ) no_split must be allocated to  [ W  ]  container(s)
+Add @pa_container_size that: 124:ingress::hdr.event.phase<8> ^0 ^bit[0..39] deparsed solitary(alu pragma_solitary pragma_container_size ) no_split exact_containers must be allocated to  [ B  ]  container(s)
+Add @pa_container_size that: 125:ingress::hdr.event.code<8> ^0 ^bit[0..47] deparsed solitary(pragma_solitary pragma_container_size ) no_split exact_containers must be allocated to  [ B  ]  container(s)
+Add @pa_container_size that: 104:ingress::m.ip_error<1> ^x ^x meta no_split must be allocated to  [ H  ]  container(s)
+Add @pa_container_size that: 105:ingress::m.tcp_sum<16> ^x ^x meta solitary(pragma_container_size ) no_split must be allocated to  [ H  ]  container(s)
+Add @pa_container_size that: 433:egress::m.r_residual<16> ^x ^x meta solitary(pragma_container_size ) no_split checksummed must be allocated to  [ H  ]  container(s)
+
+
+allocation(default_alloc_config): Try allocation for the 1th time

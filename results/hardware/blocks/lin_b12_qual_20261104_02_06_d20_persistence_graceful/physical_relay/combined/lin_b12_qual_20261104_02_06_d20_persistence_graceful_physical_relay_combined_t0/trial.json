@@ -1,0 +1,381 @@
+{
+  "fixture": "physical_relay",
+  "label": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+  "master_port": 59950,
+  "reads": 20,
+  "ok": true,
+  "failures": [],
+  "max_token_stale": 0,
+  "reconnect_policy": "characterize",
+  "diagnostic": false,
+  "preset": "shape_59570",
+  "conditions": {
+    "delay_ms": 0,
+    "gap_ms": 0,
+    "start_delay_ms": 0,
+    "start_seed": 12345
+  },
+  "generation_headroom": {
+    "current": {
+      "read": 0
+    },
+    "max_generation": 65534,
+    "ok": true,
+    "registers": {
+      "read": "p1.t_Ingress.gen_alloc_reg"
+    },
+    "remaining_after_reserve": {
+      "read": 65446
+    },
+    "remaining_before_reserve": {
+      "read": 65534
+    },
+    "reserve": {
+      "read": 88
+    },
+    "reserves": {
+      "read": 88
+    },
+    "snapshot": {
+      "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+      "errors": {},
+      "program": "response_only",
+      "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+          "action_name": null,
+          "is_default_entry": false,
+          "t_Ingress.gen_alloc_reg.f1": [
+            0
+          ]
+        }
+      },
+      "software_read_fallbacks": [],
+      "time": 1793803246.8914115,
+      "timing_contract": "response_ready_ack_d_no_j_v3",
+      "valid": true
+    },
+    "time": 1793803246.9001718,
+    "budget": {
+      "reads": 20,
+      "sbo_cycles": 1,
+      "cancelled_selects": 0,
+      "connections": 3,
+      "control_timed": true,
+      "timed": true,
+      "open_close_per_connection": 2,
+      "margin": 16,
+      "read_lane_per_connection": 22,
+      "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+    },
+    "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0_before_generation_headroom.json"
+  },
+  "observed": {
+    "connections": {
+      "c1": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18868.0,
+            "median_us": 20147.5,
+            "max_us": 21943.0,
+            "values_us": [
+              18868.0,
+              19183.0,
+              19425.0,
+              19846.0,
+              20003.0,
+              20292.0,
+              20436.0,
+              20468.0,
+              20949.0,
+              21943.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18554.0,
+            "median_us": 20119.5,
+            "max_us": 22022.0,
+            "values_us": [
+              18554.0,
+              19204.0,
+              19764.0,
+              20040.0,
+              20073.0,
+              20166.0,
+              20630.0,
+              21273.0,
+              21704.0,
+              22022.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19826.0,
+            "median_us": 19826.0,
+            "max_us": 19826.0,
+            "values_us": [
+              19826.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19194.0,
+            "median_us": 19194.0,
+            "max_us": 19194.0,
+            "values_us": [
+              19194.0
+            ]
+          }
+        }
+      },
+      "c2": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18197.0,
+            "median_us": 19914.0,
+            "max_us": 20968.0,
+            "values_us": [
+              18197.0,
+              18356.0,
+              19160.0,
+              19314.0,
+              19811.0,
+              20017.0,
+              20021.0,
+              20316.0,
+              20526.0,
+              20968.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 15092.0,
+            "median_us": 20209.0,
+            "max_us": 21604.0,
+            "values_us": [
+              15092.0,
+              17708.0,
+              19393.0,
+              20020.0,
+              20023.0,
+              20395.0,
+              20875.0,
+              21135.0,
+              21371.0,
+              21604.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 20242.0,
+            "median_us": 20242.0,
+            "max_us": 20242.0,
+            "values_us": [
+              20242.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19774.0,
+            "median_us": 19774.0,
+            "max_us": 19774.0,
+            "values_us": [
+              19774.0
+            ]
+          }
+        }
+      },
+      "c3": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+          "READ mixed": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 19461.0,
+            "median_us": 20028.5,
+            "max_us": 21140.0,
+            "values_us": [
+              19461.0,
+              19759.0,
+              19860.0,
+              19926.0,
+              20021.0,
+              20036.0,
+              20526.0,
+              21103.0,
+              21107.0,
+              21140.0
+            ]
+          },
+          "READ integrity": {
+            "n": 10,
+            "piggyback": 0,
+            "min_us": 18702.0,
+            "median_us": 20481.5,
+            "max_us": 21607.0,
+            "values_us": [
+              18702.0,
+              18738.0,
+              19249.0,
+              19818.0,
+              20388.0,
+              20575.0,
+              20895.0,
+              21022.0,
+              21588.0,
+              21607.0
+            ]
+          },
+          "SELECT": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 20684.0,
+            "median_us": 20684.0,
+            "max_us": 20684.0,
+            "values_us": [
+              20684.0
+            ]
+          },
+          "OPERATE": {
+            "n": 1,
+            "piggyback": 0,
+            "min_us": 19547.0,
+            "median_us": 19547.0,
+            "max_us": 19547.0,
+            "values_us": [
+              19547.0
+            ]
+          }
+        }
+      }
+    },
+    "switch": {
+      "outcomes": "no switch telemetry in this build",
+      "pktgen": {
+        "READ": {
+          "triggers": 66,
+          "pkts": 264
+        }
+      },
+      "token_stale_bound": "unknown: no switch telemetry in this build",
+      "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+      }
+    },
+    "series_switch": {
+      "outcomes": "no switch telemetry in this build",
+      "pktgen": {
+        "READ": {
+          "triggers": 66,
+          "pkts": 264
+        }
+      },
+      "token_stale_bound": "unknown: no switch telemetry in this build",
+      "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+      },
+      "external_growth_bytes": 3642,
+      "external_growth_expected": 3642,
+      "unacked": 0
+    },
+    "lifecycle": {
+      "n_retry_epoch": 0,
+      "epochs": {
+        "registers": {
+          "N": "p0.n_Ingress.epoch",
+          "E": "p0.r_Egress.epoch",
+          "T": "p1.t_Ingress.cur_epoch_reg"
+        },
+        "values": {
+          "N": 145,
+          "E": 145,
+          "T": 145
+        },
+        "E_raw": 2147483793,
+        "T_raw": 2147483793,
+        "T_sealed": true,
+        "E_FIRST_latched": true
+      },
+      "work": {
+        "register": "p0.n_Ingress.work.work",
+        "phase": 4,
+        "generation": 216
+      },
+      "owner": {
+        "register": "p0.n_Ingress.owner",
+        "value": 17760259,
+        "phase": 271,
+        "generation": 3
+      }
+    },
+    "fresh_mapping": {
+      "c1": {
+        "client_isn": 3534673100,
+        "server_isn": 4170103740,
+        "frontiers": {
+          "client": 3534673712,
+          "server": 4170109732
+        },
+        "observation_scope": "master TCP coordinates only"
+      },
+      "c2": {
+        "client_isn": 290926691,
+        "server_isn": 4186941907,
+        "frontiers": {
+          "client": 290927303,
+          "server": 4186947899
+        },
+        "observation_scope": "master TCP coordinates only"
+      },
+      "c3": {
+        "client_isn": 1325610588,
+        "server_isn": 4203505085,
+        "frontiers": {
+          "client": 1325611200,
+          "server": 4203511077
+        },
+        "observation_scope": "master TCP coordinates only"
+      }
+    }
+  },
+  "endpoint_profile": "sel751",
+  "dimension_verdicts": {
+    "application": true,
+    "switch": true,
+    "standards": true
+  },
+  "scenario": {
+    "policy": "physical_same_tuple_protected",
+    "installed_connections_expected": 3,
+    "connections": {
+      "c1": {
+        "master_port": 59950
+      },
+      "c2": {
+        "master_port": 59950
+      },
+      "c3": {
+        "master_port": 59950
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "lin-compiler-diagnostic-v1",
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "--quick-phv-alloc",
+    "-Xp4c=--enable-event-logger",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/evidence/n18_quick_phv_01/out",
+    "/home/philip/Projects/DNP3-lin-offline/evidence/n18_quick_phv_01/source.p4"
+  ],
+  "source_sha256": "ae9b8b534c117d05cb1252f0b1a184921187f3888cb59f4f85b997717b9a7d6a",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "created_utc": "2026-11-03T07:44:24.512279+00:00",
+  "hardware": false,
+  "source_changed": false,
+  "standard_build_qualification": false,
+  "timeout_seconds": 240,
+  "exit_code": 124,
+  "timed_out": true,
+  "elapsed_seconds": 240.00482005113736,
+  "compile_log_sha256": "5943f165e4c7e966da060703e1a49827a275a3ca14f43eeac6cacc5121d57a96",
+  "artifacts_sha256": {
+    "out/manifest.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/bfrt.json": "3671e48c462e0b9aea7153bf2d7c85bb0192183252bfa1f44a63e5ce0a22035c"
+  }
+}

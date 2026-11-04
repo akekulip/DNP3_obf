@@ -48,3 +48,17 @@ results/**/model_*/console.log
 *.fdb_latexmk
 *.synctex.gz
 *.toc
+
+# Lin lane run output moved in from sibling directories (2026-11-04). The b12 hardware build and its model gate
+# (results/builds/b12, results/models/b12) follow the c72 convention above; the lane's experimental builds, model
+# runs, candidates and gate workspaces stay local.
+results/lin_runs/
+results/builds/lean_*/
+results/builds/lin_*/
+results/builds/probe_boundary_x_01/
+results/models/lean_*/
+results/models/lin_*/
+results/candidates/
+.mypy_cache/
+evidence/**/frontend-ir.json
+evidence/validation_snapshot_*.tar.gz

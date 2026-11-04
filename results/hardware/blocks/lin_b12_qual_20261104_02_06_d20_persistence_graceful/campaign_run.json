@@ -1,0 +1,708 @@
+{
+ "run_id": "lin_b12_qual_20261104_02_06_d20_persistence_graceful",
+ "ok": true,
+ "failure": null,
+ "arms": [
+  {
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "T": 1,
+   "padding": 1,
+   "build": "current",
+   "trials": [
+    {
+     "fixture": "physical_relay",
+     "label": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+     "master_port": 59950,
+     "reads": 20,
+     "ok": true,
+     "failures": [],
+     "max_token_stale": 0,
+     "reconnect_policy": "characterize",
+     "diagnostic": false,
+     "preset": "shape_59570",
+     "conditions": {
+      "delay_ms": 0,
+      "gap_ms": 0,
+      "start_delay_ms": 0,
+      "start_seed": 12345
+     },
+     "generation_headroom": {
+      "current": {
+       "read": 0
+      },
+      "max_generation": 65534,
+      "ok": true,
+      "registers": {
+       "read": "p1.t_Ingress.gen_alloc_reg"
+      },
+      "remaining_after_reserve": {
+       "read": 65446
+      },
+      "remaining_before_reserve": {
+       "read": 65534
+      },
+      "reserve": {
+       "read": 88
+      },
+      "reserves": {
+       "read": 88
+      },
+      "snapshot": {
+       "bfrt_sha256": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+       "errors": {},
+       "program": "response_only",
+       "registers": {
+        "p1.t_Ingress.gen_alloc_reg": {
+         "action_name": null,
+         "is_default_entry": false,
+         "t_Ingress.gen_alloc_reg.f1": [
+          0
+         ]
+        }
+       },
+       "software_read_fallbacks": [],
+       "time": 1793803246.8914115,
+       "timing_contract": "response_ready_ack_d_no_j_v3",
+       "valid": true
+      },
+      "time": 1793803246.9001718,
+      "budget": {
+       "reads": 20,
+       "sbo_cycles": 1,
+       "cancelled_selects": 0,
+       "connections": 3,
+       "control_timed": true,
+       "timed": true,
+       "open_close_per_connection": 2,
+       "margin": 16,
+       "read_lane_per_connection": 22,
+       "source": "T gen_access and N first_event: common READ/SELECT/OPERATE allocator"
+      },
+      "output": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/snap/lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0_before_generation_headroom.json"
+     },
+     "observed": {
+      "connections": {
+       "c1": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 18868.0,
+          "median_us": 20147.5,
+          "max_us": 21943.0,
+          "values_us": [
+           18868.0,
+           19183.0,
+           19425.0,
+           19846.0,
+           20003.0,
+           20292.0,
+           20436.0,
+           20468.0,
+           20949.0,
+           21943.0
+          ]
+         },
+         "READ integrity": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 18554.0,
+          "median_us": 20119.5,
+          "max_us": 22022.0,
+          "values_us": [
+           18554.0,
+           19204.0,
+           19764.0,
+           20040.0,
+           20073.0,
+           20166.0,
+           20630.0,
+           21273.0,
+           21704.0,
+           22022.0
+          ]
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19826.0,
+          "median_us": 19826.0,
+          "max_us": 19826.0,
+          "values_us": [
+           19826.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19194.0,
+          "median_us": 19194.0,
+          "max_us": 19194.0,
+          "values_us": [
+           19194.0
+          ]
+         }
+        }
+       },
+       "c2": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 18197.0,
+          "median_us": 19914.0,
+          "max_us": 20968.0,
+          "values_us": [
+           18197.0,
+           18356.0,
+           19160.0,
+           19314.0,
+           19811.0,
+           20017.0,
+           20021.0,
+           20316.0,
+           20526.0,
+           20968.0
+          ]
+         },
+         "READ integrity": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 15092.0,
+          "median_us": 20209.0,
+          "max_us": 21604.0,
+          "values_us": [
+           15092.0,
+           17708.0,
+           19393.0,
+           20020.0,
+           20023.0,
+           20395.0,
+           20875.0,
+           21135.0,
+           21371.0,
+           21604.0
+          ]
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20242.0,
+          "median_us": 20242.0,
+          "max_us": 20242.0,
+          "values_us": [
+           20242.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19774.0,
+          "median_us": 19774.0,
+          "max_us": 19774.0,
+          "values_us": [
+           19774.0
+          ]
+         }
+        }
+       },
+       "c3": {
+        "application": true,
+        "master_acceptance": true,
+        "visible_clrt": {
+         "READ mixed": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 19461.0,
+          "median_us": 20028.5,
+          "max_us": 21140.0,
+          "values_us": [
+           19461.0,
+           19759.0,
+           19860.0,
+           19926.0,
+           20021.0,
+           20036.0,
+           20526.0,
+           21103.0,
+           21107.0,
+           21140.0
+          ]
+         },
+         "READ integrity": {
+          "n": 10,
+          "piggyback": 0,
+          "min_us": 18702.0,
+          "median_us": 20481.5,
+          "max_us": 21607.0,
+          "values_us": [
+           18702.0,
+           18738.0,
+           19249.0,
+           19818.0,
+           20388.0,
+           20575.0,
+           20895.0,
+           21022.0,
+           21588.0,
+           21607.0
+          ]
+         },
+         "SELECT": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 20684.0,
+          "median_us": 20684.0,
+          "max_us": 20684.0,
+          "values_us": [
+           20684.0
+          ]
+         },
+         "OPERATE": {
+          "n": 1,
+          "piggyback": 0,
+          "min_us": 19547.0,
+          "median_us": 19547.0,
+          "max_us": 19547.0,
+          "values_us": [
+           19547.0
+          ]
+         }
+        }
+       }
+      },
+      "switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 66,
+         "pkts": 264
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       }
+      },
+      "series_switch": {
+       "outcomes": "no switch telemetry in this build",
+       "pktgen": {
+        "READ": {
+         "triggers": 66,
+         "pkts": 264
+        }
+       },
+       "token_stale_bound": "unknown: no switch telemetry in this build",
+       "loop_octet_gap": {
+        "n_ack_return": 0,
+        "t_in": 0,
+        "held_return": 0
+       },
+       "external_growth_bytes": 3642,
+       "external_growth_expected": 3642,
+       "unacked": 0
+      },
+      "lifecycle": {
+       "n_retry_epoch": 0,
+       "epochs": {
+        "registers": {
+         "N": "p0.n_Ingress.epoch",
+         "E": "p0.r_Egress.epoch",
+         "T": "p1.t_Ingress.cur_epoch_reg"
+        },
+        "values": {
+         "N": 145,
+         "E": 145,
+         "T": 145
+        },
+        "E_raw": 2147483793,
+        "T_raw": 2147483793,
+        "T_sealed": true,
+        "E_FIRST_latched": true
+       },
+       "work": {
+        "register": "p0.n_Ingress.work.work",
+        "phase": 4,
+        "generation": 216
+       },
+       "owner": {
+        "register": "p0.n_Ingress.owner",
+        "value": 17760259,
+        "phase": 271,
+        "generation": 3
+       }
+      },
+      "fresh_mapping": {
+       "c1": {
+        "client_isn": 3534673100,
+        "server_isn": 4170103740,
+        "frontiers": {
+         "client": 3534673712,
+         "server": 4170109732
+        },
+        "observation_scope": "master TCP coordinates only"
+       },
+       "c2": {
+        "client_isn": 290926691,
+        "server_isn": 4186941907,
+        "frontiers": {
+         "client": 290927303,
+         "server": 4186947899
+        },
+        "observation_scope": "master TCP coordinates only"
+       },
+       "c3": {
+        "client_isn": 1325610588,
+        "server_isn": 4203505085,
+        "frontiers": {
+         "client": 1325611200,
+         "server": 4203511077
+        },
+        "observation_scope": "master TCP coordinates only"
+       }
+      }
+     },
+     "endpoint_profile": "sel751",
+     "dimension_verdicts": {
+      "application": true,
+      "switch": true,
+      "standards": true
+     },
+     "scenario": {
+      "policy": "physical_same_tuple_protected",
+      "installed_connections_expected": 3,
+      "connections": {
+       "c1": {
+        "master_port": 59950
+       },
+       "c2": {
+        "master_port": 59950
+       },
+       "c3": {
+        "master_port": 59950
+       }
+      }
+     }
+    }
+   ],
+   "achieved_shaping": null
+  }
+ ],
+ "restore": [
+  {
+   "step": "cold-swap bf_switchd back to the observed production program",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "replay the pre-run $PORT snapshot on the production program",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "reinstall the relay slot",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "Vision: fixture off, namespace profile and NIC flag restored",
+   "rc": 0,
+   "ok": true
+  },
+  {
+   "step": "ping through the restored switch path",
+   "rc": 0,
+   "ok": true
+  }
+ ],
+ "bringups": [
+  {
+   "label": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "fixture": "physical_relay",
+   "arm": "combined",
+   "trial": 0,
+   "master_port": 59950,
+   "padding": 1,
+   "T": 1,
+   "manifest": "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/bringup_manifest_lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0.json"
+  }
+ ],
+ "collections": [
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "teardown",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "before snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "after snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "vision run directory",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "switch log",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "bring-up manifest",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "before lifecycle snapshot",
+   "ok": true,
+   "error": null
+  },
+  {
+   "unit": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "what": "after lifecycle snapshot",
+   "ok": true,
+   "error": null
+  }
+ ],
+ "candidate_source_identity": {
+  "scripts/model/cp.py": "80851decbf1b6af99b082632ea885411cacebad34b8eae3342165a7969b3ff62",
+  "scripts/model/profile_rows.py": "df54250d90d16362b027e736de10d375538ddab5bd571839136f0e44778ab13a",
+  "scripts/model/device_profile.json": "2880388024279cd8f5375f58066b0e9cc5660802496cab0c520aae6fd8b51d2a",
+  "scripts/hardware/bringup_composite.py": "658221ac83984c31b7e0c0f7ce0ae4e57116bdcdbd265964197229e4165e0fb2",
+  "scripts/hardware/snapshot_counters.py": "aa1df70e834e0dd8d8c59100156a4d68ff41a76a6586ac3d70adab398fc73dbe",
+  "scripts/hardware/sealed_profile.py": "147974ae89e5a947e8ee16fac15528e83ac59b9e645b83a3418089b8ed0f67b5",
+  "scripts/hardware/generation_headroom.py": "6ffabb6daf8be30aa81deab7349b451183315d0ef8b9a5c6c1a59dd32bfa58ed",
+  "scripts/hardware/mau_snapshot.py": "163778145a272a52d686d6e700068f5e4524c520e981f6312cf3aaa2567330f4"
+ },
+ "candidate_series": {
+  "close_mode": "graceful",
+  "rst_grace_ms": 5000,
+  "connections": 3,
+  "effective_endpoint_controls": {
+   "read_pause_ms": 25,
+   "run_sbo": true,
+   "close_grace_ms": 0
+  },
+  "limitations": [
+   "receiver-visible lifecycle and application observations; switch emission is not observed"
+  ]
+ },
+ "endpoint_observed": {
+  "endpoint_profile": "sel751",
+  "source_hashes": {
+   "vision_run.py": "ee83e012223cc6adb898b63e72b803a1ccf10bcda0d370b7f3bca6a61f44e24c",
+   "relay_master.py": "a5b89d4072fb20831b86beebe4038a9d5b4935ea29e245b8a2ece0d99e9d42ca",
+   "loss.py": "6fb62e9181e2908452a689c5da2e3cd820bbc2d8a5ff5ff4bcfa6ea988eb9f84",
+   "capture_observation.py": "e73cd90b5f5f183ce89fe48be25b8a93386f2a10fd724a0113ac2051a95ae36a",
+   "relay_loss.py": "435e1fb4e78c717ef63b131e9c9748866e28ca679b71a28c97e19fc8f5d88b73",
+   "standards.py": "4cb38b967d2ed36ca59d4c8f7ce8a006fcfa6acf97f1684e9251ed45fa4e6d67",
+   "relay_check.py": "761a0f0d34f2768ad93c0de6d9408236c951800c6fbe3a81de2f2b06f91388da",
+   "replay.py": "cde752df44b245f6e7fa1d19b34aada0cf6391c03817137698a9baf8e98f11c9",
+   "endpoint_profiles.py": "e270013d378dd45f428dc4fe926a5a669f3ea7dce412d4a52374b1cdfdd412af",
+   "pcaptk.py": "83bff77d927f6d4e4df2d8a1104747823579a63026be1aaaf3da4c34cd661123",
+   "checks.py": "3614cd3cbfe7101c4a7c41266e4f075bf38adcf2243d43a6522f1db7dec42022",
+   "wire_check.py": "1c479b2c0d8eb12ee6bb1c9bc51982f2f63f2e8bd0b12314d3d1d88ae2caec40",
+   "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "active_harness/read_requests.py": "b0bed2bad9b1e6be2a0b628e5c0d991d92096ad30dacbc9e18c3b819dd628a43",
+   "active_harness/event_clear.py": "9c60cc6d9738e8eaf9f1dbcb822fb6cdfc5550ef4427ad0f103443c53a5e4976",
+   "active_harness/sbo_driver.py": "f7b9297497cc11e441762aab5f46a73dab65e9c2ed481030c5958dc09c439e1b",
+   "active_harness/wire_builders.py": "92654dc553fc86fd2941c085684f820a27ef030dd6455796843c37933303f5a2",
+   "active_harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "active_harness/dnp3_codec.py": "783da19a0fa73e6adf444b275288c0eab5b2c993c5b15297410ea33eea11ae84",
+   "active_harness/guarded_builders.py": "378d4075c8a2dade54aa60f9348860340374c5283768bcdfc09d2c079a702485",
+   "active_harness/session.py": "652700dc50daf4cdd52ffa4ecf2d3ca8c70e8ee1a1288c11d19f0ac17a38fa48"
+  },
+  "master_ip": "192.168.10.1",
+  "relay_ip": "192.168.10.7"
+ },
+ "relay_helper_preflight": {
+  "rc": 0,
+  "stdout": "{\"ok\": true, \"endpoint_profile\": \"sel751\", \"control_request_lengths\": [45, 45], \"socket_opened\": false}\n",
+  "stderr": ""
+ },
+ "candidate_profile_identity": {
+  "current": {
+   "profile/response_only.p4": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+   "profile/response_only.inputs.json": "9ab048b7824975d9db4bb07f5876b51b0756cae7f7af3b4b83d071da6714a184",
+   "profile/supported_profile.json": "ffead8457b795610e8fef77a29100441046c49a1a7fa43f1503a8c7dbfa78dda",
+   "profile/compile_local/manifest.json": "02c7e7d30d3aaee90af12f88c755b5b08653b7b4d08bc8747e3a272d9806f0f7"
+  }
+ },
+ "candidate_series_switch_identity": {
+  "/home/philip/Projects/DNP3-lin-hwprep/scripts/hardware/snapshot_lifecycle.py": "dc1cc6c2ba24ec7b66e0d67dcc536d5ba0e06b087a9eeddb671e0a7973806afe"
+ },
+ "pre_run_program": "case4_response_path",
+ "vision_offload_baseline_sha256": "9fd5c7a1f62b6a97e93bc3be1090e64b8e58d5e86770148d7f5cf632e984b9d4",
+ "fixture": {
+  "mode": "physical_relay",
+  "emulated": false
+ },
+ "generation_headroom": [
+  {
+   "label": "lin_b12_qual_20261104_02_06_d20_persistence_graceful_physical_relay_combined_t0",
+   "ok": true,
+   "reserve": {
+    "read": 88
+   },
+   "current": {
+    "read": 0
+   },
+   "remaining_after_reserve": {
+    "read": 65446
+   },
+   "dry_run": false,
+   "error": null
+  }
+ ],
+ "state_touched": {
+  "switch": true,
+  "vision": true
+ },
+ "effective": {
+  "timing_params_ns": {
+   "budget": 240000,
+   "enabled": 1,
+   "gap": 20000000
+  },
+  "timing_contract": "response_ready_ack_d_no_j_v3",
+  "qualification_dimensions": {},
+  "k": 2,
+  "shaping_requested": {
+   "preset": "shape_59570",
+   "hold_pps": {
+    "ack": 59570,
+    "resp": 59570
+   },
+   "block_pps": {
+    "ack": 59570,
+    "resp": 59570
+   },
+   "block_burst": 64
+  },
+  "fixture": {
+   "delay_ms": 0,
+   "jitter_ms": 0,
+   "modes": [
+    "physical_relay"
+   ]
+  },
+  "trials": {
+   "reads_per_trial": 20,
+   "trials_per_arm": 1
+  },
+  "traffic": {
+   "close_grace_ms": 0,
+   "gap_ms": 0,
+   "master_port_range": {
+    "first": 59950,
+    "last": 59950
+   },
+   "range": 8,
+   "read_pause_ms": 25,
+   "read_schedule": "mixed_full",
+   "run_sbo": true,
+   "start_delay_ms": 0
+  },
+  "ports_map": {
+   "held_return": 182,
+   "master_dev": 9,
+   "n_ack_return": 48,
+   "recirc": 68,
+   "relay_dev": 64,
+   "stat_ports": "9,64",
+   "t_in": 180
+  },
+  "endpoints": {
+   "master_ip": "192.168.10.1",
+   "outstation_ip": "192.168.10.7",
+   "outstation_port": 20000,
+   "read_dst": 0,
+   "read_src": 1
+  },
+  "evaluation": {},
+  "reconnect_policy": "characterize",
+  "max_token_stale": {
+   "current": 0
+  },
+  "endpoint_identity": {
+   "code": 1,
+   "count": 1,
+   "master": "active_harness",
+   "off_ms": 0,
+   "on_ms": 200,
+   "points": [
+    1,
+    3
+   ]
+  },
+  "vision_run_dir": "/home/decps/sel751_guarded_20261024"
+ },
+ "config_sha256": "baefd47d7641b405a1676df7af6787d483286ec2db83c39fccf1edb93a906c16",
+ "config_file_sha256": "bfa08cf9c6a11330f6e41ff67516489fccb88b055a13c1bac7a2a25e3e319e3b",
+ "source_identity": {
+  "runner_files": {
+   "scripts/checks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scripts/checks/checks.py": "3614cd3cbfe7101c4a7c41266e4f075bf38adcf2243d43a6522f1db7dec42022",
+   "scripts/checks/endpoint_profiles.py": "e270013d378dd45f428dc4fe926a5a669f3ea7dce412d4a52374b1cdfdd412af",
+   "scripts/checks/pcaptk.py": "83bff77d927f6d4e4df2d8a1104747823579a63026be1aaaf3da4c34cd661123",
+   "scripts/checks/relay_check.py": "761a0f0d34f2768ad93c0de6d9408236c951800c6fbe3a81de2f2b06f91388da",
+   "scripts/checks/replay.py": "cde752df44b245f6e7fa1d19b34aada0cf6391c03817137698a9baf8e98f11c9",
+   "scripts/checks/standards.py": "4cb38b967d2ed36ca59d4c8f7ce8a006fcfa6acf97f1684e9251ed45fa4e6d67",
+   "scripts/checks/wire_check.py": "1c479b2c0d8eb12ee6bb1c9bc51982f2f63f2e8bd0b12314d3d1d88ae2caec40",
+   "scripts/hardware/relay_master.py": "a5b89d4072fb20831b86beebe4038a9d5b4935ea29e245b8a2ece0d99e9d42ca",
+   "scripts/hardware/relay_loss.py": "435e1fb4e78c717ef63b131e9c9748866e28ca679b71a28c97e19fc8f5d88b73",
+   "scripts/hardware/loss.py": "6fb62e9181e2908452a689c5da2e3cd820bbc2d8a5ff5ff4bcfa6ea988eb9f84",
+   "scripts/hardware/active_harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "scripts/hardware/active_harness/dnp3_codec.py": "783da19a0fa73e6adf444b275288c0eab5b2c993c5b15297410ea33eea11ae84",
+   "scripts/hardware/active_harness/event_clear.py": "9c60cc6d9738e8eaf9f1dbcb822fb6cdfc5550ef4427ad0f103443c53a5e4976",
+   "scripts/hardware/active_harness/guarded_builders.py": "378d4075c8a2dade54aa60f9348860340374c5283768bcdfc09d2c079a702485",
+   "scripts/hardware/active_harness/read_requests.py": "b0bed2bad9b1e6be2a0b628e5c0d991d92096ad30dacbc9e18c3b819dd628a43",
+   "scripts/hardware/active_harness/sbo_driver.py": "f7b9297497cc11e441762aab5f46a73dab65e9c2ed481030c5958dc09c439e1b",
+   "scripts/hardware/active_harness/session.py": "652700dc50daf4cdd52ffa4ecf2d3ca8c70e8ee1a1288c11d19f0ac17a38fa48",
+   "scripts/hardware/active_harness/wire_builders.py": "92654dc553fc86fd2941c085684f820a27ef030dd6455796843c37933303f5a2",
+   "scripts/hardware/campaign.py": "2a36f78200b0accc8c19eab5ac44158ca129690953bc6929c1723cd73fbc65d0",
+   "scripts/hardware/campaign_base.py": "e64c106fb4abaa9ed1030d791b28d450cfb8170b0fc2e879a2185713d6fc756e",
+   "scripts/hardware/vision_run.py": "ee83e012223cc6adb898b63e72b803a1ccf10bcda0d370b7f3bca6a61f44e24c"
+  },
+  "build_sources": {
+   "current": {
+    "source_sha256": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+    "source_files": {
+     "response_only.p4": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929"
+    },
+    "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14"
+   }
+  }
+ },
+ "builds": {
+  "current": {
+   "bfrt.json": "767ec24474dea11a5cc7bf430c843fab042689c58ad628c8047223314f904ee6",
+   "p0/tofino.bin": "049af31a3fde00772892d65c5f2e8b778e53279575243b1b2bd3cd3077aaf1e5",
+   "p1/tofino.bin": "0c0864486e2f557e0d57c5459d013b116d6f1148bf35f6fbe744b824bf8aff32",
+   "p1/response_only.bfa": "0a92817fecbddd673743548b26bb65c6595d179afd59b6061d6dae9f323315cb"
+  }
+ },
+ "paired_block": null,
+ "time": 1793803451.344491,
+ "gate_ok": true
+}

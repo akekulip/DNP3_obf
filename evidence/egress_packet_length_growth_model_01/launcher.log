@@ -1,0 +1,318 @@
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name egress_packet_length_growth
+Binding with p4_name egress_packet_length_growth successful!!
+Received egress_packet_length_growth on GetForwarding on client 1, device 0
+{
+  "admission_qualified": false,
+  "cases": [
+    {
+      "actual_frames_hex": {
+        "48": [],
+        "64": [],
+        "9": [
+          "01280564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9358"
+        ]
+      },
+      "actual_output_bytes": 294,
+      "admission_qualified": false,
+      "egress_observation_bytes": 2,
+      "ingress_full_input_matched": true,
+      "ingress_growth_bytes": 0,
+      "ingress_log_form": "four-zero-fcs-log-suffix",
+      "ingress_logged_bytes": 296,
+      "ingress_prefix_bytes": 0,
+      "ingress_records": [
+        {
+          "actions": [],
+          "frame": "0564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a935800000000",
+          "pipe": 0,
+          "port": 64,
+          "t_units": null,
+          "wall": "03:15:29.036998"
+        }
+      ],
+      "ingress_sent_bytes": 292,
+      "ingress_zero_suffix_bytes": 4,
+      "input_hex": "0564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9358",
+      "input_sha256": "f33c3c6f9a4b41232f23bf9bd7cf212d15fdf8c0d1e98ef07af41d80c19d1c61",
+      "log_end": 25709,
+      "log_start": 1511,
+      "model_log_idle": true,
+      "name": "public-native292",
+      "native_and_phase_bytes_preserved": true,
+      "native_bytes": 292,
+      "observation_recorded": true,
+      "observed_minus_prepared_bytes": 4,
+      "observed_minus_sent_bytes": 4,
+      "observed_pkt_length": 296,
+      "observed_pkt_length_hex": "0128",
+      "port": 64,
+      "prepared_bytes": 292,
+      "sent_bytes": 292
+    },
+    {
+      "actual_frames_hex": {
+        "48": [],
+        "64": [],
+        "9": [
+          "01270564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a93"
+        ]
+      },
+      "actual_output_bytes": 293,
+      "admission_qualified": false,
+      "egress_observation_bytes": 2,
+      "ingress_full_input_matched": true,
+      "ingress_growth_bytes": 0,
+      "ingress_log_form": "four-zero-fcs-log-suffix",
+      "ingress_logged_bytes": 295,
+      "ingress_prefix_bytes": 0,
+      "ingress_records": [
+        {
+          "actions": [],
+          "frame": "0564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9300000000",
+          "pipe": 0,
+          "port": 64,
+          "t_units": null,
+          "wall": "03:15:29.175809"
+        }
+      ],
+      "ingress_sent_bytes": 291,
+      "ingress_zero_suffix_bytes": 4,
+      "input_hex": "0564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a93",
+      "input_sha256": "3c3e437765d4dbbedc53f23c43ccf0773602305aa4ec49f5e861b4e968963ddb",
+      "log_end": 49892,
+      "log_start": 25709,
+      "model_log_idle": true,
+      "name": "public-truncated291",
+      "native_and_phase_bytes_preserved": true,
+      "native_bytes": 291,
+      "observation_recorded": true,
+      "observed_minus_prepared_bytes": 4,
+      "observed_minus_sent_bytes": 4,
+      "observed_pkt_length": 295,
+      "observed_pkt_length_hex": "0127",
+      "port": 64,
+      "prepared_bytes": 291,
+      "sent_bytes": 291
+    },
+    {
+      "actual_frames_hex": {
+        "48": [],
+        "64": [],
+        "9": [
+          "01294c504734000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9358"
+        ]
+      },
+      "actual_output_bytes": 299,
+      "admission_qualified": false,
+      "egress_observation_bytes": 2,
+      "ingress_full_input_matched": true,
+      "ingress_growth_bytes": 4,
+      "ingress_log_form": "four-zero-fcs-log-suffix",
+      "ingress_logged_bytes": 297,
+      "ingress_prefix_bytes": 4,
+      "ingress_records": [
+        {
+          "actions": [],
+          "frame": "000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a935800000000",
+          "pipe": 0,
+          "port": 48,
+          "t_units": null,
+          "wall": "03:15:29.331879"
+        }
+      ],
+      "ingress_sent_bytes": 293,
+      "ingress_zero_suffix_bytes": 4,
+      "input_hex": "000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9358",
+      "input_sha256": "a0c171f74a6fc3142566ec06819919802103f0fd86e5ad6cd8f8e03342216313",
+      "log_end": 74949,
+      "log_start": 49892,
+      "model_log_idle": true,
+      "name": "private-phase0-native292",
+      "native_and_phase_bytes_preserved": true,
+      "native_bytes": 292,
+      "observation_recorded": true,
+      "observed_minus_prepared_bytes": 0,
+      "observed_minus_sent_bytes": 4,
+      "observed_pkt_length": 297,
+      "observed_pkt_length_hex": "0129",
+      "port": 48,
+      "prepared_bytes": 297,
+      "sent_bytes": 293
+    },
+    {
+      "actual_frames_hex": {
+        "48": [],
+        "64": [],
+        "9": [
+          "01284c504734000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a93"
+        ]
+      },
+      "actual_output_bytes": 298,
+      "admission_qualified": false,
+      "egress_observation_bytes": 2,
+      "ingress_full_input_matched": true,
+      "ingress_growth_bytes": 4,
+      "ingress_log_form": "four-zero-fcs-log-suffix",
+      "ingress_logged_bytes": 296,
+      "ingress_prefix_bytes": 4,
+      "ingress_records": [
+        {
+          "actions": [],
+          "frame": "000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a9300000000",
+          "pipe": 0,
+          "port": 48,
+          "t_units": null,
+          "wall": "03:15:29.487936"
+        }
+      ],
+      "ingress_sent_bytes": 292,
+      "ingress_zero_suffix_bytes": 4,
+      "input_hex": "000564ff44010000002b9f73cf81c69a010200000fe03dc17f78dff988d5f5d0d20acf1e6dae211e01000029537e42c704cbb8fbcae7e0fb81238a07dcf8c4ae3b764de6285ae2c07a7054c7f0af958758a6baf4f9483111787907ee8ef2236321c73b1b7745256c2d3e71f05762146a635255c1be823d46b6b5145207e753502879e9c0f58c5f87e29cee67799120bca57ac332ff96f090a218873af5cdf161947dc04f79b3cda63f36baa6cb1b31418aff1487437b7c0dd70ba84d6645d4425620fc11718895488fc6068cedcf8245b1e7d209048e21c17c34bfff2c76cc8b832e4d4b27e9e2d4f5a2b1e6b4cd6c6e608150c6a1d048b08ab3d1cb984ef4b0df1eb557002bfe6de72a0e6ba88938cddcc4a26addbafc02529514010000077e28a08a93",
+      "input_sha256": "7ca245a2d595ba703c72e9e9ba37616fa463beae1c89ff3273ddd883e413fa02",
+      "log_end": 99991,
+      "log_start": 74949,
+      "model_log_idle": true,
+      "name": "private-phase0-truncated291",
+      "native_and_phase_bytes_preserved": true,
+      "native_bytes": 291,
+      "observation_recorded": true,
+      "observed_minus_prepared_bytes": 0,
+      "observed_minus_sent_bytes": 4,
+      "observed_pkt_length": 296,
+      "observed_pkt_length_hex": "0128",
+      "port": 48,
+      "prepared_bytes": 296,
+      "sent_bytes": 292
+    }
+  ],
+  "driver_sha256": "5928329a2ab64c40442eeef6f163c40378c90e2a54597d45d5931d1c70af80d1",
+  "fixture_sha256": "aa98ed4c8bdea04128b7ea53a03ca2ab3f8f6d0c9c2859bcff1faab161feed71",
+  "hardware": false,
+  "helper_sha256": {
+    "lin/model_crc_shared_probe.py": "f965578f82197cc92a8c9211d9920bfac0fe7ea96d076f26c3a61725712847b7",
+    "lin/model_egress_packet_length.py": "178bcf0db608c9838941befa2a961c58c361b9515ff3ad18428401513cba242d",
+    "lin/model_read_padding.py": "73868cec8c582f50a23336a0d15f5cf2d39f159551fe338e9f1c47d804e1086f",
+    "scripts/build.py": "8462fb9cc3e8866342d2412a61e8b6aeb70b51c53198a599c9890be2739f8a47",
+    "scripts/model/dnp3_std.py": "31d3e1cc9ae68de346fa814d78bad896eefdc73cedb89a0ef6ecf56916f5c67a",
+    "scripts/model/launch_model.sh": "4c0ec2674eba8d2ebcb75493b37e8ff6038213835af3190218befad75f4da0fe",
+    "scripts/model/model_config.py": "0d1c7e6bee69057735a5a418a3db613f2f0ae11c2e4ff64814587403a29625b9",
+    "scripts/model/model_driver.py": "57b80b149895ca3ab4ce7c8f75389223db2d538594ef4eaf24b75130965eee60",
+    "scripts/model/model_log_view.py": "f027e43ab4b6e394dd969742eeebaf5288e8d8c6ae6630178cd84c8256e8a730",
+    "scripts/model/reset_application_check.py": "716426bf91239b18f3d4e1e01c103d8bed1249c859397079489d707cf718075f"
+  },
+  "ingress_growth_bytes_by_port": {
+    "48": 4,
+    "64": 0
+  },
+  "known_ingress_prefix_hex": "4c504734",
+  "measurement_complete": true,
+  "model_execution": true,
+  "model_log": "model_20261103_031515.log",
+  "model_log_sha256": "840cd1130a5a5961986d83fdba79384e0acf622cd51416d41a046c9fd3d90f77",
+  "model_log_size": 99991,
+  "observed_minus_sent_bytes": [
+    4
+  ],
+  "planned_case_count": 4,
+  "ports": [
+    9,
+    48,
+    64
+  ],
+  "protocol_qualified": false,
+  "raw_capture_sha256": "ffe04572e49dafc7507c453aca27c99198334c312dc0ec93355ebdd9b7c1fc3f",
+  "representative_native_sha256": "f33c3c6f9a4b41232f23bf9bd7cf212d15fdf8c0d1e98ef07af41d80c19d1c61",
+  "runtime": {
+    "binding": {
+      "compile_manifest_sha256": "c260d3a6128db734c199515eeb33640ebf602134c62e7e04af6fc86e274608c6",
+      "derived_config": "noagent.conf",
+      "derived_config_sha256": "94e8454f2bdbc0b72e4669b39eb7ffcf08cc3dbb28885ed708b107e599b273b9",
+      "original_config": "egress_packet_length_growth.conf",
+      "original_config_sha256": "9c292473a67afa6f8e4c3561a089a1c0630c674c686e0ca1e6fec735c8c67349",
+      "schema": "private-model-config-v1",
+      "selected_out": "/home/philip/Projects/DNP3-lin-offline-validation/lin_egress_packet_length_growth_01_package/compile_local/out",
+      "source_sha256": "92aa9832f05cbe58e9528d8b2baa7cfec6eec602c636b0c6f0832313aa5964fb"
+    },
+    "compile_manifest_sha256": "c260d3a6128db734c199515eeb33640ebf602134c62e7e04af6fc86e274608c6",
+    "compiler_evidence": {
+      "compiled_artifacts_verified": true,
+      "compiler_matches": true,
+      "full_target": false,
+      "snapshots_match": true,
+      "source_matches": true
+    },
+    "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+    "config_binding_sha256": "b0a47be763d1ee4b7e0109c860577c54d6b80ff97d4b1617abce8cb1b89532ca",
+    "driver_sha256": "5928329a2ab64c40442eeef6f163c40378c90e2a54597d45d5931d1c70af80d1",
+    "namespace": {
+      "interfaces": [
+        "lo",
+        "veth128",
+        "veth129",
+        "veth18",
+        "veth19",
+        "veth96",
+        "veth97"
+      ],
+      "netns": "net:[4026532621]",
+      "parent_netns": "net:[4026531840]"
+    },
+    "passive_log_override": "--pkt-log-len 4096",
+    "private_verifier_driver_sha256": "178bcf0db608c9838941befa2a961c58c361b9515ff3ad18428401513cba242d",
+    "processes": [
+      {
+        "argv": [
+          "tofino-model",
+          "--no-cli",
+          "-d",
+          "1",
+          "-k",
+          "1",
+          "-f",
+          "/home/philip/Projects/DNP3-lin-offline/results/models/lin_egress_packet_length_growth_01_01/ports.json",
+          "--p4-target-config",
+          "/home/philip/Projects/DNP3-lin-offline/results/models/lin_egress_packet_length_growth_01_01/noagent.conf",
+          "--install-dir",
+          "/home/philip/bf-sde-9.13.2/install",
+          "--chip-type",
+          "2",
+          "--log-dir",
+          ".",
+          "--pkt-log-len",
+          "256",
+          "--pkt-log-len",
+          "4096"
+        ],
+        "executable": "/home/philip/bf-sde-9.13.2/install/bin/tofino-model",
+        "executable_sha256": "a6d204910ddb637d569e09393778fea1125140d6a8c1b366726d152d0199ca9a",
+        "netns": "net:[4026532621]",
+        "pid": 13
+      },
+      {
+        "argv": [
+          "bf_switchd",
+          "--install-dir",
+          "/home/philip/bf-sde-9.13.2/install",
+          "--conf-file",
+          "/home/philip/Projects/DNP3-lin-offline/results/models/lin_egress_packet_length_growth_01_01/noagent.conf",
+          "--init-mode=cold",
+          "--status-port",
+          "7777",
+          "--background"
+        ],
+        "executable": "/home/philip/bf-sde-9.13.2/install/bin/bf_switchd",
+        "executable_sha256": "ec4c750b2ea3e59f49bc63eb2701af15b183cc5eb06d92cdd9fb0e0ac50078b2",
+        "netns": "net:[4026532621]",
+        "pid": 17
+      }
+    ]
+  },
+  "schema": "egress-length-growth-measurement-v1",
+  "scope": "measurement only; no numerical length-offset, admission, TCP, timing, N or hardware qualification",
+  "source_sha256": "92aa9832f05cbe58e9528d8b2baa7cfec6eec602c636b0c6f0832313aa5964fb",
+  "status": "measurements-recorded"
+}
+driver exit code 0
+hugepages free after run: HugePages_Free: 196

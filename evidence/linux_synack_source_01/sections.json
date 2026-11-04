@@ -1,0 +1,69 @@
+[
+  {
+    "role": "n",
+    "source": "p4/response_only_split_n_functional.p4",
+    "input_source": "results/builds/lin_n_functional_13/source/response_only_split_n_functional.p4",
+    "source_sha256": "a8f55f21422b27dbdabf6aeb7c58a296bd7578309cab40c11112e88502d1e00e",
+    "parser": "n_IgParser",
+    "before": " state read_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w10,4w0,16w0,8w2):ts_syn;default:accept;}}",
+    "after": " state read_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w10,4w0,16w0,8w2):ts_syn;(4w10,4w0,16w0,8w18):linux_synack_mss;default:accept;}}\n state linux_synack_mss{pkt.extract(hdr.mss);tc.subtract(hdr.mss);transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.value){(8w2,8w4,16w1460):linux_synack_word;default:accept;}}\n state linux_synack_word{pkt.extract(hdr.hs0);tc.subtract(hdr.hs0);transition select(hdr.hs0.v){32w0x0402080a:linux_synack_values;default:accept;}}\n state linux_synack_values{pkt.extract(hdr.hs1);tc.subtract(hdr.hs1);pkt.extract(hdr.hs2);tc.subtract(hdr.hs2);transition linux_synack_ws;}\n state linux_synack_ws{pkt.extract(hdr.oa);tc.subtract(hdr.oa);transition select(hdr.oa.v){32w0x01030300:linux_synack_finish;default:accept;}}\n state linux_synack_finish{m.packet_kind=8w2;m.tcp_sum=tc.get();transition finish_handshake;}",
+    "legacy_states": [
+      "ip",
+      "read_ip_flags",
+      "ts_syn",
+      "ts_syn_mss",
+      "ts_syn_profile",
+      "ts_syn_value",
+      "ts_syn_echo",
+      "ts_syn_ws",
+      "ts_synack_ip_flags",
+      "ts_synack_tcp",
+      "ts_synack",
+      "ts_synack_mss",
+      "ts_synack_profile",
+      "ts_synack_sack",
+      "ts_synack_ts",
+      "ts_synack_values",
+      "finish_handshake"
+    ],
+    "new_states": [
+      "linux_synack_mss",
+      "linux_synack_word",
+      "linux_synack_values",
+      "linux_synack_ws",
+      "linux_synack_finish"
+    ]
+  },
+  {
+    "role": "e",
+    "source": "p4/response_only_split_e_functional.p4",
+    "input_source": "results/builds/lin_e_functional_16/source/response_only_split_e_functional.p4",
+    "source_sha256": "d2f8c76854e1d07177c1fc2e63fc336c66c596761df56597ee431ade6064db18",
+    "parser": "r_EgParser",
+    "before": "        transition select(hdr.tcp.offset) {\n            4w8: dl_len; 4w10: syn_ts; 4w11: synack_ts; default: tcp_odd; }\n    }",
+    "after": "        transition select(hdr.tcp.offset) {\n            4w8: dl_len; 4w10: syn40_dispatch; 4w11: synack_ts; default: tcp_odd; }\n    }\n    state syn40_dispatch { transition select(hdr.tcp.flags) { 8w18: linux_synack_length; default: syn_ts; } }\n    state linux_synack_length { transition select(hdr.ip.len) { 16w60: linux_synack_fields; default: tcp_odd; } }\n    state linux_synack_fields { transition select(hdr.tcp.reserved,hdr.tcp.urgent) { (4w0,16w0): linux_synack_ts; default: tcp_odd; } }\n    state linux_synack_ts { pkt.extract(hdr.mss); pkt.extract(hdr.tso); pkt.extract(hdr.oa); m.has_mss=1w1; transition linux_synack_mss; }\n    state linux_synack_mss { transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.mss) { (8w2,8w4,16w1460): linux_synack_word; default: tcp_odd; } }\n    state linux_synack_word { transition select(hdr.tso.a) { 32w0x0402080a: linux_synack_ws; default: tcp_odd; } }\n    state linux_synack_ws { transition select(hdr.oa.v) { 32w0x01030300: accept; default: tcp_odd; } }",
+    "legacy_states": [
+      "ip",
+      "ip_frag",
+      "syn_ts",
+      "syn_profile",
+      "syn_word",
+      "syn_echo",
+      "syn_ws",
+      "synack_ts",
+      "synack_profile",
+      "synack_word0",
+      "synack_word1",
+      "synack_word2"
+    ],
+    "new_states": [
+      "syn40_dispatch",
+      "linux_synack_length",
+      "linux_synack_fields",
+      "linux_synack_ts",
+      "linux_synack_mss",
+      "linux_synack_word",
+      "linux_synack_ws"
+    ]
+  }
+]

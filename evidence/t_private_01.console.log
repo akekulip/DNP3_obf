@@ -1,0 +1,15 @@
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only_two_piece
+Binding with p4_name response_only_two_piece successful!!
+Received response_only_two_piece on GetForwarding on client 1, device 0
+Traceback (most recent call last):
+  File "/home/philip/Projects/DNP3-lin-offline/scripts/model/driver_two_piece.py", line 192, in <module>
+    main()
+  File "/home/philip/Projects/DNP3-lin-offline/scripts/model/driver_two_piece.py", line 160, in main
+    check("late final does not restart D", late_delay < gap * UNIT_NS)
+  File "/home/philip/Projects/DNP3-lin-offline/scripts/model/driver_two_piece.py", line 94, in check
+    raise AssertionError(name)
+AssertionError: late final does not restart D
+driver exit code 1
+hugepages free after run: HugePages_Free: 124

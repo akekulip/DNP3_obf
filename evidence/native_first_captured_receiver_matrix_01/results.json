@@ -1,0 +1,98 @@
+[
+  {
+    "point": 0,
+    "gate": "preflight",
+    "command": [
+      "python3",
+      "-B",
+      "lin/software_receiver_gate.py",
+      "capture-preflight",
+      "--capture-report",
+      "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_19_01/read_padding_diagnostic.json",
+      "--capture-build",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_19",
+      "--capture-pair",
+      "receiver0-pad1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.31574083399027586,
+    "log_sha256": "c4c1c7421f364ab4962f689211256d0bc7530ed0aa101757cf3c9f81beb4fc59",
+    "hardware": false
+  },
+  {
+    "point": 0,
+    "gate": "receiver",
+    "command": [
+      "python3",
+      "-B",
+      "lin/software_receiver_gate.py",
+      "run",
+      "--binary",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/full_read_gate",
+      "--endpoint-configuration",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/configuration_manifest.json",
+      "--output",
+      "/home/philip/Projects/DNP3-lin-offline/evidence/native_first_captured_receiver_point0_01",
+      "--reads",
+      "1",
+      "--capture-report",
+      "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_19_01/read_padding_diagnostic.json",
+      "--capture-build",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_19",
+      "--capture-pair",
+      "receiver0-pad1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.8171024504117668,
+    "log_sha256": "c9f479069688ae90100a0e62c944cbe72c65c63665302a2aa098598fccabe03e",
+    "hardware": false
+  },
+  {
+    "point": 1,
+    "gate": "preflight",
+    "command": [
+      "python3",
+      "-B",
+      "lin/software_receiver_gate.py",
+      "capture-preflight",
+      "--capture-report",
+      "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_20_01/read_padding_diagnostic.json",
+      "--capture-build",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_20",
+      "--capture-pair",
+      "receiver0-pad1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.31527227396145463,
+    "log_sha256": "b7cfdd3ad980b34efdfef15b861d05b613720731eee86e86c5f80be4d9c43c34",
+    "hardware": false
+  },
+  {
+    "point": 1,
+    "gate": "receiver",
+    "command": [
+      "python3",
+      "-B",
+      "lin/software_receiver_gate.py",
+      "run",
+      "--binary",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/full_read_gate",
+      "--endpoint-configuration",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/configuration_manifest.json",
+      "--output",
+      "/home/philip/Projects/DNP3-lin-offline/evidence/native_first_captured_receiver_point1_01",
+      "--reads",
+      "1",
+      "--capture-report",
+      "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_20_01/read_padding_diagnostic.json",
+      "--capture-build",
+      "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_20",
+      "--capture-pair",
+      "receiver0-pad1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.8672517328523099,
+    "log_sha256": "5fd24f4c8e9d901b756976d6dc833bff568e5d073010b6545bf15563da37818d",
+    "hardware": false
+  }
+]

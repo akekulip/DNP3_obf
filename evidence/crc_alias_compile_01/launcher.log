@@ -1,0 +1,83 @@
+{
+  "artifact_sha256": {
+    "bfrt.json": "d6d3c3ac789e2618d6756bc511bce84d56ab45e9ce8c4d5507e46cb4a66892a7",
+    "manifest.json": "ad99545ae13929102aeb46c82fef3b901a2fddf7122b8a13dacc9b743133848c",
+    "p0/context.json": "3ebc7ed15b1ee98892974c6d80f982152416a2335db2015de1b739c07d6a7f79",
+    "p0/split_crc_alias_lifetime.bfa": "5bb5236d3194df3e6bc4e94e462fbdd3aed961151816b2380c4516521d5cbbd1",
+    "p0/tofino.bin": "e09625f77474822160daff9896d6a6d4da41cb468d29dfc2e2cb6c6247215d6f",
+    "split_crc_alias_lifetime.conf": "9d2e0056e90bb5d75a53d821cdc3868d132e57022fbe566b68bf8acf0e87bc4a"
+  },
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "-Xp4c=--enable-event-logger",
+    "-Xp4c=-Tlower_parser:5",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_crc_alias_lifetime_probe_01/out",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_split_crc_alias_lifetime_probe_01/source/split_crc_alias_lifetime.p4"
+  ],
+  "compile_log_sha256": "a5c13f1c2cdd1d22c9057e31a35bb338e7f639f9a270ed24cda980621454e7cf",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "compiler_path": "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "elapsed_seconds": 7.387,
+  "exit_code": 0,
+  "full_target": false,
+  "milestone": "primitive_compiled",
+  "resources": {
+    "critical_path": 3,
+    "pipes": {
+      "p0": {
+        "critical_path": 3,
+        "report_sha256": {
+          "p0/logs/mau.resources.log": "93377c5c083fcac5e6c89768af40e5d9048ad45bdeb8c884eb5c7d7309ad985c",
+          "p0/logs/phv.json": "af5b4388485f3122d469447a66c6968084e1079ada1661160e295b52d3a5f2ba",
+          "p0/logs/phv_allocation_0.log": "7a00c69f9984b93da5927f40871fb95319a0ecabbca9a48599cab97de1b0e14c",
+          "p0/logs/phv_allocation_history_0.log": "de6372818c1c09e6e65a3fd36e2e474d3aa19e23ef9a6b4464e2d531290eb851",
+          "p0/logs/phv_allocation_summary_0.log": "8c667020efaba202897c117c44662a80044fd9ac8d3758a0af2f559c3a0fcf55",
+          "p0/logs/table_dependency_graph.log": "fbc4fb92e6751787c25f1dcf4ae86376b0fc8a8b5c176cfa9f5f08d86f66dda0",
+          "p0/logs/table_dependency_summary.log": "9ff5fd3063c594412d5f12b7013dcc52ce85edfa788410d62ec637dba333123b",
+          "p0/logs/table_summary.log": "5600dc5a5b2add8802026e264a873ca83fdc20d9ce892000c0547038fedb4584"
+        },
+        "stages": {
+          "egress": 0,
+          "ingress": 4
+        },
+        "stateful_tables": [],
+        "tables_by_type": {
+          "condition": 1,
+          "match": 9
+        }
+      }
+    },
+    "report_sha256": {
+      "p0/logs/mau.resources.log": "93377c5c083fcac5e6c89768af40e5d9048ad45bdeb8c884eb5c7d7309ad985c",
+      "p0/logs/phv.json": "af5b4388485f3122d469447a66c6968084e1079ada1661160e295b52d3a5f2ba",
+      "p0/logs/phv_allocation_0.log": "7a00c69f9984b93da5927f40871fb95319a0ecabbca9a48599cab97de1b0e14c",
+      "p0/logs/phv_allocation_history_0.log": "de6372818c1c09e6e65a3fd36e2e474d3aa19e23ef9a6b4464e2d531290eb851",
+      "p0/logs/phv_allocation_summary_0.log": "8c667020efaba202897c117c44662a80044fd9ac8d3758a0af2f559c3a0fcf55",
+      "p0/logs/table_dependency_graph.log": "fbc4fb92e6751787c25f1dcf4ae86376b0fc8a8b5c176cfa9f5f08d86f66dda0",
+      "p0/logs/table_dependency_summary.log": "9ff5fd3063c594412d5f12b7013dcc52ce85edfa788410d62ec637dba333123b",
+      "p0/logs/table_summary.log": "5600dc5a5b2add8802026e264a873ca83fdc20d9ce892000c0547038fedb4584"
+    },
+    "stages": {
+      "egress": 0,
+      "ingress": 4
+    },
+    "stateful_tables": [],
+    "tables_by_type": {
+      "condition": 1,
+      "match": 9
+    }
+  },
+  "source": "/home/philip/Projects/DNP3-lin-offline/p4/probes/split_crc_alias_lifetime.p4",
+  "source_files": {
+    "split_crc_alias_lifetime.p4": "056bb00669e6e894c7de1ce04109a58a10b1e8d3c9997d8e2a764779ef6b8ae8"
+  },
+  "source_sha256": "056bb00669e6e894c7de1ce04109a58a10b1e8d3c9997d8e2a764779ef6b8ae8",
+  "timeout_seconds": 300
+}

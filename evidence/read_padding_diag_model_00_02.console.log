@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 401, in <module>
+    main()
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 396, in main
+    result = run_sdk(args.point_octet) if args.sdk_run else preflight(args.point_octet)
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 316, in run_sdk
+    raise ValueError('requires isolated launcher ports 9/180, no loopback or reflector')
+ValueError: requires isolated launcher ports 9/180, no loopback or reflector
+driver exit code 1
+hugepages free after run: HugePages_Free: 196

@@ -1,0 +1,117 @@
+{
+  "artifact_sha256": {
+    "bfrt.json": "6b4468c0a239c1d929ba0233d75e464b612d2181b2ad48b5a1af281dd7be2611",
+    "manifest.json": "354df103055609ed9245800c3ed3808f71bdf7b1ee4b383c34832819851e75b7",
+    "p0/context.json": "5be97fd3a021aa9deeb4a6446c7f173d068b427b67f3c7d27998e4e005d3aef3",
+    "p0/read_padding_diagnostic.bfa": "4605119097122956269fdfc990645650e45410300555a46bca92fa92cdf3ed6e",
+    "p0/tofino.bin": "ab2e6fc15cb12649cb6415db396e2ee078b7e42b2f83848508fa532feb6aed6d",
+    "p1/context.json": "a5204009bdce939f5887857a8b805e8134b32e8fbc9683e51f25317ca231fb53",
+    "p1/read_padding_diagnostic.bfa": "4871752ad4b44a325adf667438f3668e91b9cab5a3153b5bb31ee7c4e8c1fbda",
+    "p1/tofino.bin": "bff22ba0ed993c35fee4928bee24427e770a44e3d66a76a4b7f191e3df96066c",
+    "read_padding_diagnostic.conf": "b549ae88622a41ac9dbf55aac99504eb52dfbf6a4ac3bab2a4de044506857ac8"
+  },
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "-DLIN_SPLIT_PADDING_ONLINE=1",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_diag_01/out",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_diag_01/source/read_padding_diagnostic.p4"
+  ],
+  "compile_log_sha256": "66e0f1403d2bec7a3b1d0f17ef2c3f03762783a757317d1ebe8e429b17285885",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "compiler_path": "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "elapsed_seconds": 11.902,
+  "exit_code": 0,
+  "full_target": false,
+  "milestone": "primitive_compiled",
+  "resources": {
+    "critical_path": 4,
+    "pipes": {
+      "p0": {
+        "critical_path": 1,
+        "report_sha256": {
+          "p0/logs/mau.resources.log": "f3f8fca17ca5f82ff854356898e637085020765e97b33f9ddce2696cea55be21",
+          "p0/logs/phv.json": "c36db53d8b66607812cd026ef3e028f274c4e71e63a6182eba4e8d4e9f7fba34",
+          "p0/logs/phv_allocation_0.log": "9c602aa8ade3070147f431f15e10738011ba809c4a149743b1bb1d548d5bc106",
+          "p0/logs/phv_allocation_history_0.log": "9c0925fd9b3caff11ad5bb0743a418c00b4ad23313514b95bae3eeafaf5e6332",
+          "p0/logs/phv_allocation_summary_0.log": "772e8e9ee06efbac02ce6b5e61a8a13bf66e428c7cb7d5ce04f2d4e4ddbba517",
+          "p0/logs/table_dependency_graph.log": "e0964a661373870f7a1c5b6087611772eec8e9818cd58097dd4f27a39cb48a3a",
+          "p0/logs/table_dependency_summary.log": "087d68a9661d5405aeb84a809df4de12cecbe3e4b55bbeccf8dc6c11e4cdc60b",
+          "p0/logs/table_summary.log": "a3c5afeb6d988392102c1b99ae8b25634190eb0205624868af4c066adcaaede8"
+        },
+        "stages": {
+          "egress": 0,
+          "ingress": 1
+        },
+        "stateful_tables": [],
+        "tables_by_type": {
+          "condition": 1,
+          "match": 3
+        }
+      },
+      "p1": {
+        "critical_path": 4,
+        "report_sha256": {
+          "p1/logs/mau.resources.log": "00cefb92c0c2326610feb0f475147e662c2bc354aed558a6b6924adeb942fbbf",
+          "p1/logs/phv.json": "7356d61643ec18d0917f6bafd38ae749192b161626a1f674a4bce621397e1007",
+          "p1/logs/phv_allocation_2.log": "27d7210b2d15c16f34f65794402514c72ceccb6a5a59d739efa02a9a078be8e2",
+          "p1/logs/phv_allocation_history_2.log": "fe18f1487685aea798e942c57a105c26aeb24b5913e4fa2c62c060340cefb7ff",
+          "p1/logs/phv_allocation_summary_2.log": "58c154dbfcedda5fe73ce088ec08bd8c893365d526bbf6bc6bc89784b2eaeb97",
+          "p1/logs/table_dependency_graph.log": "f8d60d5489fed8db1c7e5861a20a058ddcd35bee0584981d9979e40ddcc1ad64",
+          "p1/logs/table_dependency_summary.log": "e288175a321be0564d5039910e79449b24004eac7550da1271ff83fa794c5dea",
+          "p1/logs/table_summary.log": "00fb630b522ce6cd7d1aff1b540dc88c3e5b3be65ea730f3613e63d91ec1a9cf"
+        },
+        "stages": {
+          "egress": 5,
+          "ingress": 1
+        },
+        "stateful_tables": [],
+        "tables_by_type": {
+          "action": 5,
+          "condition": 25,
+          "match": 30
+        }
+      }
+    },
+    "report_sha256": {
+      "p0/logs/mau.resources.log": "f3f8fca17ca5f82ff854356898e637085020765e97b33f9ddce2696cea55be21",
+      "p0/logs/phv.json": "c36db53d8b66607812cd026ef3e028f274c4e71e63a6182eba4e8d4e9f7fba34",
+      "p0/logs/phv_allocation_0.log": "9c602aa8ade3070147f431f15e10738011ba809c4a149743b1bb1d548d5bc106",
+      "p0/logs/phv_allocation_history_0.log": "9c0925fd9b3caff11ad5bb0743a418c00b4ad23313514b95bae3eeafaf5e6332",
+      "p0/logs/phv_allocation_summary_0.log": "772e8e9ee06efbac02ce6b5e61a8a13bf66e428c7cb7d5ce04f2d4e4ddbba517",
+      "p0/logs/table_dependency_graph.log": "e0964a661373870f7a1c5b6087611772eec8e9818cd58097dd4f27a39cb48a3a",
+      "p0/logs/table_dependency_summary.log": "087d68a9661d5405aeb84a809df4de12cecbe3e4b55bbeccf8dc6c11e4cdc60b",
+      "p0/logs/table_summary.log": "a3c5afeb6d988392102c1b99ae8b25634190eb0205624868af4c066adcaaede8",
+      "p1/logs/mau.resources.log": "00cefb92c0c2326610feb0f475147e662c2bc354aed558a6b6924adeb942fbbf",
+      "p1/logs/phv.json": "7356d61643ec18d0917f6bafd38ae749192b161626a1f674a4bce621397e1007",
+      "p1/logs/phv_allocation_2.log": "27d7210b2d15c16f34f65794402514c72ceccb6a5a59d739efa02a9a078be8e2",
+      "p1/logs/phv_allocation_history_2.log": "fe18f1487685aea798e942c57a105c26aeb24b5913e4fa2c62c060340cefb7ff",
+      "p1/logs/phv_allocation_summary_2.log": "58c154dbfcedda5fe73ce088ec08bd8c893365d526bbf6bc6bc89784b2eaeb97",
+      "p1/logs/table_dependency_graph.log": "f8d60d5489fed8db1c7e5861a20a058ddcd35bee0584981d9979e40ddcc1ad64",
+      "p1/logs/table_dependency_summary.log": "e288175a321be0564d5039910e79449b24004eac7550da1271ff83fa794c5dea",
+      "p1/logs/table_summary.log": "00fb630b522ce6cd7d1aff1b540dc88c3e5b3be65ea730f3613e63d91ec1a9cf"
+    },
+    "stages": {
+      "egress": 5,
+      "ingress": 1
+    },
+    "stateful_tables": [],
+    "tables_by_type": {
+      "action": 5,
+      "condition": 26,
+      "match": 33
+    }
+  },
+  "source": "/home/philip/Projects/DNP3-lin-offline/p4/probes/read_padding_diagnostic.p4",
+  "source_files": {
+    "read_padding_diagnostic.p4": "85c1d242168fefdbee67ee3b51cb8da5727a3435c8a2f82e996f14251f5a27b0"
+  },
+  "source_sha256": "85c1d242168fefdbee67ee3b51cb8da5727a3435c8a2f82e996f14251f5a27b0",
+  "timeout_seconds": 600
+}

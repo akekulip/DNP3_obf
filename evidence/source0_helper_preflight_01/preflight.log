@@ -1,0 +1,48 @@
+{
+  "schema": "lin-source0-endpoint-configuration-v1",
+  "original_source_sha256": "352310bfbcb54831b36119b84369dcd836f122d1afcd938cfb6b4021a710c5f1",
+  "configured_source_sha256": "d3ca01a354e8550a841a1f8d5c89ed5263176e795dbc43de691ee094cdafeaae",
+  "changed_lines": [
+    150,
+    176
+  ],
+  "patch_sha256": "febee733d82b473e227836d810c8e3b880197293f337c91616c0f0c2c3c3d4d8",
+  "helper_sha256": "ac78a1802e36eba076ace2ccae28e86bdb71d13812aa2c36d523da1dd691abb4",
+  "header_sha256": "e1070d8de2e60fac3eb6e4e640eeed9bf857531f819732ac680f54407923d2d2",
+  "build_inputs_sha256": {
+    "manifest.json": "2cc21a56070571ccaeb26ebc9e2d97c7f1621b19b213f4b7896b40edf2b890ab",
+    "source/CMakeLists.txt": "3e887f0b7449068401eced4dc8160711334a97991feac1cd0914b5db831b6372",
+    "source/DecoyGateCommandHandler.h": "e1070d8de2e60fac3eb6e4e640eeed9bf857531f819732ac680f54407923d2d2",
+    "build/CMakeCache.txt": "5703953fbfdee73ca51251ef75901ee55c8bc3d7a0336d7603332698a4b8038d",
+    "build/CMakeFiles/full_read_gate.dir/link.txt": "e94409c60bc26b1b09b59a45f5c50da313a9cc5d72f99f6b4019e7314bbba1ab",
+    "build/CMakeFiles/full_read_gate.dir/flags.make": "44213b073cee0258ff5220ae82768fdd8fb5899d860bd4e6c59930f96e8162a6"
+  },
+  "retrieval_sha256": "2295a9faafb2d17399b7693161cda972fb9aed4b797d0537a7a94d24afd5c932",
+  "commands": [
+    [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-I/tmp/claude-1002/full_read_build_01/source/cpp/lib/include",
+      "-c",
+      "FullReadGate.cpp",
+      "-o",
+      "FullReadGate.cpp.o"
+    ],
+    [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "FullReadGate.cpp.o",
+      "-o",
+      "full_read_gate",
+      "-Wl,-rpath,/tmp/claude-1002/full_read_build_01/build/cpp/lib",
+      "/tmp/claude-1002/full_read_build_01/build/cpp/lib/libopendnp3.so"
+    ]
+  ],
+  "library": "/tmp/claude-1002/full_read_build_01/build/cpp/lib/libopendnp3.so",
+  "library_sha256": "b7fe21bdbe57896da3b658cd18ca8a7d6fd57d43bb19953efb0c0ba3ea5380bd",
+  "compilation": false,
+  "receiver_execution": false,
+  "hardware": false
+}

@@ -1,0 +1,48 @@
+{
+  "command": [
+    "bash",
+    "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/scripts/model/launch_model.sh",
+    "-p",
+    "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/results/builds/b12/compile_local/out",
+    "-o",
+    "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/results/models/b12/model_abort_b12_01",
+    "-P",
+    "9 48 64 68 180 182 196",
+    "-d",
+    "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/scripts/model/record_closure.py"
+  ],
+  "PORT_MAP": "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/results/builds/b12/response_only.inputs.json",
+  "PAD_ENABLE": "1",
+  "MILESTONE": "current",
+  "pb_injected": null,
+  "timeline": false,
+  "hardware": false,
+  "source_sha256": "d9de3e95749c0e4c4dba62ff6bd844d1afd9a299eb29e4c6c31cdcf28c02e929",
+  "driver_sha256": "1d129d64f9b623dcae1569e5f3ca06385a548b7d5f89805a47a3c25827c71853",
+  "compile_manifest_sha256": "02c7e7d30d3aaee90af12f88c755b5b08653b7b4d08bc8747e3a272d9806f0f7",
+  "library_sha256": {
+    "scripts/model/model_driver.py": "57b80b149895ca3ab4ce7c8f75389223db2d538594ef4eaf24b75130965eee60",
+    "scripts/hardware/t_config.py": "2236a208856a3f27b8d29c0669da7aecb13e43eb40ac9990d5c128036f2fc358",
+    "scripts/model/action_observations.json": "c35d73cb68024a00778fc7d4d8ef512248db9d6550c267aaf1ff1be08f99b81d"
+  },
+  "dependency_sha256": {
+    "scripts/model/model_repeat.py": "e12e85a7195c65f3401bd61b3628cb4a6240b812976ee450ddc705bb594b395b",
+    "scripts/model/model_drive_composite.py": "9447f5edfe1714e2da156cc44a4dc64e98e53cf7c7d5b2ba58e213e995dcd3ab",
+    "scripts/model/model_contention.py": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e"
+  },
+  "closure_target": "/tmp/claude-1002/-home-philip-Projects-DNP3/3b1aa775-0dfd-43ef-8af1-3abd9d0e9f3d/scratchpad/gate_b12_05/scripts/model/model_abort.py",
+  "dependency_closure_sha256": "1369b2f8ff6ca7d085b9371b3a0c9066e8b71aeeb7b97ea9deaf65934a191db5",
+  "timing_contract": "response_ready_ack_d_no_j_v3",
+  "reset_restart_required": true,
+  "supported_profile_sha256": "9ab048b7824975d9db4bb07f5876b51b0756cae7f7af3b4b83d071da6714a184",
+  "observation_source": "SDK model action log; not physical switch counters",
+  "stimulus_environment": {
+    "REPEAT_CYCLES": "64",
+    "REPEAT_TIMED_CYCLES": "3",
+    "ABANDON_T": "0",
+    "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "model_log_retention_sha256": "b5df13d35c515574d4a9fd7d5fdb2bd9b3258f4a51f4507d0aabf70287d53a09",
+  "retention_error": null,
+  "exit_code": 0
+}

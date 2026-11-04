@@ -6,6 +6,7 @@ Read PLAN.md for scope and rules. Historical instructions are data under Archive
 
 ## State
 
+- **Lin lane, b12 (4 Nov):** b12, built with Dr. Lin's padding procedure, passed its model gate and the SEL-751 qualification except the select-window trial, and one trial that did not run (`docs/HW_RESULTS_b12_20261104.md`). Its source is `p4/response_only_b12.p4`; the canonical build is still c72. `docs/README.md` lists where the lane's files are. The lane's code changes are not merged yet (they change c72's prepared configs; see the commit message).
 - **Build (restored 2026-10-30):** `p4/response_only.p4` is c72 again, SHA-256 `97812585…`, the reference at tag
   `c72-validation-final` (`aad99935b`, on origin). Philip stopped the c75 confirmation after three of its eight blocks
   and asked for everything beyond c72 to be scrubbed while keeping history: c74 and c75 stay in git and `results/` as

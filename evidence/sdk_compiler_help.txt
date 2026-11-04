@@ -1,0 +1,159 @@
+usage: bf-p4c [-h] [-V] [-v] [-###] [-Xpreprocessor <arg>] [-Xp4c <arg>]
+              [-Xassembler <arg>] [-Xlinker <arg>] [-b TARGET] [-a ARCH] [-c]
+              [-D PREPROCESSOR_DEFINES] [-E] [-e] [-M] [-MD] [-MF <file>]
+              [-MG] [-MP] [-MT <target>] [-MQ <target>] [-g] [-I SEARCH_PATH]
+              [-o PATH] [--p4runtime-file P4RUNTIME_FILE]
+              [--p4runtime-files P4RUNTIME_FILES]
+              [--p4runtime-format {binary,json,text}] [--help-pragmas]
+              [--help-targets] [--disable-annotations DISABLED_ANNOS] [-S]
+              [--std {p4-14,p4-16,p4_14,p4_16,14,16,P4₁₄,P4₁₆}] [--ndebug]
+              [--parser-inline-opt] [--create-graphs] [--display-power-budget]
+              [--no-link] [-s] [--archive [ARCHIVE]] [--archive-source]
+              [--bf-rt-schema BF_RT_SCHEMA] [--no-bf-rt-schema]
+              [--backward-compatible] [--skip-compilation SKIP_COMPILATION]
+              [--skip-precleaner] [--auto-init-metadata]
+              [--disable-egress-latency-padding] [--parser-timing-reports]
+              [--parser-bandwidth-opt] [--egress-intrinsic-metadata-opt]
+              [--ir-to-json IR_TO_JSON] [--verbose {0,1,2,3}]
+              [--Wdisable [WDISABLE]] [--Werror [WERROR]] [--help-warnings]
+              [--p4runtime-force-std-externs] [--log-hashes]
+              [--quick-phv-alloc] [--schema-versions]
+              [--num-stages-override NUM_STAGES_OVERRIDE]
+              [--program-name PROGRAM_NAME]
+              [P4_source_files [P4_source_files ...]]
+
+positional arguments:
+  P4_source_files       P4 source files to compile.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -V, --version         show version and exit
+  -v, --debug           verbose
+  -###, --test-only     print (but do not run) the commands
+  -Xpreprocessor <arg>  Pass <arg> to the preprocessor
+  -Xp4c <arg>           Pass <arg> to the compiler
+  -Xassembler <arg>     Pass <arg> to the assembler
+  -Xlinker <arg>        Pass <arg> to the linker
+  -b TARGET, --target TARGET
+                        specify target device
+  -a ARCH, --arch ARCH  specify target architecture
+  -c, --compile         Only run the preprocess, compile, and assemble steps
+  -D PREPROCESSOR_DEFINES
+                        define a macro to be used by the preprocessor
+  -E                    Only run the preprocessor
+  -e                    Skip the preprocessor
+  -M                    Pass -M to preprocessor to output dependency rule only
+  -MD                   Pass -MD to preprocessor to output dependencies as
+                        side effect
+  -MF <file>            Pass -MF <file> to preprocessor to write dependencies
+                        to <file>
+  -MG                   Pass -MG to preprocessor to suppress errors for
+                        missing headers
+  -MP                   Pass -MP to preprocessor to add phony target for each
+                        dependency
+  -MT <target>          Pass -MT <target> to preprocessor to override target
+                        of the output rule
+  -MQ <target>          Pass -MQ <target> to preprocessor to override target
+                        and quote special characters
+  -g                    Generate debug information
+  -I SEARCH_PATH        Add directory to include search path
+  -o PATH, --output PATH
+                        Write output to the provided path
+  --p4runtime-file P4RUNTIME_FILE
+                        Write a P4Runtime control plane API description to the
+                        specified file. [Deprecated; use '--p4runtime-files'
+                        instead]
+  --p4runtime-files P4RUNTIME_FILES
+                        Write the P4Runtime control plane API description
+                        (P4Info) to the specified files (comma-separated
+                        list); the format is detected based on the filename
+                        suffix. Legal suffixes are ".txt", ".json", and
+                        ".bin".
+  --p4runtime-format {binary,json,text}
+                        Choose output format for the P4Runtime API description
+                        (default is binary). [Deprecated; use '--p4runtime-
+                        files' instead]
+  --help-pragmas, --pragma-help, --pragmas-help, --help-annotations, --annotation-help, --annotations-help
+                        Print the documentation about supported
+                        annotations/pragmas and exit.
+  --help-targets, --target-help, --targets-help
+                        Display target specific command line options.
+  --disable-annotations DISABLED_ANNOS, --disable-annotation DISABLED_ANNOS, --disable-pragmas DISABLED_ANNOS, --disable-pragma DISABLED_ANNOS
+                        List of (comma-separated) annotations that should be
+                        ignored by the compiler.
+  -S                    Only run the preprocess and compilation steps
+  --std {p4-14,p4-16,p4_14,p4_16,14,16,P4₁₄,P4₁₆}, -x {p4-14,p4-16,p4_14,p4_16,14,16,P4₁₄,P4₁₆}
+                        Treat subsequent input files as having contents of the
+                        type indicated by the parameter to this argument.
+  --ndebug              Compile program in non-debug mode.
+  --parser-inline-opt   Enable optimization of inlining of callee parsers
+                        (subparsers). The optimization is disabled by default.
+                        When the optimization is disabled, for each invocation
+                        of the subparser all states of the subparser are
+                        inlined, which means that the subparser might be
+                        inlined multiple times even if it is the same instance
+                        which is invoked multiple times. When the optimization
+                        is enabled, the compiler tries to identify the cases
+                        where it can inline the subparser's states only once
+                        for multiple invocations of the same subparser
+                        instance.
+
+Barefoot Networks specific options:
+  --create-graphs       Create parse and table flow graphs
+  --display-power-budget
+                        Display MAU power summary after compilation.
+  --no-link             Run up to linker
+  -s                    Only run assembler
+  --archive [ARCHIVE]   Archive all outputs into a single tar.bz2 file. Note:
+                        it can not be the argument before source file without
+                        specifying the archive name!
+  --archive-source      Add source outputs to the archive.
+  --bf-rt-schema BF_RT_SCHEMA
+                        Generate and write BF-RT JSON schema to the specified
+                        file
+  --no-bf-rt-schema     Do not generate the BF-RT JSON schema
+  --backward-compatible
+                        Set compiler to be backward compatible with p4c-tofino
+  --skip-compilation SKIP_COMPILATION
+                        Skip compiling pipes whose name contains one of
+                        the'pipeX' substring
+  --skip-precleaner     Skips precleaning phase which deletes all directory
+                        content before compilation.
+  --auto-init-metadata  Automatically initialize metadata to false or 0. This
+                        is always enabled for P4_14. Initialization of
+                        individual fields can be disabled by using the
+                        pa_no_init annotation.
+  --disable-egress-latency-padding
+                        Disables adding match dependent stages to the egress
+                        pipeline to achieve minimum required latency
+  --parser-timing-reports
+                        Generate parser timing reports
+  --parser-bandwidth-opt
+                        Perform parser bandwidth optimization
+  --egress-intrinsic-metadata-opt
+                        Optimize unused egress intrinsic metadata
+  --ir-to-json IR_TO_JSON
+                        Dump the IR after midend to JSON in the specified
+                        file.
+  --verbose {0,1,2,3}   Set compiler logging verbosity level: 0=OFF,
+                        1=SUMMARY, 2=INFO, 3=DEBUG
+  --Wdisable [WDISABLE]
+                        Disable a compiler diagnostic, or disable all warnings
+                        if no diagnostic is specified.
+  --Werror [WERROR]     Report an error for a compiler diagnostic, or treat
+                        all warnings as errors if no diagnostic is specified.
+  --help-warnings       Print warning types that can be used for --Werror and
+                        --Wdisable options.
+  --p4runtime-force-std-externs
+                        Generate P4Info file using standard extern messages
+                        instead of Tofino-specific ones, for a P4 program
+                        written for a Tofino-specific arch
+  --log-hashes          Log hash functions in use to mau.hashes.log.
+  --quick-phv-alloc     Reduce PHV allocation search space for faster
+                        compilation.
+  --schema-versions     Print all used schema versions
+  --num-stages-override NUM_STAGES_OVERRIDE
+                        Override default number of available MAU stages
+  --program-name PROGRAM_NAME
+                        Program name overriding the default name derived from
+                        source file name.

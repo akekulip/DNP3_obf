@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "failures": [],
+  "synthetic_indices_observed_by_master": [
+    "bi:1024",
+    "bi:1025",
+    "bi:1026",
+    "bi:1027",
+    "bi:1028"
+  ],
+  "master_ignores_synthetic_points": false,
+  "length_scope": "complete-frame transform/send chunks; kernel TCP segmentation is not measured",
+  "proof_scope": "unchanged OpenDNP3 stack receiver and two kernel TCP legs only",
+  "not_proven": [
+    "P4 native/output TCP sequence mapping",
+    "P4 ACK+D scheduling",
+    "lost/delayed ACK and zero-window progress through P4",
+    "hardware behavior"
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "hardware": false,
+  "p4_executed": false,
+  "passed": true,
+  "role": "server",
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "veth128",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "veth18"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "veth18",
+        "netns",
+        "895447"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "veth128",
+        "address",
+        "00:30:a7:02:4c:a2",
+        "mtu",
+        "1500"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-4",
+        "address",
+        "add",
+        "192.168.10.7/24",
+        "dev",
+        "veth128"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ethtool",
+        "-K",
+        "veth128",
+        "rx",
+        "off",
+        "tx",
+        "off",
+        "tso",
+        "off",
+        "gso",
+        "off",
+        "gro",
+        "off",
+        "lro",
+        "off"
+      ],
+      "returncode": 0,
+      "output": "Cannot change large-receive-offload\n"
+    },
+    {
+      "argv": [
+        "ethtool",
+        "-k",
+        "veth128"
+      ],
+      "returncode": 0,
+      "output": "Features for veth128:\nrx-checksumming: off\ntx-checksumming: off\n\ttx-checksum-ipv4: off [fixed]\n\ttx-checksum-ip-generic: off\n\ttx-checksum-ipv6: off [fixed]\n\ttx-checksum-fcoe-crc: off [fixed]\n\ttx-checksum-sctp: off\nscatter-gather: on\n\ttx-scatter-gather: on\n\ttx-scatter-gather-fraglist: on\ntcp-segmentation-offload: off\n\ttx-tcp-segmentation: off\n\ttx-tcp-ecn-segmentation: off\n\ttx-tcp-mangleid-segmentation: off\n\ttx-tcp6-segmentation: off\ngeneric-segmentation-offload: off\ngeneric-receive-offload: off\nlarge-receive-offload: off [fixed]\nrx-vlan-offload: on\ntx-vlan-offload: on\nntuple-filters: off [fixed]\nreceive-hashing: off [fixed]\nhighdma: on\nrx-vlan-filter: off [fixed]\nvlan-challenged: off [fixed]\ntx-lockless: on [fixed]\nnetns-local: off [fixed]\ntx-gso-robust: off [fixed]\ntx-fcoe-segmentation: off [fixed]\ntx-gre-segmentation: on\ntx-gre-csum-segmentation: on\ntx-ipxip4-segmentation: on\ntx-ipxip6-segmentation: on\ntx-udp_tnl-segmentation: on\ntx-udp_tnl-csum-segmentation: on\ntx-gso-partial: off [fixed]\ntx-tunnel-remcsum-segmentation: off [fixed]\ntx-sctp-segmentation: on\ntx-esp-segmentation: off [fixed]\ntx-udp-segmentation: on\ntx-gso-list: on\nfcoe-mtu: off [fixed]\ntx-nocache-copy: off\nloopback: off [fixed]\nrx-fcs: off [fixed]\nrx-all: off [fixed]\ntx-vlan-stag-hw-insert: on\nrx-vlan-stag-hw-parse: on\nrx-vlan-stag-filter: off [fixed]\nl2-fwd-offload: off [fixed]\nhw-tc-offload: off [fixed]\nesp-hw-offload: off [fixed]\nesp-tx-csum-hw-offload: off [fixed]\nrx-udp_tunnel-port-offload: off [fixed]\ntls-hw-tx-offload: off [fixed]\ntls-hw-rx-offload: off [fixed]\nrx-gro-hw: off [fixed]\ntls-hw-record: off [fixed]\nrx-gro-list: off\nmacsec-hw-offload: off [fixed]\nrx-udp-gro-forwarding: off\nhsr-tag-ins-offload: off [fixed]\nhsr-tag-rm-offload: off [fixed]\nhsr-fwd-offload: off [fixed]\nhsr-dup-offload: off [fixed]\n"
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "veth128",
+        "up"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "neigh",
+        "replace",
+        "192.168.10.1",
+        "lladdr",
+        "3c:fd:fe:cc:5d:c0",
+        "nud",
+        "permanent",
+        "dev",
+        "veth128"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "link",
+        "show",
+        "veth128"
+      ],
+      "returncode": 0,
+      "output": "[{\"ifindex\":3,\"link_index\":2,\"ifname\":\"veth128\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:30:a7:02:4c:a2\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]\n"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "neigh",
+        "show",
+        "dev",
+        "veth128"
+      ],
+      "returncode": 0,
+      "output": "[{\"dst\":\"192.168.10.1\",\"lladdr\":\"3c:fd:fe:cc:5d:c0\",\"state\":[\"PERMANENT\"]}]\n"
+    },
+    {
+      "link": [
+        {
+          "ifindex": 3,
+          "link_index": 2,
+          "ifname": "veth128",
+          "flags": [
+            "BROADCAST",
+            "MULTICAST",
+            "UP",
+            "LOWER_UP"
+          ],
+          "mtu": 1500,
+          "qdisc": "noqueue",
+          "operstate": "UP",
+          "linkmode": "DEFAULT",
+          "group": "default",
+          "txqlen": 1000,
+          "link_type": "ether",
+          "address": "00:30:a7:02:4c:a2",
+          "broadcast": "ff:ff:ff:ff:ff:ff",
+          "link_netnsid": 0
+        }
+      ],
+      "sysctls": {
+        "net.ipv4.tcp_timestamps": "1",
+        "net.ipv4.tcp_sack": "1",
+        "net.ipv4.tcp_window_scaling": "1",
+        "net.ipv4.tcp_rmem": "4096\t131072\t6291456",
+        "net.core.rmem_default": {
+          "unavailable": "[Errno 2] No such file or directory: '/proc/sys/net/core/rmem_default'"
+        },
+        "net.ipv4.tcp_ecn": "2"
+      },
+      "neighbors": [
+        {
+          "dst": "192.168.10.1",
+          "lladdr": "3c:fd:fe:cc:5d:c0",
+          "state": [
+            "PERMANENT"
+          ]
+        }
+      ]
+    }
+  ],
+  "protocol_budget_ms": 3000,
+  "probe_sha256": "599b4a41c77e718abad2720fe37d4fe4644320a28f04ee3414f873c542bc01fe",
+  "frozen_helpers": {
+    "lin/model_kernel_read.py": "2991fe040bdd42ebe94f641d5e24071eb5a404d49ef0f0ccd08a394a67cb1963",
+    "lin/model_functional_read.py": "17501d075678602ab80e5ea9bac3a8602a35317807f570ccbdd56d9341962e0d",
+    "lin/functional_model_support.py": "3b5a0addac1302c154d7b390d3be727341d6bd8323205284e25ce8d9a2d3cc90"
+  },
+  "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+  "argv": [
+    "lin/linux_handshake_probe.py",
+    "--parent-netns",
+    "net:[4026531840]",
+    "--parent-userns",
+    "user:[4026531837]",
+    "--source",
+    "p4/response_only_split_n_functional.p4",
+    "--output",
+    "evidence/linux_handshake_probe_01"
+  ],
+  "namespace_before": {
+    "platform": "linux",
+    "netns": "net:[4026532619]",
+    "userns": "user:[4026532618]",
+    "uid_map": "0       1002          1",
+    "euid": 0,
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "source": {
+    "path": "/home/philip/Projects/DNP3-lin-offline/p4/response_only_split_n_functional.p4",
+    "sha256": "d083b725515176e7de7c700458b6be645e190c5d56a9b9be39e91952f57a6f64",
+    "requirements": {
+      "n_parser_states": {
+        "read_tcp": "{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w10,4w0,16w0,8w2):ts_syn;default:accept;}}",
+        "ts_syn_mss": "{transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.value){(8w2,8w4,16w1460):ts_syn_profile;default:accept;}}",
+        "ts_syn_profile": "{pkt.extract(hdr.hs0);tc.subtract(hdr.hs0);transition select(hdr.hs0.v){32w0x0402080a:ts_syn_value;default:accept;}}",
+        "ts_syn_ws": "{pkt.extract(hdr.oa);tc.subtract(hdr.oa);m.tcp_sum=tc.get();transition select(hdr.oa.v){32w0x01030307:finish_handshake;default:accept;}}",
+        "ts_synack_tcp": "{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.flags){(4w11,8w18):ts_synack;default:accept;}}",
+        "ts_synack_mss": "{transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.value){(8w2,8w4,16w1460):ts_synack_profile;default:accept;}}",
+        "ts_synack_profile": "{pkt.extract(hdr.hs0);tc.subtract(hdr.hs0);transition select(hdr.hs0.v){32w0x01030300:ts_synack_sack;default:accept;}}",
+        "ts_synack_sack": "{pkt.extract(hdr.hs1);tc.subtract(hdr.hs1);transition select(hdr.hs1.v){32w0x01010402:ts_synack_ts;default:accept;}}",
+        "ts_synack_ts": "{pkt.extract(hdr.hs2);tc.subtract(hdr.hs2);transition select(hdr.hs2.v){32w0x0101080a:ts_synack_values;default:accept;}}",
+        "ts_ack": "{pkt.extract(hdr.tso);tc.subtract(hdr.tso);transition select(hdr.tso.a){32w0x0101080a:ack;default:accept;}}"
+      },
+      "synack_tcp_header_octets": [
+        44
+      ],
+      "scope": "literal source selectors; observed kernel options are retained separately"
+    },
+    "unchanged": true
+  },
+  "child_argv": [
+    "unshare",
+    "--net",
+    "/usr/bin/python3",
+    "-B",
+    "/home/philip/Projects/DNP3-lin-offline/lin/linux_handshake_probe.py",
+    "--child",
+    "/home/philip/Projects/DNP3-lin-offline/evidence/linux_handshake_probe_01/spec.json"
+  ],
+  "client_initial_namespace": {
+    "platform": "linux",
+    "netns": "net:[4026532686]",
+    "userns": "user:[4026532618]",
+    "uid_map": "0       1002          1",
+    "euid": 0,
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "sysctls": {
+    "net.ipv4.tcp_timestamps": "1",
+    "net.ipv4.tcp_sack": "1",
+    "net.ipv4.tcp_window_scaling": "1",
+    "net.ipv4.tcp_rmem": "4096\t131072\t6291456",
+    "net.core.rmem_default": {
+      "unavailable": "[Errno 2] No such file or directory: '/proc/sys/net/core/rmem_default'"
+    },
+    "net.ipv4.tcp_ecn": "2"
+  },
+  "initial_socket_rcvbuf": 131072,
+  "requested_rcvbuf": 32768,
+  "listen_socket_rcvbuf": 65536,
+  "socket": {
+    "rcvbuf": 65536,
+    "initial_tcp_info": {
+      "length": 232,
+      "state": 1,
+      "unacked": 0,
+      "bytes_acked": 0,
+      "raw_hex": "0100000000070701e01c0300409c0000a805000018020000000000000000000000000000000000000000000000000000000000000000000000000000dc0500004c7a00002000000010000000ffffff7f0a000000a8050000030000000000000008390000000000004034f13500000000ffffffffffffffff00000000000000000100000000000000010000000300000000000000200000000100000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000fb0000"
+    },
+    "final_tcp_info": {
+      "length": 232,
+      "state": 7,
+      "unacked": 0,
+      "bytes_acked": 2,
+      "raw_hex": "0700000000070700e01c0300409c0000a805000018020000000000000000000000000000000000000000000000000000000000000000000000000000dc0500004c7a00001e0000000b000000ffffff7f0a000000a8050000030000000000000008390000000000009c5fe83700000000ffffffffffffffff02000000000000000200000000000000030000000600000000000000180000000100000001000000159d98030000000000000000000000000000000000000000000000000000000003000000000000000100000000000000000000000000000000000000000000000000000000fb0000"
+    }
+  },
+  "flow": {
+    "syn": {
+      "index": 0,
+      "tcp": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490085,
+        "ack": 0,
+        "flags": 2,
+        "window": 64240,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 40,
+        "options_hex": "020405b40402080a385181c70000000001030307",
+        "payload_hex": ""
+      }
+    },
+    "synack": {
+      "index": 1,
+      "tcp": {
+        "src": "192.168.10.7",
+        "dst": "192.168.10.1",
+        "sport": 20000,
+        "dport": 54321,
+        "seq": 1605160586,
+        "ack": 971490086,
+        "flags": 18,
+        "window": 31856,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 40,
+        "options_hex": "020405b40402080a790904e0385181c701030300",
+        "payload_hex": ""
+      }
+    },
+    "third_ack": {
+      "index": 2,
+      "tcp": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490086,
+        "ack": 1605160587,
+        "flags": 16,
+        "window": 502,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a385181c7790904e0",
+        "payload_hex": ""
+      }
+    },
+    "request": {
+      "index": 3,
+      "tcp": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490086,
+        "ack": 1605160587,
+        "flags": 24,
+        "window": 502,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a385181c7790904e0",
+        "payload_hex": "50"
+      }
+    },
+    "response": {
+      "index": 5,
+      "tcp": {
+        "src": "192.168.10.7",
+        "dst": "192.168.10.1",
+        "sport": 20000,
+        "dport": 54321,
+        "seq": 1605160587,
+        "ack": 971490087,
+        "flags": 24,
+        "window": 31855,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a790904e0385181c7",
+        "payload_hex": "51"
+      }
+    },
+    "client_fin": {
+      "index": 7,
+      "tcp": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490087,
+        "ack": 1605160588,
+        "flags": 17,
+        "window": 502,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a385181c7790904e0",
+        "payload_hex": ""
+      }
+    },
+    "server_fin": {
+      "index": 8,
+      "tcp": {
+        "src": "192.168.10.7",
+        "dst": "192.168.10.1",
+        "sport": 20000,
+        "dport": 54321,
+        "seq": 1605160588,
+        "ack": 971490088,
+        "flags": 17,
+        "window": 31854,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a790904e0385181c7",
+        "payload_hex": ""
+      }
+    },
+    "final_ack": {
+      "index": 9,
+      "tcp": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490088,
+        "ack": 1605160589,
+        "flags": 16,
+        "window": 502,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 32,
+        "options_hex": "0101080a385181c7790904e0",
+        "payload_hex": ""
+      }
+    },
+    "tcp_packet_count": 10
+  },
+  "cross_veth_bytes_verified": true,
+  "profiles": {
+    "client": {
+      "observed": {
+        "src": "192.168.10.1",
+        "dst": "192.168.10.7",
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490085,
+        "ack": 0,
+        "flags": 2,
+        "window": 64240,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 40,
+        "options_hex": "020405b40402080a385181c70000000001030307",
+        "payload_hex": "",
+        "mss": 1460,
+        "sack_permitted": true,
+        "timestamp_value": 944865735,
+        "timestamp_echo": 0,
+        "window_scale": 7
+      },
+      "expected_profile": "existing_client40",
+      "checks": {
+        "flags": true,
+        "ip_header": true,
+        "tcp_header": true,
+        "mss": true,
+        "window_scale": true,
+        "exact_options": true,
+        "zero_timestamp_echo": true
+      },
+      "matches": true
+    },
+    "server": {
+      "observed": {
+        "src": "192.168.10.7",
+        "dst": "192.168.10.1",
+        "sport": 20000,
+        "dport": 54321,
+        "seq": 1605160586,
+        "ack": 971490086,
+        "flags": 18,
+        "window": 31856,
+        "ip_header_octets": 20,
+        "tcp_header_octets": 40,
+        "options_hex": "020405b40402080a790904e0385181c701030300",
+        "payload_hex": "",
+        "mss": 1460,
+        "sack_permitted": true,
+        "timestamp_value": 2030634208,
+        "timestamp_echo": 944865735,
+        "window_scale": 0
+      },
+      "expected_profile": "proposed_linux_server40",
+      "checks": {
+        "flags": true,
+        "ip_header": true,
+        "tcp_header": true,
+        "mss": true,
+        "window_scale": true,
+        "exact_options": true
+      },
+      "matches": true
+    }
+  },
+  "candidate_declared_server_header_match": false,
+  "scope": "Private Linux handshake only; candidate compatibility is separate; no P4/model execution or timing qualification"
+}

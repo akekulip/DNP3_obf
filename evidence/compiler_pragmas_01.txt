@@ -1,0 +1,1238 @@
+Supported pragmas:
+
+--------------------------------------------------------------------------------
+alpm: Requests the associated match table to be implemented as an Alogrithmic
+LPM (ALPM) table.
+
+@pragma alpm 1
++ attached to P4 match tables
+
+Specifies that the associated match table should be implemented as an
+algorithmic LPM table instead of using normal TCAM resources.  A value of
+‘1’ turns the feature on.  All other values are ignored.  It is an error if
+the match key does not have one, and only one, field with a match type of lpm. 
+Note that this implementation approach will infer a TCAM partition
+pre-classifier that sets a metadata field for a partition index.  This implies
+that, at a minimum, any table implemented in this way will require two MAU
+stages.  Setting the partition index requires a match dependency between the
+TCAM pre-classifier and the remainder of the table.
+
+--------------------------------------------------------------------------------
+alpm_atcam_exclude_field_msbs: Specifies that the indicated field should
+'ghost' the specified number of msb bits
+
+@alpm_atcam_exclude_field_msbs(ipv4.dst_addr, 4)
++ attached to P4 alpm match tables
+
+Specifies that the indicated field should exclude the specified number of msb
+bits from atcam keys. If no number is specified, the entire field should be
+excluded from atcam keys.
+
+--------------------------------------------------------------------------------
+alpm_partitions: Specifies the number of partitions for an ALPM table
+
+@pragma alpm_partitions 2048
++ attached to P4 match tables
+
+If the associated match table has been specified to be implemented as an
+algorithmic LPM table (see the alpm pragma), the alpm_partitions pragma
+specifies how many partitions to use.  The only supported values are 1024,
+2048, 4096, 8192.  The default is 1024.
+
+--------------------------------------------------------------------------------
+alpm_subtrees_per_partition: Specifies the number of subtrees per ALPM
+partition.
+
+@pragma alpm_subtrees_per_partition 2
++ attached to P4 match tables
+
+If the associated match table has been specified to be implemented as an
+algorithmic LPM table (see the alpm pragma), the alpm_subtrees_per_partition
+pragma specifies how many subtrees are supported per partition.  From a
+resource perspective, this indicates how many TCAM pre-classifier entries will
+be allocated.  For example, if the subtrees per partition is 2 and the number
+of partitions is 1024, the TCAM pre-classifier will have 2048 entries.  Allowed
+values are in the range [1:10].  The default value is 2.
+
+--------------------------------------------------------------------------------
+atcam_number_partitions: Specifies the number of partitions for an ATCAM
+table.
+
+@pragma atcam_number_partitions 1024
++ attached to P4 match tables
+
+Specifies the number of partitions to use for an algorithmic TCAM (ATCAM)
+implementation.  By default, the value will be 2 ** partition index bit width. 
+The pragma value is ignored unless atcam_partition_index is specified.  It is
+an error if this value is greater than 2 ** partition index bit width.  It is
+an error if this value is not a power of two.  4.28. lrt_enable
+
+--------------------------------------------------------------------------------
+atcam_partition_index: Specifies the field used as partition index for ATCAM
+tables.
+
+@pragma atcam_partition_index atcam_meta.partition_index
++ attached to P4 match tables
+
+Specifies the packet or metadata field to be used as the partition index for an
+algorithmic TCAM implementation.  It is an error if this field is not part of
+the algorithmic TCAM table’s match key.  This pragma turns on the algorithmic
+TCAM implementation path.
+
+--------------------------------------------------------------------------------
+backward_compatible: Set compiler to be backward compatible with p4c-tofino.
+
+@pragma backward_compatible
+
+Set compiler to be backward compatible with p4c-tofino.
+
+--------------------------------------------------------------------------------
+calculated_field_update_location: Specifies the pipe to update the checksum
+for a calculated field object.
+
+@pragma calculated_field_update_location [ingress/egress/ingress_and_egress]
++attached to P4 field list calculation objects[c]
+
+This pragma indicates which pipe or pipes to perform the update operation for a
+calculated field object.  The options are:   * ingress - to update the
+calculated field in the ingress deparser   * egress - to update the calculated
+field in the egress deparser   * ingress_and_egress - to update the calculated
+field in both the ingress and egress deparsers 
+The default value is egress.  Performing the update in both ingress and egress
+requires double the resources. 
+P4 Example:
+@pragma calculated_field_update_location ingress_and_egress
+field_list_calculation udp_checksum {
+    input {
+        udp_checksum_list;
+    }
+    algorithm : csum16;
+    output_width : 16;
+}
+
+
+--------------------------------------------------------------------------------
+command_line: Adds the argument as a command line options.
+
+@pragma command_line <cmd_line_option(s)>
++ at the beginning of the P4 source file
+Adds the cmd_line_option to the set of options for the compiler. This enables
+program specific options to be added. The set of command line options is
+limited to the following set:
+  --no-dead-code-elimination,
+  --force-match-dependency,
+  --metadata-overlay,
+  --placement,
+  --placement-order,
+  --auto-init-metadata,
+  --decaf,
+  --infer-payload-offset,
+  --relax-phv-init,
+  --excludeBackendPasses,
+  --disable-parse-min-depth-limit,
+  --disable-parse-max-depth-limit
+
+--------------------------------------------------------------------------------
+critical: To be documented
+
+To be documented
+
+--------------------------------------------------------------------------------
+disable_atomic_modify: Do not reserve any table entries to handle atomic table
+modifications.
+
+@disable_atomic_modify(1)
++attached to P4 match tables
+
+By default, tables reserve at least one table entry to handle table
+modifications atomically. This annotation, with a value of 1 instructs
+ the compiler and the driver to not reserve such entries. A 0 indicates
+to enable reserving entries.  All other values are ignored.
+
+--------------------------------------------------------------------------------
+disable_egress_mirror_io_select_initialization: Disabling mirror_io_select
+initialization in egress
+parser.
+
+@disable_egress_mirror_io_select_initialization
+By default, compiler automatically initialize mirror_io_select to 1 in 
+egress parser to match the egress mirror functionality in tofino1.
+This pragma is applicable only to tofino2.
+Using pragma overrides the default behavior and programmer assumes the 
+responsibility to initialize mirror_io_select
+
+
+--------------------------------------------------------------------------------
+disable_reserved_i2e_drop_implementation: Disabling reserving an
+ingress-to-egress clone to implement
+drop in the ingress MAU pipeline.
+
+@disable_reserved_i2e_drop_implementation
+By default, id 0 is reserved during clone in Tofino. Valid ids are 1 to 7. This
+is applicable only to ingress. Egress has all ids from 0 to 7 as valid. Using
+pragma will override this behavior and allow id 0 to be used
+
+--------------------------------------------------------------------------------
+do_not_use_clot: Specifies that a field or all fields in a header will not be
+allocated to CLOT (Tofino 2 or 3 only).
+
+@pragma do_not_use_clot [pipe] gress inst.node
++ attached to P4 header instance
+
+Specifies that the indicated node, which may be either a single field or a
+header, will not be allocated to CLOTs when compiling for Tofino 2 or 3. If a
+header is specified, this pragma will apply to all of its fields. If some or
+all of the fields were previously eligible for CLOT allocation due to being
+unused or read-only in the pipeline, the eligible fields will be marked as
+ineligible and will be allocated to PHV instead. Fields that were already
+ineligible for CLOT allocation passed to this pragma are ignored. The gress
+value can be either ingress or egress. If the optional pipe value is provided,
+the pragma is applied only to the corresponding pipeline. If not provided, it
+is applied to all pipelines.
+
+--------------------------------------------------------------------------------
+dont_unroll: do not unroll the annotated parser state (if in a loop).
+
+@pragma dont_unroll
++ attached to a parser state.
+
+By default, the compiler unrolls parser loops. Use this pragma to keep the
+parser loops.
+
+--------------------------------------------------------------------------------
+dontmerge: The specific parser state will not be merged with any other state.
+
+@dontmerge gress state state_name
++ attached to P4 parser state
+
+Instructs the compiler not to merge the parser state with any other parser
+states. Without this pragma, the compiler may merge a state with preceding or
+succeeding states.
+
+P4 example:
+
+@dontmerge ("ingress")
+state parse_h5_pre {
+    transition parse_h5;
+}
+
+
+--------------------------------------------------------------------------------
+dynamic_table_key_masks: Enable runtime programmable mask for table key
+fields.
+
+@pragma dynamic_table_key_masks 1
++attached to P4 match tables
+
+Specifies that the associated match table, if it is an exact match table, will
+support runtime programmable masks for fields in the table key.  A value of 1
+turns this feature on.  All other values are ignored.  It is an error if this
+pragma is applied to a table that must be implemented in TCAM resources or as
+an algorithmic TCAM.
+
+--------------------------------------------------------------------------------
+egress_intrinsic_metadata_opt: Optimize unused egress intrinsic metadata.
+
+@pragma egress_intrinsic_metadata_opt
++ at the beginning of the P4 source file
+Removes unused egress intrinsic metadata fields, while preserving each field's
+byte alignment.
+
+--------------------------------------------------------------------------------
+entries_with_ranges: Specifies how many entries in the table will have ranges.
+
+@pragma entries_with_ranges <number>
++ attached to P4 match tables
+
+If the match table uses ranges, this pragma specifies how many of the entries
+are expected to have ranges.  Ranges require expanding the depth of the
+physical memory resources because one entry may require multiple physical
+memory words.  The pragma value is expected to be a number from 0 to the table
+size, inclusive.  Values larger than the specified table size are capped at the
+table size.  The default value is 25% of the table size for tables that can use
+ranges.
+
+--------------------------------------------------------------------------------
+field_list_field_slice: Adds field slice support to P4-14.
+
+@pragma field_list_field_slice <field name> <msb bit> <lsb bit>
++ attached to P4 field list definitions
+
+Specifies that the named field’s usages in the field list are actually field
+slices.  This pragma is intended to work around P4_14’s lack of field slicing
+syntax.  All usages of the named field in the field list will be interpreted as
+the field slice.  This pragma is only picked up when the field list is used to
+compute a hash value in the MAU.  Only one slice definition is allowed per
+field.
+
+Example:
+
+@pragma field_list_field_slice ipv4.dstAddr 19 4
+@pragma field_list_field_slice ipv4.srcAddr 27 20
+field_list fl_1 {
+    ipv4.dstAddr;
+    ipv4.protocol;
+    ipv4.srcAddr;
+}
+
+field_list_calculation hash_1 {
+   input {
+       fl_1;
+   }
+   algorithm {
+       identity;
+   }
+   output_width : 32;
+}
+
+This will result in a 32-bit identity hash computed that is populated as:
+   {ipv4.dstAddr[19:4], ipv4.protocol, ipv4.srcAddr[27:20]}.
+
+
+--------------------------------------------------------------------------------
+flexible: 
+
+@flexible
++attached to struct or struct field definitions
+
+Bridged metadata is user defined metadata that is made available in both the
+ingress and egress pipelines. In P416 the user is responsible for defining the
+structure that should be bridged, and offer the compiler the possibility of
+optimizing the layout of the structure. The @flexible struct annotation allows
+the compiler to optimize the bridged metadata packing with respect to PHV and
+MAU constraints. To take advantage of the flexible struct annotation,
+programmer needs to add @flexible annotation to the struct type declaration
+that is to be optimized by the compiler. To emit the struct in ingress
+deparser, the struct must be enclosed inside a header type. For example,
+suppose the user needs to use the following two ingress intrinsic metadata in
+egress pipeline. The ingress intrinsic metadata must be emitted as a bridged
+metadata by the ingress deparser, extracted by the egress parser and used by
+the egress MAU pipeline. Due to the constraint optimization performed by the
+compiler, it is sometimes necessary for the compiler to reorder the fields
+inside the bridged metadata struct to minimize the constraints imposed by the
+hardware. The @flexible annotation on bridged metadata struct is used to free
+the programmer from manually tweaking the field orders to minimize the
+constraints. Further, because compiler is taking care of the constraint
+optimization, it is no longer necessary to pad the bridged metadata struct to
+byte boundaries. Compiler will automatically insert padding wherever necessary.
+
+@flexible
+struct bridged_metadat_t {
+     bit<9> ingress_port;
+     bit<2> packet_color;
+}   
+
+header bridged_header_t {
+     bit<8> bridge_type;
+     bridged_metadata_t data;
+}
+
+// in ingress deparser.
+pkt.emit(bridged_hdr);
+
+// in egress parser.
+pkt.extract(bridged_hdr);
+
+// in egress pipeline.
+egress_md.ingress_port = bridged_hdr.ingress_port;
+
+
+--------------------------------------------------------------------------------
+force_immediate: Requires that action parameters are packed in the match
+overhead of the table.
+
+@pragma force_immediate 1
++attached to P4 match tables
+
+Specifies that all action parameters from the match table’s associated action
+data table must be packed in match overhead instead of in the action data
+table.  A 1 tells the compiler to force this packing.  All other values are
+ignored.  The default value is 0.  Note that if all action parameters cannot be
+packed in match overhead, compilation will fail.  Also note that this pragma
+cannot be used when the action data table is indirectly addressed.
+
+--------------------------------------------------------------------------------
+force_shift: Forces parser to shift cursor.
+
+@pragma force_shift [ingress/egress] [bits]
++attached to P4 parser state
+
+Forces the attached state of the ingress or egress parser to shift out the
+specified number of bits, regardless of the state's contents. If the state has
+to be split by the compiler, this pragma will cause compilation to fail.
+
+--------------------------------------------------------------------------------
+gfm_parity_enable: Enable hash parity checking on the Galois Field Matrix
+(GFM)
+
+@gfm_parity_enable
+Global pragma which applies to the entire program. Compiler reserves a single
+bit on each row of the GFM for parity and sets up the hardware to enable parity
+checking on hash groups used in the program
+
+--------------------------------------------------------------------------------
+idletime_interval: Specifies the sweep interval for a table that has idletime.
+
+@pragma idletime_interval 7
++attached to P4 match tables
+
+Specifies, if the match table utilizes idle time counters, what the sweep
+interval should be.  Valid values are 0 through 12 inclusive. All other values
+are ignored.  The default value is 7.  Table 1 describes the approximate sweep
+interval, in milliseconds, for the various values.
+
+Note: Should not be used. Instead, the driver programs the sweep interval.
+
+idletime_sweep_interval value
+  Time (in milliseconds)
+  0
+  6.5 ms
+  1
+  13 ms
+  2
+  26 ms
+  3
+  52 ms
+  4
+  105 ms
+  5
+  210 ms
+  6
+  419 ms
+  7
+  839 ms
+  8
+  1680 ms
+  9
+  3360 ms
+  10
+  6710 ms
+  11
+  13400 ms
+  12
+  26800 ms
+
+Table 1: idletime_sweep_interval encoding.
+
+
+--------------------------------------------------------------------------------
+idletime_per_flow_idletime: Enables per-flow ideletime for a table that has
+idletime.
+
+@pragma idletime_per_flow_idletime 1
++attached to P4 match tables
+
+For a match table that uses idle time counters, this pragma specifies whether
+flows utilize per-flow idle time.  A value of 1 enables per-flow idle time.  A
+value of 0 disables per-flow idle time.  All other values are ignored.  The
+default value is 1 for precisions of 3 and 6 bits.  The default value is 0 for
+precisions of 1 and 2 bits. Turning on idle time per flow means the state space
+for counters is reduced by 1.  Per-flow idle time cannot be used with a
+precision of 1.
+
+--------------------------------------------------------------------------------
+idletime_precision: Specifies the counter precision for idletime counters.
+
+@pragma idletime_precision 3
++attached to P4 match tables
+
+Specifies, if the match table utilizes idle time counters, what the counter
+precision should be.  Valid values are 6, 3, 2, and 1.  All other values are
+ignored.  The default value is 3.
+
+--------------------------------------------------------------------------------
+idletime_two_way_notification: Specifies whether to send CPU notifications for
+idletime events.
+
+@pragma idletime_two_way_notification 1
++attached to P4 match tables
+
+For a match table that uses idle time counters, this pragma specifies whether
+notifications to the CPU should occur for transitions from active to inactive
+and inactive to active.  A value of 1 enables notifications for both
+transitions.  A value of 0 disables two-way notification, indicating that the
+CPU will be notified only when a flow transitions from active to inactive.  All
+other values are ignored.  The default value is 1 for precisions greater than 1
+bit. Otherwise, the default is 0.
+
+--------------------------------------------------------------------------------
+ignore_table_dependency: Override dependency analysis and force the compiler
+to ignore match and action dependencies for this
+table.
+
+@pragma ignore_table_dependency table_name
++attached to P4 match tables
+
+Specifies that the associated match table should ignore match and/or action
+dependencies to the indicated table.  Use this pragma with care.  It is assumed
+that the real dependency will be enforced by the control plane.  Note that this
+pragma will be silently ignored if it is used on tables that belong to
+different gress values. 
+
+--------------------------------------------------------------------------------
+immediate: Specifies that some parameters from the match table’s associated
+action data table should try to be packed in match overhead instead
+of in the action data table.
+
+@pragma immediate 1
++attached to P4 match tables
+
+Specifies that some parameters from the match table’s associated action data
+table should try to be packed in match overhead instead of in the action data
+table.  A 1 tells the compiler to try to use this optimization. A 0 tells the
+compiler to turn off the optimization.  All other values are ignored.  This
+optimization, where available, can sometimes reduce the memory requirements. 
+The default value is 1.  Note that action parameters cannot be packed in match
+overhead for indirectly referenced action data tables.
+
+--------------------------------------------------------------------------------
+ixbar_group_num: Force field to use the specific ixbar group
+
+@pragma ixbar_group_num 
++ attached to P4 table match keys
+
+Force the table key to be allocated to the specified input xbar group.The valid
+input xbar group number is 0 to 7.
+
+--------------------------------------------------------------------------------
+lrt_enable: Enable automatic cache evictions.
+
+@pragma lrt_enable 1
++ attached to P4 statistics tables
+
+By default, Tofino performs automatic cache evictions of counter values from
+Tofino to the external CPU to prevent counter overflow. (Eviction is governed
+by the LR(t) algorithm, hence the name of this pragma.) A value of 0 disables
+LR(t) automatic eviction. A value of 1 enables LR(t) automatic eviction. You
+should only disable LR(t) automatic eviction if you're certain you will not
+overflow your on-chip counters or you will read and clear the counters faster
+than they can overflow.  LR(t) messages cannot be used if full width counters
+(64-bits) are in use.  By default, LR(t) is enabled for counter sizes less than
+64 bits.
+
+--------------------------------------------------------------------------------
+max_actions: Specify the maximum number of actions supported by a table.
+
+@pragma max_actions 16
++ attached to P4 match tables
+
+This pragma is intended for future-proofing against table layout changes caused
+by adding actions at a later date.  The user specifies the maximum supported
+actions that will ever be allowed for this table.  Normally, the compiler sizes
+the action instruction pointer based on how many actions can be run as a result
+of a table hit.  For example, three actions requires two bits of action
+instruction pointer storage in match overhead.  If the user indicated a maximum
+actions value of six, for example, this tells the compiler to allocate action
+instruction pointer overhead assuming six actions instead of three. This
+results in three bits of action instruction pointer space being used.
+Any positive integer is allowed as the value, but an error will be thrown if
+the maximum actions value is less than the number of currently listed table
+actions.
+
+--------------------------------------------------------------------------------
+max_loop_depth: Specifies the maximum number of loops in the parser.
+
+@pragma max_loop_depth [count]
++ attached to P4 parser state
+
+Allows the parser to infer the maximum number of loops that could happen in
+ingress or egress in a state. This is used to flatten the parse graph when
+other inference mechanisms fail.
+
+--------------------------------------------------------------------------------
+meter_profile: Specifies the range of rates supported by a color-based meter.
+
+@pragma meter_profile
++ attached to a meter.
+
+@meter_profile can be used to adjust the time scale of a meter that is
+measuring either bytesor packets. By right-shifting the free-running 43-bit
+time counter, the meter_time_scale can be set to measure rates in units of
+bytes/packets per 2^N clock cycles, where N can be between 0 and 15. This
+allows for a lower minimum representable rate and more granular control over
+the rates being measured.
+
+
+--------------------------------------------------------------------------------
+min_width: Minimum counter width?
+
+To be documented
+
+--------------------------------------------------------------------------------
+no_field_initialization: Forbids the insertion of initialization instructions
+in the actions of the match table
+
+@pragma no_field_initialization 
++attached to P4 match tables
+
+Specifies that the associated match table should not allow insertion of field
+initialization instructions into its actions.
+
+--------------------------------------------------------------------------------
+no_gateway_conversion: Disables conversion of small tables into gateways
+
+@pragma no_gateway_conversion
++ attached to P4 match tables
+
+--------------------------------------------------------------------------------
+not_deparsed: Specifies that the header instance should not be deparsed.
+
+@pragma not_deparsed[a][b] [pipe] [ingress/egress]
++attached to P4 header instances
+
+Prevents the attached header instance from being deparsed in the specified
+gress (ingress or egress). If the optional pipe value is provided, the pragma
+is applied only to the corresponding pipeline. If not provided, it is applied
+to all pipelines. Note that this pragma will not prevent POV bits from being
+allocated and manipulated for the instance. It will not prevent the header and
+its fields from being accessed in the deparser either. It just prevents POV
+bits from being referenced in the deparser.
+
+Note that PHV allocation also uses this to help shrink packet field liveness.
+
+--------------------------------------------------------------------------------
+not_parsed: Specifies that the header is not parsed.
+
+@pragma not_parsed [pipe] [ingress/egress]
++attached to P4 header instances
+
+Indicates the attached header instance, though appearing in the parse graph,
+will never actually be parsed in the specified gress (ingress or egress). If
+the optional pipe value is provided, the pragma is applied only to the
+corresponding pipeline. If not provided, it is applied to all pipelines. This
+pragma is used by the PHV allocator to reduce the lifetime of the packet fields
+to be from first use to the deparser.  Normally, packet fields are considered
+live from the parser to the deparser.  The intended use case for this pragma is
+for packet headers that will be added during processing.  Note that the packet
+header must still be extracted in the parse graph in order to infer the correct
+deparse order of the header.  This can be achieved using an invalid select
+condition to branch to a parse state where the extraction occurs. If the
+optional pipe value is provided, the pragma is applied only to the
+corresponding pipeline. If not provided, it is applied toall pipelines.
+
+--------------------------------------------------------------------------------
+override_phase0_action_name: 
+
+@pragma override_phase0_action_name(...)
++ attached to P4 parser state
+
+Specifies the name of phase0 action in context.json
+
+
+--------------------------------------------------------------------------------
+override_phase0_table_name: 
+
+@pragma override_phase0_table_name(...)
++ attached to P4 parser state
+
+Specifies the name of phase0 table in context.json
+
+
+--------------------------------------------------------------------------------
+pa_alias: Specifies that two fields are aliased
+
+@pragma pa_alias [pipe] gress inst1.field_name_1 inst_2.field_name_2
+<inst_3.field_name_3 ...>
++ attached to P4 header instances
+
+Specifies that each packet and/or metadata field instance specified in the
+pragma must be considered as an alias to every other field instance specified
+in the same pragma. The set of field instances (aliasing fields) specified with
+every pa_alias pragma must have at least two members. Note that the list of
+aliasing fields can only have a maximum of one packet field/intrinsic metadata
+field instance. Use this pragma with care, as it merges the constraints of all
+fields.The gress value can be either ingress or egress. If the optional pipe
+value is provided, the pragma is applied only to the corresponding pipeline. If
+not provided, it is applied to all pipelines. The fields must all be of the
+same width. Note that incorrect aliasing may result in incorrect behavior--the
+compiler will allocate all the fields specified in the pragma to the same
+containers, without additional correctness checks. Finally, any field can
+appear in only one pa_alias pragma. If the same field appears in multiple
+pa_alias pragmas, then the compiler ignores all but one of those pragmas, and
+emits a warning for all the other pragmas that are not enforced.
+
+--------------------------------------------------------------------------------
+pa_allow_pov_on_mocha: Allow allocation of POV bits on mocha containers in
+Tofino2.
+
+@pragma pa_allow_pov_on_mocha
++ at the beginning of the P4 source file
+In Tofino2 POV fields are not allocated by the compiler in mocha containers due
+to the limitation of mocha container not providing partial modification logic.
+POV fields are single bit fields that need to be updated individually and
+allocating them onto mocha containers would limit packing options on these
+containers. This pragma provides a way to bypass this compiler restriction and
+allow allocation of POV fields on mocha containers.
+
+--------------------------------------------------------------------------------
+pa_atomic: Specifies that the indicated packet or metadata field cannot be
+split across containers.
+
+@pragma pa_atomic [pipe] gress instance_name.field_name
++ attached to P4 header instances
+
+Specifies that the indicated packet or metadata field cannot be split across
+containers.  The gress value can be either ingress or egress. If the optional
+pipe value is provided, the pragma is applied only to the corresponding
+pipeline. If not provided, it is applied to all pipelines. For example, an
+8-bit field could be placed in one 8-bit container or one 16-bit container or
+one 32-bit container.  A 16-bit field could be placed in one 16-bit container
+or one 32-bit container.  A 24-bit field could be placed in one 32-bit
+container.
+
+--------------------------------------------------------------------------------
+pa_auto_init_metadata: Enables automatic metadata initialization.
+
+@pragma pa_auto_init_metadata
++ at the beginning of the P4 source file
+Indicates that the compiler should automatically initialize metadata to false
+0. This is always enabled for P4_14. Initialization of individual fields can be
+disabled by using the pa_no_init annotation.
+
+--------------------------------------------------------------------------------
+pa_byte_pack: Force PHV allocation to allocate metadata fields in the
+specified layout.
+
+@pragma pa_byte_pack [pipe] gress ["field_name"|integer]+,
+where field names refer to metadata or pov fields, and integers represent the
+number of bits as padding.
++ attached to P4 header instances.
+
+For example, assume that f1 is 4-bit, f2 is 6-bit and f3 is 3-bit, and we have
+@pa_byte_pack("ingress", 2, "f1", 1, "f2", "f3").
+Then PHV allocation must allocate following 2 bytes to byte-aligned positions
+of containers.
+byte1 = f2[4:0] ++ f3;
+byte2 = 2w0 ++ f1 ++ 1w0 ++ f2[0:0];
+One way to understand this pramga is to think of it as `making a pseudo header
+of metadata`, and
+this header only introduces co-pack constraints within bytes, i.e., relative
+order between bytes
+is not constrainted. For example, assume that byte1 and byte2 are allocated to
+one 16-bit
+container H1, both H1 = byte1 ++ byte2 and H1 = byte2 ++ byte1 are valid.
+
+This pragma is useful in tuning table placement and power consumption, by
+proposing
+optimal packing layouts of metadata fields which are used as match keys.
+
+*Constraints*
+1. The total number of bits in all fields and padding must be divisible by 8.
+2. Each padding element must be greater than 0 and less than 8 bits.
+3. Fields used in this pragma must be metadata fields.
+4. If a metadata or pov field is written in the parser, then the parser will
+also write to other
+   fields packed in the same byte as the target field. Users of this pragma
+must either:
+     <1> Never pack two parsed fields in the same byte.
+     <2> Explicitly initialize non-parsed fields after the parser,
+         even if @auto-init-metadata is enabled.
+5. Compilation will fail if the pramga cannot be satisfied.
+
+--------------------------------------------------------------------------------
+pa_container_size: Forces the allocation of a field in the specified container
+size.
+
+@pragma pa_container_size [pipe] gress instance_name.field_name 32
++ attached to P4 header instances
+
+Specifies that the indicated packet or metadata field should be allocated to
+containers of the indicated size.
+
+If one container size is specified, and the field is larger than that container
+size, the field will only be allocated in containers of that size.  The field
+will occupy multiple containers of the same size.
+
+If multiple container sizes are specified, then the first container you specify
+will hold the least significant bits, and the last container you specify will
+hold the most significant bits. containers are filled from the least
+significant bit to the most significant bit. The container that holds the most
+significant bit may be partially filled.
+
+For example, if you have a 60b field with:
+
+@pragma pa_container_size ingress hdr1.x_60 8 16 8 28
+That means the allocation of container will be: 
+
+hdr1.x_60[7:0]   --> 8 bits
+hdr1.x_60[23:8]  --> 16 bits
+hdr1.x_60[31:24] --> 8 bits
+hdr1.x_60[59:32] --> 28 bits
+
+Allowed container sizes are 8, 16, and 32.  The gress value can be either
+ingress or egress. If the optional pipe value is provided, the pragma is
+applied only to the corresponding pipeline. If not provided, it is applied to
+all pipelines.
+
+--------------------------------------------------------------------------------
+pa_container_type: Forces the allocation of a field in the specified container
+type.
+
+@pragma pa_container_type gress field field_type
++ attached to P4 header instances
+
+Valid field_type values are:
+ - normal
+ - mocha
+ - dark
+ - tagalong
+
+P4 example:
+
+@pa_container_type("ingress", "hdr.data.f1", "normal")
+
+This specifies that the field hdr.data.f1 in the ingress pipe should be placed
+in a normal container.
+
+--------------------------------------------------------------------------------
+pa_do_not_bridge: Do not bridge the annotated metadata field.
+
+@pragma pa_do_not_bridge gress instance_name.field_name
++ attached to P4 header instances
+
+Specifies that the indicated metadata field should not be included in the
+auto-inferred bridged metadata field list that is passed from the ingress
+pipeline to the egress pipeline.  This pragma is ignored if the field is
+already not going to be bridged.  The gress value can be either ingress or
+egress. 
+
+--------------------------------------------------------------------------------
+pa_mutually_exclusive: Specifies that the two fields/headers are mutually
+exclusive with each other.
+
+@pragma pa_mutually_exclusive [pipe] gress inst_1.node_1 inst_2.node_2
++ attached to P4 header instances
+
+Specifies that the two indicated nodes which may be either single fields or
+headers can be considered mutually exclusive of one another. In the case of
+header nodes, the exclusivity applies to the fields of the header. PHV
+allocation uses field exclusivity to optimize container usage by overlaying
+mutually exclusive fields in the same container. This pragma does not guarantee
+that the mutually exclusive fields will occupy the same container.  It gives
+the compiler the option to do so. The gress value can be either ingress or
+egress. If the optional pipe value is provided, the pragma is applied only to
+the corresponding pipeline. If not provided, it is applied to all pipelines.
+
+--------------------------------------------------------------------------------
+pa_no_init: Specifies that the field does not require initialization.
+
+@pragma pa_no_init [pipe] gress inst_name.field_name
++ attached to P4 header instances
+
+Specifies that the indicated metadata field does not require initialization to
+0 before its first use because the control plane guarantees that, in cases
+where this field's value is needed, it will always be written before it is
+read.
+
+Use this pragma if your program contains logic to ensure that it only evaluates
+this field's value when executing control paths in which a meaningful value has
+been written to the field, whereas for other control paths your program may
+read from the field but does not care what value appears there.  For such
+programs, the compiler cannot determine that the control plane program logic
+guarantees a write before a desired read.  This indeterminacy occurs when some
+control paths exist that require reading from the field before writing to it,
+while other control paths result in the field being read even though it was not
+written with a meaningful value, but in these latter control paths the program
+does not care what value appears in the field.
+
+The pragma is ignored if the field's allocation does not require
+initialization.  It is also ignored if it is attached to any field other than a
+metadata field.  The gress value can be either ingress or egress. If the
+optional pipe value is provided, the pragma is applied only to the
+corresponding pipeline. If not provided, it is applied to all pipelines. Use
+this pragma with care.  If that unexpected control flow path is exercised, the
+field will have an unknown value.
+
+--------------------------------------------------------------------------------
+pa_no_overlay: Specifies that the field can not be overlaid with other field.
+When only one field isprovided, the field can not be overlaid
+with any other field. When there are multiplefields, fields in
+this group cannot be overlaid with each other.
+
+@pragma pa_no_overlay [pipe] gress inst_1.field_1 [inst2.field_name_2]
+<inst_3.field_name_3 ...>
++ attached to P4 header instances
+
+(1) When there is only one field, the field cannot be overlaid with any other
+field.(2) When there is a group of fields, fields in the group cannot be
+overlaid with each other field in the group.The gress value can be either
+ingress or egress. 
+
+--------------------------------------------------------------------------------
+pa_no_pack: Suggest PHV allocation to not allocate two fields into the same
+container.
+
+@pragma pa_no_pack [pipe] gress inst1.field_name_1 inst_2.field_name_2
+<inst_3.field_name_3 ...>
++ attached to P4 header instances
+
+Suggest that the indicated pair of fields should not be packed into one
+container.
+Compiler will ignore invalid pa_no_pack pragma(s) if two fields must be
+allocated toone container because of constraints, e.g. header fields in a same
+byte.
+
+--------------------------------------------------------------------------------
+pa_parser_bandwidth_opt: Optimize for parser bandwidth.
+
+@pragma pa_parser_bandwidth_opt
+
+Specifies that the compiler should optimize PHV allocation for parser
+bandwidth.
+
+--------------------------------------------------------------------------------
+pa_parser_group_monogress: Enforce single gress in even/odd Byte Containers.
+
+@pragma pa_parser_group_monogress
++ at the beginning of the P4 source file
+Parser extractions are done at 16bit granularity. So even-odd Byte containers
+are extracted with a single extract and comprise a "parser group" Thus, it is
+not allowed for extracted fields of different gress to be allocated into
+containers of the same parser group. However we do allow extracted fields and
+non-extracted fields of different gresses to be allocated to containers within
+the same parser group. If the non extracted fields need to be zero-initialized
+we rely on the implicit parser initialization. This works as long as the gress
+of the extracted field is executed first which results in the implicit
+initialization of the non-extracted field in the neighboring container of the
+same parser group. On the other hand, if the gress of the non-extracted field
+is executed first the implicit zero initialization will not have taken place
+and the non-extracted field may be initialized to a non-zero value. The
+pa_parser_group_monogress pragma prevents extracted and non-extracted fields of
+different gresses to be allocated into the same parser-group containers.
+
+--------------------------------------------------------------------------------
+pa_prioritize_ara_inits: Use AlwaysRunActions (ARAs) more aggressively for
+overlay initializations
+
+@pragma pa_prioritize_ara_inits
++ at the beginning of the P4 source file
+By default zero-initizalization are implemented by injecting initialization
+instructions into regular tables dominating the references of the initialized
+field. The pa_prioritize_ara_inits pragma prioritizes the use of
+Always-Run-Actions (ARAs) for zero-initialization of overlaid metadata fields
+which may result in more aggressive overlaying of fields into PHV containers
+and thus more efficient PHV utilization
+
+--------------------------------------------------------------------------------
+pa_quick_phv_alloc: Reduce PHV allocation search space for faster compilation.
+
+@pragma pa_quick_phv_alloc
+
+Specifies that the compiler should reduce the search space for possible PHV
+allocation to reduce the time it takes to do a PHV allocation. This might
+affect the PHV allocation results and may even result in PHV allocation being
+unsuccessful.
+
+--------------------------------------------------------------------------------
+pa_solitary: Specifies that the field can not share a PHV container with any
+other field.
+
+@pragma pa_solitary [pipe] gress instance_name.field_name
++ attached to P4 header instances
+
+Specifies that the indicated packet or metadata field cannot share a container
+with any other field.  It can be overlaid with other field(s) if they are
+mutually exclusive.  The gress value can be either ingress or egress. If the
+optional pipe value is provided, the pragma is applied only to the
+corresponding pipeline. If not provided, it is applied to all pipelines. A
+constraint error will be generated if the indicated field is a packet field and
+the packet field bit width is not a multiple of eight or the field is not byte
+aligned.
+
+--------------------------------------------------------------------------------
+pack: Specifies the number of entries to pack per wide table word.
+
+@pragma pack 2
++attached to P4 match tables
+
+Specifies that the associated match table, if it is an exact match table,
+should pack the given number of entries per wide table word. 
+Allowed values are integers from 1 to 9.  Depending on the requirements of the
+match table, a large pack value may prevent the table from being placed.
+
+--------------------------------------------------------------------------------
+packet_entry: Specifies additional parser entry states.
+
+@pragma packet_entry
++attached to P4 parser states
+
+Indicates the attached parser state is an special entrypoint for certain kinds
+of packets. Other than ‘start’, the currently supported entry points are:
+  * ‘start_egress’, for packets that want a different parser egress start
+state
+  * ‘start_i2e_mirrored’, for packets mirrored via the
+clone_ingress_pkt_to_egress() primitive
+  * ‘start_e2e_mirrored’, for packets mirrored via the
+clone_egress_pkt_to_egress() primitive
+  * ‘start_coalesced’, for packets built out of samples from the
+sample_e2e() primitive
+
+These entry points are all used only by the egress parser, but you should write
+your parser program as if it were at the beginning of the pipeline entering the
+normal ingress control flow. In other words: return ingress, even though in
+reality your code will exit to egress.
+
+--------------------------------------------------------------------------------
+padding: Specifies the padding bits in header.
+
+@pragma padding
++attached to header fields
+
+Specifies that the associated header field is padding field. A padding field
+represents a set of fields that can hold any value and the programmer/protocol
+does not care what value it is. This allows the compiler to overlap it with
+other fields and involve them in ALU operations that may polute the value
+stored.
+
+--------------------------------------------------------------------------------
+phase0: 
+
+@pragma phase0 1
++ attached to P4 match tables
+
+Specifies that the indicated table must or must not be implemented as the
+“Phase 0” table.  A ‘1’ indicates the table must be implemented as
+phase 0.  A ‘0’ indicates the table should not be implemented as phase 0. 
+All other values result in an error.
+
+If the table is required to be implemented as phase 0 but cannot for other
+constraint reasons, compilation fails.  A phase 0 table is implemented using
+the parser, by using per-port configuration data. Utilizing phase 0 is one
+mechanism to eliminate MAU table dependencies.  Only one table can be
+implemented as the phase 0 table, and it is subject to following requirements
+and restrictions:
+
+  * The table must be the first table of the ingress control flow
+  * The table has no side effect tables other than action data
+  * The table has the following condition gating its execution:
+    (ig_intr_md.resubmit_flag == 0)
+  * The table key is an exact match lookup on ig_intr_md.ingress_port
+  * The maximum table size is 288 entries
+  * There is only one action, and it is also specified as the default action.
+  * The single action can only perform assignment operations     (i.e.
+modify_field) from action parameters or constants.
+  * The sum of the PHV containers width the fields written by the     action
+reside in is less than or equal to 64 bits.  Note that     packing constraints
+may not allow all fields to be allocated in     the same container or
+contiguously in a container.
+  * The action does not modify fields that would otherwise be written     by
+the parser (i.e. written by a set_metadata call)
+
+P4 example:
+
+action set_port_info(port_info, port_type) {
+    modify_field(port_metadata.port_info, port_info);
+    modify_field(port_metadata.port_type, port_type);
+    modify_field(port_metadata.port_up, 1);
+}
+
+table ingress_port_mapping {
+    reads {
+        ig_intr_md.ingress_port : exact;
+    }
+    actions {
+        set_port_info;
+    }
+    default_action : set_port_info;
+    size : 288;
+}
+
+control ingress {
+    if (ig_intr_md.resubmit_flag == 0) {
+        apply(ingress_port_mapping);
+    }
+
+    // other apply statements
+}
+
+Note: for P4-16 on Tofino, use the port_metadata_unpack extern.
+
+--------------------------------------------------------------------------------
+placement_priority: Changes the order in which tables are considered for
+placement in a stage.
+
+@pragma placement_priority (N)
++attached to P4 match tables
+
+Specifies that a table should have higher (or lower) priority when trying to
+place tables in the pipeline.  All tables have a default priority of 0, so a
+positive priority will cause a table to be placed in preference to other tables
+(earlier in the pipeline), while a negative priority will cause a table to be
+placed later.
+
+--------------------------------------------------------------------------------
+proxy_hash_algorithm: Specifies the hash algorithm to use for a proxy hash
+table implementation.
+
+@pragma proxy_hash_algorithm crc16
++ attached to P4 match tables
+
+Specifies the hash algorithm to use to compute the proxy hash value to store in
+place of the match key.  This is ignored if the pragma proxy_hash_width is not
+specified.  By default, the hash algorithm used is random.
+
+--------------------------------------------------------------------------------
+proxy_hash_width: Specifies the width of a proxy hash table implementation.
+
+@pragma proxy_hash_width 32
++ attached to P4 match tables
+
+Specifies that an exact match table should be specified with a proxy hash
+result stored as the key.  Two hash computations are performed. The first hash
+computes the entry location in memory.  The second hash computed is stored in
+place of the exact match key.  This pragma can only be used if the table can be
+implemented as an exact match table. Valid bit widths are in the range [1:52]. 
+Proxy hashing is off by default.
+
+--------------------------------------------------------------------------------
+selector_enable_scramble: Specifies whether to enable or disable SPS
+scrambling.
+
+@pragma selector_enable_scramble 0
++attached to P4 match tables
+
+Specifies that the match table’s selector should enable or disable the SPS
+scrambling logic.  A value of 0 disables the scramble logic.  A value of 1
+enables the scramble logic.  By default, scrambling is enabled.
+
+--------------------------------------------------------------------------------
+selector_max_group_size: Specifies the maximum size for a selector.
+
+@pragma selector_max_group_size 512
++attached to P4 match tables[v]
+
+Specifies that the match table’s selector should allocate enough space for
+the indicated maximum group size.  Valid values are in the range [2:119040]. 
+Invalid values are ignored.  By default, the maximum group size is 120 members.
+
+--------------------------------------------------------------------------------
+separate_gateway: Only power up the match table lookup if the gateway
+conditions are satisfied
+
+@pragma separate_gateway 
++attached to P4 match tables
+
+Specifies that the associated match table must not be placed in the same stage
+as the controlling gateway. This is to ensure a lookup on the match table will
+only occurs if the controlling gateway enable it. This pragma can be used to
+save power but will ultimately extend dependency chain leading to potential
+fitting issues.
+
+--------------------------------------------------------------------------------
+stage: Specifies the stage for a table.
+
+@stage(<stage> [,<entries>] [,<flags>])
++attached to P4 match tables
+
+Specifies that the associated match table must be placed in the indicated
+stage.  A second value denoting the number of entries of the table to place in
+the stage may also be specified.  Additional flags may be specified to control
+other details of the allocation.  For example:
+
+@stage(5, 1024)
+
+The stage number is required. If the number of entries is not specified, an
+attempt will be made to place all table entries in the indicated stage.
+
+Flags that are supported include:
+    "immediate"   - put action data in immediate in this stage
+    "noimmediate" - do not put any action data in immediate in this stage
+
+Multiple stage pragmas may be specified for a table, each with their own number
+of entries.  Currently, only one of the stage pragmas attached to a table may
+skip specifying the number of entries.  When a stage pragma does not specify
+the number of entries, it effectively means the remaining table entries will be
+placed in that stage.  For example:
+
+@stage(4, 1024)
+@stage(6, 1024, "immediate")
+@stage(7)
+
+This instructs the compiler to allocate the rest of the table entries to stage
+7.
+
+For Tofino allowed stage numbers are 0 to 11.  The sum of the specified entries
+must be less than or equal to the table size.
+
+Note: the stage pragma will be deprecated. Please use the placement_priority
+pragma.
+
+--------------------------------------------------------------------------------
+symmetric: Specifies the symmetric hash fields.
+
+@pragma symmetric field_1, field_2
++attached to P4 hash extern
+
+Specifies that the two fields specified are to be considered symmetric when
+computing a hash result.  This pragma is only available in the context of field
+list hash calculations.  All other usages are silently ignored.  It is an error
+if the two fields are not the same bit width.
+
+--------------------------------------------------------------------------------
+terminate_parsing: Unconditionally terminate parsing in the annotated parser
+state.
+
+@pragma terminate_parsing ingress/egress
++ attached to a parser state.
+
+It informs the ingress/egress parser to ignore the instructions, header
+extractions, and branching decisions performed in that state and
+unconditionally end the parsing process. The header fields extracted in this
+state are not considered for PHV allocation unless they are used in other
+states. It is the programmer’s responsibility to ensure that these fields are
+not used in the MAU pipeline.
+
+--------------------------------------------------------------------------------
+true_egress_accounting: Use the final byte count for the packet for counter or
+meter.
+
+@pragma true_egress_accounting
++ attached to a counter or meter (egress only).
+
+By default, counter or meter at egress uses the computed packet length for the
+ingress pipeline. This means that the counter or meter is unaware of the final
+packet size and will not reflect the real output packets on the wire. Use this
+pragma to use the final byte count from egress deparser after the final output
+packet has been re-assembled.
+
+This feature is only available for the egress pipeline and on Tofino2 and later
+devices.
+
+--------------------------------------------------------------------------------
+use_hash_action: Specifies that the match table should use the hash-action
+path
+
+@pragma use_hash_action 1
++ attached to P4 match tables
+
+Specifies that the match table should use the hash-action path.  This forces
+the table to use hash action, even if it is less efficient.  If the table
+cannot be implemented using hash action, the compiler will report an error.  A
+value of 1 forces hash action.  A value of 0 turns off the optimization, even
+if it is preferred.  All other values are ignored.
+
+--------------------------------------------------------------------------------
+user_annotation: Specifies a list of strings that should be passed through to
+context.json.
+
+@pragma user_annotation str_1 .. str_N
++attached to P4 action declarations
++attached to P4 action parameters
++attached to P4 extern instantiations
++attached to P4 table declarations
++attached to P4 table match keys
+
+Provides a list of strings to be passed through to the context.json
+representation of the associated P4 program element.
+
+--------------------------------------------------------------------------------
+ways: Specifies the number of ways for an exact match table
+
+@pragma ways 4
++attached to P4 match tables
+
+Specifies that the associated match table, if it is an exact match table,
+should use the given number of ways. 
+Allowed values are integers greater than or equal to 1.  Depending on the
+requirements of the match table, a large ways value may prevent the table from
+being placed.

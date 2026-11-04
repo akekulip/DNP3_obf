@@ -1,0 +1,16 @@
+--- p4/response_only_split_n_functional.p4
++++ p4/response_only_split_n_functional.p4.linux40-proposed
+@@ -189,7 +189,12 @@
+  state response_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w5,4w0,16w0,8w16):response_dl;(4w5,4w0,16w0,8w24):response_dl;default:accept;}}
+  state response_dl{pkt.extract(hdr.dl);tc.subtract(hdr.dl);transition response_block;}
+  state read_ip_flags{transition select(hdr.ip.frag,hdr.ip.flags){(13w0,3w0):read_tcp;(13w0,3w2):read_tcp;default:accept;}}
+- state read_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w10,4w0,16w0,8w2):ts_syn;default:accept;}}
++ state read_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w10,4w0,16w0,8w2):ts_syn;(4w10,4w0,16w0,8w18):linux_synack_mss;default:accept;}}
++ state linux_synack_mss{pkt.extract(hdr.mss);tc.subtract(hdr.mss);transition select(hdr.mss.kind,hdr.mss.len,hdr.mss.value){(8w2,8w4,16w1460):linux_synack_word;default:accept;}}
++ state linux_synack_word{pkt.extract(hdr.hs0);tc.subtract(hdr.hs0);transition select(hdr.hs0.v){32w0x0402080a:linux_synack_values;default:accept;}}
++ state linux_synack_values{pkt.extract(hdr.hs1);tc.subtract(hdr.hs1);pkt.extract(hdr.hs2);tc.subtract(hdr.hs2);transition linux_synack_ws;}
++ state linux_synack_ws{pkt.extract(hdr.oa);tc.subtract(hdr.oa);transition select(hdr.oa.v){32w0x01030300:linux_synack_finish;default:accept;}}
++ state linux_synack_finish{m.packet_kind=8w2;m.tcp_sum=tc.get();transition finish_handshake;}
+  state read_dl{pkt.extract(hdr.dl);tc.subtract(hdr.dl);transition read_request;}
+  state read_response_ip_flags{transition select(hdr.ip.frag,hdr.ip.flags){(13w0,3w0):read_response_tcp;(13w0,3w2):read_response_tcp;default:accept;}}
+  state read_response_tcp{pkt.extract(hdr.tcp);tc.subtract(hdr.tcp);transition select(hdr.tcp.offset,hdr.tcp.reserved,hdr.tcp.urgent,hdr.tcp.flags){(4w5,4w0,16w0,8w16):read_response_dl;(4w5,4w0,16w0,8w24):read_response_dl;default:accept;}}

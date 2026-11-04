@@ -1,0 +1,111 @@
+{
+  "source_software_only": true,
+  "model_execution": false,
+  "compiler_execution": false,
+  "hardware": false,
+  "endpoint_execution": false,
+  "not_proven": [
+    "genuine state/epoch admission through P4",
+    "target compilation/PHV/resource fit",
+    "unchanged wire handshake through integrated N/x/T/E",
+    "kernel TCP progress through P4"
+  ],
+  "root_kernel_changes": [
+    "Qualify exact added N/E parser blocks in source_tcp_requirements; retain old SEL44/client checks.",
+    "Return [40,44] only after both explicit Linux40 paths are source-bound; header-size presence is insufficient.",
+    "Update FROZEN_IMPORTS support pin3b5a to reviewed8d939e227a7c853d46957ed5585be04fe703dc81a83dc44902d442780bcfda72.",
+    "Preserve historical linux_handshake_probe_01 source/helper bindings; do not relabel its run."
+  ],
+  "source_sha256": {
+    "p4/response_only_split_n_functional.p4": "a8f55f21422b27dbdabf6aeb7c58a296bd7578309cab40c11112e88502d1e00e",
+    "p4/response_only_split_e_functional.p4": "d2f8c76854e1d07177c1fc2e63fc336c66c596761df56597ee431ade6064db18"
+  },
+  "input_sha256": {
+    "evidence/linux_handshake_probe_01/client_capture.json": "142e8a3ebf5005eb87287074a15167eccdd7142aa7c6048de362936aec20c65f",
+    "evidence/linux_handshake_probe_01/server_capture.json": "a0ffbeb8a2f1218f148504e7686542d453943e595374aba02bf08ac4c6798a7d",
+    "evidence/ack_compact_gate_02/results/models/ack_compact/model_repeat_ack_compact_01/repeat_results.json": "97819c613967011dc91e4c291fbb92a103c8710c61d977f5752792f69e2dc2c3",
+    "lin/model_kernel_read.py": "d59acbbf541305e87699ada0067ba72fba09370221cd4c6ec09ef1c56477688c",
+    "lin/functional_model_support.py": "8d939e227a7c853d46957ed5585be04fe703dc81a83dc44902d442780bcfda72",
+    "scripts/model/read_policy_expect.py": "882d0ee32bec5946b50834150356d42edf11676e5751b44fc322e7075ff05b27"
+  },
+  "proposal_sha256": {
+    "p4/response_only_split_n_functional.p4": "8e43f53a412973135294f4fbc0e17b2dfb25fea2d496845a5a68f7b8908e4c4b",
+    "p4/response_only_split_e_functional.p4": "73ce8525f440032876f39f0099fc0cf4e77106a21271280e280d314d5c125303"
+  },
+  "vectors": [
+    {
+      "name": "master40",
+      "frame_hex": "0030a7024ca23cfdfecc5dc008004500003c056240004006a001c0a80a01c0a80a07d4314e2039e7c32500000000a002faf0de3e0000020405b40402080a385181c70000000001030307",
+      "origin": {
+        "kind": "actual private-veth capture",
+        "source": "evidence/linux_handshake_probe_01/client_capture.json",
+        "source_sha256": "142e8a3ebf5005eb87287074a15167eccdd7142aa7c6048de362936aec20c65f",
+        "kernel_realtime_ns": 1793675361941943012
+      },
+      "decoded": {
+        "profile": "master40",
+        "tcp_octets": 40,
+        "scale": 7,
+        "options_hex": "020405b40402080a385181c70000000001030307",
+        "timestamp": 944865735,
+        "echo": 0,
+        "sport": 54321,
+        "dport": 20000,
+        "seq": 971490085,
+        "ack": 0,
+        "ip_checksum_valid": true,
+        "tcp_checksum_valid": true
+      }
+    },
+    {
+      "name": "linux40",
+      "frame_hex": "3cfdfecc5dc00030a7024ca208004500003c000040004006a563c0a80a07c0a80a014e20d4315facce8a39e7c326a0127c70b0940000020405b40402080a790904e0385181c701030300",
+      "origin": {
+        "kind": "actual private-veth capture",
+        "source": "evidence/linux_handshake_probe_01/client_capture.json",
+        "source_sha256": "142e8a3ebf5005eb87287074a15167eccdd7142aa7c6048de362936aec20c65f",
+        "kernel_realtime_ns": 1793675361941971024
+      },
+      "decoded": {
+        "profile": "linux40",
+        "tcp_octets": 40,
+        "scale": 0,
+        "options_hex": "020405b40402080a790904e0385181c701030300",
+        "timestamp": 2030634208,
+        "echo": 944865735,
+        "sport": 20000,
+        "dport": 54321,
+        "seq": 1605160586,
+        "ack": 971490086,
+        "ip_checksum_valid": true,
+        "tcp_checksum_valid": true
+      }
+    },
+    {
+      "name": "relay44",
+      "frame_hex": "3cfdfecc5dc00030a7024ca2080045000040000140004006a55ec0a80a07c0a80a014e20e8120000038400000065b0121000aacc0000020405b401030300010104020101080a000f6951000f4240",
+      "origin": {
+        "kind": "historical SDK observed SEL751-profile fixture",
+        "source": "evidence/ack_compact_gate_02/results/models/ack_compact/model_repeat_ack_compact_01/repeat_results.json",
+        "source_sha256": "97819c613967011dc91e4c291fbb92a103c8710c61d977f5752792f69e2dc2c3",
+        "case": "SYNACK",
+        "dev_port": 9
+      },
+      "decoded": {
+        "profile": "relay44",
+        "tcp_octets": 44,
+        "scale": 0,
+        "options_hex": "020405b401030300010104020101080a000f6951000f4240",
+        "timestamp": 1010001,
+        "echo": 1000000,
+        "sport": 20000,
+        "dport": 59410,
+        "seq": 900,
+        "ack": 101,
+        "ip_checksum_valid": true,
+        "tcp_checksum_valid": true
+      }
+    }
+  ],
+  "script_sha256": "f43f12b3ae9d3742cc2590b0b52c7dfbc3409e3a50e36560cc5e10f78757e591"
+}

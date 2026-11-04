@@ -1,0 +1,81 @@
+{
+  "artifact_sha256": {
+    "bfrt.json": "b41189fa758af5a8d4eaf462b6990fcd62bf5753f07662247c07e9a3f6c9b9a3",
+    "egress_packet_length.conf": "0ed35ebdeca973f46b84f0041fdcf9390327059645d4208ccc75ce09ce09b7ea",
+    "manifest.json": "8db312e247f9ecc8fefb3b7435a6ae3eee03ca651a6aec583eb5eba7ba512531",
+    "p0/context.json": "66a34ebe4868a332f2d829180676f329f5d85fe338196c70b8fac80348702e99",
+    "p0/egress_packet_length.bfa": "449e4942035c90c34d296789dfedf44edb8f32af58cbef9538ebf9902a95cda9",
+    "p0/tofino.bin": "2638e3218935d139f31bd613c82beb4a78c5a1674747e168adbf14936b5ec7a0"
+  },
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "-Xp4c=--enable-event-logger",
+    "-Xp4c=-Tlower_parser:5",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_egress_packet_length_01/out",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_egress_packet_length_01/source/egress_packet_length.p4"
+  ],
+  "compile_log_sha256": "8e770d322bdcae354d529d48a50698efa1374789a5f4d281d271de9ff014fd3b",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "compiler_path": "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "elapsed_seconds": 2.011,
+  "exit_code": 0,
+  "full_target": false,
+  "milestone": "primitive_compiled",
+  "resources": {
+    "critical_path": 1,
+    "pipes": {
+      "p0": {
+        "critical_path": 1,
+        "report_sha256": {
+          "p0/logs/mau.resources.log": "5ba0386d605e2ca866335ac59a13b5c6c24e46f6e90615bd9c7a7487969625b3",
+          "p0/logs/phv.json": "0d187dff8b258840655e141275e58551bdf1ff3a6ca0f0a02d6d16bc20c919df",
+          "p0/logs/phv_allocation_0.log": "9c602aa8ade3070147f431f15e10738011ba809c4a149743b1bb1d548d5bc106",
+          "p0/logs/phv_allocation_history_0.log": "a7b43a394de42742c81f5a146c0738778da16ac107a89fa72f4c9957ca7932d4",
+          "p0/logs/phv_allocation_summary_0.log": "9311b7e2269e909d4d16e5131089e20fb51e078110879db311485fb295adf3ca",
+          "p0/logs/table_dependency_graph.log": "280f38270a68da4fb07ea5ca2baaf030a6f6ad2eee51041bc68aa776a12b820b",
+          "p0/logs/table_dependency_summary.log": "f71bf78fbaf09ec9ebda2ea398d82440c5bab4d142e4b8e9eeb2168b4d8fde14",
+          "p0/logs/table_summary.log": "51817214b3fa4a0ca78056ab20986b9b9e65a37aae20965f9992691eafb989e7"
+        },
+        "stages": {
+          "egress": 1,
+          "ingress": 1
+        },
+        "stateful_tables": [],
+        "tables_by_type": {
+          "match": 3
+        }
+      }
+    },
+    "report_sha256": {
+      "p0/logs/mau.resources.log": "5ba0386d605e2ca866335ac59a13b5c6c24e46f6e90615bd9c7a7487969625b3",
+      "p0/logs/phv.json": "0d187dff8b258840655e141275e58551bdf1ff3a6ca0f0a02d6d16bc20c919df",
+      "p0/logs/phv_allocation_0.log": "9c602aa8ade3070147f431f15e10738011ba809c4a149743b1bb1d548d5bc106",
+      "p0/logs/phv_allocation_history_0.log": "a7b43a394de42742c81f5a146c0738778da16ac107a89fa72f4c9957ca7932d4",
+      "p0/logs/phv_allocation_summary_0.log": "9311b7e2269e909d4d16e5131089e20fb51e078110879db311485fb295adf3ca",
+      "p0/logs/table_dependency_graph.log": "280f38270a68da4fb07ea5ca2baaf030a6f6ad2eee51041bc68aa776a12b820b",
+      "p0/logs/table_dependency_summary.log": "f71bf78fbaf09ec9ebda2ea398d82440c5bab4d142e4b8e9eeb2168b4d8fde14",
+      "p0/logs/table_summary.log": "51817214b3fa4a0ca78056ab20986b9b9e65a37aae20965f9992691eafb989e7"
+    },
+    "stages": {
+      "egress": 1,
+      "ingress": 1
+    },
+    "stateful_tables": [],
+    "tables_by_type": {
+      "match": 3
+    }
+  },
+  "source": "/home/philip/Projects/DNP3-lin-offline/p4/probes/egress_packet_length.p4",
+  "source_files": {
+    "egress_packet_length.p4": "098aced272ca2fdfdd1851c480975c349ca7f10015e78b53b6cf764d1775811d"
+  },
+  "source_sha256": "098aced272ca2fdfdd1851c480975c349ca7f10015e78b53b6cf764d1775811d",
+  "timeout_seconds": 600
+}

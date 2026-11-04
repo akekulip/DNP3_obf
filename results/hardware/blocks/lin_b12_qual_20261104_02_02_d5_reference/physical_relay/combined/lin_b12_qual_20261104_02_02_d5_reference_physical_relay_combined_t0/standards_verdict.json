@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "failures": [],
+  "expected": {
+    "counts": {
+      "READ": 65,
+      "SELECT": 64,
+      "OPERATE": 64
+    },
+    "lengths": {
+      "READ": [
+        293,
+        294
+      ],
+      "SELECT": [
+        60
+      ],
+      "OPERATE": [
+        60
+      ]
+    },
+    "read_classes": {
+      "mixed": {
+        "count": 33,
+        "image": 293
+      },
+      "integrity": {
+        "count": 32,
+        "image": 294
+      }
+    },
+    "read_schedule": "mixed_full",
+    "padded": true,
+    "planned_exchanges": 193
+  },
+  "capture_hashes": {
+    "capture_offloads": {
+      "sha256": "38956ea541157eb21fbf9405852271edb20154f2ccf177562890bcbb90a4de6f"
+    },
+    "in": {
+      "sha256": "dff92684f9bee1dc113c67769dd0258e32cb639a0a54ecc87386d9378642e9b6"
+    },
+    "master": {
+      "sha256": "1d098db1db4dc2c9a8f78d5dbf2f779b84b10ef919578e3ef8a768fdd43cd317"
+    },
+    "out": {
+      "sha256": "90bcfe6ff806fee95d5915bc6c47dd4b4233e4385e0ba30fd8de93bceec754ff"
+    },
+    "relay_wire": {
+      "sha256": "c68fb4e15e273fc690bcbfb4875d9abb3c9d5eb4bc39fb0e4a52bd0b0bfbec1e"
+    },
+    "run_result": {
+      "sha256": "aa3c3f948e2ee3150a5a758f323019bc95e9c14035937a1221506b9ed1e1d1de"
+    }
+  },
+  "scope": "sel751_receiver_visible",
+  "verdicts": {
+    "transport": true,
+    "application": true,
+    "size": true
+  },
+  "not_evaluated": {
+    "switch_emitted_boundaries": "NOT EVALUATED",
+    "departure_timing": "NOT EVALUATED",
+    "physical_event_protection": "NOT EVALUATED"
+  }
+}

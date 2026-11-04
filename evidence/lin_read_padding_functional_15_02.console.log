@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 492, in <module>
+    main()
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 486, in main
+    result = (run_sdk(args.point_octet, args.functional, args.receiver_fixture) if args.sdk_run
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 384, in run_sdk
+    report = preflight(octet, functional, receiver_fixture)
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 352, in preflight
+    cases = case_matrix(octet, receiver_fixture)
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 318, in case_matrix
+    sample, _ = load_receiver_fixture(receiver_fixture, octet)
+  File "/home/philip/Projects/DNP3-lin-offline/lin/model_read_padding.py", line 209, in load_receiver_fixture
+    raw = Path(path).read_bytes()
+  File "/usr/lib/python3.8/pathlib.py", line 1229, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/usr/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib/python3.8/pathlib.py", line 1078, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'lin/fixtures/receiver_02_native.json'
+driver exit code 1
+hugepages free after run: HugePages_Free: 196

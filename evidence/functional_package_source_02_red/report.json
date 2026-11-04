@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\Philip\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-m",
+    "unittest",
+    "lin.test_package_functional.PackageTests.test_observation_map_is_pinned_and_tampering_fails",
+    "-v"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 1,
+  "elapsed_seconds": 0.6570000000065193,
+  "before": {
+    "lin/package_functional.py": "d6a7d949896aa26a22e91266f4b5b8be8f984f35ec8f542fdf913cc8c07e7ec4",
+    "lin/test_package_functional.py": "70b810b6aa12c05607842036510182ff71f50c015d93472e9fbb01ac89027fda"
+  },
+  "after": {
+    "lin/package_functional.py": "d6a7d949896aa26a22e91266f4b5b8be8f984f35ec8f542fdf913cc8c07e7ec4",
+    "lin/test_package_functional.py": "70b810b6aa12c05607842036510182ff71f50c015d93472e9fbb01ac89027fda"
+  },
+  "log_sha256": "ad20d5c9be6863520ab2af745263efe26434962d1353ca5cb068a10a9a225856",
+  "expected_status": "regression must fail before JSON closure repair"
+}

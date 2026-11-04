@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/philip/Projects/DNP3-lin-offline/lin/software_receiver_gate.py", line 345, in <module>
+    raise SystemExit(main())
+  File "/home/philip/Projects/DNP3-lin-offline/lin/software_receiver_gate.py", line 341, in main
+    return run(args.binary, args.output, args.reads, args.inside)
+  File "/home/philip/Projects/DNP3-lin-offline/lin/software_receiver_gate.py", line 318, in run
+    require_private_namespace()
+  File "/home/philip/Projects/DNP3-lin-offline/lin/software_receiver_gate.py", line 131, in require_private_namespace
+    if os.stat('/proc/self/ns/net').st_ino == os.stat('/proc/1/ns/net').st_ino:
+PermissionError: [Errno 13] Permission denied: '/proc/1/ns/net'

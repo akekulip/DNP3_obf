@@ -1,0 +1,22 @@
+{
+  "command": [
+    "unshare",
+    "-Urn",
+    "--",
+    "python3",
+    "-B",
+    "lin/linux_handshake_probe.py",
+    "--parent-netns",
+    "net:[4026531840]",
+    "--parent-userns",
+    "user:[4026531837]",
+    "--source",
+    "p4/response_only_split_n_functional.p4",
+    "--output",
+    "evidence/linux_handshake_probe_01"
+  ],
+  "pid": 895446,
+  "start_utc": "2026-11-03T03:09:21.749681+00:00",
+  "kernel_only": true,
+  "no_p4": true
+}

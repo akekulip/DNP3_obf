@@ -1,0 +1,31 @@
+{
+  "artifact_sha256": {},
+  "command": [
+    "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+    "--target",
+    "tofino",
+    "--arch",
+    "tna",
+    "-g",
+    "-Xp4c=--enable-event-logger",
+    "-Xp4c=-Tlower_parser:5",
+    "-DLIN_SPLIT_PADDING_ONLINE=1",
+    "-o",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_18/out",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_18/source/read_padding_native_first.p4"
+  ],
+  "compile_log_sha256": "995567760bd7d4b33f8e4edcd0a9422949b2e32eb0600ebfb482f86bf0f0db8b",
+  "compiler": "p4c 9.13.2 (SHA: 1baf055)",
+  "compiler_path": "/home/philip/bf-sde-9.13.2/install/bin/bf-p4c",
+  "compiler_sha256": "787631a6498d593be3d9dd4ca1c69f93e3e0ec5b11562859789275d550059c14",
+  "elapsed_seconds": 12.973,
+  "exit_code": 3,
+  "full_target": false,
+  "milestone": "compile_failed",
+  "source": "/home/philip/Projects/DNP3-lin-offline/p4/probes/read_padding_native_first.p4",
+  "source_files": {
+    "read_padding_native_first.p4": "a21b48dab7292bb7030cb437ce592a36006b9c0618a4d75b0dd00f34f0992970"
+  },
+  "source_sha256": "a21b48dab7292bb7030cb437ce592a36006b9c0618a4d75b0dd00f34f0992970",
+  "timeout_seconds": 600
+}

@@ -1,0 +1,172 @@
+{
+  "hardware": false,
+  "command": [
+    "unshare",
+    "-rn",
+    "/usr/bin/python3",
+    "-B",
+    "/home/philip/Projects/DNP3-lin-offline/lin/software_receiver_gate.py",
+    "run",
+    "--binary",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/full_read_gate",
+    "--output",
+    "/home/philip/Projects/DNP3-lin-offline/evidence/native_first_captured_receiver_point0_01",
+    "--reads",
+    "1",
+    "--inside",
+    "--parent-netns",
+    "4026531840",
+    "--capture-report",
+    "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_19_01/read_padding_diagnostic.json",
+    "--capture-build",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_read_padding_functional_19",
+    "--capture-pair",
+    "receiver0-pad1",
+    "--endpoint-configuration",
+    "/home/philip/Projects/DNP3-lin-offline/results/builds/lin_receiver_source0_01/configuration_manifest.json"
+  ],
+  "exit_code": 0,
+  "parent_netns": 4026531840,
+  "script_sha256": "30dee3c56f210e3db34cb2b4aa702afe40bad54b863d016c56826e23a7fa17c7",
+  "binary_sha256": "7136bc6dcb7d77d07895eaf156fbdb1823216f9f1624c8bbf02e53cd6954f1a5",
+  "checker_sha256": "fc7b2f262ff2b2bfbcf6b38862a7fee8b8a4a88c9bc19dcdeb4e9359deb6a697",
+  "endpoint_source_sha256": "d3ca01a354e8550a841a1f8d5c89ed5263176e795dbc43de691ee094cdafeaae",
+  "endpoint_configuration": {
+    "schema": "lin-source0-endpoint-configuration-v1",
+    "original_source_sha256": "352310bfbcb54831b36119b84369dcd836f122d1afcd938cfb6b4021a710c5f1",
+    "configured_source_sha256": "d3ca01a354e8550a841a1f8d5c89ed5263176e795dbc43de691ee094cdafeaae",
+    "changed_lines": [
+      150,
+      176
+    ],
+    "patch_sha256": "febee733d82b473e227836d810c8e3b880197293f337c91616c0f0c2c3c3d4d8",
+    "helper_sha256": "ac78a1802e36eba076ace2ccae28e86bdb71d13812aa2c36d523da1dd691abb4",
+    "header_sha256": "e1070d8de2e60fac3eb6e4e640eeed9bf857531f819732ac680f54407923d2d2",
+    "build_inputs_sha256": {
+      "manifest.json": "2cc21a56070571ccaeb26ebc9e2d97c7f1621b19b213f4b7896b40edf2b890ab",
+      "source/CMakeLists.txt": "3e887f0b7449068401eced4dc8160711334a97991feac1cd0914b5db831b6372",
+      "source/DecoyGateCommandHandler.h": "e1070d8de2e60fac3eb6e4e640eeed9bf857531f819732ac680f54407923d2d2",
+      "build/CMakeCache.txt": "5703953fbfdee73ca51251ef75901ee55c8bc3d7a0336d7603332698a4b8038d",
+      "build/CMakeFiles/full_read_gate.dir/link.txt": "e94409c60bc26b1b09b59a45f5c50da313a9cc5d72f99f6b4019e7314bbba1ab",
+      "build/CMakeFiles/full_read_gate.dir/flags.make": "44213b073cee0258ff5220ae82768fdd8fb5899d860bd4e6c59930f96e8162a6"
+    },
+    "retrieval_sha256": "2295a9faafb2d17399b7693161cda972fb9aed4b797d0537a7a94d24afd5c932",
+    "commands": [
+      [
+        "/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "-I/tmp/claude-1002/full_read_build_01/source/cpp/lib/include",
+        "-c",
+        "FullReadGate.cpp",
+        "-o",
+        "FullReadGate.cpp.o"
+      ],
+      [
+        "/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "FullReadGate.cpp.o",
+        "-o",
+        "full_read_gate",
+        "-Wl,-rpath,/tmp/claude-1002/full_read_build_01/build/cpp/lib",
+        "/tmp/claude-1002/full_read_build_01/build/cpp/lib/libopendnp3.so"
+      ]
+    ],
+    "library": "/tmp/claude-1002/full_read_build_01/build/cpp/lib/libopendnp3.so",
+    "library_sha256": "b7fe21bdbe57896da3b658cd18ca8a7d6fd57d43bb19953efb0c0ba3ea5380bd",
+    "compilation": true,
+    "receiver_execution": false,
+    "hardware": false,
+    "compiler_sha256": "0c0b987719385f8e242819dfef6a3e97b4b2540ce4035dbc11565df2966bd69e",
+    "build_logs_sha256": {
+      "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exit_code": 0,
+    "binary_sha256": "7136bc6dcb7d77d07895eaf156fbdb1823216f9f1624c8bbf02e53cd6954f1a5",
+    "object_sha256": "85b8646d294a9c878c7443a97931935e104c9bf8e7ac0b82d69869b2e8081d28",
+    "configuration_sha256": "2a9d49a2a6c96631d1520c0672acbde895dfead22a233381cc552a3fc6944a53"
+  },
+  "capture_input": {
+    "report_path": "/home/philip/Projects/DNP3-lin-offline/results/models/lin_read_padding_functional_19_01/read_padding_diagnostic.json",
+    "report_sha256": "ed205f0f9b29f23ab18e591dc324a3a4ed90946397c001cbac56fa81d05162b2",
+    "raw_capture_sha256": "51834460669652ab3e32bc212aa33a1d4f7d806e023c69eccdb0146fe588a339",
+    "compiler_manifest_sha256": "6ac0b675dad649f81e8f28ac0b412e999daaf7665024eb0ede03c968dd50947d",
+    "source_sha256": "3ee226fb469b915203c7c8b1c70245b9acb12c98ca26a76331ea042769766bd2",
+    "diagnostic_source_sha256": "17d429b3ddd9511c585c814585ad0d09b8ce516bedb886cc2d5f7787b8071fb2",
+    "driver_sha256": "73868cec8c582f50a23336a0d15f5cf2d39f159551fe338e9f1c47d804e1086f",
+    "fixture_sha256": "aa98ed4c8bdea04128b7ea53a03ca2ab3f8f6d0c9c2859bcff1faab161feed71",
+    "case_names": [
+      "receiver0-pad0-child0",
+      "receiver0-pad0-child1",
+      "receiver0-pad1-child0",
+      "receiver0-pad1-child1"
+    ],
+    "observed_frame_sha256": [
+      "46ed79997a019f3a6224f8117e426c30cb1ccf41b43445d5784c812ebea284d5",
+      "af7c5d40aedce5fac3f5232bad23fd62da0eabd40b91fec215b2029a31c1153d",
+      "f80e2862670e7d78f58ef9148af921f293d34e8dd7ea577eeedda4d034e12864",
+      "b372e87979b4f6d371ce44d9ad998742acf8f3f5f083f2ecd6fd07ef59a8cdb7"
+    ],
+    "receiver_script_sha256": "30dee3c56f210e3db34cb2b4aa702afe40bad54b863d016c56826e23a7fa17c7",
+    "checker_sha256": "fc7b2f262ff2b2bfbcf6b38862a7fee8b8a4a88c9bc19dcdeb4e9359deb6a697",
+    "proof_scope": "captured x component bytes only; receiver execution not yet established",
+    "original_application_bytes_preserved": true,
+    "original_point_bytes_preserved": true,
+    "original_point_count": 89,
+    "synthetic_indices": [
+      1024,
+      1025,
+      1026,
+      1027,
+      1028
+    ],
+    "native_lengths": [
+      292,
+      85
+    ],
+    "prepared_lengths": [
+      316,
+      93
+    ],
+    "frame_lengths": [
+      24,
+      292,
+      93
+    ],
+    "receiver_fixture": {
+      "path": "lin/fixtures/receiver_source0_01_native.json",
+      "sha256": "ae59acb093d96a10cf7d34d9e8e9eb5f6710885d7d16e1b5344e64a1c456c680",
+      "fragment_index": 0,
+      "source_files": {
+        "native": {
+          "path": "evidence/receiver_source0_01/native/proxy.jsonl",
+          "sha256": "d1969bdaf714b2031ac8da757d3cf41b2a337063ba6c2ac0e310d237e67cb20b"
+        },
+        "prepared": {
+          "path": "evidence/receiver_source0_01/prepared/proxy.jsonl",
+          "sha256": "b95e90bc15cf6fd2ac567faca9992bdaba87659ceac022c065e6762126bb1d0f"
+        },
+        "run": {
+          "path": "evidence/receiver_source0_01/run.json",
+          "sha256": "6c367c87518bb80ad8b8c449132416c0aacc34a94abae0a963698e4706126f5d"
+        },
+        "verification": {
+          "path": "evidence/receiver_source0_01/verification.json",
+          "sha256": "6e919674b74fb03d45d2e7d5c1d4a98379e553c8fd92e84018ea000ac2dbe2bb"
+        }
+      },
+      "endpoint_source_sha256": "d3ca01a354e8550a841a1f8d5c89ed5263176e795dbc43de691ee094cdafeaae",
+      "endpoint_binary_sha256": "7136bc6dcb7d77d07895eaf156fbdb1823216f9f1624c8bbf02e53cd6954f1a5",
+      "scope": "genuine software-endpoint input; candidate output must be captured from SDK",
+      "endpoint_configuration": {
+        "path": "results/builds/lin_receiver_source0_01/configuration_manifest.json",
+        "sha256": "2a9d49a2a6c96631d1520c0672acbde895dfead22a233381cc552a3fc6944a53"
+      }
+    },
+    "carrier_format": "native-first48-compact-tail35-v1",
+    "adapter_sha256": "720ac490049542333cabd2953c6135e0c45ac706386d5341a58fbf2594fe4b41",
+    "reference_driver_sha256": "73868cec8c582f50a23336a0d15f5cf2d39f159551fe338e9f1c47d804e1086f"
+  }
+}

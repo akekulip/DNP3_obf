@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-03T00:01:44.611760+00:00",
+  "scope": "Explicit current source/software regression modules; no compiler/model/hardware qualification. Historical failed E probe and SBO expected-failure diagnostics remain separate.",
+  "modules": [
+    "lin.test_split_n",
+    "lin.test_split_e_guarded",
+    "lin.test_split_x",
+    "lin.test_sbo_pre_t"
+  ],
+  "source_sha256": {
+    "p4/response_only_split_n.p4": "4c1fe06b74f0507770158bc47fb915875ac8a21b3a453e8b182d85c0ace56dc4",
+    "p4/response_only_split_n_compact.p4": "bac8b25c95608568162df55c1767d2b259ad95ad9698b60569472d88984f7734",
+    "p4/response_only_split_e_guarded.p4": "6488d66c434e9620033dc6ffd04a5a59c9aa7775fb6f8b2ae391f9314a621d4a",
+    "p4/response_only_split_x.p4": "31ea08b8887d9659119788f31f74b90078b3923f1ac55b32e313aa9f2609b665",
+    "p4/response_only_sbo_compact_view.p4": "8646c4132f4edf6d7d0a6280a463056adf3c76212804e0544c526269bf3b6622",
+    "lin/test_split_n.py": "8a3edbca3e9db2057379f8f24de1b0ec7dd15ea88c4776f9952b0c7a333307b7",
+    "lin/test_split_e_guarded.py": "3db5e1582d5a8a33e61634b22d7ed7032d9917497151b38ba452a1bf11d850b7",
+    "lin/test_split_x.py": "b3dfd40ca0980d8026c2f9076d4aa0d8ac665721b66cd6ef2c8a4c997ab8cf12",
+    "lin/test_sbo_pre_t.py": "bbad45ba86a40806c51ed8b91d037e45d686426650154ac509fcc16eecd796b9"
+  },
+  "source_sha256_after": {
+    "p4/response_only_split_n.p4": "4c1fe06b74f0507770158bc47fb915875ac8a21b3a453e8b182d85c0ace56dc4",
+    "p4/response_only_split_n_compact.p4": "bac8b25c95608568162df55c1767d2b259ad95ad9698b60569472d88984f7734",
+    "p4/response_only_split_e_guarded.p4": "6488d66c434e9620033dc6ffd04a5a59c9aa7775fb6f8b2ae391f9314a621d4a",
+    "p4/response_only_split_x.p4": "31ea08b8887d9659119788f31f74b90078b3923f1ac55b32e313aa9f2609b665",
+    "p4/response_only_sbo_compact_view.p4": "8646c4132f4edf6d7d0a6280a463056adf3c76212804e0544c526269bf3b6622",
+    "lin/test_split_n.py": "8a3edbca3e9db2057379f8f24de1b0ec7dd15ea88c4776f9952b0c7a333307b7",
+    "lin/test_split_e_guarded.py": "3db5e1582d5a8a33e61634b22d7ed7032d9917497151b38ba452a1bf11d850b7",
+    "lin/test_split_x.py": "b3dfd40ca0980d8026c2f9076d4aa0d8ac665721b66cd6ef2c8a4c997ab8cf12",
+    "lin/test_sbo_pre_t.py": "bbad45ba86a40806c51ed8b91d037e45d686426650154ac509fcc16eecd796b9"
+  },
+  "tests_run": 110,
+  "failures": [],
+  "errors": [],
+  "expected_failures": [
+    [
+      "test_busy_nongrant_is_legacy_equivalent (lin.test_sbo_pre_t.SboPreT.test_busy_nongrant_is_legacy_equivalent)",
+      "Traceback (most recent call last):\n  File \"C:\\Users\\Philip\\OneDrive - University of Rhode Island\\Documents\\ChatGPT\\ONR Slide\\build\\lin_offline\\source\\lin\\test_sbo_pre_t.py\", line 640, in test_busy_nongrant_is_legacy_equivalent\n    self.assertEqual(candidate, legacy)\nAssertionError: Tuples differ: ('drop', None) != ('forward', b'\\x05d&D\\x01\\x00\\x00\\x00/w\\xc0[146 chars]xff')\n\nFirst differing element 0:\n'drop'\n'forward'\n\n- ('drop', None)\n+ ('forward',\n+  b'\\x05d&D\\x01\\x00\\x00\\x00/w\\xc0\\xc0\\x81\\x80\\x00\\x0c\\x01\\x17\\x02\\x01'\n+  b'\\x01\\x01\\xc8\\x00\\x00\\x00\\xc49\\x00\\x00\\x00\\x00\\x00\\x03\\x01\\x01'\n+  b'\\xc8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x8b\\xf7\\x00\\xff\\xff')\n"
+    ],
+    [
+      "test_full_copy_dual_view_fits_parser_depth (lin.test_sbo_pre_t.SboPreT.test_full_copy_dual_view_fits_parser_depth)",
+      "Traceback (most recent call last):\n  File \"C:\\Users\\Philip\\OneDrive - University of Rhode Island\\Documents\\ChatGPT\\ONR Slide\\build\\lin_offline\\source\\lin\\test_sbo_pre_t.py\", line 628, in test_full_copy_dual_view_fits_parser_depth\n    self.assertLessEqual(size + 27, 160)\nAssertionError: 258 not less than or equal to 160\n"
+    ]
+  ],
+  "skips": [],
+  "log_sha256": "01e41c021ee83403627187b6c7caf6199d2e26be970935d26795be0b4a599534",
+  "unittest_success": true,
+  "all_exercised_contracts_passed": false
+}
