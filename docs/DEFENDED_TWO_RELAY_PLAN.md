@@ -121,5 +121,10 @@ Decisions after step 2 (Philip, 4 Nov 2026, answering the T0b findings):
   T0b, T1, T2a, T3, T4 and T6 are committed with tests; T2b, T5 and the device part of `matrix.prepare` wait for b13
   (step 3) by plan. The cold review's findings are fixed (46322f97b, 0aa046f98) and c72's in-place gate passed again
   (7626fa6ef). Step 2 is closed.
+- **Step 4 (common framing), software part: done (55e65000c).** Both relays' integrity images reach 147 + 147 = 294
+  with original objects byte-identical and one g30v4 padding object at reserved indices. dnp3_std, the experiment
+  master's codec and the unchanged OpenDNP3 master accept them (`results/devices/README.md`). P4, TCP mapping,
+  timing and hardware are not qualified. Next: step 5, b13 (runtime shapes, the split re-framing with data CRCs
+  recomputed in x, DF and TSval normalization), planned with Philip before any P4 edit.
   - T0b found two per-packet differences outside the DNP3 payload (IP DF bit; TCP timestamp value), listed in
     `results/devices/README.md`. Whether b13 must rewrite them is Philip's scope decision.

@@ -374,5 +374,10 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
     relay-leg hosts are reported; device files name their observation; the canonical sweep has a committed script.
     Not changed, with reasons in 46322f97b: L2, L5, L6 (a per-device CLRT gate needs Philip's decision).
   - c72 in-place gate rerun: 17/17 rc 0, model_gate_passed (7626fa6ef).
-  - Step 2 is closed. Next (Philip's order): step 3, Dr. Lin's construction procedure for b13 (no fictitious
-    points). Open for Philip: should b13 also rewrite DF and the TCP timestamps (both identify the relay per packet)?
+  - Step 2 is closed. Philip (4 Nov): b13 normalizes DF and TSval; the integrity image equalizes size and frame
+    split (docs/DEFENDED_TWO_RELAY_PLAN.md decisions).
+- Step 4 software part (55e65000c): planner placement='split'; both relays 147 + 147 with one g30v4 padding object;
+  accepted by dnp3_std, the master's dnp3_codec and the unchanged OpenDNP3 master (lin/split_receiver_gate.py,
+  results/devices/split_receiver_20261104). Pre-existing lin failures (split_e*, split_crc_shared, linux_* probes)
+  do not import any file changed here.
+  - Next: plan b13 with Philip (runtime READ shapes, split re-framing with data CRCs recomputed, DF/TSval).
