@@ -1048,7 +1048,8 @@ class Campaign:
                 padded = bool(arm['padding'] and not (name == 'c2' and self.scenario == 'reconnect'))
                 strict = dict(strict_cycle=True, images=standards.sel751_images(build, padded, self.device)) if strict_cycle else {}
                 device = {} if self.device is None else dict(
-                    relay_ip=self.device['identity']['ip'], read_schemas=device_read_schemas(self.device))
+                    relay_ip=self.device['identity']['ip'], read_schemas=device_read_schemas(self.device),
+                    relay_mac=self.device['identity']['mac'])
                 # a padded connection's READ padding must be exactly the build's object (type, range, position)
                 report = relay_check.analyze(directory, port, planned, self.cfg['traffic']['read_schedule'],
                                              **select_only, **strict, **device,

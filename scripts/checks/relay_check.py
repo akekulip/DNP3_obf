@@ -523,7 +523,7 @@ def byte_counts(segments):
 
 
 def analyze(root, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False, images=None,
-            padding=None, relay_ip=None, read_schemas=None):
+            padding=None, relay_ip=None, read_schemas=None, relay_mac=None):
     """strict_cycle adds strict_cycle_wire_checks with images, the arm's {class: response octets}. padding: the
     build's READ padding objects on a padded arm (pins each padding object's type and range)."""
     root = Path(root)
@@ -538,6 +538,11 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
                                             ('in', relay_ip, MASTER_IP, RELAY_PORT, master_port)]:
         segments, _ = wc.parse(root / (direction + '.pcap'))
         segments = [s for s in segments if (s['src'], s['dst'], s['sport'], s['dport']) == (src, dst, sport, dport)]
+        if relay_mac is not None and direction == 'in':
+            # the right physical device behind the IP: the switch preserves the relay's Ethernet source address
+            wrong = sorted({seg['frame'][6:12].hex(':') for seg in segments} - {relay_mac.lower()})
+            if wrong:
+                failures.append('relay Ethernet source %s differs from the device %s' % (', '.join(wrong), relay_mac))
         streams[direction] = segments
         packets[direction] = [packet_record(s) for s in segments]
         if not any(s['flags'] & wc.SYN for s in segments):

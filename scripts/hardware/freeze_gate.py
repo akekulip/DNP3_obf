@@ -309,6 +309,8 @@ def config_closure(configs):
     for path in configs:
         cfg=campaign_base.load_config(path)
         files += [rel(p)for p in endpoint_profiles.native_observation_files(cfg)]
+        if cfg.get('device') is not None:                 # the block's device profile (registry, step 2 T3)
+            files.append(cfg['device']['file'])
     return files
 
 

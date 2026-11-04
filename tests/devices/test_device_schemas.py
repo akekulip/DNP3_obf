@@ -68,3 +68,17 @@ def test_relay_check_accepts_the_sel787_integrity_response_only_with_its_contrac
     default = relay_check.application_observation(request, response, record)
     assert own['failures'] == [], own['failures']
     assert default['failures'] != []
+
+
+def test_relay_check_refuses_a_capture_from_another_physical_device():
+    """On a real b12 capture (SEL-751 at .7), the device MAC check passes for the SEL-751 and fails for the SEL-787's
+    MAC: the wrong device behind the IP is caught (failure #19)."""
+    import glob
+    sys.path[:0] = [str(ROOT / 'scripts/checks')]
+    import relay_check
+    run = glob.glob(str(ROOT / 'results/hardware/blocks/lin_b12_qual_20261104_02_02_d5_reference/physical_relay/combined/*_t0'))[0]
+    port = __import__('json').loads((Path(run) / 'result.json').read_text())['master_port']
+    right = relay_check.analyze(run, port, relay_mac=SEL751['identity']['mac'])
+    wrong = relay_check.analyze(run, port, relay_mac=SEL787['identity']['mac'])
+    assert not any('Ethernet source' in f for f in right['failures'])
+    assert any('Ethernet source 00:30:a7:02:4c:a2 differs from the device 00:30:a7:23:2f:ea' in f for f in wrong['failures'])

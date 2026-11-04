@@ -98,3 +98,26 @@ def test_a_named_device_sets_the_outstation_and_nothing_else_relaxes():
     cfg['endpoint_profile'] = 'sel787'                                        # the class tag stays 'sel751' (R4)
     with pytest.raises(ValueError, match='sel751'):
         endpoint_profiles.validate(cfg)
+
+
+def test_a_symlink_inside_devices_that_points_outside_is_refused(tmp_path):
+    (tmp_path / 'devices').mkdir()
+    outside = tmp_path / 'outside.json'
+    outside.write_bytes((ROOT / SEL787).read_bytes())
+    (tmp_path / 'devices' / 'link.json').symlink_to(outside)
+    cfg = config_for(SEL787)
+    cfg['device'] = dict(file='devices/link.json', sha256=sha(SEL787))
+    with pytest.raises(ValueError, match='outside devices/'):
+        registry.for_config(cfg, tmp_path)
+
+
+def test_the_freeze_binds_the_block_device_file(tmp_path):
+    sys.path[:0] = [str(ROOT / 'scripts/hardware')]
+    import freeze_gate
+    cfg = config_for(SEL787)
+    path = tmp_path / 'block.json'
+    path.write_text(json.dumps(cfg))
+    assert SEL787 in freeze_gate.config_closure([path])
+    plain = tmp_path / 'plain.json'
+    plain.write_text(C72_CONFIG.read_text())
+    assert not any(f.startswith('devices/') for f in freeze_gate.config_closure([plain]))

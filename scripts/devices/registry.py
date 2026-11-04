@@ -43,6 +43,9 @@ def for_config(cfg, root):
     if rel.is_absolute() or rel.parts[:1] != ('devices',) or '..' in rel.parts:
         raise ValueError('config device file must be a path inside devices/: %s' % named['file'])
     path = Path(root) / rel
+    devices = (Path(root) / 'devices').resolve()
+    if devices not in path.resolve().parents:
+        raise ValueError('config device file resolves outside devices/: %s' % path.resolve())
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != named['sha256']:
         raise ValueError('device file %s sha256 %s differs from the bound %s' % (rel, digest, named['sha256']))
