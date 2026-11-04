@@ -54,9 +54,10 @@ def application_from_wire(raw):
     return fragments[0]
 
 
-def application_observation(request_wire, response_wire, record, padding=None):
+def application_observation(request_wire, response_wire, record, padding=None, read_schemas=None):
     """Decode the located wire bytes; master strings are claims to check, never authority. padding: the build's
-    {workload: {group, variation, first, last}} on a padded arm (dnp3_codec.validate_response expect_padding)."""
+    {workload: {group, variation, first, last}} on a padded arm (dnp3_codec.validate_response expect_padding).
+    read_schemas: the block device's READ contracts (scripts/devices/registry.read_schemas); None keeps the codec's."""
     request = application_from_wire(request_wire)
     response = application_from_wire(response_wire)
     failures = []
@@ -70,6 +71,8 @@ def application_observation(request_wire, response_wire, record, padding=None):
         return dict(ok=False, failures=failures, points=[])
     decoded = codec.parse_application_response(response)
     kwargs = dict(expect_seq=request[0] & 15, expect_function=request[1], require_success=True)
+    if read_schemas is not None:
+        kwargs['read_schemas'] = read_schemas
     if operation == 'READ':
         workload = codec.read_workload_for_request(request)
         if record.get('workload') != workload:
@@ -225,12 +228,14 @@ def _strict_label(kind):
     return 'nothing' if kind is None else ' '.join(part for part in kind if part)
 
 
-def _strict_response_problems(request, response, kind, padding=None):
+def _strict_response_problems(request, response, kind, padding=None, read_schemas=None):
     """Complete and successful from the captured bytes: the response fragment validates against its own request
     (sequence, function, READ class objects, or the guarded CROB echo with SUCCESS on points 1 and 3)."""
     if kind[0] == 'malformed request' or len(request) < 2:
         return ['malformed request']             # no application header to validate against
     kwargs = dict(expect_seq=request[0] & 15, expect_function=request[1], require_success=True)
+    if read_schemas is not None:
+        kwargs['read_schemas'] = read_schemas
     problems = []
     if kind[0] == 'READ' and kind[1] in ('mixed', 'integrity'):
         kwargs['expect_read_workload'] = kind[1]
@@ -250,7 +255,7 @@ def _strict_response_problems(request, response, kind, padding=None):
     return problems + codec.validate_response(codec.parse_application_response(response), **kwargs)
 
 
-def strict_cycle_wire_checks(streams, records, expected, images, padding=None):
+def strict_cycle_wire_checks(streams, records, expected, images, padding=None, read_schemas=None):
     """From captured bytes, not master claims, for the strict-cycle plan:
 
     * the logical request transactions (application_transactions of the master stream) are exactly [READ mixed,
@@ -304,7 +309,7 @@ def strict_cycle_wire_checks(streams, records, expected, images, padding=None):
                             'time' % (k, k))
             break
         kind = kinds[k]
-        problems = _strict_response_problems(requests[k]['app'], response['app'], kind, padding)
+        problems = _strict_response_problems(requests[k]['app'], response['app'], kind, padding, read_schemas)
         if problems:
             failures.append(STRICT_CYCLE + 'transaction %d %s: %s' % (k, _strict_label(kind), '; '.join(problems)))
         image = images.get(kind[1] if kind[0] == 'READ' else kind[0]) if kind in STRICT_STEPS else None
@@ -327,7 +332,9 @@ def strict_cycle_wire_checks(streams, records, expected, images, padding=None):
 
 
 def master_checks(master, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False,
-                  padding=None):
+                  padding=None, relay_ip=None, read_schemas=None):
+    """relay_ip / read_schemas: the block device's outstation address and READ contracts; None keeps the SEL-751's."""
+    relay_ip = RELAY_IP if relay_ip is None else relay_ip
     failures = []
     records = master.get('records') or []
     if expected is None:
@@ -348,7 +355,7 @@ def master_checks(master, master_port, expected=None, schedule=None, select_only
     for rec in records:
         if rec.get('outcome') != 'OK':
             failures.append('master transaction failed: ' + str(rec.get('operation')))
-        if rec.get('local_address') != [MASTER_IP, master_port] or rec.get('peer_address') != [RELAY_IP, RELAY_PORT]:
+        if rec.get('local_address') != [MASTER_IP, master_port] or rec.get('peer_address') != [relay_ip, RELAY_PORT]:
             failures.append('actual socket identity missing or mismatched')
         for prefix in ('request', 'response'):
             try:
@@ -365,7 +372,8 @@ def master_checks(master, master_port, expected=None, schedule=None, select_only
                 failures.append(prefix + ' complete wire/frame/application evidence missing or invalid')
         try:
             observation = application_observation(bytes.fromhex(rec.get('request_wire_hex', '')),
-                                                  bytes.fromhex(rec.get('response_wire_hex', '')), rec, padding)
+                                                  bytes.fromhex(rec.get('response_wire_hex', '')), rec, padding,
+                                                  read_schemas)
             failures += [str(rec.get('operation')) + ' application: ' + error
                          for error in observation['failures']]
         except (ValueError, TypeError, codec.TransportError):
@@ -515,17 +523,19 @@ def byte_counts(segments):
 
 
 def analyze(root, master_port, expected=None, schedule=None, select_only=False, strict_cycle=False, images=None,
-            padding=None):
+            padding=None, relay_ip=None, read_schemas=None):
     """strict_cycle adds strict_cycle_wire_checks with images, the arm's {class: response octets}. padding: the
     build's READ padding objects on a padded arm (pins each padding object's type and range)."""
     root = Path(root)
     master = json.loads((root / 'master.json').read_text())
     result = json.loads((root / 'result.json').read_text())
+    relay_ip = RELAY_IP if relay_ip is None else relay_ip      # the block device's outstation (registry)
     failures = master_checks(master, master_port, expected, schedule, select_only=select_only,
-                             **({'strict_cycle': True} if strict_cycle else {}), padding=padding)
+                             **({'strict_cycle': True} if strict_cycle else {}), padding=padding,
+                             relay_ip=relay_ip, read_schemas=read_schemas)
     streams, packets = {}, {}
-    for direction, src, dst, sport, dport in [('out', MASTER_IP, RELAY_IP, master_port, RELAY_PORT),
-                                            ('in', RELAY_IP, MASTER_IP, RELAY_PORT, master_port)]:
+    for direction, src, dst, sport, dport in [('out', MASTER_IP, relay_ip, master_port, RELAY_PORT),
+                                            ('in', relay_ip, MASTER_IP, RELAY_PORT, master_port)]:
         segments, _ = wc.parse(root / (direction + '.pcap'))
         segments = [s for s in segments if (s['src'], s['dst'], s['sport'], s['dport']) == (src, dst, sport, dport)]
         streams[direction] = segments
@@ -546,7 +556,8 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
     if select_only:
         failures += select_only_wire_checks(reassembled['out'], master.get('records', []))
     if strict_cycle:
-        failures += strict_cycle_wire_checks(reassembled, master.get('records') or [], expected, images, padding)
+        failures += strict_cycle_wire_checks(reassembled, master.get('records') or [], expected, images, padding,
+                                             read_schemas)
     for record in master.get('records', []):
         request = locate(reassembled['out'], record.get('request_wire_hex', ''), cursors['out'])
         response = locate(reassembled['in'], record.get('response_wire_hex', ''), cursors['in'])
@@ -567,7 +578,8 @@ def analyze(root, master_port, expected=None, schedule=None, select_only=False, 
         if request and response:
             try:
                 application = application_observation(bytes.fromhex(request['wire_hex']),
-                                                      bytes.fromhex(response['wire_hex']), record, padding)
+                                                      bytes.fromhex(response['wire_hex']), record, padding,
+                                                      read_schemas)
             except (ValueError, TypeError, codec.TransportError) as error:
                 failures.append('captured DNP3 application cannot be decoded: ' + str(error))
         exchanges.append(dict(operation=record.get('operation'), workload=record.get('workload'),

@@ -53,3 +53,23 @@ def for_config(cfg, root):
         raise ValueError('config outstation %s/address %s differs from device %s/address %s' % (
             endpoints.get('outstation_ip'), endpoints.get('read_dst'), identity['ip'], identity['link_address']))
     return device
+
+
+def read_schemas(device):
+    """The READ response contracts this device answers, in dnp3_codec.READ_SCHEMAS form
+    {workload: {(group, variation): range(start, stop + 1)}}:
+    - mixed comes from the campaign's mixed request ranges (the response returns exactly what was asked);
+    - integrity comes from the device's class 0 object map (the integrity READ polls classes 1-3, then 0);
+    - legacy keeps dnp3_codec's single-READ contract unchanged."""
+    mixed = {(r['group'], r['variation']): range(r['start'], r['stop'] + 1)
+             for r in device['profile']['read']['request_ranges']}
+    integrity = {(o['group'], o['variation']): range(o['start'], o['stop'] + 1)
+                 for o in device['identity']['object_map']}
+    return {'legacy': {(10, 2): range(23)}, 'mixed': mixed, 'integrity': integrity}
+
+
+def natives(device):
+    """Native wire octets per class: {mixed, integrity, SELECT, OPERATE}."""
+    n = device['identity']['natives']
+    return dict(mixed=n['mixed']['wire_octets'], integrity=n['integrity']['wire_octets'],
+                SELECT=n['select_operate']['wire_octets'], OPERATE=n['select_operate']['wire_octets'])

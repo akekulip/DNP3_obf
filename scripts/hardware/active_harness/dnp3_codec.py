@@ -367,12 +367,14 @@ PADDING_FIRST_INDEX = 1024
 
 def validate_response(resp: Response, *, expect_seq: int, expect_function: int,
                       expect_points=None, require_success: bool = False,
-                      expect_read_groups=None, expect_read_workload=None, expect_padding=None) -> list:
+                      expect_read_groups=None, expect_read_workload=None, expect_padding=None,
+                      read_schemas=None) -> list:
     """Validate a complete fragment against the entire requested response contract.
 
     READ padding (points at index >= PADDING_FIRST_INDEX) must be one object of padding points only, the first object
     of the fragment (the switch prepends it), contiguous from PADDING_FIRST_INDEX, every octet zero. expect_padding,
-    when given (the build's {group, variation, first, last} for this workload), pins its type and range exactly."""
+    when given (the build's {group, variation, first, last} for this workload), pins its type and range exactly.
+    read_schemas, when given (a device's contracts, scripts/devices/registry.read_schemas), replaces READ_SCHEMAS."""
     problems = list(resp.problems)
     if resp.function != FUNC_RESPONSE:
         problems.append("function 0x%02x, expected 0x81" % resp.function)
@@ -382,13 +384,14 @@ def validate_response(resp: Response, *, expect_seq: int, expect_function: int,
         problems.append("IIN response error bits 0x%04x" % (resp.iin & IIN_ERROR_MASK))
     if expect_function == FUNC_READ:
         workload = expect_read_workload
+        schemas = READ_SCHEMAS if read_schemas is None else read_schemas
         if workload is None:
             groups = set(expect_read_groups) if expect_read_groups is not None else {(10, 2)}
-            workload = next((name for name, schema in READ_SCHEMAS.items() if set(schema) == groups), None)
-        if workload not in READ_SCHEMAS:
+            workload = next((name for name, schema in schemas.items() if set(schema) == groups), None)
+        if workload not in schemas:
             problems.append("unknown READ workload/schema")
             return problems
-        schema = READ_SCHEMAS[workload]
+        schema = schemas[workload]
         actual, padding, padding_objects = {}, {}, []
         for position, obj in enumerate(resp.objects):
             key = (obj["group"], obj["variation"])

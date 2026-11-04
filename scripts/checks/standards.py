@@ -20,12 +20,17 @@ SEL751_IMAGES = {False: {'mixed': 91, 'integrity': 134, 'SELECT': 49, 'OPERATE':
                  True: {'mixed': 141, 'integrity': 158, 'SELECT': 60, 'OPERATE': 60}}
 
 
-def sel751_images(build, padded):
+def sel751_images(build, padded, device=None):
     """Class wire lengths of a configured SEL-751 build: native, or its declared READ images and control image.
 
     A build that declares no read_images (synthetic or c72-era configs) is held to c72's images. Every matrix config
-    declares them, and campaign.py refuses a config whose images differ from its build's profile."""
+    declares them, and campaign.py refuses a config whose images differ from its build's profile. device: the
+    block's device profile (scripts/devices/registry); its natives replace the SEL-751's on unpadded arms."""
     if not padded:
+        if device is not None:
+            n = device['identity']['natives']
+            return dict(mixed=n['mixed']['wire_octets'], integrity=n['integrity']['wire_octets'],
+                        SELECT=n['select_operate']['wire_octets'], OPERATE=n['select_operate']['wire_octets'])
         return dict(SEL751_IMAGES[False])
     if not (build or {}).get('read_images'):
         return dict(SEL751_IMAGES[True])

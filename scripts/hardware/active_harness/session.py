@@ -98,8 +98,9 @@ class Session:
     """One DNP3 TCP connection to one outstation."""
 
     def __init__(self, host: str, port: int = 20000, source_address=None,
-                 connect_timeout_ms: float = 5000.0, verify_crc: bool = True):
+                 connect_timeout_ms: float = 5000.0, verify_crc: bool = True, read_schemas=None):
         self.host, self.port = host, port
+        self.read_schemas = read_schemas            # a device's READ contracts; None keeps dnp3_codec.READ_SCHEMAS
         self.source_address = source_address
         self.connect_timeout_ms = connect_timeout_ms
         self.sock = None
@@ -185,7 +186,8 @@ class Session:
             inferred_workload = read_workload_for_request(application)
             if expect_read_workload is not None and expect_read_workload != inferred_workload:
                 raise ValueError("explicit READ workload differs from request bytes")
-            if expect_read_groups is not None and set(expect_read_groups) != set(READ_SCHEMAS[inferred_workload]):
+            schemas = READ_SCHEMAS if self.read_schemas is None else self.read_schemas
+            if expect_read_groups is not None and set(expect_read_groups) != set(schemas[inferred_workload]):
                 raise ValueError("explicit READ groups differ from request bytes")
             expect_read_workload = inferred_workload
         out.request_wire_hex = frame.hex()
@@ -310,7 +312,7 @@ class Session:
             out.problems.extend(validate_response(resp, expect_seq=out.app_seq,
                 expect_function=out.function, expect_points=expect_points,
                 require_success=require_success, expect_read_groups=expect_read_groups,
-                expect_read_workload=expect_read_workload))
+                expect_read_workload=expect_read_workload, read_schemas=self.read_schemas))
         if matched and self.transport.in_progress:
             out.problems.append("unfinished transport fragment follows matched response")
         if out.problems:

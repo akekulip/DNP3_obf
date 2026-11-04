@@ -472,6 +472,13 @@ MAU_SNAPSHOT_SPEC = re.compile('start=\\d{1,2},end=\\d{1,2}(,[a-z][a-z0-9_.$]*=(
 def q(x):
     return shlex.quote(str(x))
 
+
+def device_read_schemas(device):
+    """The block device's READ contracts (scripts/devices/registry.read_schemas)."""
+    sys.path.insert(0, str(Path(HERE).parent / 'devices'))      # scripts/devices
+    import registry
+    return registry.read_schemas(device)
+
 def switch_tools():
     return [(str(Path(HERE) / name), name) for name in ('restore_ports.py', 'live_snapshot.py', 'observe_program.py', 'switch_slot.py', 'switch_swap.sh', 'launch_composite.sh')] + [(str(Path(HERE).parent / 'model/response_path_cp.py'), 'response_path_cp.py')]
 
@@ -487,6 +494,7 @@ class Campaign:
 
     def __init__(self, cfg, runner_, run_id, arms=None, installer_flags=None, out=print, fixtures=None, paired=None, loss=None, scenario=None, reconnect_policy=None, config_path=None):
         self.cfg, self.rn, self.run_id, self.out = (cfg, runner_, run_id, out)
+        self.device = endpoint_profiles.device_for(cfg)        # the block's relay (registry); None = SEL-751
         if 'diag_mirror' in cfg and (loss is not None or scenario is not None or paired is not None):
             raise ValueError('a diagnostic mirror block runs plain trials only '
                              '(no loss preset, scenario or paired block)')
@@ -1038,10 +1046,12 @@ class Campaign:
                 # strict cycle: the order/binding gate, with this connection's class images (padded or native)
                 build = self.cfg['builds'][arm['build']]
                 padded = bool(arm['padding'] and not (name == 'c2' and self.scenario == 'reconnect'))
-                strict = dict(strict_cycle=True, images=standards.sel751_images(build, padded)) if strict_cycle else {}
+                strict = dict(strict_cycle=True, images=standards.sel751_images(build, padded, self.device)) if strict_cycle else {}
+                device = {} if self.device is None else dict(
+                    relay_ip=self.device['identity']['ip'], read_schemas=device_read_schemas(self.device))
                 # a padded connection's READ padding must be exactly the build's object (type, range, position)
                 report = relay_check.analyze(directory, port, planned, self.cfg['traffic']['read_schedule'],
-                                             **select_only, **strict,
+                                             **select_only, **strict, **device,
                                              padding=build['read_padding_objects'] if padded else None)
                 master = json.loads((Path(directory) / 'master.json').read_text())
                 for direction, packets in report['packets'].items():
@@ -1054,7 +1064,7 @@ class Campaign:
                             report['failures'].append('data header/options differ from selected physical TCP profile')
                 for record in master['records']:
                     operation, workload = (record['operation'], record.get('workload'))
-                    expected = standards.sel751_images(build, padded).get(workload if operation == 'READ' else operation)
+                    expected = standards.sel751_images(build, padded, self.device).get(workload if operation == 'READ' else operation)
                     if len(bytes.fromhex(record.get('response_wire_hex', ''))) != expected:
                         report['failures'].append('response length differs from selected relay image: ' + operation)
                 report['ok'] = not report['failures']

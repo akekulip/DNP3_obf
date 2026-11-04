@@ -130,7 +130,9 @@ def scheduled_read_growth(cfg, arm, reads):
     """External growth of one connection's READs under traffic.read_schedule: sum over the scheduled classes of
     count * (image - native), from the per-class expectation for `reads` (vision_candidate issues the schedule)."""
     order = ('mixed', 'integrity') if cfg['traffic']['read_schedule'] == 'mixed_full' else ('mixed',) if cfg['traffic']['read_schedule'] == 'mixed' else ('integrity',)
-    native = dict(mixed=91, integrity=134)
+    device = base.endpoint_profiles.device_for(cfg) if 'device' in cfg else None
+    native = dict(mixed=91, integrity=134) if device is None else {
+        k: device['identity']['natives'][k]['wire_octets'] for k in ('mixed', 'integrity')}
     images = cfg['builds'][arm['build']]['read_images']
     return sum((images[order[i % len(order)]] - native[order[i % len(order)]] for i in range(reads))) if arm['padding'] else 0
 
