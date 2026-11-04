@@ -85,8 +85,12 @@ commit + D) does not depend on the device.
   model gate for the changed rows.
 - This gives the CLRT fingerprinting result under defence before b13 exists. The size arm waits for b13.
 
-## Decisions for Philip
+## Decisions (Philip, 4 Nov 2026)
 
-1. Common per-class target sizes across devices (recommended), or per-device targets?
-2. The interim timing-only run with b12 first, or wait for b13 and run all arms together?
-3. The profiler's discovery scope: the relay-leg subnet 192.168.10.0/24 only (recommended)?
+1. **Common per-class targets** across devices: mixed 293, integrity 294 for every device.
+2. **Wait for b13.** There is no interim timing-only run. Build the profiler, the multi-device profile rows and b13,
+   then run every arm (off, timing, size, combined) on both relays together.
+3. **Discovery on the relay leg only:** 192.168.10.0/24 over Vision's 25G leg.
+
+Build order: 1 (profiler) → 2 (rows and installer) → 3 (b13 and its gates) → 4 (hardware). Each step is test-first,
+and each ends with its own verification before the next starts.
