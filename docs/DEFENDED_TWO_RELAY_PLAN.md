@@ -1,0 +1,92 @@
+# Defended runs on the SEL-751 and SEL-787, with runtime device profiles (plan, 4 Nov 2026)
+
+Philip's direction: a script builds the profile of any device connected in the range and sends it to the MAU at
+runtime, so the defence adapts to the device instead of being recompiled for it.
+
+## What b12 already does at runtime, and what it does not
+
+| Device-specific item | Where it lives in b12 | Runtime? |
+|---|---|---|
+| DNP3 message shapes: link header, function codes, CROB pair, READ ranges, response user sizes | `scripts/model/profile_rows.py` from `device_profile.json` fills N's and x's profile tables, keyed on message shape | yes |
+| Relay IP and the TCP connection | control-plane connection rows from the config's `endpoints.outstation_ip` | yes |
+| Relay port | `t_RELAY_PORT = 9w64` | compiled; both relays are behind dp64 |
+| READ padding images | `prefix_mx_t` / `prefix_full_t`: `const default_action` with constant LEN, CRC delta, IP length and padding object | **no** |
+
+Measured on 4 Nov, read-only (`results/hardware/native/read_workload_sizes_20261104_01/`):
+
+| Native response | SEL-751 | SEL-787 |
+|---|---|---|
+| READ mixed | 91 | 91 |
+| READ integrity | 134 | 140 (23 analog inputs against 21) |
+| SELECT/OPERATE | 49 | 49 expected (the response echoes the request's CROB pair) |
+
+So b12 covers the SEL-787's mixed READ and its SELECT/OPERATE, but not its integrity READ. Timing (T: release at ACK
+commit + D) does not depend on the device.
+
+## Plan
+
+**1. Device profiler (new `scripts/devices/profile_devices.py`, test-first).**
+- Discovery: RFC 5227 ARP probes over the relay-leg subnet from Vision's 25G leg.
+- For each responder with TCP 20000 open, a read-only first contact:
+  - link address (Request Link Status);
+  - separate ACK or piggybacked (Case A or B);
+  - class 0 object map;
+  - native sizes of the campaign's mixed and integrity READs;
+  - the SELECT/OPERATE response size, derived from the guarded CROB request rather than by sending a SELECT.
+- Each padding plan comes from `lin/padding_planner.py` (Dr. Lin's procedure, padding value 0x00).
+- Output: one `devices/<model>_<mac>.json` in `device_profile.json`'s schema, plus an identity block (IP, MAC, link
+  address, natives, ACK case, image plan).
+- A Case B device is profiled but marked not defendable by T.
+- It lives in a new folder. A new `.py` in `scripts/hardware/` would change the installer file set and every golden
+  that pins it.
+
+**2. Profile rows for several devices.**
+- `profile_rows.rows()` gains one profile per device. The tables key on message shape, so devices with the same
+  shapes share rows and different shapes add rows.
+- Connection rows are emitted per relay IP.
+- The installer writes these rows to the MAU through bfrt at bring-up (`--device-profiles devices/*.json`). The
+  campaign freeze binds the profile files.
+
+**3. b13: runtime padding images (the only P4 change).**
+- `prefix_mx_t` / `prefix_full_t` become tables keyed on the native shape (link LEN and READ class). Their action
+  data carries the prefix LEN, the header CRC delta, the IP length, `len_delta` and the padding object.
+- One action per zero-block count, selected by the row, because the number of padding blocks is structural.
+- Target sizes are common to all devices per class: mixed 293, integrity 294. Then neither size nor CLRT names the
+  device. The planner produces the prefix frame for each native: 202 for 91, 160 for 134, and for 140 whatever it
+  finds.
+- Gates, as for b12:
+  - compile;
+  - stage and PHV report (N stays at 10; x is pipe-1 egress);
+  - `lin/overlay_audit.py`;
+  - the 17-driver model gate, rerun in place (see the gate-admissibility memory);
+  - model drivers for a 140-octet integrity fixture.
+- Risk: x's action-data or PHV room. It is measured by the compile, not assumed.
+
+**4. Hardware.**
+- A smoke test per relay.
+- Then the defended matrix: arms off, timing, size and combined; D = 5, 10, 15 and 20 ms; blocks alternating between
+  the relays.
+- SELECT/OPERATE on points {1, 3} on both relays. Philip: every point on both is safe.
+- Observable:
+  - on padded arms, every READ of a class has the same wire size on both relays (293 and 294) with the declared
+    padding object;
+  - on timing arms, CLRT is D on both relays.
+- Falsifier: a padded size that differs between the relays, or a timing-arm CLRT that is not D.
+- Analysis:
+  - `device_fingerprint.py`, with the pre-deployment and retrained observers per arm;
+  - `device_clustering.py` (Formby's GMM) per arm.
+- Expected: the native result (balanced accuracy 0.73–0.91) falls to about 0.5 for the retrained observer on the
+  timing arms. A retrained balanced-accuracy interval above 0.5 on a timing arm falsifies the defence.
+
+**Interim option, without a new build.**
+- Run the timing arm now on both relays with b12, after adding the SEL-787's 140-octet integrity shape to the profile
+  rows.
+- First prove on the model that b12 holds and releases a 140-octet integrity response correctly. Then rerun the
+  model gate for the changed rows.
+- This gives the CLRT fingerprinting result under defence before b13 exists. The size arm waits for b13.
+
+## Decisions for Philip
+
+1. Common per-class target sizes across devices (recommended), or per-device targets?
+2. The interim timing-only run with b12 first, or wait for b13 and run all arms together?
+3. The profiler's discovery scope: the relay-leg subnet 192.168.10.0/24 only (recommended)?

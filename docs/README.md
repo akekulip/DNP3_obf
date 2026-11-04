@@ -22,3 +22,4 @@ everything is inside this repository; the sibling folders `DNP3-lin-offline`, `D
 | Lane experimental builds and model runs (local only, git-ignored) | `results/builds/{lean,lin}_*`, `results/models/{lean,lin}_*`, `results/candidates/` |
 | Native two-relay CLRT and Formby's two analyses | `results/hardware/native/clrt_two_relays_20261104_01/README.md` |
 | PRT plan (deferred) and relay DNP3 maps | `docs/PRT_PLAN.md`, `results/hardware/native/relay_maps_20261104_01/` |
+| Defended-run plan for both relays (runtime device profiles, b13) | `docs/DEFENDED_TWO_RELAY_PLAN.md`; native READ sizes in `results/hardware/native/read_workload_sizes_20261104_01/` |
