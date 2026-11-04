@@ -332,3 +332,7 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - SEL-787 (DNP3 address 0): separate ACK on 5/5 READs; record results/hardware/native/sel787_first_contact_20261104_02/.
   - Next: Philip decides the scope of device fingerprinting. Native SEL-751 vs SEL-787 is possible now; the defended
     arms need switch support for relay .8.
+- Native CLRT, both relays, 15:17–15:22: 16 alternating blocks × 128 class 0 READs each, all separate ACKs.
+  - Naive Bayes BA 0.73/0.84/0.91 (K 8/32/64). Formby GMM (mean, variance) at chance.
+  - Record and figure: results/hardware/native/clrt_two_relays_20261104_01/.
+  - PRT waits on Philip: control points, unsolicited responses, physical loop.

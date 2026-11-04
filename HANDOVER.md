@@ -52,10 +52,18 @@ project lives in this repository; `docs/README.md` says where the Lin-lane files
 
 ## Open items for Philip (4 Nov)
 
-1. **Device fingerprinting with SEL-751 and SEL-787:** native CLRT for both can be collected now, read-only, through
+1. **Native device fingerprinting, done (4 Nov):** 2,048 class 0 READs per relay, all separate ACKs
+   (`results/hardware/native/clrt_two_relays_20261104_01/README.md`).
+   - Formby's naive Bayes on 200-bin CLRT signatures separates the relays: balanced accuracy 0.73 / 0.84 / 0.91 at
+     K = 8 / 32 / 64.
+   - Formby's full-covariance GMM on (mean, variance) stays at chance (accuracy 0.51–0.59, ARI ≈ 0): it splits
+     windows that contain a long-tail outlier from the rest.
+   - PRT is not measured. It needs SELECT/OPERATE on both relays, unsolicited responses enabled, and a wired
+     output-to-input loop, as in Formby's SEL-751A plus latching-relay setup.
+2. **Device fingerprinting under defence (SEL-751 and SEL-787):** native CLRT for both can be collected now, read-only, through
    the production program. The defended arms need a switch build that serves a second relay identity: the builds
    bind relay 192.168.10.7 on dp64, and both relays now share that port. Decide the scope.
-2. **c76's remaining edits:** its PLAN.md edits are still uncommitted in the working tree; c76's files are in
+3. **c76's remaining edits:** its PLAN.md edits are still uncommitted in the working tree; c76's files are in
    `Archive/c76_wip/`.
 3. **b12 block 10 t2:**
    - `scripts/hardware/vision_run.wait_relay_port_free` matches `:PORT ` in any column of `ss -tan`; it should match

@@ -1,0 +1,231 @@
+{
+ "excluded_piggyback": {
+  "SEL-751": 0,
+  "SEL-787": 0
+ },
+ "feature": "(mean, variance) of CLRT per window of K (Formby Sec. IV-A3)",
+ "inputs": {
+  "SEL-751": {
+   "path": "results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-751.csv",
+   "sha256": "75e63c821c3c18abf4f0a87a0531dff9a0374ac39d05cc5f5d895525d6788cb3"
+  },
+  "SEL-787": {
+   "path": "results/hardware/native/clrt_two_relays_20261104_01/rows/rows_SEL-787.csv",
+   "sha256": "535a6df97be74dca54765e4f197f3bc2fb171e3c2db6f485576730f0f3fe01d3"
+  }
+ },
+ "label": "device",
+ "labels": [
+  "SEL-751",
+  "SEL-787"
+ ],
+ "labels_used_for": "scoring only",
+ "results": [
+  {
+   "ari": -0.000334836142550214,
+   "cluster_to_device": {
+    "0": "SEL-751",
+    "1": "SEL-787"
+   },
+   "feature": "(mean, variance) of CLRT per window",
+   "gmm_means": {
+    "SEL-751": [
+     2.8831217051471545,
+     4.920805209735892
+    ],
+    "SEL-787": [
+     5.655554055384175,
+     131.51763273838102
+    ]
+   },
+   "k": 8,
+   "method": "formby_gmm",
+   "per_class": {
+    "SEL-751": {
+     "accuracy": 0.505859375,
+     "precision": 0.5031315240083507,
+     "recall": 0.94140625
+    },
+    "SEL-787": {
+     "accuracy": 0.505859375,
+     "precision": 0.5454545454545454,
+     "recall": 0.0703125
+    }
+   },
+   "purity": 0.505859375,
+   "summary": {
+    "accuracy": {
+     "average": 0.505859375,
+     "minimum": 0.505859375
+    },
+    "precision": {
+     "average": 0.5242930347314481,
+     "minimum": 0.5031315240083507
+    },
+    "recall": {
+     "average": 0.505859375,
+     "minimum": 0.0703125
+    }
+   },
+   "windows": {
+    "SEL-751": 256,
+    "SEL-787": 256
+   }
+  },
+  {
+   "ari": 0.0032388851294686493,
+   "cluster_to_device": {
+    "0": "SEL-787",
+    "1": "SEL-751"
+   },
+   "feature": "(mean, variance) of CLRT per window",
+   "gmm_means": {
+    "SEL-751": [
+     4.392811149543344,
+     88.24068435717778
+    ],
+    "SEL-787": [
+     2.9134478224698137,
+     6.140740028545233
+    ]
+   },
+   "k": 32,
+   "method": "formby_gmm",
+   "per_class": {
+    "SEL-751": {
+     "accuracy": 0.5390625,
+     "precision": 0.6923076923076923,
+     "recall": 0.140625
+    },
+    "SEL-787": {
+     "accuracy": 0.5390625,
+     "precision": 0.5217391304347826,
+     "recall": 0.9375
+    }
+   },
+   "purity": 0.5390625,
+   "summary": {
+    "accuracy": {
+     "average": 0.5390625,
+     "minimum": 0.5390625
+    },
+    "precision": {
+     "average": 0.6070234113712374,
+     "minimum": 0.5217391304347826
+    },
+    "recall": {
+     "average": 0.5390625,
+     "minimum": 0.140625
+    }
+   },
+   "windows": {
+    "SEL-751": 64,
+    "SEL-787": 64
+   }
+  },
+  {
+   "ari": -0.0030594405594405595,
+   "cluster_to_device": {
+    "0": "SEL-787",
+    "1": "SEL-751"
+   },
+   "feature": "(mean, variance) of CLRT per window",
+   "gmm_means": {
+    "SEL-751": [
+     3.905651704933219,
+     67.56752799888213
+    ],
+    "SEL-787": [
+     2.93670112293986,
+     6.77470093832417
+    ]
+   },
+   "k": 64,
+   "method": "formby_gmm",
+   "per_class": {
+    "SEL-751": {
+     "accuracy": 0.53125,
+     "precision": 0.625,
+     "recall": 0.15625
+    },
+    "SEL-787": {
+     "accuracy": 0.53125,
+     "precision": 0.5178571428571429,
+     "recall": 0.90625
+    }
+   },
+   "purity": 0.53125,
+   "summary": {
+    "accuracy": {
+     "average": 0.53125,
+     "minimum": 0.53125
+    },
+    "precision": {
+     "average": 0.5714285714285714,
+     "minimum": 0.5178571428571429
+    },
+    "recall": {
+     "average": 0.53125,
+     "minimum": 0.15625
+    }
+   },
+   "windows": {
+    "SEL-751": 32,
+    "SEL-787": 32
+   }
+  },
+  {
+   "ari": 0.02446171486813607,
+   "cluster_to_device": {
+    "0": "SEL-751",
+    "1": "SEL-787"
+   },
+   "feature": "(mean, variance) of CLRT per window",
+   "gmm_means": {
+    "SEL-751": [
+     4.0288483570443265,
+     76.06937719158
+    ],
+    "SEL-787": [
+     2.9662710290819976,
+     8.637235305944735
+    ]
+   },
+   "k": 128,
+   "method": "formby_gmm",
+   "per_class": {
+    "SEL-751": {
+     "accuracy": 0.59375,
+     "precision": 1.0,
+     "recall": 0.1875
+    },
+    "SEL-787": {
+     "accuracy": 0.59375,
+     "precision": 0.5517241379310345,
+     "recall": 1.0
+    }
+   },
+   "purity": 0.59375,
+   "summary": {
+    "accuracy": {
+     "average": 0.59375,
+     "minimum": 0.59375
+    },
+    "precision": {
+     "average": 0.7758620689655172,
+     "minimum": 0.5517241379310345
+    },
+    "recall": {
+     "average": 0.59375,
+     "minimum": 0.1875
+    }
+   },
+   "windows": {
+    "SEL-751": 16,
+    "SEL-787": 16
+   }
+  }
+ ],
+ "schema": "device-clustering-v1",
+ "seed": 20261027
+}
