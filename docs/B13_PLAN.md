@@ -80,8 +80,22 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
     - the master's ACK of each image mapped back to the native end, and the close passed.
     - Attempt 01 failed only two bookkeeping records (60/62).
     - This is a diagnostic driver: the SEL-787's rows were added to the default SEL-751 rows on one connection.
-  - Next: the installer and campaign take each block's device rows (x read_profile -> pad_full787 for the
-    SEL-787); then the READ model gate in place for b13, then hardware with Philip's go.
+  - **In-place model gate: PASSED** (4-5 Nov; `results/builds/b13/model_summary_v3.json`, runs
+    `results/lin_runs/b13_gate_20261104_04`). Before it, the template declared the SEL-787 integrity shape
+    (`read_shapes.full_sel787`, from `derive_b13.read_shape`; `python3 scripts/devices/derive_b13.py --template`) and
+    b13 was re-packaged with its compile byte-identical (`results/builds/b13/PACKAGING.md`). The 17 drivers exercise
+    the SEL-751 path; the SEL-787 READs are covered by the 62/62 diagnostic above.
+    - control_timing attempt 02 never started (bf_switchd gRPC not up within launch_model.sh's 15 s; it initialized at
+      19 s against 12 s in attempt 01); attempt 03 passed 417/417 (FAILURE note in the 02 directory, resolved).
+    - `results/analysis/stage_cut/current_build.json` names b13 (stages p0 10/9, p1 7/4; freeze compile check clean).
+  - Installer and campaign take each block's device: `bringup_composite.py --device FILE --integrity-action ACTION`
+    (refused unless the device is the installer's `--relay-ip`); the campaign resolves the action from the build's
+    declared shape before contact (`servable.declared_shape`, `servable.integrity_action`), ships the device file
+    sha-checked, and checks the block's padding per device (`campaign.py`); `matrix.py native-probe --device`.
+  - Next: `matrix.prepare` device blocks; the two-relay READ-only definition (Philip decides repetitions, the READ
+    schedule and the claim scope: with prefix images the integrity framing still differs, 160+134 vs 154+140, so
+    falsifier F1 of `results/analysis/two_device_design/DESIGN.json` cannot pass as written); a native probe per
+    relay; then hardware with Philip's go.
 - **Step 2 (later):** remove SBO, then try the common split on the resources that frees, measured against b12.
 
 ## Goal

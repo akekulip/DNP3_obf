@@ -1,0 +1,21 @@
+2026-11-05T04:52:13Z
+    PID    PPID STAT     ELAPSED %CPU COMMAND
+     28       1 Sl         00:18 24.5 tofino-model --no-cli -d 1 -k 1 -f /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/ports.json --p4-target-config /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/noagent.conf --install-dir /home/philip/bf-sde-9.13.2/install --chip-type 2 --log-dir . --pkt-log-len 256
+     32       1 Rl         00:15 39.4 bf_switchd --install-dir /home/philip/bf-sde-9.13.2/install --conf-file /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/noagent.conf --init-mode=cold --status-port 7777 --background
+State     Recv-Q    Send-Q       Local Address:Port        Peer Address:Port    Process                                                                         
+LISTEN    0         1                  0.0.0.0:7777             0.0.0.0:*        users:(("bf_switchd",pid=32,fd=3))                                             
+LISTEN    0         1                  0.0.0.0:8001             0.0.0.0:*        users:(("tofino-model",pid=28,fd=0))                                           
+LISTEN    0         1024               0.0.0.0:9090             0.0.0.0:*        users:(("bf_switchd",pid=32,fd=13))                                            
+process 28
+__do_sys_pauseState:	S (sleeping)
+VmRSS:	  533984 kB
+Threads:	14
+process 32
+0State:	R (running)
+VmRSS:	 1705372 kB
+Threads:	9
+7f703b285000-7f703b286000 r--p 00000000 08:02 52198408                   /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/pagemap_shim.so
+7f703b286000-7f703b287000 r-xp 00001000 08:02 52198408                   /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/pagemap_shim.so
+7f703b287000-7f703b288000 r--p 00002000 08:02 52198408                   /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/pagemap_shim.so
+7f703b288000-7f703b289000 r--p 00002000 08:02 52198408                   /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/pagemap_shim.so
+7f703b289000-7f703b28a000 rw-p 00003000 08:02 52198408                   /home/philip/Projects/DNP3/results/models/b13/model_control_timing_b13_02/pagemap_shim.so

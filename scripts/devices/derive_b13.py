@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Derive p4/response_only_b13.p4 from b12: both profiled relays' READs, each with its own prefix image.
 
-  python3 scripts/devices/derive_b13.py            # writes p4/response_only_b13.p4
+  python3 scripts/devices/derive_b13.py              # writes p4/response_only_b13.p4
+  python3 scripts/devices/derive_b13.py --template   # declares read_shapes.full_sel787 in p4/profile_template.json
 
 Philip (4 Nov 2026): "only READ and no SBO using the 2 profiled devices"; prefix images first (docs/B13_PLAN.md).
 b12 already serves the SEL-751: mixed 91 -> 293 and integrity 134 -> 294. Every SEL-751 integrity literal in N, E
@@ -16,6 +17,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 B12, B13 = ROOT / 'p4/response_only_b12.p4', ROOT / 'p4/response_only_b13.p4'
 SEL787 = ROOT / 'devices/schweitzer_0030a7232fea.json'
+TEMPLATE = ROOT / 'p4/profile_template.json'
 
 
 def constants(device):
@@ -30,6 +32,35 @@ def constants(device):
                 tail4=blocks[7:] == [4],
                 leff_odd=-(growth + 51) & 0xffffffff, leff_even=-(growth + 52) & 0xffffffff,   # as b12's leff_t
                 neg_native=-device['identity']['natives']['integrity']['wire_octets'] & 0xffffffff)
+
+
+X_INTEGRITY_ACTION = {134: 'x_Egress.pad_full', 140: 'x_Egress.pad_full787'}     # b13's x action per native
+
+
+def read_shape(device, cls):
+    """The package template's read_shapes entry for one device READ class, from the device file and the planner
+    (for the SEL-751 integrity it must equal the template's 'full'). An integrity shape names b13's x action."""
+    import sys
+    sys.path[:0] = [str(ROOT / 'lin'), str(ROOT / 'scripts/devices')]
+    import padding_planner as planner
+    import probe_agent
+    native = device['identity']['natives'][cls]
+    image = device['images'][cls]
+    sw = image['switch']
+    wire = bytes.fromhex(native['native_hex'])
+    plan = planner.plan_padding(wire, image['target'], placement='prefix', padding_octet=image['padding_octet'])
+    [pad] = plan['insertions']
+    objects = device['profile']['read']['request_full' if cls == 'integrity' else 'request_ranges']
+    request = probe_agent.read_request(objects, 0, 0, dst=0, src=1)
+    shape = dict(native_total=native['wire_octets'], native_link_len=native['frames'][0] + 5,
+                 native_ip_len=20 + 32 + native['wire_octets'], target=image['target'], frames_out=sw['frames'],
+                 added=sw['len_delta'], padding_points=pad['point_count'],
+                 padding_indices=[pad['first_index'], pad['last_index']], prefix_link_len=sw['prefix_link_len'],
+                 request_len=len(request), request_link_len=request[2], request_ip_len=20 + 32 + len(request),
+                 request_objects=b''.join(probe_agent.object_header(o) for o in objects).hex())
+    if cls == 'integrity':
+        shape['x_action'] = X_INTEGRITY_ACTION[native['wire_octets']]
+    return shape
 
 
 def derive(text, c):
@@ -116,6 +147,19 @@ def derive(text, c):
     return text
 
 
+def declare_shapes(template_text, sel787):
+    """The package template with the SEL-787 integrity shape b13 serves (read_shape), every other byte kept."""
+    template = json.loads(template_text)
+    template['read_shapes']['full_sel787'] = read_shape(sel787, 'integrity')
+    return json.dumps(template, indent=2) + '\n'
+
+
 if __name__ == '__main__':
-    B13.write_text(derive(B12.read_text(), constants(json.loads(SEL787.read_text()))))
-    print('wrote', B13)
+    import sys
+    device = json.loads(SEL787.read_text())
+    if sys.argv[1:] == ['--template']:
+        TEMPLATE.write_text(declare_shapes(TEMPLATE.read_text(), device))
+        print('wrote', TEMPLATE)
+    else:
+        B13.write_text(derive(B12.read_text(), constants(device)))
+        print('wrote', B13)

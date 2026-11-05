@@ -1,0 +1,805 @@
+{
+ "build": "b13",
+ "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+ "generated_by": "scripts/model/model_summary.py (v3)",
+ "required_drivers": [
+  "smoke",
+  "packets",
+  "rearm",
+  "dup",
+  "repeat",
+  "select_lifecycle",
+  "control_timing",
+  "contention",
+  "abort",
+  "policy",
+  "policy_boundary",
+  "two_read_robust",
+  "smoke_sizeoff",
+  "abandon",
+  "relay_sbo",
+  "fin_busy",
+  "response_ready"
+ ],
+ "qualification": "model_gate_passed",
+ "blocked_reasons": [],
+ "latest_by_driver": {
+  "abandon": "model_abandon_b13_02",
+  "abort": "model_abort_b13_02",
+  "contention": "model_contention_b13_02",
+  "control_timing": "model_control_timing_b13_03",
+  "dup": "model_dup_b13_02",
+  "fin_busy": "model_fin_busy_b13_01",
+  "packets": "model_packets_b13_01",
+  "policy": "model_policy_b13_01",
+  "policy_boundary": "model_policy_boundary_b13_01",
+  "rearm": "model_rearm_b13_01",
+  "relay_sbo": "model_relay_sbo_b13_01",
+  "repeat": "model_repeat_b13_01",
+  "response_ready": "model_response_ready_b13_01",
+  "select_lifecycle": "model_select_lifecycle_b13_01",
+  "smoke": "model_smoke_b13_01",
+  "smoke_sizeoff": "model_smoke_sizeoff_b13_01",
+  "two_read_robust": "model_two_read_robust_b13_01"
+ },
+ "runs": [
+  {
+   "run": "model_abandon_b13_01",
+   "driver": "abandon",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "12d140987ef48fdc0febb04a27470b05adb23d5d72211af34e570f4e48220252",
+   "exit_code": 0,
+   "passed": 12,
+   "total": 12,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "abandon_results.json"
+   ],
+   "driver_source_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "executed_driver_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": []
+  },
+  {
+   "run": "model_abandon_b13_02",
+   "driver": "abandon",
+   "attempt": 2,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 12,
+   "total": 12,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "abandon_results.json"
+   ],
+   "driver_source_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "executed_driver_sha256": "2288caa3ba9da600c202c51b3f857763acb60d6b8dbffb48fddf971bac35c1cf",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_abort_b13_01",
+   "driver": "abort",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "1d129d64f9b623dcae1569e5f3ca06385a548b7d5f89805a47a3c25827c71853",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "12d140987ef48fdc0febb04a27470b05adb23d5d72211af34e570f4e48220252",
+   "exit_code": 0,
+   "passed": 84,
+   "total": 84,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "abort_results.json"
+   ],
+   "driver_source_sha256": "1d129d64f9b623dcae1569e5f3ca06385a548b7d5f89805a47a3c25827c71853",
+   "executed_driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "sections": [
+    "abort"
+   ],
+   "abort_negative_failures": [],
+   "provenance_problems": [],
+   "failure_notes": []
+  },
+  {
+   "run": "model_abort_b13_02",
+   "driver": "abort",
+   "attempt": 2,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "1d129d64f9b623dcae1569e5f3ca06385a548b7d5f89805a47a3c25827c71853",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 84,
+   "total": 84,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "abort_results.json"
+   ],
+   "driver_source_sha256": "1d129d64f9b623dcae1569e5f3ca06385a548b7d5f89805a47a3c25827c71853",
+   "executed_driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "sections": [
+    "abort"
+   ],
+   "abort_negative_failures": [],
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_contention_b13_01",
+   "driver": "contention",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "12d140987ef48fdc0febb04a27470b05adb23d5d72211af34e570f4e48220252",
+   "exit_code": 0,
+   "passed": 457,
+   "total": 457,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "contention_results.json"
+   ],
+   "driver_source_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "executed_driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "sections": "all",
+   "provenance_problems": [],
+   "failure_notes": []
+  },
+  {
+   "run": "model_contention_b13_02",
+   "driver": "contention",
+   "attempt": 2,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 457,
+   "total": 457,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "contention_results.json"
+   ],
+   "driver_source_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "executed_driver_sha256": "863cab405bd3e601b5f36da36556db882b16905c3bf150427a19bff77f7e6f8e",
+   "sections": "all",
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_control_timing_b13_01",
+   "driver": "control_timing",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "12d140987ef48fdc0febb04a27470b05adb23d5d72211af34e570f4e48220252",
+   "exit_code": 0,
+   "passed": 417,
+   "total": 417,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "control_timing_results.json"
+   ],
+   "driver_source_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "executed_driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": []
+  },
+  {
+   "run": "model_control_timing_b13_02",
+   "driver": "control_timing",
+   "attempt": 2,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 3,
+   "passed": null,
+   "total": null,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [],
+   "driver_source_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "executed_driver_sha256": null,
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [
+    {
+     "note": "FAILURE_switchd_grpc_startup.md",
+     "resolution": "model_control_timing_b13_03",
+     "disclosed_exception_after": null
+    }
+   ]
+  },
+  {
+   "run": "model_control_timing_b13_03",
+   "driver": "control_timing",
+   "attempt": 3,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 417,
+   "total": 417,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "control_timing_results.json"
+   ],
+   "driver_source_sha256": "03168256295ed7557c7fa534ad6f4c7510c8198cf91f7ed458abf2bb78167e5a",
+   "executed_driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_dup_b13_01",
+   "driver": "dup",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "db8d806fbcd9128207663e4fa6d27664a25ced67789e50dfb9501cfefa154a5c",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "12d140987ef48fdc0febb04a27470b05adb23d5d72211af34e570f4e48220252",
+   "exit_code": 0,
+   "passed": 308,
+   "total": 308,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "dup_results.json"
+   ],
+   "driver_source_sha256": "db8d806fbcd9128207663e4fa6d27664a25ced67789e50dfb9501cfefa154a5c",
+   "executed_driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": []
+  },
+  {
+   "run": "model_dup_b13_02",
+   "driver": "dup",
+   "attempt": 2,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "db8d806fbcd9128207663e4fa6d27664a25ced67789e50dfb9501cfefa154a5c",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 308,
+   "total": 308,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "dup_results.json"
+   ],
+   "driver_source_sha256": "db8d806fbcd9128207663e4fa6d27664a25ced67789e50dfb9501cfefa154a5c",
+   "executed_driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_fin_busy_b13_01",
+   "driver": "fin_busy",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "148a410aedffe67edf0f9b4b3ac931c7c1dc3b0e9decbfe99fa3002b381f9912",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 193,
+   "total": 193,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "fin_busy_results.json"
+   ],
+   "driver_source_sha256": "148a410aedffe67edf0f9b4b3ac931c7c1dc3b0e9decbfe99fa3002b381f9912",
+   "executed_driver_sha256": "148a410aedffe67edf0f9b4b3ac931c7c1dc3b0e9decbfe99fa3002b381f9912",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_packets_b13_01",
+   "driver": "packets",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "885251c405ad82ee893abad430c2693ea1e716cbf8733780408d414a9a11d986",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 763,
+   "total": 763,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "packet_results.json"
+   ],
+   "driver_source_sha256": "885251c405ad82ee893abad430c2693ea1e716cbf8733780408d414a9a11d986",
+   "executed_driver_sha256": "885251c405ad82ee893abad430c2693ea1e716cbf8733780408d414a9a11d986",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_policy_b13_01",
+   "driver": "policy",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "2a752989d4bae0903bb89a16b9ffc355e05abb7aa5d456f65ab2e3d9a9a0e58d",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 281,
+   "total": 281,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "packet_results.json"
+   ],
+   "driver_source_sha256": "2a752989d4bae0903bb89a16b9ffc355e05abb7aa5d456f65ab2e3d9a9a0e58d",
+   "executed_driver_sha256": "2a752989d4bae0903bb89a16b9ffc355e05abb7aa5d456f65ab2e3d9a9a0e58d",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_policy_boundary_b13_01",
+   "driver": "policy_boundary",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "da5a0dbe9692530a805a3a277788b2e004c1c59a110be905abc7cd648756d120",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 206,
+   "total": 206,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "packet_results.json"
+   ],
+   "driver_source_sha256": "da5a0dbe9692530a805a3a277788b2e004c1c59a110be905abc7cd648756d120",
+   "executed_driver_sha256": "2a752989d4bae0903bb89a16b9ffc355e05abb7aa5d456f65ab2e3d9a9a0e58d",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_rearm_b13_01",
+   "driver": "rearm",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "77e0706e0a4583344e49f1be97b08ef67d948d0b28d83611db2ba82d6af8f936",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 1558,
+   "total": 1558,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "rearm_results.json"
+   ],
+   "driver_source_sha256": "77e0706e0a4583344e49f1be97b08ef67d948d0b28d83611db2ba82d6af8f936",
+   "executed_driver_sha256": "77e0706e0a4583344e49f1be97b08ef67d948d0b28d83611db2ba82d6af8f936",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_relay_sbo_b13_01",
+   "driver": "relay_sbo",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "93164d08d7568e728ed7bd48653427d744d6cb8f5d013c5e2820afbf195a0b05",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 1069,
+   "total": 1069,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "relay_sbo_results.json"
+   ],
+   "driver_source_sha256": "93164d08d7568e728ed7bd48653427d744d6cb8f5d013c5e2820afbf195a0b05",
+   "executed_driver_sha256": "93164d08d7568e728ed7bd48653427d744d6cb8f5d013c5e2820afbf195a0b05",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_repeat_b13_01",
+   "driver": "repeat",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "e12e85a7195c65f3401bd61b3628cb4a6240b812976ee450ddc705bb594b395b",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 526,
+   "total": 526,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "repeat_results.json"
+   ],
+   "driver_source_sha256": "e12e85a7195c65f3401bd61b3628cb4a6240b812976ee450ddc705bb594b395b",
+   "executed_driver_sha256": "e12e85a7195c65f3401bd61b3628cb4a6240b812976ee450ddc705bb594b395b",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_response_ready_b13_01",
+   "driver": "response_ready",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 838,
+   "total": 838,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "response_ready_results.json"
+   ],
+   "driver_source_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "executed_driver_sha256": "d8df16c45b90c73a6330188fb51dacbaf4bdcad48094eb3a1fff620fa99da94a",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_select_lifecycle_b13_01",
+   "driver": "select_lifecycle",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "d2b0ecff67cc53440fd580ad5cd8fb85c6859789bd093d880d46de1d100c6504",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 146,
+   "total": 146,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "select_lifecycle_results.json"
+   ],
+   "driver_source_sha256": "d2b0ecff67cc53440fd580ad5cd8fb85c6859789bd093d880d46de1d100c6504",
+   "executed_driver_sha256": "d2b0ecff67cc53440fd580ad5cd8fb85c6859789bd093d880d46de1d100c6504",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_smoke_b13_01",
+   "driver": "smoke",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "c09b0fd023364f19ba755636962ea09df8c9636bfb028e0fde7dc7ecd7ac24cd",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 30,
+   "total": 30,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "smoke_results.json"
+   ],
+   "driver_source_sha256": "c09b0fd023364f19ba755636962ea09df8c9636bfb028e0fde7dc7ecd7ac24cd",
+   "executed_driver_sha256": "c09b0fd023364f19ba755636962ea09df8c9636bfb028e0fde7dc7ecd7ac24cd",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_smoke_sizeoff_b13_01",
+   "driver": "smoke_sizeoff",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "ddb11f9e8c953e7dadb4e5ad3bc4317b98fd8494fc77410bd0c3527466523dc0",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 30,
+   "total": 30,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "smoke_results.json"
+   ],
+   "driver_source_sha256": "ddb11f9e8c953e7dadb4e5ad3bc4317b98fd8494fc77410bd0c3527466523dc0",
+   "executed_driver_sha256": "c09b0fd023364f19ba755636962ea09df8c9636bfb028e0fde7dc7ecd7ac24cd",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  },
+  {
+   "run": "model_two_read_robust_b13_01",
+   "driver": "two_read_robust",
+   "attempt": 1,
+   "source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+   "driver_sha256": "b6c8e07cd811086ff7bea4999024300012e3aa115d4c41272c20e2410774e7ce",
+   "milestone": "current",
+   "pb_injected": null,
+   "supported_profile_sha256": "b5f75d1c2239d2fc554edf0b0c49158b6e6041e956afed720c50de331ee77378",
+   "exit_code": 0,
+   "passed": 181,
+   "total": 181,
+   "failed": [],
+   "unresolved_failure_notes": [],
+   "results_files": [
+    "robust_results.json"
+   ],
+   "driver_source_sha256": "b6c8e07cd811086ff7bea4999024300012e3aa115d4c41272c20e2410774e7ce",
+   "executed_driver_sha256": "b6c8e07cd811086ff7bea4999024300012e3aa115d4c41272c20e2410774e7ce",
+   "sections": null,
+   "provenance_problems": [],
+   "failure_notes": [],
+   "dependency_problems": []
+  }
+ ],
+ "note": "every attempt listed; a driver is judged by its latest attempt; an earlier pass never stands in for a later failure",
+ "summary_version": "model-summary-v3-20261017",
+ "disclosed_unresolved": [],
+ "compiled_t_state_audit": {
+  "banks_by_register": {
+   "t_Ingress.ack_commit_at_reg": [
+    4
+   ],
+   "t_Ingress.ack_commit_gen_reg": [
+    4
+   ],
+   "t_Ingress.ack_done_reg": [
+    3
+   ],
+   "t_Ingress.child_seen0_reg": [
+    2
+   ],
+   "t_Ingress.cur_epoch_reg": [
+    0
+   ],
+   "t_Ingress.gen_alloc_reg": [
+    1
+   ],
+   "t_Ingress.resp_done_reg": [
+    5
+   ]
+  },
+  "problems": [],
+  "layout": {
+   "N": {
+    "occupied_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "occupied_count": 10,
+    "maximum_occupied_stage": 9
+   },
+   "E": {
+    "occupied_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "occupied_count": 9,
+    "maximum_occupied_stage": 8
+   },
+   "T": {
+    "occupied_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "occupied_count": 7,
+    "maximum_occupied_stage": 6
+   },
+   "p1_egress": {
+    "occupied_indices": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "occupied_count": 4,
+    "maximum_occupied_stage": 3
+   }
+  },
+  "context_sha256": "62568ee68da4a446c8b08afcc48c8de2c4a4edabe9a4e4bc50db4b7b29e65cd7",
+  "context_sha256_by_pipeline": {
+   "p0": "a2b665c37dd5120b8a28053d1e37fda0b2e8ad089301b69b68aaed748af4c297",
+   "p1": "62568ee68da4a446c8b08afcc48c8de2c4a4edabe9a4e4bc50db4b7b29e65cd7"
+  }
+ },
+ "provenance_limitations": [],
+ "stimulus_by_driver": {
+  "abandon": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "abort": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "contention": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "control_timing": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "dup": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "fin_busy": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "packets": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "policy": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "policy_boundary": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "rearm": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "relay_sbo": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "repeat": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "response_ready": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "select_lifecycle": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "smoke": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "smoke_sizeoff": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  },
+  "two_read_robust": {
+   "REPEAT_CYCLES": "64",
+   "REPEAT_TIMED_CYCLES": "3",
+   "ABANDON_T": "0",
+   "MODEL_SDE": "/home/philip/bf-sde-9.13.2"
+  }
+ },
+ "coverage_not_established": [
+  {
+   "driver": "abandon",
+   "scenario": "abandoned SELECT with timing enabled (ABANDON_T=1)",
+   "recorded": "0"
+  }
+ ]
+}

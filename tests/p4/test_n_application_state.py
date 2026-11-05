@@ -10,7 +10,9 @@ import random
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = (ROOT / 'p4/response_only.p4').read_text()
+# c72's layout proofs read c72's committed build input: p4/response_only.p4 is b13 since 4 Nov 2026 (b12's
+# restructured N/E; b13 adds SEL-787 twins, e.g. a 4th acct_t grant row, still at front_ret 0)
+SOURCE = (ROOT / 'results/builds/c72/response_only.p4').read_text()
 N = SOURCE.split('control n_Ingress(')[1].split('control n_IgDeparser(')[0]
 CONTROL = tuple((function << 8) | app for function in (3, 4) for app in range(0xc0, 0xd0))
 READ = tuple(shape | seq for shape in (0x100, 0x200) for seq in range(16))

@@ -5,6 +5,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# c72's layout proofs read c72's committed build input: p4/response_only.p4 is b13 since 4 Nov 2026 (b12's
+# restructured N/E; b13 adds SEL-787 twins, e.g. a 4th acct_t grant row, still at front_ret 0)
+C72 = ROOT/'results/builds/c72/response_only.p4'
 WIDTHS = (8, 3, 1, 32, 32, 32, 2, 8, 32, 1, 2, 8, 32)
 OLD_FIELDS = ('m.kind','m.sequence_valid','m.matched','m.observed','m.client_diff','m.server_diff',
               'm.direction','hdr.tcp.flags','m.new_seq','m.same_syn','m.retry','hdr.dl.len','m.diff_application')
@@ -28,7 +31,7 @@ def lookup(rows, values):
     return 'NoAction', ''
 
 def current_rows():
-    source = (ROOT/'p4/response_only.p4').read_text()
+    source = C72.read_text()
     table = re.search(r'\btable first_event\{.*?const entries=\{(.*?)\}\}', source, re.S).group(1)
     return [(key.split(','), action, argument) for key, action, argument in
             re.findall(r'\(([^()]*)\):([a-zA-Z_0-9]+)\(([^()]*)\);', table)]
@@ -38,7 +41,7 @@ def test_close_phase_fusion_preserves_event_and_authority():
     old = compile_rows(frozen['first_event'], WIDTHS)
     close = compile_rows(frozen['close_phase'], (8,2,16,32))
     definitions = current_rows()
-    source = (ROOT/'p4/response_only.p4').read_text()
+    source = C72.read_text()
     key_text = re.search(r'\btable first_event\{key=\{([^}]+)\}', source).group(1)
     fields = [part.split(':')[0] for part in key_text.split(';') if part]
     fused = 'm.diff_real_links' in fields

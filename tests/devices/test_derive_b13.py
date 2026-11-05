@@ -36,3 +36,15 @@ def test_b13_adds_the_sel787_twins_and_keeps_every_b12_line():
     assert len(changed) == 6 and all('size' in line or 'm.full == 1w0' in line or 'state ip_len' in line
                                      for line in changed), changed   # 4 table sizes, x's ip_len select, x's dispatch
     assert B12.count('32w0xffffff7a') == b13.count('32w0xffffff74')   # every -134 entry has its -140 twin
+
+
+def test_the_canonical_files_are_what_derive_b13_writes():
+    """p4/response_only.p4 (canonical since 4 Nov), p4/response_only_b13.p4 and the template's SEL-787 shape all come
+    from derive_b13; none may drift from it."""
+    b13 = d.derive(B12, d.constants(SEL787))
+    assert (ROOT / 'p4/response_only_b13.p4').read_text() == b13 == (ROOT / 'p4/response_only.p4').read_text()
+    template = (ROOT / 'p4/profile_template.json').read_text()
+    assert d.declare_shapes(template, SEL787) == template                    # already declared, nothing else changes
+    without = json.loads(template)
+    del without['read_shapes']['full_sel787']
+    assert d.declare_shapes(json.dumps(without), SEL787) == template         # and this is how it was declared

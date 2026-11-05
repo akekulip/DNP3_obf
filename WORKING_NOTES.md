@@ -393,4 +393,12 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
     At D=5 ms, 20.4% / 12.2% of native CLRTs exceed D: b13's handling of late responses decides that leak.
 - b13 (Philip 4 Nov: READ only, no SBO, two relays, prefix first): derived from b12 (fd6bc13f2), made canonical
   (8e1031d3a), model diagnostic 62/62 with both relays' real bytes (results/models/b13_diag/model_b13_read_02).
-  Next: installer/campaign device rows, in-place READ model gate for b13, then hardware on Philip's go.
+  - 4-5 Nov: the template declares the SEL-787 integrity shape (`derive_b13.py --template`), b13 re-packaged with
+    its compile byte-identical (results/builds/b13/PACKAGING.md). **b13's in-place 17-driver model gate passed**
+    (results/builds/b13/model_summary_v3.json; runs results/lin_runs/b13_gate_20261104_04; control_timing 02 was a
+    bf_switchd start-up timeout, FAILURE note resolved by 03). results/analysis/stage_cut/current_build.json -> b13.
+  - Installer and campaign take a block's device (bringup_composite --device/--integrity-action; servable shapes;
+    campaign.py per-device padding; matrix native-probe --device). Gate run 03 was refused because the c72 template
+    fixture rewrote p4/profile_template.json; the fixture now redirects reads and never writes the file.
+  - Next: matrix.prepare device blocks; then the b13 two-relay READ-only definition (Philip: repetitions, READ
+    schedule, claim scope given per-device framing), native probe per relay and hardware on Philip's go.

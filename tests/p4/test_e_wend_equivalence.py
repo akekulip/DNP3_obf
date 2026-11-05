@@ -2,7 +2,7 @@
 
 The independent reference is the previous 32-bit operation: return old_wend + qx,
 then add t to stored wend only on a commit. These checks do not replace SDK/model
-or hardware validation. They use only the current P4 and no retained build files.
+or hardware validation. They use c72's P4 (its committed build input) and no other retained build files.
 """
 import ast
 import itertools
@@ -13,7 +13,9 @@ import re
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = (ROOT / 'p4/response_only.p4').read_text()
+# c72's layout proofs read c72's committed build input: p4/response_only.p4 is b13 since 4 Nov 2026, whose N/E b12
+# restructured (the early-commit classifier no longer has c72's 16-field key). The grant invariant runs on both.
+SOURCE = (ROOT / 'results/builds/c72/response_only.p4').read_text()
 PARSER = SOURCE.split('parser r_EgParser(')[1].split('control r_Egress(')[0]
 EGRESS = SOURCE.split('control r_Egress(')[1].split('control r_EgDeparser(')[0]
 MASK = 0xffffffff
@@ -33,8 +35,8 @@ def block(text, pattern):
     return text[start + 1:end]
 
 
-def rows(name):
-    table = block(EGRESS, r'\btable\s+' + name + r'\b')
+def rows(name, egress=EGRESS):
+    table = block(egress, r'\btable\s+' + name + r'\b')
     entries = block(table, r'\bconst\s+entries\s*=')
     entries = re.sub(r'\(bit<\d+>\)', '', entries)
     return [(tuple(k.strip() for k in key.split(',')), action)
@@ -90,18 +92,23 @@ def salu(name):
     return assignments(block(outer, r'\bvoid\s+apply\('))
 
 
-def test_grant_implies_zero_frontier_from_its_actual_writers():
-    assert len(re.findall(r'm\.grant\s*=', PARSER + EGRESS)) == 2
-    assert re.search(r'm\.grant\s*=\s*\(bit<1>\)\(0\)', PARSER)
-    assert re.search(r'm\.grant\s*=\s*\(bit<1>\)\(acct_try\.execute\(m.idx\)\)', EGRESS)
-    table = block(EGRESS, r'\btable\s+acct_t\b')
+@pytest.mark.parametrize('path,granting_rows', [('results/builds/c72/response_only.p4', 3),
+                                                ('p4/response_only.p4', 4)])   # b13: + the SEL-787 integrity row
+def test_grant_implies_zero_frontier_from_its_actual_writers(path, granting_rows):
+    source = (ROOT / path).read_text()
+    parser = source.split('parser r_EgParser(')[1].split('control r_Egress(')[0]
+    egress = source.split('control r_Egress(')[1].split('control r_EgDeparser(')[0]
+    assert len(re.findall(r'm\.grant\s*=', parser + egress)) == 2
+    assert re.search(r'm\.grant\s*=\s*\(bit<1>\)\(0\)', parser)
+    assert re.search(r'm\.grant\s*=\s*\(bit<1>\)\(acct_try\.execute\(m.idx\)\)', egress)
+    table = block(egress, r'\btable\s+acct_t\b')
     keys = re.findall(r'([\w.]+)\s*:\s*(?:exact|ternary)', block(table, r'\bkey\s*='))
     frontier = keys.index('m.front_ret')
-    grants = [key for key, action in rows('acct_t') if action == 'do_acct_try']
-    assert len(grants) == 3
+    grants = [key for key, action in rows('acct_t', egress) if action == 'do_acct_try']
+    assert len(grants) == granting_rows
     assert all(key[frontier] == '0' for key in grants)
-    assert len(re.findall(r'm\.front_ret\s*=', EGRESS)) == 1
-    apply = EGRESS[EGRESS.rindex('    apply {'):]
+    assert len(re.findall(r'm\.front_ret\s*=', egress)) == 1
+    apply = egress[egress.rindex('    apply {'):]
     assert apply.index('front_t.apply();') < apply.index('acct_t.apply();') < apply.index('img_wend_t.apply();')
 
 

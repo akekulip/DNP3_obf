@@ -32,6 +32,9 @@ import json, os, sys, time, types
 from pathlib import Path
 root = Path.cwd(); MODEL = root / 'scripts/model'
 sys.path[:0] = [str(MODEL), str(root / 'scripts/checks'), str(root / 'scripts/hardware')]
+sys.path.insert(0, str(root / 'tests/hardware'))
+import historical_template; historical_template.redirect_from_env()     # c72's template, if the test exported it
+sys.path.remove(str(root / 'tests/hardware'))
 import model_driver
 spec = json.loads(sys.stdin.read())
 baseline = set(sys.modules)
