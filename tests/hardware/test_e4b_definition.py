@@ -40,7 +40,7 @@ LATER = {'strict_cycle_c72_d20', 'strict_cycle_c72_d5', 'diag_e2_combined',
          'strict_cycle_c75_d20', 'strict_cycle_c75_d5', 'diag_e2_combined_c75', 'diag_e2_off_c75',
          'recovery_c75_r1', 'recovery_c75_r2', 'recovery_c75_r3', 'e4b_select_only_c75',
          # b13 two-relay READ-only draft (tests/devices/test_matrix_device.py)
-         'b13_two_relay_read', 'b13_two_relay_eval'}
+         'b13_two_relay_read', 'b13_two_relay_eval', 'b13_two_relay_eval_cont'}
 LAB = json.loads((matrix.HERE / 'lab.json').read_text())
 TEMPLATE = next(block for block in LAB['blocks'] if block['id'] == '10_d20_loss_full')
 REGISTERED = DESIGN['block']

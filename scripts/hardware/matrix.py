@@ -67,6 +67,8 @@ SELECT_ONLY = ('e4b_select_only', 'e4b_select_only_c74', 'e4b_select_only_c75')
 DEFINITIONS['b13_two_relay_read'] = dict(file='lab_b13_two_relay.json', blocks=10, exchanges=1304)
 # b13 two-relay evaluation (scripts/hardware/lab_b13_two_relay_eval.json), approved 5 Nov: 16 repetitions, READ only
 DEFINITIONS['b13_two_relay_eval'] = dict(file='lab_b13_two_relay_eval.json', blocks=128, exchanges=33280)
+# its continuation (Philip, 5 Nov): _01 stopped after block 77 on an unrelated port; blocks e079-e128 unchanged
+DEFINITIONS['b13_two_relay_eval_cont'] = dict(file='lab_b13_two_relay_eval_cont.json', blocks=50, exchanges=13000)
 DEFINITIONS['e4b_select_only_c74'] = dict(file='lab_e4b_c74.json', blocks=1, exchanges=144)
 # c75 confirmation (results/analysis/c75_confirmation/DESIGN.json): the same eight shapes on c75 (c72 plus the request
 # retries only), new block ids and master ports; the recovery entries also declare their expected recovery outcome.
@@ -209,7 +211,7 @@ def expand_two_relay_evaluation(spec):
                 block['traffic']['run_sbo'] = False
                 block['traffic'].pop('sbo_cycles', None)
                 blocks.append(block)
-    return dict(common=common, blocks=blocks)
+    return dict(common=common, blocks=blocks[spec.get('first_block', 1) - 1:])      # a continuation keeps the ids
 
 
 def expand_strict_cycle(spec):
@@ -275,7 +277,7 @@ def load_definition(name):
         definition = expand_select_only(definition)
     elif name == 'b13_two_relay_read':
         definition = expand_two_relay_read(definition)
-    elif name == 'b13_two_relay_eval':
+    elif name in ('b13_two_relay_eval', 'b13_two_relay_eval_cont'):
         definition = expand_two_relay_evaluation(definition)
     elif name in STRICT_BLOCKS:
         full = expand_strict_cycle(definition)

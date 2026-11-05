@@ -155,3 +155,18 @@ def test_the_b13_two_relay_evaluation_is_the_designs_order_with_c72s_blocks():
         assert block['arms'] == twin['arms'] and block['config'] == twin['config'] and block['tool'] == twin['tool']
         assert block['traffic'] == dict({k: v for k, v in twin['traffic'].items() if k != 'sbo_cycles'}, run_sbo=False)
     assert (spec['blocks'], len(blocks)) == (128, 128)
+
+
+def test_the_b13_continuation_is_the_evaluations_blocks_79_to_128_unchanged():
+    """b13_two_relay_eval_20261105_01 stopped after block 77 (unsafe_restoration: switch port 15/2, not on the
+    experiment path) and a stopped campaign is terminal. Philip (5 Nov) approved a continuation: the remaining 25
+    pairs exactly as the evaluation defines them (ids, D, repetition, arm rotation, relay, ports). Pair D15 r10
+    (e077/e078) is not repeated: e077 failed and is never rerun."""
+    full, _ = matrix.load_definition('b13_two_relay_eval')
+    cont, spec = matrix.load_definition('b13_two_relay_eval_cont')
+    assert cont['common'] == full['common'] and cont['blocks'] == full['blocks'][78:]
+    ids = [b['id'] for b in cont['blocks']]
+    assert ids[0] == 'e079_d20_r10' and ids[-1] == 'e128_d20_r16' and len(ids) == 50
+    for a, b in zip(cont['blocks'][::2], cont['blocks'][1::2]):         # 25 whole pairs, one block per relay
+        assert a['id'].split('_', 1)[1] == b['id'].split('_', 1)[1] and {a['device'], b['device']} == {SEL751, SEL787}
+    assert (spec['blocks'], spec['exchanges']) == (50, 50 * 4 * 65)
