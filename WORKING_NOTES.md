@@ -536,6 +536,19 @@ and not the final"; do not stop agents.
     accepts link changes only on ports outside the experiment, or stop.
   - (21:05 refusal `..._210553Z`: "evaluation units still running" = the continuation's dry-run reservations.)
 
+- 16:15 lane watcher started as user unit `b13-cont-launch`
+  (`results/lin_runs/b13_cont_launch/launch_when_lanes_match.py`: read-only `aux/live_snapshot.py` every 90 s; when
+  15/0 down, 15/1 up, 15/2 up, 15/3 down, 33/0 up twice 30 s apart -> route rewrite, Vision state = baseline,
+  reconcile e077, init + start _cont; stops on any mismatch). At 16:15 the lanes read 15/0 up, 15/1 DOWN, 15/2 down,
+  15/3 up (master port dp9 down while cables were being moved). Philip: cables are numbered 1-4; told him cables
+  2 (master SFP) and 3 (second SFP) in Vision, 1 and 4 unplugged (assumes cable n = lane 15/(n-1); unverified).
+- 16:17 PAUSED (Philip: "pause so we fix the testbed"): watcher stopped before any action; no campaign, snapshot or
+  watcher process running; testbed ownership active False, unsafe_restoration True (blocks every campaign start).
+  To resume: `systemctl --user reset-failed b13-cont-launch; systemd-run --user --unit=b13-cont-launch
+  --working-directory=$PWD /usr/bin/python3 $PWD/results/lin_runs/b13_cont_launch/launch_when_lanes_match.py`
+  After _cont starts: `post_run_analysis.py` (same dir) waits for it to end, then eval_rows on both campaigns,
+  qualification, pooled rows (refuses a block id from two inputs), device_fingerprint + fingerprint_permutation x3.
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
