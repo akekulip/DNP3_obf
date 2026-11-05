@@ -76,3 +76,37 @@ Three independent receivers accept both images:
 What stays different: the object headers (analog range 0-20 vs 0-22, padding range 1024-1085 vs 1024-1083), as
 decided. Not yet qualified: P4 (re-framing moves native bytes across frame boundaries, so x must recompute the data
 CRCs), TCP mapping, timing, and hardware.
+
+## Parser budget and CRC dependencies of a common split (b13 investigation, 4 Nov 2026)
+
+`scripts/devices/split_budget.py` maps every octet of each relay's image to its source and classifies every output
+CRC block (constant, session, verbatim, native). It also computes x's parse depth: egress intrinsic 27 B + TEV 16 B
++ network 66 B (51 B compact) + the DNP3 octets through the CRC of the deepest rewritten native block. Results:
+`split_budget_20261104.json`. `scripts/devices/b13_parse_probe.py` compiles standalone probes with the local SDE
+9.13.2 bf-p4c (`results/builds/b13_probe_*/`, each with its command, sha256 values and compile log).
+
+| Image | DNP3 octets parsed | x depth (compact) | Compiler (probe) |
+|---|---|---|---|
+| Prefix, either relay (today's b12 design) | 28 | 137 B | compiles (`eg_prefix_b12`) |
+| 147 + 147, SEL-751 | 134 (all) | 243 B (228 B) | "longest path through parser (243B) exceeds maximum parse depth (160B)"; compact 228B |
+| 147 + 147, SEL-787 | 140 (all) | 249 B (234 B) | 249B, same error |
+| Boundary | | 160 B / 161 B | compiles / fails at 161B |
+
+- **Why every common split needs a full re-parse:** the bytes after the last parsed octet stay verbatim at the end
+  of the packet (Tofino cannot append after the payload). A verbatim tail keeps its CRCs only if it stays
+  block-aligned, so the last frame's user length is congruent to the relay's native user length mod 16: 110 ≡ 14
+  for the SEL-751 and 114 ≡ 2 for the SEL-787. Two relays that differ mod 16 cannot share a last frame unless at
+  least one is fully re-parsed.
+  - Checked over all 225 two-frame splits of 294 valid for both relays: the best worst-case depth is 228 B, compact,
+    at [28, 266].
+- **CRC dependencies at 147 + 147:** 7 constant blocks per relay (padding only, precomputable from the device file)
+  and 1-2 session blocks (transport, application control, IIN). The rest need the relay's bytes: 7 native blocks on
+  the SEL-751 and 8 on the SEL-787, shifted by 11 and 7 octets.
+- **Ingress has the room x lacks.** The full native frame after Ethernet, IPv4 and TCP compiles on an ingress
+  parser for both relays (`ig_split_sel751`, `ig_split_sel787`), and so do 256, 384 and 512 B (`ig_depth_*`). The
+  512 B build used about 2,358 bits of normal PHV plus 7 tagalong collections. The 160 B cap is egress-only in these
+  probes.
+- **CRC placement:** 8 independent DNP3 CRCs over 16-octet blocks placed 6 in stage 0 (hash distribution units
+  100%) and 2 in stage 1 (`eg_crc8`), so 6 per stage.
+- **Fallback, documented and not the common-framing design:** the device-specific prefix images (160 + 134 and
+  154 + 140) fit x today. They equalize size only.
