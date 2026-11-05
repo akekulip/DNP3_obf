@@ -1,0 +1,103 @@
+{
+  "schema_version": "dnp3-standards-sel751-v1",
+  "scope": "sel751_receiver_visible",
+  "run": {
+    "run_id": "b13_two_relay_eval_20261105_01_e044_d10_r06",
+    "trial": "b13_two_relay_eval_20261105_01_e044_d10_r06_physical_relay_off_t0",
+    "connection": "primary",
+    "arm": "off"
+  },
+  "identity": {
+    "candidate_source_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+    "build": "current",
+    "build_hashes": {
+      "bfrt.json": "9b445f66648940e93bee36814a20f0770ecab90eb537b77007644de8cb9527d4",
+      "p0/tofino.bin": "670ca138925638218daff228a36712460e59b0fcfefc737efb09f7a812d1b9c2",
+      "p1/tofino.bin": "65e362a3fe1c89d3f0b79c297eb3ffdd0116d253981599e00bb8f0c56850b741",
+      "p1/response_only.bfa": "b91b30cd056976d3cd751bfaef2ed5d2eac5a0801bb39e25ad185bffc3f92322"
+    },
+    "profile": "sel751_current",
+    "profile_hash": "6ae575bf06b02c23702b2d79db43db9a92fae3b1412bb118602bc02cccfb1418",
+    "effective_config_sha256": "02bcc5c52baa160138d4945316b5e801631df7297873089c09d602812cc947c1"
+  },
+  "checker": {
+    "version": "4a26d5ef3501add265b37dc48196ce677421d5cdf555dbf5086548f2e631b2f4",
+    "dependency_closure_sha256": "4a26d5ef3501add265b37dc48196ce677421d5cdf555dbf5086548f2e631b2f4"
+  },
+  "expected": {
+    "counts": {
+      "READ": 65
+    },
+    "lengths": {
+      "READ": [
+        91,
+        140
+      ]
+    },
+    "read_classes": {
+      "mixed": {
+        "count": 33,
+        "image": 91
+      },
+      "integrity": {
+        "count": 32,
+        "image": 140
+      }
+    },
+    "read_schedule": "mixed_full",
+    "padded": false,
+    "planned_exchanges": 65
+  },
+  "captures": {
+    "capture_offloads": {
+      "sha256": "38956ea541157eb21fbf9405852271edb20154f2ccf177562890bcbb90a4de6f"
+    },
+    "in": {
+      "sha256": "f5e59ce11ba75249df8d0ffc94306b791f70f8e7364d453d3265f46657007625"
+    },
+    "master": {
+      "sha256": "495343ea6f407c55155eaed1089a436b010b8473bc097991cf528d8826a90849"
+    },
+    "out": {
+      "sha256": "b3f626463460a89e4de49ac522e58bbd616d7dae4ac4b8ebd5d513cf12f2f52a"
+    },
+    "relay_wire": {
+      "sha256": "fb72e0e7ab76437dd9addacc09ccba4acfc3459cce9389546cf95c74291581d6"
+    },
+    "run_result": {
+      "sha256": "cbbc5cc630e4a453f97a202cc062bc89f2c5c382074d0b467f07d905c12fc8eb"
+    }
+  },
+  "observed": {
+    "exchanges": {
+      "READ:mixed": {
+        "count": 33,
+        "ok": 33,
+        "resp_len": [
+          91
+        ]
+      },
+      "READ:integrity": {
+        "count": 32,
+        "ok": 32,
+        "resp_len": [
+          140
+        ]
+      }
+    },
+    "transport_failures": [],
+    "application_failures": [],
+    "size_failures": [],
+    "transport_ok": true,
+    "select_authorizes_operate": true,
+    "operate_success": true,
+    "size_ok": true,
+    "aggregate_verdict": true,
+    "not_evaluated": {
+      "switch_emitted_boundaries": "NOT EVALUATED",
+      "departure_timing": "NOT EVALUATED",
+      "physical_event_protection": "NOT EVALUATED"
+    },
+    "trial_level_checks": "TCP header/options are recomputed from the captures; FIN/RST close proof is also required by the applicable trial gate (relay_wire.json is bound by hash)"
+  }
+}

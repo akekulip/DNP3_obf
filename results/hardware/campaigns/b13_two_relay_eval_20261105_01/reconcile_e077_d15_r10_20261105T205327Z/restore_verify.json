@@ -1,0 +1,97 @@
+{
+ "time": 1793912007.2465014,
+ "run_root": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/reconcile_e077_d15_r10_20261105T205327Z",
+ "checks": {
+  "runner_restore": {
+   "record": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/reconcile_e077_d15_r10_20261105T205327Z/campaign_run.json",
+   "steps": [
+    {
+     "step": "cold-swap bf_switchd back to the observed production program",
+     "rc": 0,
+     "ok": true
+    },
+    {
+     "step": "replay the pre-run $PORT snapshot on the production program",
+     "rc": 0,
+     "ok": true
+    },
+    {
+     "step": "reinstall the relay slot",
+     "rc": 0,
+     "ok": true
+    },
+    {
+     "step": "Vision: fixture off, namespace profile and NIC flag restored",
+     "rc": 0,
+     "ok": true
+    },
+    {
+     "step": "ping through the restored switch path",
+     "rc": 0,
+     "ok": true
+    }
+   ],
+   "missing": []
+  },
+  "program": {
+   "program": "case4_response_path",
+   "conf": "/home/decps/Philip_repo/logs/bringup_20261005/case4_response_path_conf.json"
+  },
+  "snapshot": {
+   "pre": "b13_two_relay_eval_20261105_01_e077_d15_r10_prerun.json",
+   "tables_compared": 399,
+   "volatile_ignored": [
+    "$PORT_STAT",
+    "log_tbl_counter",
+    "tbl_dbg_counter",
+    "tf1.log_tbl_counter"
+   ],
+   "errors": [
+    "tables differ from the pre-run snapshot: ['$PORT']"
+   ]
+  },
+  "vision_state": {
+   "rc": 255,
+   "state": "",
+   "baseline": "/home/philip/Projects/DNP3/scripts/hardware/restore_baseline/vision_state.txt"
+  },
+  "vision_receive_offloads": {
+   "rc": 255,
+   "ethtool": "",
+   "baseline": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/reconcile_e077_d15_r10_20261105T205327Z/vision_offload_baseline.json",
+   "failures": [
+    "Vision receive offloads differ from pre-capture baseline: actual {}, baseline {'gro': True, 'lro': False, 'rx-gro-hw': False, 'rx-gro-list': False}"
+   ]
+  },
+  "vision_rx_coalescing": {
+   "rc": 255,
+   "ethtool": "",
+   "baseline": "/home/philip/Projects/DNP3/scripts/hardware/restore_baseline/vision_rx_coalesce.json",
+   "failures": [
+    "Vision RX coalescing unreadable: "
+   ]
+  },
+  "vision_cpu_latency": {
+   "rc": 255,
+   "probe": "",
+   "stderr": "ssh: connect to host 10.10.54.19 port 22: No route to host\n",
+   "baseline": "/home/philip/Projects/DNP3/scripts/hardware/restore_baseline/vision_cpu_dma_latency.json",
+   "failures": [
+    "Vision CPU latency unreadable: "
+   ]
+  },
+  "ping": {
+   "rc": 255,
+   "tail": ""
+  }
+ },
+ "ok": false,
+ "failures": [
+  "tables differ from the pre-run snapshot: ['$PORT']",
+  "Vision state differs from the baseline (rc 255): ",
+  "Vision receive offloads differ from pre-capture baseline: actual {}, baseline {'gro': True, 'lro': False, 'rx-gro-hw': False, 'rx-gro-list': False}",
+  "Vision RX coalescing unreadable: ",
+  "Vision CPU latency unreadable: ",
+  "ping through the restored path failed (rc 255)"
+ ]
+}
