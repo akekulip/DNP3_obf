@@ -381,3 +381,13 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   results/devices/split_receiver_20261104). Pre-existing lin failures (split_e*, split_crc_shared, linux_* probes)
   do not import any file changed here.
   - Next: plan b13 with Philip (runtime READ shapes, split re-framing with data CRCs recomputed, DF/TSval).
+- b13 common framing (Philip 4 Nov: keep equal size AND framing; prep before timing admission; prefix = fallback):
+  - x alone cannot (measured): 243/249 B (228/234 B compact) vs the 160 B egress limit; best of 225 two-frame
+    splits 228 B; the natives differ mod 16. Budget map: scripts/devices/split_budget.py, results/devices/README.md.
+  - Ingress parses the whole frame (512 B compiles); pipe 0 has no room; the re-cut compiles standalone and inside
+    T's pass (b13_probe_t_recut: pipe-1 ingress 9 stages, PHV 88.8%, all tagalong used, new epoch_delta
+    clear-on-write warning). See docs/B13_PLAN.md "Assessment so far".
+  - Next: add the IPv4/TCP length and checksum, x's 147-octet frame 1, DF/TSval to the probe; else option (B), the
+    extra pass. Then model the preparation latency per device.
+  - Experiment design draft + power simulation: results/analysis/two_device_design/ (DESIGN.json open_for_philip).
+    At D=5 ms, 20.4% / 12.2% of native CLRTs exceed D: b13's handling of late responses decides that leak.
