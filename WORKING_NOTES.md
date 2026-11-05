@@ -391,3 +391,6 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
     extra pass. Then model the preparation latency per device.
   - Experiment design draft + power simulation: results/analysis/two_device_design/ (DESIGN.json open_for_philip).
     At D=5 ms, 20.4% / 12.2% of native CLRTs exceed D: b13's handling of late responses decides that leak.
+- b13 (Philip 4 Nov: READ only, no SBO, two relays, prefix first): derived from b12 (fd6bc13f2), made canonical
+  (8e1031d3a), model diagnostic 62/62 with both relays' real bytes (results/models/b13_diag/model_b13_read_02).
+  Next: installer/campaign device rows, in-place READ model gate for b13, then hardware on Philip's go.

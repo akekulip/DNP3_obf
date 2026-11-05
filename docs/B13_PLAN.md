@@ -69,8 +69,19 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
   - Pipe 0 is identical to b12.
   - Pipe 1: ingress and egress stages unchanged at 7/4; PHV 47.3% -> 47.8%; one more hash unit (stage 1, 2 -> 3,
     for the SEL-787 block-0 CRC).
-  - Still to do for step 1: x read_profile rows for both devices (the SEL-787 integrity row selects
-    pad_full787); package the build; model drivers with the SEL-787 bytes; the in-place model gate.
+  - **b13 is the canonical package** (Philip, 4 Nov; 8e1031d3a): b12's template recovered exactly from b12's
+    inputs; `results/builds/b13` verifies in place. c72-era builds verify against their recorded template through
+    `tests/hardware/historical_template.py`.
+  - **Model, both relays: 62/62 PASS** (`results/models/b13_diag/model_b13_read_02`;
+    `scripts/devices/run_b13_diag.py`, driver `scripts/devices/model_b13_read.py`). On b13's compiled program
+    every exchange left as one exact frame:
+    - SEL-751: mixed 202 + 91, integrity 160 + 134, each byte-equal to b12's own construction;
+    - SEL-787: mixed 202 + 91, integrity 154 + 140, byte-equal to the planner's image;
+    - the master's ACK of each image mapped back to the native end, and the close passed.
+    - Attempt 01 failed only two bookkeeping records (60/62).
+    - This is a diagnostic driver: the SEL-787's rows were added to the default SEL-751 rows on one connection.
+  - Next: the installer and campaign take each block's device rows (x read_profile -> pad_full787 for the
+    SEL-787); then the READ model gate in place for b13, then hardware with Philip's go.
 - **Step 2 (later):** remove SBO, then try the common split on the resources that frees, measured against b12.
 
 ## Goal
