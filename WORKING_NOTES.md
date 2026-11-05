@@ -549,6 +549,21 @@ and not the final"; do not stop agents.
   After _cont starts: `post_run_analysis.py` (same dir) waits for it to end, then eval_rows on both campaigns,
   qualification, pooled rows (refuses a block id from two inputs), device_fingerprint + fingerprint_permutation x3.
 
+- 16:22 RESUMED (Philip: "cables 2 is on first port and cable numbered 3 is in second. Calbes 1 and 4 are
+  unplugged"): lanes 15/0 down, 15/1 up, 15/2 up, 15/3 down, 33/0 up = e077 pre-run state (so cable n = lane 15/(n-1)).
+  - Vision: up 22 min, namespaces "as recorded". ns_vepa_b route rewritten via `sudo -n python3` (sudo -n allows
+    python3 only, not ip): `ip netns exec ns_vepa_b ip route replace 192.168.10.0/24 dev mvB scope link src
+    192.168.10.62` -> one route, `proto kernel` gone. `vision_run.py state` == restore_baseline/vision_state.txt.
+    (launch_when_lanes_match.py's `sudo -n ip ...` would have failed; it was not used.)
+  - Reconcile PASSED: `reconcile_e077_d15_r10_20261105T212249Z/reconciliation.json`; restore_verify ok, no
+    failures, ping .1 -> .7 0% loss. Ownership: active False, unsafe_restoration False.
+  - Continuation STARTED 16:22: `b13_two_relay_eval_cont_20261105_01` (controller unit
+    dnp3-eval-b13_two_relay_eval_cont_20261105_01-f28d9704be11-controller-1), first block e079_d20_r10, ~5.6 h.
+    Watch: `watch -n 30 /usr/bin/python3 ~/Projects/DNP3/results/lin_runs/watch_b13_cont.py`
+  - Post-run analysis unit `b13-post-run` (post_run_analysis.py) waits for it to end, then writes
+    results/analysis/b13_eval/{rows_01,rows_cont,rows_pooled,qualification_*,fingerprint_*,perm_*}; log
+    results/lin_runs/b13_cont_launch/post_run.log. Then: review, write docs/HW_RESULTS_b13_eval_<date>.md, commit.
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
