@@ -217,3 +217,52 @@ needs 3. The only parser value_set in the repo is 9 bits wide (provenance_ports,
 - TSval offset: per connection, chosen at the SYN-ACK so that relay timestamps start from one value shared by every
   device. The master's TSecr echo has the offset added back before it reaches the relay. The clock rate stays the
   relay's own: about 1 kHz on both, with the difference unresolved over a 2.4 s span (`devices/README.md`).
+
+## Split questions for Monday (Dr. Lin, meeting of 2 Nov; Philip, 5 Nov: "answers and pcap evidence")
+
+Dr. Lin's questions, as Philip put them on 5 Nov:
+1. When our padding takes a response above one DNP3 link frame (292 octets), is it split?
+2. Will a relay split its own response when it is above 292 octets?
+3. Is there a delay between the pieces?
+4. Which piece determines the timing used for CLRT?
+5. When a response travels as 2-3 TCP packets, is each acknowledged, and with what consequence?
+6. Does each piece carry the same TCP sequence number?
+
+Fixed definitions, stated before running:
+- CLRT = the relay's first ACK of the request -> the **complete** response, i.e. its last piece
+  (`scripts/checks/relay_check.py:585-586`); each piece must acknowledge the request (line 579).
+- A link frame carries at most 250 octets of user data, 249 of them application octets; frame octets =
+  10 + (1 + a) + 2 x ceil((1 + a) / 16) for a application octets (`lin/padding_planner.py` CATALOGUE sizes per point).
+
+**S1, our padding above 292 (existing hardware evidence; no new run).**
+- Observable: per padded response in the evaluation `in.pcap` files of both campaigns: TCP segments, payload length,
+  link frames, TCP sequence numbers.
+- Mechanism: b13's x egress writes the padded image (two link frames) into the one TCP segment it received.
+- Prediction: 293 = 202 + 91 and 294 = 160 + 134 (SEL-751) / 154 + 140 (SEL-787), always one TCP segment, so no gap.
+- Falsifier: any padded response spread over more than one TCP segment, or a frame split other than the declared one.
+
+**S2, the relay's own large response (new run, READ only, both relays).**
+- Request: one READ of g1v2, g10v2, g30v4, g30v1 and g30v2, all points (qualifier 0x06); 20 per relay, with the
+  campaign's integrity READ (g60v2/3/4/1) as the control. Read-only probe agent (`scripts/devices/probe_agent.py`:
+  READ, link status and application CONFIRM only), full pcap with tcpdump on Vision's master NIC, under the testbed
+  lock with the switch on its production program `case4_response_path`.
+- Prediction from each relay's object map: application data 287 / 307 octets -> link frames 292 + 55 (SEL-751) and
+  292 + 77 (SEL-787), i.e. the relay must use two link frames.
+- Observable: per response: link frames, transport FIR/FIN, application fragments (FIR/FIN/CON), TCP segments with
+  sequence numbers, lengths and times, the master's ACKs between pieces, gaps between pieces, and CLRT to the first
+  and to the last piece.
+- Mechanism (hypotheses, not facts): (a) the relay writes the whole response at once, so one TCP segment (MSS 1460
+  both ways, `devices/*.json` tcp_profile) and no gap; (b) it writes each frame separately, so two segments, and a
+  gap if the second waits for the master's ACK.
+- Falsifiers: an "object unknown" IIN for g30v1 or g30v2 (the size prediction then fails; repeat with g30v3); sizes
+  other than predicted; any response that does not decode as one complete application fragment series.
+
+**S3, a response that does travel as two TCP packets (existing pcap, software outstation).**
+- `evidence/archive/native_integrity_large.pcap` (OpenDNP3 outstation, loopback; not a relay): 377 octets as 292 + 85.
+  Observable: both packets' sequence numbers, the master's ACK between them, the gap
+  (`docs/MULTI_SEGMENT_DELAY.md`: median 41.15 ms, 198 of 200 above 30 ms).
+
+Which question each answers: 1 <- S1; 2 <- S2; 3 <- S1, S2, S3; 4 <- the CLRT definition plus S2's first and last
+piece; 5 and 6 <- S2 if the relay uses two packets, otherwise S3, plus S1's consecutive sequence numbers.
+Tool: `scripts/analysis/split_answers.py` (pcap -> per-response pieces, frames, sequence numbers, ACKs, gaps, CLRT
+first and last), self-tested on S1 and S3 before S2 runs. Results: `docs/SPLIT_ANSWERS_20261105.md`.
