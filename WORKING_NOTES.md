@@ -418,7 +418,10 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
 
 **After it ends (in order):**
 1. Fix `scripts/analysis/eval_rows.py` EXPECTED (fixed c72 READ 65 / SELECT 64 / OPERATE 64; flags every READ-only
-   trial): take it from each block's traffic config (`checks.planned_controls`). Test-first.
+   trial). READY and validated on an in-memory copy: `python3 results/lin_runs/post_campaign_b13_eval/apply_eval_rows_patch.py`
+   adds `planned(config)` (reads_per_trial + checks.planned_controls); its test is
+   `results/lin_runs/post_campaign_b13_eval/test_eval_rows_planned.py` -> copy to tests/analysis/, run, commit.
+   Also commit `results/hardware/control/freeze_checks/b13_two_relay_*` with the evidence.
 2. `$RESEARCH_PYTHON scripts/analysis/eval_rows.py $C --output results/analysis/b13_eval/rows`
 3. F1/F3 per relay x class: `lin/hw_qualification_summary.py . b13_two_relay_eval_20261105_01 --out ...` (device-aware).
 4. F4/F5/F6: `scripts/analysis/device_fingerprint.py --rows rows.csv` (positive control, off arm) and
