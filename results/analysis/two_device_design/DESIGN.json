@@ -1,0 +1,221 @@
+{
+ "schema": "two-device-defended-design-draft-v1",
+ "status": "DRAFT for Philip's review (2026-11-04). Not approved, not registered, no traffic. Defended runs wait for b13, which does not exist yet.",
+ "threat_model": "Formby et al. (NDSS 2016): a passive observer classifies the DEVICE from CLRT. The operation (READ/SELECT/OPERATE) is plaintext and is a conditioning stratum, never a label (CLAUDE.md).",
+ "verify_numbers": "$RESEARCH_PYTHON scripts/analysis/power_two_device.py --device SEL-751=X --device SEL-787=Y --output results/analysis/two_device_design --check-design results/analysis/two_device_design/DESIGN.json  (every {value, source} below must equal power_two_device.json)",
+ "power_report": "results/analysis/two_device_design/power_two_device.json",
+
+ "build": {
+  "name": "b13",
+  "exists": false,
+  "note": "b13 is the first build packaged and gated in place in this tree (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:85). Its campaign definition does not exist; every traffic number below is c72's and must be re-checked against b13's definition."
+ },
+
+ "devices": [
+  {"label": "SEL-751", "file": "devices/schweitzer_0030a7024ca2.json", "sha256": "8855143360d422e4a157f72cb450c892cd6d96afb2f9e594cccac9f36e4f1fcc",
+   "ip": "192.168.10.7", "native_octets": {"mixed": 91, "integrity": 134, "select_operate": 49}, "cite": "devices/schweitzer_0030a7024ca2.json:118,125,132"},
+  {"label": "SEL-787", "file": "devices/schweitzer_0030a7232fea.json", "sha256": "767a20fcb9d1db436e4419d4bb7d79860580ba7fca679c934303bc554125ed5b",
+   "ip": "192.168.10.8", "native_octets": {"mixed": 91, "integrity": 140, "select_operate": 49}, "cite": "devices/schweitzer_0030a7232fea.json:118,125,132"}
+ ],
+
+ "block_id": {
+  "pattern": "eNNN_dD_rRR, e.g. e001_d5_r01 (SEL-751) and e002_d5_r01 (SEL-787)",
+  "maps_to_eval_rows": "eval_rows.block_identity fullmatches e\\d+_d(\\d+)_r(\\d+) (scripts/analysis/eval_rows.py:35) and returns (D, repetition, split); train = repetitions 1-8 (eval_rows.py:21). No eval_rows edit is needed.",
+  "NNN": "campaign-unique step index (3 digits for 128+ steps; the regex takes any digit count)",
+  "device": "NOT in the ID. The block config carries device {file, sha256}; eval_rows.block_device (eval_rows.py:42-45) writes it to the rows' device column; eval_common.rows_by_device splits on it.",
+  "pairing": "device_fingerprint scores balanced accuracy per test repetition across devices (scripts/analysis/device_fingerprint.py:86-94), so the two devices' blocks with one (D, r) form the time-matched pair. The pair is the resampling unit (eval_common.block_bootstrap) and the permutation unit (below).",
+  "rejected_alternative": "A device suffix (e.g. e001_d5_r01_sel787) fails the fullmatch at eval_rows.py:35, so block_identity returns (None, None, None) and the repetition and split are lost."
+ },
+
+ "order": {
+  "rule": "One campaign, one manifest. For repetition r and D index i (D cycles 5, 10, 15, 20 pair by pair, as c72: results/analysis/evaluation/DESIGN.json:12), the pair runs SEL-751 first when r - 1 + i is even, else SEL-787 first. Result: A B B A A B B A | B A A B B A A B | ...",
+  "generator": "scripts/analysis/power_two_device.py block_order(); full lists for 16, 24 and 32 repetitions in power_two_device.json block_order",
+  "first_in_pair_per_d_device_at_16_repetitions": [
+   {"value": 8, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "first_in_pair_per_d_device.5|SEL-751"}},
+   {"value": 8, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "first_in_pair_per_d_device.5|SEL-787"}},
+   {"value": 8, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "first_in_pair_per_d_device.20|SEL-751"}},
+   {"value": 8, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "first_in_pair_per_d_device.20|SEL-787"}}
+  ],
+  "ids_parse_in_eval_rows": {"value": true, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "ids_parse"}},
+  "precedent": "the native two-relay collection already alternated which relay goes first (results/hardware/native/clrt_two_relays_20261104_01/collect.py:216)",
+  "arm_order": "Within each block, c72's cyclic Latin square: rotation = repetition mod 4 (results/analysis/evaluation/DESIGN.json:14). Both blocks of a pair use the same rotation, so a pair is matched on D, repetition and arm position.",
+  "unit_mode": "per_trial_cold (c72 config results/hardware/campaigns/rc01_hw_c72_eval_20261027_01/configs/e01_d5_r01.json:73); one device per block (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:93-95)",
+  "events": "clear events before each unit; count event-bearing responses per relay and arm (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:146-147)"
+ },
+
+ "arms": {
+  "names": ["off", "timing_only", "size_only", "combined"],
+  "T_P": {"off": "T0 P0", "timing_only": "T1 P0", "size_only": "T0 P1", "combined": "T1 P1"},
+  "cite": "scripts/analysis/eval_common.py:13; results/analysis/evaluation/DESIGN.json:13; c72 config e01_d5_r01.json:121-139"
+ },
+
+ "d_ms": {"value": [5, 10, 15, 20], "source": {"table": "cost", "match": {}, "field": "d_values_ms"},
+          "cite": "timing_params_ns.gap at line 89 of c72 configs e01_d5_r01, e02_d10_r01, e03_d15_r01, e04_d20_r01 (results/hardware/campaigns/rc01_hw_c72_eval_20261027_01/configs/); rows.csv d_ms {5, 10, 15, 20}, 16 blocks each"},
+
+ "traffic_per_arm_connection": {
+  "READ": 65, "READ_mixed": 33, "READ_integrity": 32, "SELECT": 64, "OPERATE": 64,
+  "cite": "results/analysis/evaluation/DESIGN.json:15; c72 config e01_d5_r01.json:92 (reads_per_trial 65), :113 (read_schedule mixed_full), :115 (sbo_cycles 64), :112 (read_pause_ms 25)",
+  "status": "c72 values; UNVERIFIED for b13 until its campaign definition exists"
+ },
+
+ "strata": {
+  "primary": ["READ (both classes, as device_fingerprint windows today)", "SELECT", "OPERATE"],
+  "secondary": ["READ:mixed", "READ:integrity"],
+  "window_rule": "device_fingerprint groups windows by (block, arm, operation) (device_fingerprint.py:58), so READ windows today pool both classes, which share one schedule on both devices. Per-READ-class strata need a loader that sets operation = 'READ:' + read_class before run(): new code, NOT written.",
+  "why_read_class_is_secondary": "a READ-class stratum has 32 or 33 exchanges per block and arm; simulated as blocks cut to 32 exchanges, K = 8 detects the NATIVE separation only with all 8 test blocks",
+  "read_class_native_detection_k8": [
+   {"n_test_blocks": 6, "value": 0.607, "meaning": "fraction of the 28 six-block subsets whose 95% interval excludes 0.5",
+    "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 32, "k": 8, "n_test_blocks": 6}, "field": "excludes_chance_above"}},
+   {"n_test_blocks": 8, "value": 0.547, "meaning": "lower bound with all 8 test blocks",
+    "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 32, "k": 8, "n_test_blocks": 8}, "field": "lower_median"}}
+  ],
+  "piggyback": "excluded from classes, reported separately (as c72: results/analysis/evaluation/DESIGN.json:23)"
+ },
+
+ "observers": {
+  "primary": {"observer": "retrained (trained and tested on the same non-off arm, device_fingerprint.py:12-13)", "feature": "clrt_ms", "method": "Formby Eq. 1 200-bin signature, multinomial naive Bayes (device_fingerprint.py)", "k": 8},
+  "secondary": [
+   "retrained at K = 32 and 64 (figure F3)",
+   "pre_deployment (trained on off, tested on every arm). A chance score with saturated = true means the observer never saw this timing, not that the device is hidden (device_fingerprint.py:19-21).",
+   "features ack_ms and rt_ms (device_fingerprint.py:50). ack_ms is not defended by T (docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:125), and rt_ms = ack_ms + CLRT carries it.",
+   "Formby GMM on (mean, variance) per window (scripts/analysis/device_clustering.py), K = 8, 32, 64, 128: DESCRIPTIVE ONLY. Natively it is already at chance (accuracy 0.506 / 0.539 / 0.531 / 0.594; results/hardware/native/clrt_two_relays_20261104_01/README.md:51-54), so it cannot show an effect of the defence."
+  ],
+  "per_packet_features": "size, link-frame split, object ranges, IP DF, TCP TSval rate: deterministic checks (falsifiers F1, F2), and figure F6"
+ },
+
+ "primary_k": {
+  "value": 8,
+  "rationale": "K = 8 gives the narrowest null spread per block at every block size and still detects the native separation with 4 test blocks on 64-exchange strata.",
+  "null_swap_empirical_half_width_n8_m64": [
+   {"k": 8, "value": 0.102, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "empirical_half_width"}},
+   {"k": 32, "value": 0.203, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 32, "n_test_blocks": 8}, "field": "empirical_half_width"}},
+   {"k": 64, "value": 0.25, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 64, "n_test_blocks": 8}, "field": "empirical_half_width"}}
+  ],
+  "native_detection_m64": [
+   {"k": 8, "n_test_blocks": 2, "value": 0.75, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 2}, "field": "excludes_chance_above"}},
+   {"k": 8, "n_test_blocks": 4, "value": 1.0, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 4}, "field": "excludes_chance_above"}},
+   {"k": 8, "n_test_blocks": 4, "value": 0.547, "meaning": "worst lower bound over the 70 four-block subsets", "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 4}, "field": "lower_min"}},
+   {"k": 32, "n_test_blocks": 2, "value": 1.0, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 32, "n_test_blocks": 2}, "field": "excludes_chance_above"}},
+   {"k": 64, "n_test_blocks": 4, "value": 0.786, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 64, "n_test_blocks": 4}, "field": "excludes_chance_above"}},
+   {"k": 64, "n_test_blocks": 6, "value": 1.0, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 64, "n_test_blocks": 6}, "field": "excludes_chance_above"}}
+  ]
+ },
+
+ "sample_size": {
+  "recommended": {
+   "repetitions_per_d_per_device": 16, "train": 8, "test": 8, "blocks": 128,
+   "train_test_source": "eval_rows.py:21 fixes train = repetitions 1-8, so test blocks per device per D = repetitions - 8",
+   "blocks_check": {"value": 128, "source": {"table": "block_order", "match": {"repetitions": 16}, "field": "blocks"}}
+  },
+  "what_8_test_blocks_buy_per_cell": {
+   "detects_native_size_separation": "yes on 64-exchange strata at K = 8 (every 4-block subset excludes chance; see primary_k)",
+   "lower_bound_with_8_blocks_m64_k8": {"value": 0.641, "source": {"table": "native", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "lower_median"}},
+   "null_half_width_m64_k8": {"value": 0.102, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "empirical_half_width"}},
+   "null_half_width_single_relay_n4_m64_k8": [
+    {"relay": "SEL-751", "value": 0.109, "source": {"table": "null_single_relay", "match": {"relay": "SEL-751", "feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 4}, "field": "empirical_half_width"}},
+    {"relay": "SEL-787", "value": 0.141, "source": {"table": "null_single_relay", "match": {"relay": "SEL-787", "feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 4}, "field": "empirical_half_width"}}
+   ],
+   "null_within_0.05_rate": {"value": 0.01, "meaning": "fraction of null replicates whose 95% interval lies inside [0.45, 0.55]", "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "within_target"}}
+  },
+  "bound_0.05_per_cell": {
+   "achievable_with_8_test_blocks": false,
+   "projected_test_blocks_m64_k8": {"value": 34, "method": "8 x (half-width at 8 / 0.05)^2, assumes 1/sqrt(n)", "source": {"table": "projection_null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8}, "field": "from_empirical_half_width_at_8"}},
+   "projected_test_blocks_m32_k8": {"value": 50, "source": {"table": "projection_null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 32, "k": 8}, "field": "from_empirical_half_width_at_8"}},
+   "binomial_floor_m64_k8": {"value": 25, "meaning": "if every test window were a fair coin (no block heterogeneity)", "source": {"table": "binomial_floor", "match": {"block_exchanges": 64, "k": 8}, "field": "n_test_blocks_for_target"}}
+  },
+  "bound_0.05_pooled_over_d": {
+   "proposal": "Secondary claim: pool the per-repetition balanced accuracies of the 4 D values per (arm, stratum): 4 x 8 = 32 test pairs. Needs a pooled aggregator (bootstrap over (D, r) pairs); new code, NOT written.",
+   "projected_half_width_32_pairs_m64_k8": {"value": 0.051, "source": {"table": "projection_null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8}, "field": "empirical_half_width_at.32"}},
+   "projected_half_width_64_pairs_m64_k8": {"value": 0.036, "source": {"table": "projection_null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8}, "field": "empirical_half_width_at.64"}},
+   "caveat": "extrapolated from 8 native test blocks; assumes blocks at different D are as variable as native blocks and independent"
+  },
+  "option_24_repetitions": {
+   "blocks": {"value": 192, "source": {"table": "block_order", "match": {"repetitions": 24}, "field": "blocks"}},
+   "per_cell_half_width_16_test_blocks_m64_k8": {"value": 0.072, "source": {"table": "projection_null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8}, "field": "empirical_half_width_at.16"}}
+  },
+  "cost": {
+   "c72_block_seconds_median": {"value": 403.718, "source": {"table": "cost", "match": {}, "field": "block_s_median"}},
+   "derived": "128 blocks x 403.7 s = about 14.4 h; 192 blocks = about 21.5 h. Arithmetic on c72's median; b13 block duration is UNVERIFIED."
+  }
+ },
+
+ "interval_calibration": {
+  "finding": "eval_common.block_bootstrap's percentile interval is too narrow with few blocks. Under the swap null (m64, K = 8) it covers 0.5 in fewer than 95% of replicates and lies wholly above 0.5 more often than 2.5%.",
+  "covers_chance": [
+   {"n_test_blocks": 2, "value": 0.657, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 2}, "field": "covers_chance"}},
+   {"n_test_blocks": 8, "value": 0.918, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "covers_chance"}}
+  ],
+  "false_above_chance": [
+   {"n_test_blocks": 2, "value": 0.1685, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 2}, "field": "excludes_chance_above"}},
+   {"n_test_blocks": 8, "value": 0.038, "source": {"table": "null_swap", "match": {"feature": "clrt_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "excludes_chance_above"}}
+  ],
+  "consequence": "The bootstrap interval is reported (F3, T2) but is not on its own the falsification test; the permutation test below is."
+ },
+
+ "analysis_plan": [
+  "1. Run accounting per device x arm x D (T1): exchanges, failures, retransmissions, piggybacks, event-bearing responses, idle-relay traffic in the capture.",
+  "2. Deterministic checks F1, F2 on every defended exchange.",
+  "3. Timing contract F3 per device and class.",
+  "4. Positive control F4 on the off arm.",
+  "5. Primary test F5 (retrained, clrt_ms, K = 8, 24 cells) with the within-pair permutation test, family-wise over the 24 cells.",
+  "6. Pooled bound F6 (secondary claim).",
+  "7. Secondary observers and features: pre_deployment; K = 32, 64; ack_ms, rt_ms; READ:mixed, READ:integrity; Formby GMM (descriptive).",
+  "8. Figures F1-F6 and tables T1-T2 of docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:301-310 from committed scripts on the committed rows."
+ ],
+
+ "falsifiers": [
+  {"id": "F1", "claim": "padded responses are identical across relays in size and framing",
+   "falsified_if": "on size_only or combined, any response of a class whose wire size or link-frame split differs between the relays or from the common target (mixed 293; integrity 294 as 147 + 147; SELECT/OPERATE 60)",
+   "cite": "docs/DEFENDED_TWO_RELAY_PLAN.md:84, :100, :112; docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:76",
+   "known_not_hidden": "object ranges (g30v4 0-20 against 0-22) stay a stated, measured difference (docs/DEFENDED_TWO_RELAY_PLAN.md:113-114); F6 figure reports it, it is not claimed hidden"},
+  {"id": "F2", "claim": "no single packet names the relay on a defended arm",
+   "falsified_if": "IP DF value or TCP TSval rate differs between the relays on any defended arm",
+   "cite": "docs/DEFENDED_TWO_RELAY_PLAN.md:109-111 (Philip: normalize both in b13)"},
+  {"id": "F3", "claim": "on timing arms CLRT is D on both relays",
+   "falsified_if": "a timed-arm per-device, per-class CLRT median differs from D by more than the off-arm spread (c72's rule, results/analysis/evaluation/DESIGN.json:33), or the late-response fractions differ between relays",
+   "native_prior": "Fraction of native CLRTs above D (responses that arrive after ACK + D). What b13 does with such a response is UNVERIFIED; if it forwards it at its native time, these fractions differ by relay and leak the device, mostly at D = 5.",
+   "native_clrt_above_d": [
+    {"device": "SEL-751", "d_ms": 5, "value": 0.204, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-751", "d_ms": 5}, "field": "fraction"}},
+    {"device": "SEL-787", "d_ms": 5, "value": 0.122, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-787", "d_ms": 5}, "field": "fraction"}},
+    {"device": "SEL-751", "d_ms": 10, "value": 0.032, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-751", "d_ms": 10}, "field": "fraction"}},
+    {"device": "SEL-787", "d_ms": 10, "value": 0.018, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-787", "d_ms": 10}, "field": "fraction"}},
+    {"device": "SEL-751", "d_ms": 20, "value": 0.0044, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-751", "d_ms": 20}, "field": "fraction"}},
+    {"device": "SEL-787", "d_ms": 20, "value": 0.0024, "source": {"table": "native_clrt_above_d", "match": {"device": "SEL-787", "d_ms": 20}, "field": "fraction"}}
+   ]},
+  {"id": "F4", "claim": "positive control: the campaign can see the device when undefended",
+   "falsified_if": "on the off arm (pre_deployment, trained and tested on off) the K = 8 interval does not lie above 0.5 in a primary stratum. Then a chance result on a defended arm is INCONCLUSIVE, not a success.",
+   "note": "native data are READ-only; whether SELECT/OPERATE CLRT separates the relays natively is unknown (no native SBO run on the SEL-787; docs/DEFENDED_TWO_RELAY_STEP2_PLAN.md:258)"},
+  {"id": "F5", "claim": "PRIMARY: the retrained observer cannot name the device from CLRT on timing arms",
+   "cells": "arms {timing_only, combined} x D {5, 10, 15, 20} x strata {READ, SELECT, OPERATE} = 24",
+   "test": "within-pair label permutation: swap the two devices' labels within each (D, r) pair, the same swap for every arm and stratum of that pair, train and test alike; 10,000 seeded swap vectors; one-sided on balanced accuracy; family-wise by the maximum over the 24 cells (Westfall-Young). Exact under H0 if the two blocks of a pair are exchangeable, which the A-B-B-A order supports. New code, NOT written.",
+   "falsified_if": "family-wise adjusted p < 0.05 in any cell (the device is identifiable there). The 95% bootstrap interval is reported beside it.",
+   "expected_h0": "balanced accuracy near 0.5 in every cell",
+   "expected_h1": "native-size separation (K = 8 about 0.72 on 64-exchange strata; power_two_device.json native) or a smaller residual"},
+  {"id": "F6", "claim": "SECONDARY: the retrained CLRT score is bounded near chance",
+   "falsified_if": "the pooled-over-D interval (K = 8) lies wholly above 0.5",
+   "reporting": "if the pooled interval lies inside [0.45, 0.55], report 'within 0.05 of chance'; otherwise report the achieved half-width, never 'at chance'"},
+  {"id": "F7", "claim": "what remains (not a falsifier of the CLRT claim)",
+   "report": "retrained ack_ms and rt_ms on timing arms. T does not defend ack_ms, so a residual here bounds the claim 'the device is hidden' to CLRT and size.",
+   "power_note": "natively, ack_ms separates the relays only weakly and not in the first 64 exchanges of a block: cut to 64, its K = 8 interval contains 0.5. The design has little power to show an ack_ms leak.",
+   "native_ack_ms_m64_k8_n8": {"value": 0.484, "source": {"table": "native", "match": {"feature": "ack_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "estimate_median"}},
+   "native_ack_ms_m64_k8_n8_lower": {"value": 0.391, "source": {"table": "native", "match": {"feature": "ack_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "lower_median"}},
+   "native_ack_ms_m64_k8_n8_upper": {"value": 0.586, "source": {"table": "native", "match": {"feature": "ack_ms", "block_exchanges": 64, "k": 8, "n_test_blocks": 8}, "field": "upper_median"}},
+   "native_ack_ms_m128_k8_n8": {"value": 0.566, "source": {"table": "native", "match": {"feature": "ack_ms", "block_exchanges": 128, "k": 8, "n_test_blocks": 8}, "field": "estimate_median"}}}
+ ],
+
+ "threats_to_validity": [
+  "Native data are class-0 READs only (integrity shape), 128 back-to-back per connection at 50 ms pause; defended traffic interleaves READ/SELECT/OPERATE at 25 ms read pause. Block-to-block variance may differ.",
+  "The native collection spans about 4 minutes (results/hardware/native/clrt_two_relays_20261104_01/run.json); a 128-block campaign spans about 14 h. Drift over hours is unmeasured, so the null spread may be larger than simulated.",
+  "Strata were simulated by cutting native blocks to their first m exchanges; ack_ms and rt_ms are position-dependent within a block, CLRT much less so.",
+  "Detection power is estimated only for the native effect size; power against a smaller residual leak is not estimated.",
+  "Projections beyond 8 test blocks assume half-width ~ 1/sqrt(n) with independent blocks.",
+  "The swap null keeps the native relay difference as block heterogeneity (an upper reference); the single-relay null has only 4 train and 4 test pairs."
+ ],
+
+ "open_for_philip": [
+  "16 repetitions per D per device (128 blocks, about 14 h at c72's pace) or 24 (192 blocks)",
+  "whether the secondary 'bounded to 0.05' claim is pooled over D (needs a pooled aggregator)",
+  "READ-class strata as secondary only",
+  "the permutation-test script (F5) to be written test-first before any b13 traffic"
+ ]
+}
