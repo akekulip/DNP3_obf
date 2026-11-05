@@ -432,6 +432,13 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
    (`results/hardware/control/run_block.log`) by explicit paths.
 7. Rerun the cost sweep on the b13 off-arm rows of both relays (power_cost_sweep.py, check 1 in its JSON).
 
+**Preview at 58/128 blocks (exploratory; git-ignored results/lin_runs/b13_eval_preview; Philip chose to run all 128):**
+- Formby's unsupervised GMM on window (mean, variance) does NOT separate the relays even on the off arm (accuracy
+  0.53-0.55, ARI ~0, K 8/32/64): CLRT clusters cannot show the defence on this pair; use the supervised observer.
+- Supervised naive Bayes, exploratory split (train reps 1-4, test 5-7; NOT the pre-stated 1-8/9-16), K = 8:
+  CLRT off 0.60-0.73, size_only 0.63-0.77, timing_only 0.50-0.54. ACK delay (ack_ms): off/size_only ~chance,
+  timing arms 0.54-0.71 (K 32: 0.58-0.83) -> the held ACK moves the leak from CLRT to request->ACK (rule R target).
+
 **Done today (commits):** cb3293b86 installer admits the --device relay; a86d4905b/dd297672d 10-block experiment on
 both relays (docs/HW_RESULTS_b13_20261105.md); e1ba3dbc6 CLRT spread is not ACK jitter or a release tick
 (scripts/analysis/clrt_anchor_check.py); ae29996aa evaluation definition + stated falsifiers (docs/B13_PLAN.md);
