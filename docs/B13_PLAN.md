@@ -36,7 +36,20 @@ design.
   - Either way, reconstruction completes in the pipeline before T's admission and the TM hold.
 - **Timing (not assumed):** the preparation delay must be measured per device: model timestamps, then switch
   counters for late or fallback responses. A response must be ready before ACK + D with a stated margin.
-- **Next probe:** compile (A) as a copy of b12's pipe 1 (the heavier case). If PHV or stages fail, compile (B).
+- **(A) compiles beside T (`results/builds/b13_probe_t_recut`, b12 patched by `scripts/devices/b13_t_recut_probe.py`;
+  only additions plus one parser transition).**
+  - Stages: final pipe-1 allocation 9 ingress and 3 egress, against b12's 7 and 4, out of 12.
+  - CRC hash units: the 15 re-cut units sit in stages 6-8.
+  - PHV: 88.8% of containers and 95.3% of 32-bit; all 8 tagalong collections are used. Little room is left.
+  - New warning: "Tofino does not support clear-on-write semantic on re-assignment to field
+    ingress::md.epoch_delta in parser state ingress::parse_tev". The PHV re-packing caused it; b12's own code did
+    not change. b13 must remove it or show T's behaviour is unchanged on the model.
+- **Not in the probe yet:**
+  - IPv4 length and TCP checksum for the grown frame 2;
+  - x building the 147-octet frame 1 instead of today's prefix;
+  - DF and TSval;
+  - model and receiver qualification;
+  - the preparation latency. If (A)'s PHV cannot also hold the checksum work, compile (B).
 
 ## Goal
 
