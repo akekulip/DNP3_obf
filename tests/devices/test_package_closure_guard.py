@@ -16,9 +16,19 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import profile as prof  # noqa: E402
 
 
+def test_the_canonical_build_package_verifies():
+    """b13 is canonical since 4 Nov 2026 (Philip): its whole package matches the tree."""
+    assert all(prof.verify_package(ROOT / 'results/builds/b13').values())
+
+
 @pytest.mark.parametrize('build', ['c72', 'c74', 'c75'])
-def test_canonical_build_packages_still_verify(build):
-    result = prof.verify_package(ROOT / 'results/builds' / build)
+def test_c72_era_packages_verify_against_their_own_template(build):
+    """They no longer match in place (the template is b13's) but still match the template they recorded."""
+    sys.path.insert(0, str(ROOT / 'tests/hardware'))
+    import historical_template
+    assert not prof.verify_package(ROOT / 'results/builds' / build)['package_closure_matches']
+    with historical_template.c72_template():
+        result = prof.verify_package(ROOT / 'results/builds' / build)
     assert result['package_closure_matches'], (build, result)
 
 

@@ -523,3 +523,11 @@ def test_canonical_freeze_keeps_the_model_gate_rules_and_qualifies(tmp_path, mon
         summarize_v3=lambda build: dict(module.summarize_v3(build), qualification='blocked')))
     moved = freeze_gate.candidate_binding(frozen, config)
     assert any('model evidence changed since the freeze' in p for p in moved), moved
+
+
+@pytest.fixture(scope='module', autouse=True)
+def _c72_era_template():
+    """Builds under test were packaged with c72's template; b13's is canonical since 4 Nov 2026."""
+    import historical_template
+    with historical_template.c72_template():
+        yield

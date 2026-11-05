@@ -1,7 +1,7 @@
 {
   "milestone": "current",
-  "image_len": 141,
-  "scope": "SEL-751 guarded two-CROB45/49 profile; READ91->141 and134->158; SBO49->60; one TCP child; whole input only; genuine ACK waits for whole child0; response follows ACK commit by D; retries drop only while a genuine request or response is retained; no switch measurement state (outcome/count registers and counters removed); OPERATE forwards immediately through common response timing; no fixed J hold",
+  "image_len": 293,
+  "scope": "SEL-751 guarded two-CROB45/49 profile; READ91->293 and134->294 (boundary: two link frames, one TCP segment); SBO49->60; one TCP child; whole input only; genuine ACK waits for whole child0; response follows ACK commit by D; retries drop only while a genuine request or response is retained; no switch measurement state (outcome/count registers and counters removed); OPERATE forwards immediately through common response timing; no fixed J hold",
   "full_target": true,
   "runnable": true,
   "intermediate_note": null,
@@ -44,18 +44,18 @@
       "output_octets": 60,
       "output_octets_note": "SELECT/OPERATE image (the control-timing contract field); the READ image is read_output_octets",
       "read_output_octets": [
-        141,
-        158
+        293,
+        294
       ],
-      "read_construction": "prefix (tests/fixtures/vectors/constants_two_read_relay.json: mixed_g1v2_g30v1_91, integrity_134)",
+      "read_construction": "prefix (tests/fixtures/vectors/constants_two_read_relay_boundary.json: mixed_g1v2_g30v1_91, integrity_134)",
       "control_application_partition": [
         15,
         17
       ],
       "control_partition_note": "all32 original application octets, transport15+17; whole49 TCP input",
       "read_images": {
-        "91": 141,
-        "134": 158
+        "91": 293,
+        "134": 294
       },
       "control_request_octets": 45,
       "control_frames": [
@@ -76,14 +76,14 @@
         "OPERATE": 101
       },
       "image_ipv4_octets": {
-        "mixed": 193,
-        "integrity": 210,
+        "mixed": 345,
+        "integrity": 346,
         "SELECT": 112,
         "OPERATE": 112
       },
       "control_request_ipv4_octets": 97
     },
-    "_note": "SEL-751 guarded two-CROB45/49 profile; READ91->141 and134->158; SBO49->60; one TCP child; whole input only; genuine ACK waits for whole child0; response follows ACK commit by D; retries drop only while a genuine request or response is retained; no switch measurement state (outcome/count registers and counters removed); OPERATE forwards immediately through common response timing; no fixed J hold",
+    "_note": "SEL-751 guarded two-CROB45/49 profile; READ91->293 and134->294 (boundary: two link frames, one TCP segment); SBO49->60; one TCP child; whole input only; genuine ACK waits for whole child0; response follows ACK commit by D; retries drop only while a genuine request or response is retained; no switch measurement state (outcome/count registers and counters removed); OPERATE forwards immediately through common response timing; no fixed J hold",
     "endpoint_profile": "sel751",
     "not_admitted_reads": [
       "range_g10v2_23",
@@ -112,26 +112,26 @@
     "class0"
   ],
   "read_images": {
-    "91": 141,
-    "134": 158
+    "91": 293,
+    "134": 294
   },
   "read_shapes": {
     "mixed": {
       "native_total": 91,
       "native_link_len": 76,
       "native_ip_len": 143,
-      "target": 141,
+      "target": 293,
       "frames_out": [
-        50,
+        202,
         91
       ],
-      "added": 50,
-      "padding_points": 26,
+      "added": 202,
+      "padding_points": 162,
       "padding_indices": [
         1024,
-        1049
+        1185
       ],
-      "prefix_link_len": 39,
+      "prefix_link_len": 175,
       "request_len": 25,
       "request_link_len": 18,
       "request_ip_len": 77,
@@ -141,18 +141,18 @@
       "native_total": 134,
       "native_link_len": 115,
       "native_ip_len": 186,
-      "target": 158,
+      "target": 294,
       "frames_out": [
-        24,
+        160,
         134
       ],
-      "added": 24,
-      "padding_points": 4,
+      "added": 160,
+      "padding_points": 62,
       "padding_indices": [
         1024,
-        1027
+        1085
       ],
-      "prefix_link_len": 17,
+      "prefix_link_len": 137,
       "request_len": 27,
       "request_link_len": 20,
       "request_ip_len": 79,
@@ -161,21 +161,21 @@
   },
   "output_lengths": {
     "READ": {
-      "mixed": 141,
-      "full": 158
+      "mixed": 293,
+      "full": 294
     },
     "SELECT_OPERATE": 60
   },
   "policy": {
-    "constants_file": "tests/fixtures/vectors/constants_two_read_relay.json",
-    "constants_sha256": "9e715d8f02d60d909333aa09ba42f6adec92d7f04e5846fc457bf412066dd745",
+    "constants_file": "tests/fixtures/vectors/constants_two_read_relay_boundary.json",
+    "constants_sha256": "6c40d5445b7001be7ebcf3d0a646eb492b6095396e9749650ce27013306d7174",
     "policy_targets": [
-      141,
-      158
+      293,
+      294
     ],
     "p1_read_pad_conn_table": "p1.x_Egress.p1_conn"
   },
-  "read_growth": 50,
+  "read_growth": 202,
   "control_growth": 11,
   "port_map": {
     "relay_port": 64,

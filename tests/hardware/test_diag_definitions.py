@@ -264,3 +264,11 @@ def test_prepared_diag_configs_freeze_and_bind_to_the_diag_build_but_never_quali
                                                      record=str(tmp_path / (path.stem + '_check.json'))))
         record = json.loads((tmp_path / (path.stem + '_check.json')).read_text())
         assert code == 0 and record['ok'] is True and record['qualifies'] is False and record['diagnostic'] is True
+
+
+@pytest.fixture(scope='module', autouse=True)
+def _c72_era_template():
+    """Builds under test were packaged with c72's template; b13's is canonical since 4 Nov 2026."""
+    import historical_template
+    with historical_template.c72_template():
+        yield

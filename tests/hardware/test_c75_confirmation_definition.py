@@ -230,3 +230,11 @@ def test_c75_diag_mirror_is_admitted_with_its_own_evidence_and_never_qualifies(t
     assert frozen['candidate']['diagnostic'] is True and frozen['candidate']['qualifies'] is False
     code, record = check(tmp_path / 'freeze.json', config, tmp_path / 'check.json')
     assert code == 0 and record['ok'] is True and record['qualifies'] is False and record['diagnostic'] is True
+
+
+@pytest.fixture(scope='module', autouse=True)
+def _c72_era_template():
+    """Builds under test were packaged with c72's template; b13's is canonical since 4 Nov 2026."""
+    import historical_template
+    with historical_template.c72_template():
+        yield

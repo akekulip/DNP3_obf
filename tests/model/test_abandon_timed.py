@@ -400,3 +400,12 @@ def test_runner_sets_t1_only_in_its_own_environment_and_writes_outside_the_gate(
     assert out == ROOT / 'results/models/c72_e4_abandon_t1/model_abandon_t1_c72_01'
     assert model_summary.model_root(BUILD) not in out.parents
     assert 'not part of' in runner.SCENARIO and 'model gate' in runner.SCENARIO
+
+
+@pytest.fixture(scope='module', autouse=True)
+def _c72_era_template():
+    """Builds under test were packaged with c72's template; b13's is canonical since 4 Nov 2026."""
+    sys.path.insert(0, str(ROOT / 'tests/hardware'))
+    import historical_template
+    with historical_template.c72_template():
+        yield
