@@ -402,4 +402,63 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
     fixture rewrote p4/profile_template.json; the fixture now redirects reads and never writes the file.
   - 5 Nov hardware experiment (Philip: an experiment, not the final): b13_two_relay_read_20261105_02 passed 10/10
     blocks on both relays (docs/HW_RESULTS_b13_20261105.md); _01 stopped on rows.endpoints refusing .8 (fixed).
-  - Next (Philip): the evaluation matrix and fingerprint analysis, or step 2 (remove SBO, try a common split).
+  - Evaluation running (Philip 5 Nov: 16 repetitions, READ only); see "HANDOFF 5 Nov" below.
+
+## HANDOFF 5 Nov 2026 ~08:40 (session may drop; resume from here)
+
+**Running on hardware, independent of any session** (systemd user unit, linger on):
+- Campaign `b13_two_relay_eval_20261105_01`: 128 blocks (64 relay pairs, A-B-B-A), 33,280 READs, started 07:05,
+  ~400 s/block, expected end ~21:20. At 08:32: 12/128 completed rc 0, no failure.
+- `C=results/hardware/campaigns/b13_two_relay_eval_20261105_01/b13_two_relay_eval_20261105_01`
+  - status: `/usr/bin/python3 scripts/hardware/evaluation_campaign.py status $C`
+  - stop cleanly: `/usr/bin/python3 scripts/hardware/evaluation_campaign.py stop-after-current $C`
+  - It stops at the first failed block (no retries); an unverified restore stops all hardware.
+- **Until it ends, do NOT edit any file under scripts/, tests/fixtures/, results/models/, results/builds/b13** (the
+  freeze is re-checked before every block). Docs, WORKING_NOTES, lin/ and NEW files are safe.
+
+**After it ends (in order):**
+1. Fix `scripts/analysis/eval_rows.py` EXPECTED (fixed c72 READ 65 / SELECT 64 / OPERATE 64; flags every READ-only
+   trial): take it from each block's traffic config (`checks.planned_controls`). Test-first.
+2. `$RESEARCH_PYTHON scripts/analysis/eval_rows.py $C --output results/analysis/b13_eval/rows`
+3. F1/F3 per relay x class: `lin/hw_qualification_summary.py . b13_two_relay_eval_20261105_01 --out ...` (device-aware).
+4. F4/F5/F6: `scripts/analysis/device_fingerprint.py --rows rows.csv` (positive control, off arm) and
+   `scripts/analysis/fingerprint_permutation.py rows.csv --output ... [--feature clrt_ms | ack_ms | rt_ms]`
+   (within-pair permutation, Westfall-Young; calibrated 8/200 at 0.05). ACK delay = `--feature ack_ms` (Philip: measure first).
+5. F2 (DF, TSval) is expected to FAIL (b13 normalizes neither); report as residual with the frame split.
+6. Write docs/HW_RESULTS_b13_eval_<date>.md from committed scripts; commit blocks, campaign dir and control log
+   (`results/hardware/control/run_block.log`) by explicit paths.
+7. Rerun the cost sweep on the b13 off-arm rows of both relays (power_cost_sweep.py, check 1 in its JSON).
+
+**Done today (commits):** cb3293b86 installer admits the --device relay; a86d4905b/dd297672d 10-block experiment on
+both relays (docs/HW_RESULTS_b13_20261105.md); e1ba3dbc6 CLRT spread is not ACK jitter or a release tick
+(scripts/analysis/clrt_anchor_check.py); ae29996aa evaluation definition + stated falsifiers (docs/B13_PLAN.md);
+e12bb4081 F5/F6 permutation test; 0f4895d72 ACK-delay design; 361e9525b cost sweep.
+
+**Philip's decisions 5 Nov:** draft 10-block matrix; claim scope "equal size, framing differs"; hardware go (probes,
+matrix, evaluation 16 reps); ACK delay measured first as a residual; CLRT-spread cause later; "this is an experiment
+and not the final"; do not stop agents.
+
+**Research results (for Philip's decisions):**
+- ACK delay (docs/ACK_DELAY_DESIGN_20261105.md): b13 releases the relay's ACK when the response reaches T
+  (p4/response_only.p4:4201), so request->ACK = the relay's response time (TV distance between relays 0.207 vs
+  0.079 for the native ACK). Recommended rule R: ACK at request + A (A = 10 ms), response D after; late 36/24 of
+  2,048 at D = 5 (mostly first READs). DECISION NEEDED: it reintroduces the request anchor removed 25 Oct.
+- Cost (results/analysis/two_device_design/cost_sweep_20261105/): precision is set by pairs, not READs; keep 16
+  pairs; use 130 READs/arm (+0.36 h, better on every measure); 97.5% of block time is 4 cold bring-ups per block.
+- Framing: the relays' integrity responses differ only in the last object, g30v4 21 vs 23 points (4 app octets ->
+  134 vs 140 on the wire). Equal framing still needs a full re-parse of the native frame (Tofino cannot append after
+  unparsed payload) -> step 2 after SBO removal.
+- CLRT spread +/-1.7 ms about D (same in b12, both relays): not relay ACK jitter (corr ~0), not a periodic tick
+  (normal-like); cause UNVERIFIED (needs switch-side release timestamps).
+
+**In flight when the session dropped (subagents die with the session; their files stay, untracked):**
+- SBO-free b13 compile probe (step 2): `scripts/devices/derive_b14_nosbo.py`, `b14_compile_probe.py`,
+  `b14_resource_compare.py`, `p4/response_only_b14_nosbo.p4`, `results/builds/b14_nosbo_probe*`,
+  `results/builds/b13_probe_t_recut_on_b13` (compiled, exit 0), `results/builds/b13_w1_check`. At 08:32 the first
+  b14 compile had failed (exit 3) and a recompile was running. Resume: read compile.log, fix with /tofino-p4, then
+  compare resources with results/builds/b13/compile_local and try the T-pass re-cut on the freed resources.
+- One-bring-up-per-block design (would cut the 14 h evaluation to ~4-5 h): output `docs/ONE_BRINGUP_DESIGN_20261105.md`
+  if written. Questions: what is runtime vs install-time per arm (T is runtime via set_enabled.py; padding via
+  installed p1 rows / per-connection p1_conn), table capacity for 4 master ports, per-connection state carried over
+  (precedent: persistence/reconnect blocks run 3 connections per bring-up), code locations, and a shared-vs-separate
+  bring-up hardware check. Fallback: 2 bring-ups per block (unpadded / padded arms) with the existing runtime T switch.
