@@ -257,12 +257,61 @@ Fixed definitions, stated before running:
 - Falsifiers: an "object unknown" IIN for g30v1 or g30v2 (the size prediction then fails; repeat with g30v3); sizes
   other than predicted; any response that does not decode as one complete application fragment series.
 
-**S3, a response that does travel as two TCP packets (existing pcap, software outstation).**
-- `evidence/archive/native_integrity_large.pcap` (OpenDNP3 outstation, loopback; not a relay): 377 octets as 292 + 85.
-  Observable: both packets' sequence numbers, the master's ACK between them, the gap
-  (`docs/MULTI_SEGMENT_DELAY.md`: median 41.15 ms, 198 of 200 above 30 ms).
+Evidence rule (Philip, 5 Nov): real relays and hardware captures only. No software-endpoint capture and no
+synthetic pcap is used, as evidence or as test data.
 
-Which question each answers: 1 <- S1; 2 <- S2; 3 <- S1, S2, S3; 4 <- the CLRT definition plus S2's first and last
-piece; 5 and 6 <- S2 if the relay uses two packets, otherwise S3, plus S1's consecutive sequence numbers.
+Which question each answers: 1 <- S1; 2 <- S2; 3 <- S1 and S2; 4 <- the CLRT definition plus S2's first and last
+piece; 5 and 6 <- S2 if a relay sends its response as more than one TCP packet, plus S1's consecutive sequence
+numbers. If neither relay ever uses more than one TCP packet, 5 is reported as not observable on these relays.
 Tool: `scripts/analysis/split_answers.py` (pcap -> per-response pieces, frames, sequence numbers, ACKs, gaps, CLRT
-first and last), self-tested on S1 and S3 before S2 runs. Results: `docs/SPLIT_ANSWERS_20261105.md`.
+first and last), tested on hardware captures only (S1 now; S2's capture once it exists). Results: `docs/SPLIT_ANSWERS_20261105.md`.
+
+## Overnight plan, 5-6 Nov (Philip, 5 Nov: "I will leave you to run overnight")
+
+Standing rules for the night: nothing from memory (every number from a committed script on committed data or a
+cited file:line); hardware captures and real relays only as evidence; main only, explicit staging paths, no push, no
+history rewrite; c76's uncommitted PLAN.md lines stay uncommitted; any unsafe restoration or ownership refusal stops
+all hardware and is reported, never rerun-until-pass; no edit to a freeze-bound file while a campaign runs; no new
+hardware campaign beyond O1 and O2 without Philip's go; no change to a file inside a qualified build's package or model
+gate closure (c72, b13) without a planned gate rerun (R2).
+
+**O1. Finish the evaluation (running).** `b13_two_relay_eval_cont_20261105_01` (e079-e128) ends about 22:00; unit
+`b13-post-run` then writes `results/analysis/b13_eval/` (rows of both campaigns, pooled rows, qualification,
+fingerprint, permutation). Then: check every output's problems, judge F1-F6 against the falsifiers stated above,
+write `docs/HW_RESULTS_b13_eval_20261105.md` from those outputs, commit the continuation's evidence and the analysis.
+
+**O2. Split questions with hardware captures (S1-S2 above).** After O1's last block: S2 `scripts/devices/split_probe.py`
+on both relays (READ only, testbed lock, production program); `scripts/analysis/split_answers.py` on its pcaps; S1 rerun
+on the continuation's trials; answers with pcap file, packet numbers and SHA-256 in `docs/SPLIT_ANSWERS_20261105.md`.
+If a relay never uses more than one TCP packet, questions 5-6 are reported as not observable on these relays.
+
+**O3. Classification and clustering on the full data (offline).**
+- Pre-stated: F4 supervised observer (`device_fingerprint.py`, K 8/32/64) and F5/F6 (`fingerprint_permutation.py`) on
+  clrt_ms, ack_ms and rt_ms; positive control on the off arm.
+- Clustering: Formby GMM (`device_clustering.py`) per arm and K on the pooled rows.
+- Further observers, labelled exploratory: the residual features of R12 (frame split, object ranges) and a combined
+  timing feature. Each reports what an observer can still read, by arm.
+
+**O4. Resources for a full READ + SBO run on both relays (review, no run).**
+- Hardware time: the measured per-block cost (`power_cost_sweep.py` on the b13 off-arm rows), the one-bring-up design
+  (`docs/ONE_BRINGUP_DESIGN_20261105.md`), and the repetitions the power simulation needs; hours per design.
+- Data plane: what a two-relay SBO run needs that b13 lacks (per-device SBO images, both relays' select windows,
+  guarded points {1,3}), measured against compile headroom.
+- Output: `docs/FULL_RUN_RESOURCE_REVIEW_20261106.md` with options, hours and the decisions only Philip can take.
+
+**O5. Efficiency and refactoring audit, then safe cuts.**
+- Data plane (compile reports only, offline): stages, PHV, match-action tables, SRAM, TCAM, action data and parser
+  states per pipe for b13 and the b14 probe; the largest consumers, dead or duplicated tables and fields, and what each
+  cut saves. Candidate cuts are compiled as probes under results/builds/; none is loaded on the switch or replaces b13.
+- Code: duplicated helpers (pcap and DNP3 frame parsing exist in several scripts), dead paths, oversized modules.
+  Refactor only outside the c72/b13 package and gate closures, test-first, one change per commit; inside them, list
+  the change and the gate rerun it would need.
+- Storage and metadata: what the 841 MB of `_01` evidence is made of (per-block snapshots and master.json dominate),
+  duplicated artifacts, git-ignored scratch; propose a leaner record format for future runs. Nothing committed is
+  deleted or rewritten.
+- Output: `docs/EFFICIENCY_REVIEW_20261106.md` with measured savings and what was changed.
+
+**O6. Morning report.** One page for Philip: what finished, each answer with its evidence, what failed or was skipped
+and why, and the decisions waiting for him. WORKING_NOTES carries the progress through the night.
+
+Order: O1 and O2 first (they hold the hardware), then O3, O4 and O5 offline, then O6.
