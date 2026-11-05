@@ -97,6 +97,19 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
     falsifier F1 of `results/analysis/two_device_design/DESIGN.json` cannot pass as written); a native probe per
     relay; then hardware with Philip's go.
 - **Step 2 (later):** remove SBO, then try the common split on the resources that frees, measured against b12.
+- **Hardware experiment, approved 5 Nov 2026** (Philip: the draft matrix, the claim "equal size, framing differs",
+  go for probes then matrix; "this is an experiment and not the final"). Stated before any contact:
+  - **Native probes** (`matrix.py native-probe results/builds/b13 --device <relay> --apply`, 2 READs, no
+    SELECT/OPERATE, production program unchanged). Observable: each relay answers READ mixed 91 and integrity 134
+    (SEL-751) / 140 (SEL-787) octets in the sel751_ts TCP layout, and result.json names the device. Mechanism:
+    vision_run --device through the production program. Falsifier: any other size, layout or device, or production
+    changed afterwards: stop.
+  - **Matrix** `b13_two_relay_read` (10 blocks, 1304 READs, SBO off). Observable: on size_only and combined every READ
+    leaves as one segment of 293 octets (202 + 91) or 294 (SEL-751 160 + 134, SEL-787 154 + 140) carrying the declared
+    padding object (mixed G1V2 1024-1185; integrity G30V4 1024-1085 / 1024-1083); on timing arms CLRT sits at D for
+    both relays; off arms carry the natives. Mechanism: b13's per-device prefix images and T's release at D.
+    Falsifier: any padded READ of another size, split or padding object, a timing-arm CLRT not at D, or any trial
+    failure. The campaign stops at the first failed block (no reruns); an unverified restore stops all hardware.
 
 ## Goal
 
