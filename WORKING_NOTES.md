@@ -451,14 +451,12 @@ and not the final"; do not stop agents.
 - CLRT spread +/-1.7 ms about D (same in b12, both relays): not relay ACK jitter (corr ~0), not a periodic tick
   (normal-like); cause UNVERIFIED (needs switch-side release timestamps).
 
-**In flight when the session dropped (subagents die with the session; their files stay, untracked):**
-- SBO-free b13 compile probe (step 2): `scripts/devices/derive_b14_nosbo.py`, `b14_compile_probe.py`,
-  `b14_resource_compare.py`, `p4/response_only_b14_nosbo.p4`, `results/builds/b14_nosbo_probe*`,
-  `results/builds/b13_probe_t_recut_on_b13` (compiled, exit 0), `results/builds/b13_w1_check`. At 08:32 the first
-  b14 compile had failed (exit 3) and a recompile was running. Resume: read compile.log, fix with /tofino-p4, then
-  compare resources with results/builds/b13/compile_local and try the T-pass re-cut on the freed resources.
-- One-bring-up-per-block design (would cut the 14 h evaluation to ~4-5 h): output `docs/ONE_BRINGUP_DESIGN_20261105.md`
-  if written. Questions: what is runtime vs install-time per arm (T is runtime via set_enabled.py; padding via
-  installed p1 rows / per-connection p1_conn), table capacity for 4 master ports, per-connection state carried over
-  (precedent: persistence/reconnect blocks run 3 connections per bring-up), code locations, and a shared-vs-separate
-  bring-up hardware check. Fallback: 2 bring-ups per block (unpadded / padded arms) with the existing runtime T switch.
+**Research finished 5 Nov (committed):**
+- a941dded5 step 2 probe: b14 = b13 without SELECT/OPERATE compiles (180 named removals; one parser-checksum parity
+  fix W1); pipe-0 PHV 122 -> 100 (32-bit 64 -> 58), pipe-1 PHV 107 -> 85; the T-pass equal-framing re-cut FITS on b14
+  (PHV 79.9% vs 89.7% on b13). Not yet run on the model (wait for the campaign's freeze to lift). Open: frame-2
+  length/checksum, x's 147-octet frame 1; b14 forwards a length-97 FIN/RST that b13 dropped.
+- d5ccadbe4 one-bring-up design (docs/ONE_BRINGUP_DESIGN_20261105.md): four arms as consecutive connections on one
+  install and port; block ~205-236 s vs 394 s (campaign 7.5-8.6 h vs 14.2 h); needs RST close between arms (graceful
+  TIME-WAIT 62-64 s) and a new set_padding.py; four concurrent ports do not fit (N connection tables 4/2/2).
+  DECISIONS: RST close for evaluation arms; keep the arm rotation or use a balanced (Williams) order.
