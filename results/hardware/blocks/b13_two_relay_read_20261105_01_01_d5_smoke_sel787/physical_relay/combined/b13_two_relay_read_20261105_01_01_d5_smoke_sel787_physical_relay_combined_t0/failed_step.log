@@ -1,0 +1,27 @@
+BUILD IDENTITY (/home/decps/Philip_repo/dnp3-defense4/response_only_composite/out_current):
+    OK       9b445f66648940e93bee36814a20f0770ecab90eb537b77007644de8cb9527d4  bfrt.json
+    OK       670ca138925638218daff228a36712460e59b0fcfefc737efb09f7a812d1b9c2  p0/tofino.bin
+    OK       b91b30cd056976d3cd751bfaef2ed5d2eac5a0801bb39e25ad185bffc3f92322  p1/response_only.bfa
+    OK       65e362a3fe1c89d3f0b79c297eb3ffdd0116d253981599e00bb8f0c56850b741  p1/tofino.bin
+MIRROR GUARD (check_mirror_select on /home/decps/Philip_repo/dnp3-defense4/response_only_composite/out_current/p1/response_only.bfa, sha256 b91b30cd056976d3cd751bfaef2ed5d2eac5a0801bb39e25ad185bffc3f92322): PASS
+    select 0: session $tmp4 from H2
+    select 1: session md.clone_ses from H1
+    unconditional mirror_type=1: tbl_response_only4604
+PORTS FROM THE BUILD (response_only.p4pp): clone_session=7, e_ports=runtime, e_relay_departure=runtime, forward=9, held_return=182, n_ack_return=48, n_handoff=180, pktgen_return=196, relay=64, return_port=68, t_in=180
+    front-panel ports this bring-up puts in MAC loopback: n_ack_return=48, t_in=180, held_return=182
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/bringup_composite.py", line 210, in <module>
+    sys.exit(main())
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/bringup_composite.py", line 206, in main
+    return installer.main(args)
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/installer_base.py", line 409, in main
+    ops = plan(a, ports)
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/bringup_composite.py", line 120, in plan_with_p1
+    ops = original_plan(a, ports)
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/installer_base.py", line 194, in plan
+    master, relay = rows.endpoints(a.master_ip, a.master_port, a.master_dev, a.relay_ip, a.relay_port, a.relay_dev)
+  File "/home/decps/Philip_repo/dnp3-defense4/response_only_composite/src/scripts/hardware/rows.py", line 21, in endpoints
+    raise ValueError('current installer requires the fixed reciprocal SEL-751 IP pair on dev9/dev64')
+ValueError: current installer requires the fixed reciprocal SEL-751 IP pair on dev9/dev64

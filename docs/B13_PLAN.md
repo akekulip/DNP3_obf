@@ -110,6 +110,10 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
     both relays; off arms carry the natives. Mechanism: b13's per-device prefix images and T's release at D.
     Falsifier: any padded READ of another size, split or padding object, a timing-arm CLRT not at D, or any trial
     failure. The campaign stops at the first failed block (no reruns); an unverified restore stops all hardware.
+  - **Result (5 Nov, docs/HW_RESULTS_b13_20261105.md):** both native probes passed (91/134 and 91/140). Campaign `_01`
+    stopped at the first SEL-787 block in the install dry run (rows.endpoints refused .8; fixed in cb3293b86).
+    Campaign `_02`: 10/10 blocks, 22/22 trials, 1304/1304 READs, padded sizes 293/294 on both relays with the declared
+    splits and padding objects, timing-arm CLRT medians within 0.31 ms of D for both relays.
 
 ## Goal
 

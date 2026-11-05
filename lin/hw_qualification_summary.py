@@ -38,6 +38,11 @@ def summarize(repo, campaign):
     for cfg_path in sorted((repo / 'results/hardware/campaigns' / campaign / 'configs').glob('*.json')):
         block = cfg_path.stem
         cfg = json.loads(cfg_path.read_text())
+        schemas = None
+        if cfg.get('device'):       # a block naming a device: its READ contracts, as the campaign's checker uses
+            sys.path.insert(0, str(repo / 'scripts/devices'))
+            import registry
+            schemas = registry.read_schemas(registry.load(repo / cfg['device']['file']))
         build = cfg['builds']['current']
         arms = {a['name']: a for a in cfg['arms']}
         objects = build.get('read_padding_objects')
@@ -87,12 +92,14 @@ def summarize(repo, campaign):
                     pinned = objects.get(record['workload']) if (objects and padded) else None
                     c['padding_problems'] += bool(codec.validate_response(
                         codec.parse_application_response(app), expect_seq=app[0] & 15, expect_function=1,
-                        expect_read_workload=record['workload'], expect_padding=pinned))
+                        expect_read_workload=record['workload'], expect_padding=pinned, read_schemas=schemas))
         for row in rows.values():
             for c in row['classes'].values():
                 values = c.pop('clrt')
-                c.update(clrt_n=len(values), clrt_median_us=percentile(values, .5), clrt_p95_us=percentile(values, .95))
-        out[block] = dict(read_images=build.get('read_images'), padding_objects=objects, arms=rows)
+                c.update(clrt_n=len(values), clrt_median_us=percentile(values, .5), clrt_p95_us=percentile(values, .95),
+                         clrt_p5_us=percentile(values, .05))
+        out[block] = dict(read_images=build.get('read_images'), padding_objects=objects, arms=rows,
+                          device=(cfg.get('device') or {}).get('file'))
     return out
 
 

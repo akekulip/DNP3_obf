@@ -400,5 +400,6 @@ D3 analysis tool; then commit, freeze, dry-run, and run E3 (c72) and D3/E1/E2 (d
   - Installer and campaign take a block's device (bringup_composite --device/--integrity-action; servable shapes;
     campaign.py per-device padding; matrix native-probe --device). Gate run 03 was refused because the c72 template
     fixture rewrote p4/profile_template.json; the fixture now redirects reads and never writes the file.
-  - Next: matrix.prepare device blocks; then the b13 two-relay READ-only definition (Philip: repetitions, READ
-    schedule, claim scope given per-device framing), native probe per relay and hardware on Philip's go.
+  - 5 Nov hardware experiment (Philip: an experiment, not the final): b13_two_relay_read_20261105_02 passed 10/10
+    blocks on both relays (docs/HW_RESULTS_b13_20261105.md); _01 stopped on rows.endpoints refusing .8 (fixed).
+  - Next (Philip): the evaluation matrix and fingerprint analysis, or step 2 (remove SBO, try a common split).
