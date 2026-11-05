@@ -51,6 +51,20 @@ design.
   - model and receiver qualification;
   - the preparation latency. If (A)'s PHV cannot also hold the checksum work, compile (B).
 
+## Decision (Philip, 4 Nov 2026, after the pressure measurements)
+
+"Just do only READ and no SBO using the 2 profiled devices"; "Prefix first". Every equal-framing variant probed
+added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device prefix images add none.
+
+- **Step 1 (now): b13 = b12 serving both profiled relays' READs with their own prefix images.** Mixed is shared
+  (202 + 91). Integrity is SEL-751 160 + 134 and SEL-787 154 + 140. Only READ traffic runs. b12's SBO code stays but
+  is unused (no SBO rows, no SBO traffic): fewer edits and no new pressure. Source: `p4/response_only_b13.p4`, a
+  copy of b12. Each SEL-751 integrity constant in N, E and x gets its SEL-787 counterpart, derived from the device
+  file and the existing 134 entry's formula, never typed from memory.
+  - Verify: compile; READ model drivers for both relays (device templates under `tests/fixtures/devices/`);
+    resources no higher than b12.
+- **Step 2 (later):** remove SBO, then try the common split on the resources that frees, measured against b12.
+
 ## Goal
 
 One binary that serves both relays from runtime profile rows: padding, framing, lengths and CRCs before T; the
