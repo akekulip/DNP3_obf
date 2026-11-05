@@ -28,9 +28,11 @@ sys.path[:0] = [str(HERE)]
 import b13_recut_probe as recut  # noqa: E402
 
 B12 = ROOT / 'p4/response_only_b12.p4'
-OUT = ROOT / 'results/builds/b13_probe_t_recut'
+NATIVE_ONLY = '--native-only' in sys.argv          # option (B): the re-cut lap carries no frame 1
+OUT = ROOT / ('results/builds/b13_probe_t_recut' + ('_native' if NATIVE_ONLY else ''))
 COMPILER = '/home/philip/bf-sde-9.13.2/install/bin/bf-p4c'
-IP_LEN = {'sel751': 20 + 32 + 147 + 134, 'sel787': 20 + 32 + 147 + 140}
+FRAME1 = 0 if NATIVE_ONLY else 147
+IP_LEN = {'sel751': 20 + 32 + FRAME1 + 134, 'sel787': 20 + 32 + FRAME1 + 140}
 
 
 def fragments(layouts):
@@ -39,8 +41,8 @@ def fragments(layouts):
              'header rc_dl_h { bit<16> start; bit<8> len; bit<8> ctrl; bit<16> dst; bit<16> src; bit<16> crc; }',
              'header rc_tp_h { bit<8> d; }', 'header rc_app_h { bit<32> d; }', 'header rc_crc_h { bit<16> v; }',
              'header rc_tag_h { }'}
-    fields = ['    rc_ip_h rc_ip;', '    rc_tcp_h rc_tcp;'] + ['    rc_blob_h rc_f%d;' % i for i in range(9)] + \
-        ['    rc_blob3_h rc_f9;', '    rc_dl_h rc_dl;', '    rc_tp_h rc_ntp;', '    rc_app_h rc_napp;',
+    fields = ['    rc_ip_h rc_ip;', '    rc_tcp_h rc_tcp;'] + (['    rc_blob_h rc_f%d;' % i for i in range(9)] + ['    rc_blob3_h rc_f9;'] if FRAME1 else []) + \
+        ['    rc_dl_h rc_dl;', '    rc_tp_h rc_ntp;', '    rc_app_h rc_napp;',
          '    rc_tag_h rc_tag_sel751;', '    rc_tag_h rc_tag_sel787;']
     states, actions, applies = [], [], []
     for name, lay in layouts.items():
@@ -87,7 +89,7 @@ def fragments(layouts):
              % ' '.join('16w%d: rc_f1_%s;' % (IP_LEN[n], n) for n in layouts),
              '    }'] + \
         ['    state rc_f1_%s { %s pkt.extract(hdr.rc_dl); hdr.rc_tag_%s.setValid(); transition rc_%s; }'
-         % (n, ' '.join('pkt.extract(hdr.rc_f%d);' % i for i in range(10)), n, n) for n in layouts] + states
+         % (n, ' '.join('pkt.extract(hdr.rc_f%d);' % i for i in range(10 if FRAME1 else 0)), n, n) for n in layouts] + states
     return sorted(types), fields, parse, actions[::-1], apply
 
 
