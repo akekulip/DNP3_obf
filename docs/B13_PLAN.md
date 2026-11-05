@@ -41,9 +41,8 @@ design.
   - Stages: final pipe-1 allocation 9 ingress and 3 egress, against b12's 7 and 4, out of 12.
   - CRC hash units: the 15 re-cut units sit in stages 6-8.
   - PHV: 88.8% of containers and 95.3% of 32-bit; all 8 tagalong collections are used. Little room is left.
-  - New warning: "Tofino does not support clear-on-write semantic on re-assignment to field
-    ingress::md.epoch_delta in parser state ingress::parse_tev". The PHV re-packing caused it; b12's own code did
-    not change. b13 must remove it or show T's behaviour is unchanged on the model.
+  - Warning "Tofino does not support clear-on-write semantic on re-assignment to field ingress::md.epoch_delta":
+    CORRECTION, it is not new. b12's own compile.log carries it once (grep, 4 Nov); the probes print it twice.
 - **Not in the probe yet:**
   - IPv4 length and TCP checksum for the grown frame 2;
   - x building the 147-octet frame 1 instead of today's prefix;
@@ -63,6 +62,15 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
   file and the existing 134 entry's formula, never typed from memory.
   - Verify: compile; READ model drivers for both relays (device templates under `tests/fixtures/devices/`);
     resources no higher than b12.
+- **Step 1 result:** `scripts/devices/derive_b13.py` writes `p4/response_only_b13.p4` from b12. Its formulas
+  reproduce b12's SEL-751 literals; six b12 lines change (4 table sizes, x's ip_len select, x's prefix dispatch),
+  everything else is added. SDE 9.13.2 compiles it with 0 errors and 56 warnings, the same kinds as b12
+  (`results/builds/b13_dev`).
+  - Pipe 0 is identical to b12.
+  - Pipe 1: ingress and egress stages unchanged at 7/4; PHV 47.3% -> 47.8%; one more hash unit (stage 1, 2 -> 3,
+    for the SEL-787 block-0 CRC).
+  - Still to do for step 1: x read_profile rows for both devices (the SEL-787 integrity row selects
+    pad_full787); package the build; model drivers with the SEL-787 bytes; the in-place model gate.
 - **Step 2 (later):** remove SBO, then try the common split on the resources that frees, measured against b12.
 
 ## Goal
