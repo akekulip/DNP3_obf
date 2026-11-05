@@ -1,0 +1,17 @@
+{
+  "status": "DRAFT for Philip's approval (2026-11-05); not run. b13 READ only, both profiled relays (docs/B13_PLAN.md).",
+  "base": "lab.json",
+  "devices": {"SEL-751": "devices/schweitzer_0030a7024ca2.json", "SEL-787": "devices/schweitzer_0030a7232fea.json"},
+  "blocks": [
+    {"template": "01_d5_smoke", "device": "SEL-751"},
+    {"template": "01_d5_smoke", "device": "SEL-787"},
+    {"template": "02_d5_reference", "device": "SEL-787"},
+    {"template": "02_d5_reference", "device": "SEL-751"},
+    {"template": "03_d10_reference_rest", "device": "SEL-751"},
+    {"template": "03_d10_reference_rest", "device": "SEL-787"},
+    {"template": "04_d15_reference_rest", "device": "SEL-787"},
+    {"template": "04_d15_reference_rest", "device": "SEL-751"},
+    {"template": "05_d20_reference_rest", "device": "SEL-751"},
+    {"template": "05_d20_reference_rest", "device": "SEL-787"}
+  ]
+}

@@ -63,6 +63,8 @@ C74_RECOVERY_BLOCKS = {'recovery_c74_r1': 'r1_d20_combined_c74', 'recovery_c74_r
 RECOVERY_BLOCKS.update(C74_RECOVERY_BLOCKS)
 DEFINITIONS.update({name: dict(file='lab_recovery_c74.json', blocks=1, exchanges=132) for name in C74_RECOVERY_BLOCKS})
 SELECT_ONLY = ('e4b_select_only', 'e4b_select_only_c74', 'e4b_select_only_c75')
+# b13, both profiled relays, READ only (scripts/hardware/lab_b13_two_relay.json): DRAFT for Philip's approval, not run
+DEFINITIONS['b13_two_relay_read'] = dict(file='lab_b13_two_relay.json', blocks=10, exchanges=1304)
 DEFINITIONS['e4b_select_only_c74'] = dict(file='lab_e4b_c74.json', blocks=1, exchanges=144)
 # c75 confirmation (results/analysis/c75_confirmation/DESIGN.json): the same eight shapes on c75 (c72 plus the request
 # retries only), new block ids and master ports; the recovery entries also declare their expected recovery outcome.
@@ -169,6 +171,24 @@ def expand_select_only(spec):
     return dict(common=base['common'], blocks=blocks)
 
 
+def expand_two_relay_read(spec):
+    """Each listed lab.json block for one relay, in the listed (A-B-B-A) order, READ only: SBO off, everything else
+    the template's. The block id is the template id with the relay's label; the block names the relay's device."""
+    base = json.loads((HERE / spec['base']).read_text())
+    templates = {block['id']: block for block in base['blocks']}
+    blocks = []
+    for condition in spec['blocks']:
+        block = copy.deepcopy(templates[condition['template']])
+        if block['tool'] != 'campaign' or block['arguments']:
+            raise ValueError('READ-only block %s needs a plain campaign template' % condition['template'])
+        block['id'] = '%s_%s' % (condition['template'], condition['device'].lower().replace('-', ''))
+        block['device'] = spec['devices'][condition['device']]
+        block['traffic']['run_sbo'] = False
+        block['traffic'].pop('sbo_cycles', None)
+        blocks.append(block)
+    return dict(common=base['common'], blocks=blocks)
+
+
 def expand_strict_cycle(spec):
     """The reference block as plain trials per registered strict-cycle condition: only D, the arm, the trial and READ
     counts, the SBO cycles with sbo_strict_cycle and the master ports change."""
@@ -230,6 +250,8 @@ def load_definition(name):
                           blocks=[b for b in full['blocks'] if b['id'] == DIAG_BLOCKS[name]])
     elif name in SELECT_ONLY:
         definition = expand_select_only(definition)
+    elif name == 'b13_two_relay_read':
+        definition = expand_two_relay_read(definition)
     elif name in STRICT_BLOCKS:
         full = expand_strict_cycle(definition)
         definition = dict(common=full['common'], blocks=[b for b in full['blocks'] if b['id'] == STRICT_BLOCKS[name]])

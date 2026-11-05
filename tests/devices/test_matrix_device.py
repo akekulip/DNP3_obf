@@ -119,3 +119,21 @@ def test_the_prepare_cli_takes_one_observation_per_device(tmp_path, monkeypatch)
     with contextlib.redirect_stdout(io.StringIO()):
         assert matrix.main(args) == 0
     assert json.loads((tmp_path / 'cli/configs/e002_d5_r01.json').read_text())['device']['file'] == SEL787
+
+
+def test_the_b13_read_only_two_relay_draft_alternates_relays_without_sbo(tmp_path):
+    """DRAFT for Philip (not run): lab.json's blocks 01-05 once per relay, A-B-B-A, READ only (no SBO)."""
+    definition, spec = matrix.load_definition('b13_two_relay_read')
+    lab = {b['id']: b for b in json.loads((ROOT / 'scripts/hardware/lab.json').read_text())['blocks']}
+    blocks = definition['blocks']
+    assert [b['device'] for b in blocks] == [SEL751, SEL787, SEL787, SEL751, SEL751, SEL787, SEL787, SEL751,
+                                             SEL751, SEL787]
+    templates = ['01_d5_smoke', '02_d5_reference', '03_d10_reference_rest', '04_d15_reference_rest',
+                 '05_d20_reference_rest']
+    assert [b['id'].rsplit('_', 1)[0] for b in blocks] == [t for t in templates for _ in (0, 1)]
+    for block in blocks:
+        template = lab[block['id'].rsplit('_', 1)[0]]
+        assert block['traffic']['run_sbo'] is False and 'sbo_cycles' not in block['traffic']
+        assert block['arms'] == template['arms'] and block['config'] == template['config']
+        assert block['tool'] == 'campaign' and block['arguments'] == []
+    assert spec['blocks'] == 10
