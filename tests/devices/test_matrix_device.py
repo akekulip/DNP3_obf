@@ -8,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'scripts/hardware'), str(ROOT / 'scripts/checks'), str(ROOT / 'scripts/devices')]
 import matrix  # noqa: E402
@@ -45,3 +47,75 @@ def test_device_config_names_the_device_and_its_endpoint():
     assert cfg['device']['file'] == SEL787 and len(cfg['device']['sha256']) == 64
     assert (cfg['endpoints']['outstation_ip'], cfg['endpoints']['read_dst']) == (identity['ip'], identity['link_address'])
     assert 'device' not in common and common['endpoints']['outstation_ip'] == '192.168.10.7'   # input untouched
+
+
+SEL751 = 'devices/schweitzer_0030a7024ca2.json'
+B13 = ROOT / 'results/builds/b13'
+NATIVE = ROOT / 'results/hardware/native/b12_native_20261104_01'      # a legacy (no device) SEL-751 observation
+
+
+def sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def observation_of(tmp_path, device_file):
+    """A copy of NATIVE whose result.json names device_file, as vision_run --device writes it (vision_run.py:113),
+    with relay_wire.json's artifact hash updated."""
+    import shutil
+    out = tmp_path / ('native_' + Path(device_file).stem)
+    shutil.copytree(NATIVE, out)
+    result = json.loads((out / 'result.json').read_text())
+    result['device'] = dict(file=Path(device_file).name, sha256=sha(ROOT / device_file),
+                            relay_ip=json.loads((ROOT / device_file).read_text())['identity']['ip'])
+    (out / 'result.json').write_text(json.dumps(result))
+    wire = json.loads((out / 'relay_wire.json').read_text())
+    wire['artifacts']['result.json'] = sha(out / 'result.json')
+    (out / 'relay_wire.json').write_text(json.dumps(wire))
+    return out / 'relay_wire.json'
+
+
+def two_relay(tmp_path, monkeypatch):
+    lab = json.loads((ROOT / 'scripts/hardware/lab.json').read_text())
+    reference = lab['blocks'][1]                                        # 02_d5_reference, 772 exchanges
+    assert reference['id'] == '02_d5_reference'
+    blocks = [dict(reference, id='e001_d5_r01', device=SEL751), dict(reference, id='e002_d5_r01', device=SEL787)]
+    path = tmp_path / 'two_relay.json'
+    path.write_text(json.dumps(dict(common=lab['common'], blocks=blocks)))
+    monkeypatch.setitem(matrix.DEFINITIONS, 'two_relay_test', dict(file=str(path), blocks=2, exchanges=2 * 772))
+
+
+def test_prepare_writes_each_device_blocks_own_config(tmp_path, monkeypatch):
+    two_relay(tmp_path, monkeypatch)
+    natives = {SEL751: observation_of(tmp_path, SEL751), SEL787: observation_of(tmp_path, SEL787)}
+    matrix.prepare(B13, natives, tmp_path / 'out', 'two_relay_probe', 'two_relay_test')
+    want = {'e001_d5_r01': (SEL751, '192.168.10.7', 62, 1085), 'e002_d5_r01': (SEL787, '192.168.10.8', 60, 1083)}
+    for block, (device, ip, points, last) in want.items():
+        cfg = json.loads((tmp_path / 'out/configs' / (block + '.json')).read_text())
+        build = cfg['builds']['current']
+        assert cfg['device'] == dict(file=device, sha256=sha(ROOT / device)) and cfg['endpoints']['outstation_ip'] == ip
+        assert build['read_images'] == dict(mixed=293, integrity=294)
+        assert build['read_padding'] == dict(mixed=162, integrity=points)
+        assert build['read_padding_objects'] == dict(mixed=dict(group=1, variation=2, first=1024, last=1185),
+                                                     integrity=dict(group=30, variation=4, first=1024, last=last))
+        assert cfg['wire_profile']['native_observation'] == str(natives[device])
+
+
+def test_prepare_refuses_a_device_block_without_that_devices_observation(tmp_path, monkeypatch):
+    two_relay(tmp_path, monkeypatch)
+    sel751 = observation_of(tmp_path, SEL751)
+    for natives in ({SEL751: sel751}, {SEL751: sel751, SEL787: sel751}, {SEL751: sel751, SEL787: NATIVE / 'relay_wire.json'}):
+        with pytest.raises(ValueError, match='native observation'):
+            matrix.prepare(B13, natives, tmp_path / ('out%d' % len(list(tmp_path.iterdir()))), 'two_relay_probe',
+                           'two_relay_test')
+
+
+def test_the_prepare_cli_takes_one_observation_per_device(tmp_path, monkeypatch):
+    two_relay(tmp_path, monkeypatch)
+    args = ['prepare', str(B13), '--output', str(tmp_path / 'cli'), '--campaign-id', 'two_relay_cli',
+            '--definition', 'two_relay_test']
+    for device in (SEL751, SEL787):
+        args += ['--native-observation', '%s=%s' % (device, observation_of(tmp_path, device))]
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert matrix.main(args) == 0
+    assert json.loads((tmp_path / 'cli/configs/e002_d5_r01.json').read_text())['device']['file'] == SEL787

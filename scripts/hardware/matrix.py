@@ -236,8 +236,43 @@ def load_definition(name):
     return definition, spec
 
 
+def device_read(inputs, device):
+    """A device block's READ images, padding points and padding objects: the build's declared shape for each of the
+    device's READ natives (servable.declared_shape); the padding object from the device file's switch image header
+    (group, variation, qualifier 01, first and last index little-endian), which must agree with that shape."""
+    servable = campaign_base.device_servable()
+    images, padding, objects = {}, {}, {}
+    for cls in ('mixed', 'integrity'):
+        native = device['identity']['natives'][cls]['wire_octets']
+        shape = servable.declared_shape(inputs['read_shapes'], cls, native)
+        header = bytes.fromhex(device['images'][cls]['switch']['block0_synthetic_hex'][:14])
+        first, last = int.from_bytes(header[3:5], 'little'), int.from_bytes(header[5:7], 'little')
+        if shape is None or header[2] != 1 or [first, last] != shape['padding_indices']:
+            raise ValueError('the build declares no READ %s shape for device %s native %d padded as its device file pads'
+                             % (cls, device['identity']['ip'], native))
+        images[cls], padding[cls] = shape['target'], shape['padding_points']
+        objects[cls] = dict(group=header[0], variation=header[1], first=first, last=last)
+    return images, padding, objects
+
+
+def observation_problems(native, device_file, device):
+    """A device block's native observation must come from that device: vision_run --device records the device file's
+    sha256 and relay IP in the observation's result.json (vision_run.py:113)."""
+    try:
+        got = json.loads((native.parent / 'result.json').read_text()).get('device') or {}
+    except (OSError, ValueError) as error:
+        return ['native observation %s unreadable: %s' % (native, error)]
+    want = dict(sha256=sha(ROOT / device_file), relay_ip=device['identity']['ip'])
+    seen = {key: got.get(key) for key in want}
+    return [] if seen == want else ['native observation %s names %s, not device %s %s' % (native, seen, device_file, want)]
+
+
 def prepare(build, native, output, campaign_id, definition='qualification'):
-    build, native, output = map(lambda p: Path(p).resolve(), (build, native, output))
+    """native: the native observation (relay_wire.json) for every block, or {device file: its observation} when the
+    definition's blocks name devices (a block without one uses the entry None)."""
+    natives = ({k: Path(v).resolve() for k, v in native.items()} if isinstance(native, dict)
+               else {None: Path(native).resolve()})
+    build, output = map(lambda p: Path(p).resolve(), (build, output))
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}', campaign_id):
         raise ValueError('campaign ID must be a safe bounded path component')
     if output.exists():
@@ -270,8 +305,20 @@ def prepare(build, native, output, campaign_id, definition='qualification'):
         if set(block['config']) & {'purpose', 'diag_mirror'} or ('diag_mirror' in block) != (diag is not None):
             raise ValueError('only a diagnostic definition, with the admitted diagnostic build, carries the '
                              'diagnostic contract')
+        device_file = block.get('device')
+        if natives.get(device_file) is None:
+            raise ValueError('no native observation for block %s (device %s)' % (block['id'], device_file))
+        native = natives[device_file]
         cfg = copy.deepcopy(definition['common'])
         cfg.update(block['config'])
+        images, padding, objects = read_images, read_padding, read_padding_objects
+        if device_file is not None:     # the block's relay: its endpoint, its READ shapes, its own observation
+            cfg = device_config(cfg, device_file)
+            device = campaign_base.endpoint_profiles.device_for(cfg)
+            problems = observation_problems(native, device_file, device)
+            if problems:
+                raise ValueError('; '.join(problems))
+            images, padding, objects = device_read(inputs, device)
         cfg['traffic'] = block['traffic']
         cfg['evidence_dir'] = 'results/hardware/blocks'
         cfg['arms'] = [dict(arm, build='current') for arm in block['arms']]
@@ -279,14 +326,14 @@ def prepare(build, native, output, campaign_id, definition='qualification'):
             profile='sel751_current', endpoint_profile='sel751', image_len=60,
             control_padding=True, control_timed=True, lifecycle_rearm=True, mirror_fix=True,
             switch_telemetry=False, piggyback_bound=False, timing_contract=cfg['timing_contract'],
-            source_sha256=source_hash, read_images=read_images,
-            read_padding=read_padding, read_padding_objects=read_padding_objects, allowed_loop_octet_gap={},
+            source_sha256=source_hash, read_images=images,
+            read_padding=padding, read_padding_objects=objects, allowed_loop_octet_gap={},
             manifest=str((build / 'compile_local/manifest.json').relative_to(ROOT)),
             out_dir=str((build / 'compile_local/out').relative_to(ROOT)),
             hashes={name: manifest['artifact_sha256'][name] for name in campaign_base.BUILD_HASHED},
             sde='/home/decps/Downloads/bf-sde-9.13.2', pcie='0000:04:00.0')}
         cfg['wire_profile'] = dict(tcp_profile='sel751_ts', ipv4_header_octets=20, tcp_header_octets=32,
-                                   native_observation=str(native.relative_to(ROOT)),
+                                   native_observation=str(native.relative_to(ROOT) if ROOT in native.parents else native),
                                    native_observation_sha256=sha(native))
         cfg['ctl_timing_identity'] = dict(source_sha256=source_hash,
             switch_compile=dict(out_dir=cfg['builds']['current']['out_dir']))
@@ -423,7 +470,8 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command', required=True)
     prep = sub.add_parser('prepare')
     prep.add_argument('build', type=Path)
-    prep.add_argument('--native-observation', type=Path, required=True)
+    prep.add_argument('--native-observation', action='append', required=True,
+                      help='relay_wire.json of the native probe; DEVICE_FILE=PATH once per device the definition names')
     prep.add_argument('--output', type=Path, required=True)
     prep.add_argument('--campaign-id', required=True)
     prep.add_argument('--definition', choices=sorted(DEFINITIONS), default='qualification')
@@ -439,7 +487,11 @@ def main(argv=None):
         print(json.dumps(native_probe(args.build, args.output, args.label, args.master_port, args.apply, args.device),
                          indent=2))
         return 0
-    target = prepare(args.build, args.native_observation, args.output, args.campaign_id, args.definition)
+    natives = dict(item.split('=', 1) if '=' in item else (None, item) for item in args.native_observation)
+    if len(natives) != len(args.native_observation):
+        parser.error('one --native-observation per device')
+    target = prepare(args.build, natives[None] if list(natives) == [None] else natives, args.output, args.campaign_id,
+                     args.definition)
     print(target)
     return 0
 
