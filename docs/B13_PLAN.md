@@ -3,6 +3,41 @@
 Standing rule: nothing from memory. Every number below cites a file:line read on 4 Nov; items marked UNVERIFIED are
 arithmetic or leads, each with the check that settles it. No P4 is edited before Philip approves this plan.
 
+## Philip's direction (4 Nov 2026, after Finding 1)
+
+"Keep equal size and equal framing as b13's goal." Map the exact parser-byte budget and CRC dependencies for both
+relay profiles; check split_x_17's compact-header approach and CRC placement in free stages; run a focused offline
+compile probe; if x alone cannot fit, assess ingress-assisted preparation or a bounded additional preparation pass.
+"All padding, framing and CRC reconstruction must finish before timing admission. Do not assume extra processing
+is hidden inside D." The device-specific prefix constructions stay a documented fallback, not the common-framing
+design.
+
+## Assessment so far (4 Nov 2026; evidence in results/devices/README.md and results/builds/b13_probe_*)
+
+- **x alone cannot fit (measured).** A 147 + 147 split needs each relay's whole native frame parsed: 243 B
+  (SEL-751) and 249 B (SEL-787) on x's egress parser; 228 B and 234 B even with split_x_17's 51-octet compact network
+  carrier. The compiler reports exactly these depths against the 160 B limit, and its 160 / 161 B boundary
+  confirms the 27 B intrinsic accounting.
+  - Over all 225 two-frame splits of 294 valid for both relays, the best worst-case depth is 228 B. The relays'
+    native user lengths differ mod 16 (110 vs 114), and a verbatim, block-aligned tail cannot end both last frames.
+  - Compacting fixed fields saves 15 B, and split_x_17 itself failed its four-stage x gate.
+- **Ingress can parse the whole frame.** It compiled at 512 B in a probe; the 160 B cap is egress-only.
+- **Pipe 0 is ruled out:** N already uses all 12 ingress stages and 64/64 32-bit containers.
+- **Pipe-1 ingress has room:** T uses 7 stages, PHV is 47.3%, stages 2-11 have no hash use, and 4 tagalong
+  collections are free.
+- **The re-cut costs, standalone:** an ingress program that turns each relay's native frame into the common
+  frame 2 compiles (`b13_probe_ig_recut`): 9 stages, 15 CRC hash units, normal PHV 36.4% plus 7 tagalong collections.
+  Its cuts reproduce the planner's frame 2 for both relays.
+- **Two placements, both in pipe-1 ingress:**
+  - (A) Same pass as T. x prepends frame 1 as it prepends today's prefix; T's ingress parses past it, re-cuts frame
+    2, then admits. No extra traversal, but more PHV (frame 1 passes through).
+  - (B) A bounded extra preparation pass. N sends the response through a new pipe-1 loopback, pipe-1 ingress
+    re-cuts, then x prepends frame 1 and T admits. Leaner PHV, one more traversal.
+  - Either way, reconstruction completes in the pipeline before T's admission and the TM hold.
+- **Timing (not assumed):** the preparation delay must be measured per device: model timestamps, then switch
+  counters for late or fallback responses. A response must be ready before ACK + D with a stated margin.
+- **Next probe:** compile (A) as a copy of b12's pipe 1 (the heavier case). If PHV or stages fail, compile (B).
+
 ## Goal
 
 One binary that serves both relays from runtime profile rows: padding, framing, lengths and CRCs before T; the
