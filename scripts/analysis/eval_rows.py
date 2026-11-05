@@ -14,10 +14,20 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts/checks'))
+import checks  # noqa: E402
 SCHEMA = 'c72-eval-rows-v1'
-EXPECTED = {'READ': 65, 'SELECT': 64, 'OPERATE': 64}
+EXPECTED = {'READ': 65, 'SELECT': 64, 'OPERATE': 64}      # c72's plan; planned(config) for any block
+
+
+def planned(config):
+    """A block's planned exchanges per class per connection: trials.reads_per_trial READs and
+    checks.planned_controls of its traffic (c72: EXPECTED); classes planned at zero are left out."""
+    counts = dict(READ=config['trials']['reads_per_trial'], **checks.planned_controls(config['traffic']))
+    return {name: n for name, n in counts.items() if n}
 TRAIN_REPETITIONS = range(1, 9)
 FIELDS = ('campaign', 'block_id', 'block_index', 'd_ms', 'repetition', 'split', 'arm', 'arm_position', 'trial',
           'seq', 'operation', 'read_class', 'clrt_ms', 'ack_ms', 'rt_ms', 'req_len', 'resp_len', 'resp_segments',
@@ -158,7 +168,7 @@ def campaign_rows(campaign):
                            repetition=repetition, split=split, arm=arm,
                            arm_position=order.index(arm) if arm in order else None,
                            device=block_device(config))
-            got, trial_problems, trial_inputs = trial_rows(trial, context, EXPECTED)
+            got, trial_problems, trial_inputs = trial_rows(trial, context, planned(config))
             rows.extend(got)
             problems.extend('%s: %s' % (step['id'], p) for p in trial_problems)
             problems.extend(manifest_problems(run_root, trial_inputs))
