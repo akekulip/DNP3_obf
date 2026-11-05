@@ -15,9 +15,11 @@ import response_path_cp as rp  # noqa: E402
 VECTOR_DECOY = dict(index=51456, code=1, repeat=1, on=0, off=0)
 
 
+RELAY_IPS = ('192.168.10.7',)     # the SEL-751; bringup_composite --device adds the block's device (device_rows)
+
+
 def endpoints(master_ip, master_port, master_dev, relay_ip, relay_port, relay_dev):
-    if (master_ip,master_dev,relay_ip,relay_port,relay_dev) != (
-            '192.168.10.1',9,'192.168.10.7',20000,64):
+    if (master_ip,master_dev,relay_port,relay_dev) != ('192.168.10.1',9,20000,64) or relay_ip not in RELAY_IPS:
         raise ValueError('current installer requires the fixed reciprocal SEL-751 IP pair on dev9/dev64')
     for dev in (master_dev, relay_dev):
         if dev // 128 != 0:

@@ -102,3 +102,24 @@ def test_the_preflight_refuses_a_device_whose_integrity_action_cannot_be_resolve
     monkeypatch.setattr(servable, 'integrity_action', unresolved)
     [refusal] = campaign_base.device_refusals(cfg, arms, device)
     assert 'integrity' in refusal and '192.168.10.8' in refusal       # refused before the switch is touched
+
+
+def test_the_installer_accepts_the_named_devices_relay_and_only_it(composite):
+    """Hardware 5 Nov (b13_two_relay_read_20261105_01, block 01_d5_smoke_sel787): rows.endpoints refused relay .8 on
+    the switch. A device named by --device (checked against --relay-ip) is accepted; nothing else changes."""
+    bc = composite
+    endpoints = bc.installer.rows.endpoints
+    with pytest.raises(ValueError, match='SEL-751'):
+        endpoints('192.168.10.1', 40000, 9, '192.168.10.8', 20000, 64)
+    bc.device_rows(['--device', str(ROOT / SEL787), '--integrity-action', 'x_Egress.pad_full787',
+                    '--relay-ip', '192.168.10.8'])
+    try:
+        master, relay = endpoints('192.168.10.1', 40000, 9, '192.168.10.8', 20000, 64)
+        assert (relay.ip, relay.port, relay.dev_port) == ('192.168.10.8', 20000, 64)
+        with pytest.raises(ValueError):
+            endpoints('192.168.10.1', 40000, 9, '192.168.10.9', 20000, 64)        # still only the named device
+    finally:
+        bc.restore_rows()
+    with pytest.raises(ValueError, match='SEL-751'):
+        endpoints('192.168.10.1', 40000, 9, '192.168.10.8', 20000, 64)
+    assert endpoints('192.168.10.1', 40000, 9, '192.168.10.7', 20000, 64)[1].ip == '192.168.10.7'

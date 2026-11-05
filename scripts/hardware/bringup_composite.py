@@ -160,7 +160,7 @@ def configure(build_out):
 
 
 _DEFAULT_ROWS = dict(load=candidate_cp.profile_rows.load,
-                     actions=dict(candidate_cp.profile_rows.READ_IMAGE_ACTIONS))
+                     actions=dict(candidate_cp.profile_rows.READ_IMAGE_ACTIONS), relay_ips=installer.rows.RELAY_IPS)
 
 
 def device_rows(argv):
@@ -185,12 +185,14 @@ def device_rows(argv):
         rows = candidate_cp.profile_rows
         rows.load = lambda path=None: profile
         rows.READ_IMAGE_ACTIONS = dict(rows.READ_IMAGE_ACTIONS, integrity=known.integrity_action)
+        installer.rows.RELAY_IPS = _DEFAULT_ROWS['relay_ips'] + (relay_ip,)    # the endpoint check admits this relay
     return rest
 
 
 def restore_rows():
     rows = candidate_cp.profile_rows
     rows.load, rows.READ_IMAGE_ACTIONS = _DEFAULT_ROWS['load'], dict(_DEFAULT_ROWS['actions'])
+    installer.rows.RELAY_IPS = _DEFAULT_ROWS['relay_ips']
 
 
 def build_argument(argv):

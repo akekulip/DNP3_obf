@@ -53,7 +53,9 @@ GOLDEN_TRIAL_RECORD = {'Campaign': '818ca5dc7795580eea616de23b6a2aafb7c5eb0812cf
                        # re-pinned again (b13 device rows): differs from f63d3116... only in candidate_source_identity's
                        # hash of scripts/hardware/bringup_composite.py (--device/--integrity-action/relay check), verified by
                        # substituting the previous commit's hash, which reproduces f63d3116... exactly
-                       'CandidateCampaign': '59a718d99c9ae755ccd915d3f0fef1393260bf676bcfdd0fc2b169957c7d5111'}
+                       # re-pinned again (hardware 5 Nov: the installer admits the --device relay): differs from
+                       # 59a718d9... only in that hash; substituting the previous commit's reproduces it exactly
+                       'CandidateCampaign': '6d5ee14ec5c616a1bd9078f6fb44e5eea4ba4b6811fd2782966a28849e2d75f6'}
 GOLDEN_ENDPOINT_CONTROLS = dict(read_pause_ms=25, run_sbo=True, close_grace_ms=0, sbo_cycles=64,
                                 read_schedule='mixed_full')
 # vision_run.main -> run_connection keyword arguments at ca0db02d1
