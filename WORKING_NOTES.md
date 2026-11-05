@@ -470,3 +470,74 @@ and not the final"; do not stop agents.
   install and port; block ~205-236 s vs 394 s (campaign 7.5-8.6 h vs 14.2 h); needs RST close between arms (graceful
   TIME-WAIT 62-64 s) and a new set_padding.py; four concurrent ports do not fit (N connection tables 4/2/2).
   DECISIONS: RST close for evaluation arms; keep the arm rotation or use a balanced (Williams) order.
+
+## STOP 5 Nov 15:43: evaluation stopped at block 77/128 (unsafe_restoration, unrelated port)
+
+- `b13_two_relay_eval_20261105_01` phase `stopped`, stop_reason `unsafe_restoration`: 76 blocks completed rc 0,
+  `e077_d15_r10` failed rc 2, 51 unexecuted (state.json; watcher output 15:45).
+- e077's four arms all ran rc 0 (run_block_run.out); freeze check ok (freeze_check.json, 728 files, none changed).
+- The ONLY restoration failure: `$PORT` differs from the pre-run snapshot. Diff of
+  `..._e077_d15_r10_prerun.json` vs `restore_verify_postrun.json`: dev_port 10 (15/2, 25G) `$PORT_UP` True -> False;
+  config fields identical; the other 19 port entries equal. dp9 (Vision 15/1) and dp64 (relay 33/0) up in both.
+- dp10 is not on the experiment path (ports 9, 64, loops 48/180/182). It has been up and unidentified since October
+  (memory sel787-discovery). Across all 77 blocks dp10 was up before and after, except e077 after.
+- Not a restore-timing race: post-run snapshot is 62.5 s after the last arm's after-snapshot in e077, same as all
+  blocks (62.3-63.8 s). Cause of the link drop UNVERIFIED (needs a switch/neighbour read).
+- Reviewed recovery: `evaluation_campaign.py reconcile $C e077_d15_r10` reruns restore_verify afresh (read-only
+  switch/Vision contact) and clears the flag only if it passes, i.e. only if dp10 is up again. `resume` then starts
+  at e078; e077 stays failed (no rerun). Deadline = start + 24 h. BOTH need Philip's go (hardware contact).
+- Interim analysis on the 76 blocks (git-ignored, frozen scripts untouched): patched COPY
+  `results/lin_runs/eval_rows_interim.py` -> `results/lin_runs/b13_eval_interim_76/rows` (19,760 READ rows, 0 problems).
+
+- Interim results on the 76 blocks (EXPLORATORY: pre-stated split train 1-8 / test 9-16, but only test rep 9
+  complete and rep 10 for D5/D10; at D15/D20 one test rep, so bootstrap intervals collapse to a point):
+  - F1 sizes: every padded READ 293 (202+91) / 294 (.7 160+134, .8 154+140); native 91 / 134 / 140; 308/308
+    trials ok, standards ok in all 77 blocks incl. e077 (`b13_eval_interim_76/qualification`).
+  - F5 (perm_*.log, 10,000 permutations): no cell family-wise significant for clrt_ms, ack_ms or rt_ms
+    (min p_fw 0.17). F6 pooled: none within 0.05 of chance; rt_ms combined 0.677 [0.635, 0.719], timing_only
+    0.667 [0.635, 0.708] (request->response still leaks, consistent with the held ACK).
+  - Positive control (off arm, clrt_ms, pre_deployment, K 8) only 0.59-0.69: the test set is too small to judge.
+  - => the remaining 51 blocks carry most of the test set; the stated F4-F6 analysis needs them.
+
+- 15:53 reconcile (Philip: "Reconcile now"; "Continuation, 50 blocks") REFUSED, flag still set
+  (`campaigns/b13_two_relay_eval_20261105_01/reconcile_e077_d15_r10_20261105T205327Z/`): Vision unreachable (ssh
+  rc 255, "No route to host" from gambit) and `$PORT` now 15/2 (dp10) DOWN, 15/3 (dp11) UP (pre-run: dp10 up, dp11
+  down). Philip: "Vision is off and may need a restart". Vision was up at 15:43 (e077's restore ping rc 0).
+- `resume` cannot continue a stopped campaign ("campaign is terminal; no replacement or retry",
+  evaluation_campaign.py launch_controller). Continuation = new campaign:
+  - 9d7d5fc67 eval_rows planned(config) (the post-run step 1; campaign terminal so its freeze no longer gates).
+  - b6124f8b4 definition `b13_two_relay_eval_cont` = the same expansion from block 79 (e079_d20_r10..e128_d20_r16,
+    25 pairs, 13,000 READs; ids/ports/configs as _01 planned; pair D15 r10 not repeated).
+  - Prepared offline (prepare + freeze + 50 plan-only dry runs, same commands as _01):
+    `results/hardware/campaigns/b13_two_relay_eval_cont_20261105_01`. NOT init/started.
+- To launch (needs: Vision back, then a passing reconcile of e077):
+  1. Read-only check of Vision after its restart: mgmt address (.19 or .166), `ip netns` has ns_vepa_a/ns_vepa_b,
+     mvB route 192.168.10.0/24 src .62, offloads/coalescing vs scripts/hardware/restore_baseline/*. Aug lesson:
+     runtime `ip addr add` addresses did not survive a reboot; the namespace setup script is no longer in the tree.
+  2. Switch lanes must match the pre-run snapshot again (15/2 up, 15/3 down) or Philip decides on the baseline.
+  3. `/usr/bin/python3 scripts/hardware/evaluation_campaign.py reconcile $C e077_d15_r10`
+  4. `evaluation_campaign.py init $CONT/manifest.json && evaluation_campaign.py start $CONT/b13_two_relay_eval_cont_20261105_01`
+     (~50 x 403 s = 5.6 h).
+
+- 16:00-16:07 (Philip: "Rebuild, reconcile, start"):
+  - Vision back 16:00:55 on 10.10.54.19 (rebooted; kernel unchanged 6.8.0-147). Previous boot's journal ends
+    20:43:43 UTC = e077's last check, no shutdown sequence (abrupt stop; cause UNVERIFIED).
+  - Namespaces were gone; rebuilt with Vision's `/home/decps/pad58b_20261011/vepa_namespaces.py` (sha256 92d2efe6 =
+    committed d3d2fe634 copy): `--check` "as recorded". Coalescing/offloads/CPU latency match baselines.
+  - Continuation prepared: freeze 658 files; 50/50 dry runs clean (25 per relay, right actions); its 50 configs
+    equal _01's planned configs except the campaign name. NOT init/started.
+  - Reconcile 21:06 UTC REFUSED (`reconcile_e077_d15_r10_20261105T210628Z`), two differences left:
+    1. `$PORT`: 15/1 (dp9) up as before; 15/2 (dp10) down + 15/3 (dp11) up, vs pre-run 15/2 up + 15/3 down.
+       15/3 was already live at 20:53 while Vision's OS was off (NIC standby; dp9 also kept receiving), and
+       15/2 has been dark since 15:43 => most likely Vision's second SFP now sits on the leg for 15/3.
+    2. ns_vepa_b route now `proto kernel` (kernel connected route) vs baseline user route; same forwarding.
+  - Philip's answers: "Vision as 2 sfp ports and both are up"; "15/1 is up". OPEN for Philip: move the second SFP
+    back to 15/2 (then I rewrite the route as a user route and reconcile), or a reviewed reconcile extension that
+    accepts link changes only on ports outside the experiment, or stop.
+  - (21:05 refusal `..._210553Z`: "evaluation units still running" = the continuation's dry-run reservations.)
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
+### Compaction handoff — 2026-11-05T20:39:20Z
+- Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
+- Last verification run recorded: 2026-11-05T19:45:19Z	/usr/bin/python3 /home/philip/Projects/DNP3/results/lin_runs/watch_b13_eval.py; date +%T; grep -E '"active"|unsafe' ~/.l
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
