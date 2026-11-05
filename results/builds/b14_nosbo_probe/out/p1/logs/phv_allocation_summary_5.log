@@ -1,0 +1,1060 @@
+PHV ALLOCATION SUCCESSFUL
+PHV Allocation
++-----------+-------+-----------------+----------------------------------------------------------------+
+|Container  |Gress  |Container Slice  |Field Slice                                                     |
++-----------+-------+-----------------+----------------------------------------------------------------+
+|B0         |I-HW   |[2:0]            |ingress::ig_intr_md_for_dprsr.mirror_type                       |
+|           |       |                 |                                                                |
+|B1         |I-HW   |[4:0]            |ingress::ig_intr_md_for_tm.qid                                  |
+|           |       |[7:5]            |ingress::ig_intr_md_for_dprsr.drop_ctl                          |
+|           |       |                 |                                                                |
+|B2         |I-HW   |[2:0]            |ingress::hdr.timer.app_id                                       |
+|           |       |[4:3]            |ingress::hdr.timer.pipe_id                                      |
+|           |       |[7:5]            |ingress::hdr.timer._pad1                                        |
+|           |       |                 |                                                                |
+|B3         |I-HW   |                 |ingress::hdr.timer._pad2                                        |
+|           |       |                 |ingress::hdr.tev.reserved[7:0]                                  |
+|           |       |                 |                                                                |
+|B4         |I-HW   |                 |ingress::hdr.tev.reserved[15:8]                                 |
+|           |       |                 |                                                                |
+|B5         |I-HW   |[0]              |ingress::hdr.tev.$valid                                         |
+|           |       |[1]              |ingress::hdr.eth.$valid                                         |
+|           |       |[2]              |ingress::hdr.ladder.$valid                                      |
+|           |       |[3]              |ingress::hdr.clone.$valid                                       |
+|           |       |[4]              |ingress::hdr.timer.$valid                                       |
+|           |       |                 |                                                                |
+|B6         |I-HW   |                 |ingress::md.event_kind                                          |
+|           |       |                 |                                                                |
+|B7         |I-HW   |                 |ingress::md.token_ok                                            |
+|           |       |                 |                                                                |
+|B8         |I-HW   |                 |ingress::md.ack_go                                              |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|B16        |E-HW   |                 |egress::hdr.plu.padobj2[7:0]                                    |
+|           |       |                 |egress::hdr.plu.padobj2[15:8]                                   |
+|           |       |                 |egress::hdr.plu.padobj2[23:16]                                  |
+|           |       |                 |egress::hdr.plu.padobj2[31:24]                                  |
+|           |       |                 |egress::hdr.zb[0].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[0].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[0].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[0].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[0].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[0].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[0].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[0].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[0].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[0].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[0].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[0].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[0].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[0].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[0].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[0].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[1].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[1].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[1].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[1].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[1].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[1].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[1].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[1].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[1].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[1].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[1].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[1].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[1].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[1].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[1].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[1].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[2].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[2].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[2].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[2].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[2].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[2].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[2].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[2].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[2].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[2].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[2].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[2].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[2].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[2].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[2].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[2].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[3].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[3].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[3].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[3].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[3].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[3].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[3].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[3].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[3].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[3].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[3].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[3].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[3].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[3].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[3].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[3].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[4].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[4].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[4].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[4].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[4].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[4].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[4].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[4].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[4].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[4].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[4].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[4].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[4].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[4].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[4].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[4].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[5].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[5].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[5].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[5].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[5].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[5].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[5].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[5].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[5].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[5].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[5].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[5].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[5].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[5].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[5].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[5].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[6].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[6].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[6].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[6].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[6].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[6].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[6].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[6].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[6].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[6].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[6].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[6].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[6].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[6].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[6].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[6].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[7].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[7].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[7].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[7].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[7].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[7].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[7].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[7].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[7].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[7].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[7].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[7].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[7].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[7].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[7].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[7].d[127:120]                                    |
+|           |       |                 |egress::hdr.zb[8].d[7:0]                                        |
+|           |       |                 |egress::hdr.zb[8].d[15:8]                                       |
+|           |       |                 |egress::hdr.zb[8].d[23:16]                                      |
+|           |       |                 |egress::hdr.zb[8].d[31:24]                                      |
+|           |       |                 |egress::hdr.zb[8].d[39:32]                                      |
+|           |       |                 |egress::hdr.zb[8].d[47:40]                                      |
+|           |       |                 |egress::hdr.zb[8].d[55:48]                                      |
+|           |       |                 |egress::hdr.zb[8].d[63:56]                                      |
+|           |       |                 |egress::hdr.zb[8].d[71:64]                                      |
+|           |       |                 |egress::hdr.zb[8].d[79:72]                                      |
+|           |       |                 |egress::hdr.zb[8].d[87:80]                                      |
+|           |       |                 |egress::hdr.zb[8].d[95:88]                                      |
+|           |       |                 |egress::hdr.zb[8].d[103:96]                                     |
+|           |       |                 |egress::hdr.zb[8].d[111:104]                                    |
+|           |       |                 |egress::hdr.zb[8].d[119:112]                                    |
+|           |       |                 |egress::hdr.zb[8].d[127:120]                                    |
+|           |       |                 |egress::hdr.zpm.d[7:0]                                          |
+|           |       |                 |egress::hdr.zpm.d[15:8]                                         |
+|           |       |                 |egress::hdr.zpm.d[23:16]                                        |
+|           |       |                 |egress::hdr.zpm.d[31:24]                                        |
+|           |       |                 |egress::hdr.zpm.d[39:32]                                        |
+|           |       |                 |egress::hdr.zpm.d[47:40]                                        |
+|           |       |                 |egress::hdr.zpm.d[55:48]                                        |
+|           |       |                 |egress::hdr.zpm.d[63:56]                                        |
+|           |       |                 |egress::hdr.zpm.d[71:64]                                        |
+|           |       |                 |egress::hdr.zpm.d[79:72]                                        |
+|           |       |                 |egress::hdr.zpi.d[7:0]                                          |
+|           |       |                 |egress::hdr.zpi.d[15:8]                                         |
+|           |       |                 |egress::hdr.zpi.d[23:16]                                        |
+|           |       |                 |egress::hdr.zpi.d[31:24]                                        |
+|           |       |                 |                                                                |
+|B17        |E-HW   |[5:0]            |egress::hdr.rh.tp_seq                                           |
+|           |       |[7:6]            |egress::hdr.rh.tp_ff                                            |
+|           |       |                 |                                                                |
+|B18        |E-HW   |[5:0]            |egress::m.co_seq                                                |
+|           |       |                 |                                                                |
+|B19        |E-HW   |[5:0]            |egress::hdr.plu.tp_seq                                          |
+|           |       |[7:6]            |egress::hdr.plu.tp_ff                                           |
+|           |       |                 |                                                                |
+|B20        |E-HW   |[0]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[0]              |
+|           |       |[1]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[1]              |
+|           |       |[2]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[2]              |
+|           |       |[3]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[3]              |
+|           |       |[4]              |egress::hdr.ip.checksum.$deparse_original_csum                  |
+|           |       |[5]              |egress::hdr.ip.checksum.$deparse_updated_csum_0                 |
+|           |       |[6]              |egress::m.pad                                                   |
+|           |       |[7]              |egress::m.full                                                  |
+|           |       |                 |                                                                |
+|B21        |E-HW   |                 |egress::hdr.robj.g_group                                        |
+|           |       |                 |                                                                |
+|B22        |E-HW   |                 |egress::hdr.plu.padobj[55:48]                                   |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|H0         |I-HW   |[8:0]            |ingress::ig_intr_md_for_tm.ucast_egress_port                    |
+|           |       |                 |                                                                |
+|H1         |I-HW   |[9:0]            |ingress::md.clone_ses                                           |
+|           |       |                 |                                                                |
+|H2         |I-HW   |[9:0]            |ingress::$tmp4                                                  |
+|           |       |                 |                                                                |
+|H3         |I-HW   |                 |ingress::hdr.timer.batch_id                                     |
+|           |       |                 |                                                                |
+|H4         |I-HW   |                 |ingress::md.cur_gen[15:0]                                       |
+|           |       |                 |                                                                |
+|H5         |I-HW   |                 |ingress::md.clone_tag[15:0]                                     |
+|           |       |                 |ingress::md.rd_tok_diff                                         |
+|           |       |                 |                                                                |
+|H6         |I-HW   |                 |ingress::hdr.ladder.generation                                  |
+|           |       |                 |                                                                |
+|H7         |I-HW   |                 |ingress::md.lgen_diff                                           |
+|           |       |                 |                                                                |
+|H8         |I-HW   |[7:0]            |ingress::hdr.tev.stage                                          |
+|           |       |[15:8]           |ingress::hdr.tev.kind                                           |
+|           |       |                 |                                                                |
+|H9         |I-HW   |[7:0]            |ingress::hdr.ladder.child                                       |
+|           |       |[15:8]           |ingress::hdr.ladder.role                                        |
+|           |       |                 |                                                                |
+|H10        |I-HW   |                 |ingress::hdr.timer.packet_id                                    |
+|           |       |                 |                                                                |
+|H11        |I-HW   |                 |ingress::md.clone_tag[31:16]                                    |
+|           |       |                 |                                                                |
+|H12        |I-HW   |[8:0]            |ingress::ig_intr_md.ingress_port                                |
+|           |       |                 |                                                                |
+|H13        |I-HW   |                 |ingress::md.cur_gen[31:16]                                      |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|H16        |E-HW   |                 |egress::m.in_rb0                                                |
+|           |       |                 |                                                                |
+|H17        |E-HW   |[0]              |egress::hdr.zb.$stkvalid[0]                                     |
+|           |       |[1]              |egress::hdr.zb.$stkvalid[1]                                     |
+|           |       |[2]              |egress::hdr.zb.$stkvalid[2]                                     |
+|           |       |[3]              |egress::hdr.zb.$stkvalid[3]                                     |
+|           |       |[4]              |egress::hdr.zb.$stkvalid[4]                                     |
+|           |       |[5]              |egress::hdr.zb.$stkvalid[5]                                     |
+|           |       |[6]              |egress::hdr.zb.$stkvalid[6]                                     |
+|           |       |[7]              |egress::hdr.zb.$stkvalid[7]                                     |
+|           |       |[8]              |egress::hdr.zb.$stkvalid[8]                                     |
+|           |       |[9]              |egress::hdr.tcp.checksum.$deparse_original_csum                 |
+|           |       |[10]             |egress::hdr.tcp.checksum.$deparse_updated_csum_0                |
+|           |       |[11]             |egress::m.full787                                               |
+|           |       |[12]             |egress::m.conn_ok                                               |
+|           |       |[13]             |egress::m.mx                                                    |
+|           |       |                 |                                                                |
+|H18        |E-HW   |[8:0]            |egress::eg_intr_md.egress_port                                  |
+|           |       |                 |                                                                |
+|H19        |E-HW   |                 |egress::hdr.pll.start                                           |
+|           |       |                 |                                                                |
+|H20        |E-HW   |[7:0]            |egress::hdr.dl.ctrl                                             |
+|           |       |[15:8]           |egress::hdr.dl.len                                              |
+|           |       |                 |                                                                |
+|H21        |E-HW   |[7:0]            |egress::hdr.pll.ctrl                                            |
+|           |       |[15:8]           |egress::hdr.pll.len                                             |
+|           |       |                 |                                                                |
+|H22        |E-HW   |                 |egress::hdr.ip.len                                              |
+|           |       |                 |                                                                |
+|H23        |E-HW   |[7:0]            |egress::m.pl_uc[7:0]                                            |
+|           |       |[15:8]           |egress::m.pl_uc[15:8]                                           |
+|           |       |                 |                                                                |
+|H24        |E-HW   |[7:0]            |egress::m.pl_uc3[7:0]                                           |
+|           |       |[15:8]           |egress::m.pl_uc3[15:8]                                          |
+|           |       |                 |                                                                |
+|H25        |E-HW   |[7:0]            |egress::m.pl_uc2[7:0]                                           |
+|           |       |[15:8]           |egress::m.pl_uc2[15:8]                                          |
+|           |       |                 |                                                                |
+|H26        |E-HW   |[7:0]            |egress::hdr.pluc.crc[7:0]                                       |
+|           |       |[15:8]           |egress::hdr.pluc.crc[15:8]                                      |
+|           |       |                 |                                                                |
+|H27        |E-HW   |[7:0]            |egress::m.co_c0[7:0]                                            |
+|           |       |[15:8]           |egress::m.co_c0[15:8]                                           |
+|           |       |                 |                                                                |
+|H28        |E-HW   |[7:0]            |egress::hdr.c0.crc[7:0]                                         |
+|           |       |[15:8]           |egress::hdr.c0.crc[15:8]                                        |
+|           |       |                 |                                                                |
+|H29        |E-HW   |                 |egress::hdr.dl.crc                                              |
+|           |       |                 |                                                                |
+|H30        |E-HW   |                 |egress::hdr.pll.crc                                             |
+|           |       |                 |                                                                |
+|H31        |E-HW   |                 |egress::hdr.p45.d                                               |
+|           |       |                 |                                                                |
+|H32        |E      |                 |egress::hdr.plu.padobj[47:32]                                   |
+|           |       |                 |                                                                |
+|H33        |E      |                 |egress::hdr.zb[0].crc                                           |
+|           |       |                 |                                                                |
+|H34        |E      |                 |egress::hdr.zb[1].crc                                           |
+|           |       |                 |                                                                |
+|H35        |E      |                 |egress::hdr.zb[2].crc                                           |
+|           |       |                 |                                                                |
+|H36        |E      |                 |egress::hdr.zb[3].crc                                           |
+|           |       |                 |                                                                |
+|H37        |E      |                 |egress::hdr.zb[4].crc                                           |
+|           |       |                 |                                                                |
+|H38        |E      |                 |egress::hdr.zb[5].crc                                           |
+|           |       |                 |                                                                |
+|H39        |E      |                 |egress::hdr.zb[6].crc                                           |
+|           |       |                 |                                                                |
+|H40        |E      |                 |egress::hdr.zb[7].crc                                           |
+|           |       |                 |                                                                |
+|H41        |E      |                 |egress::hdr.zb[8].crc                                           |
+|           |       |                 |                                                                |
+|H42        |E      |                 |egress::hdr.zpm.crc                                             |
+|           |       |                 |                                                                |
+|H43        |E      |                 |egress::hdr.zpi.crc                                             |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|W0         |I-HW   |                 |ingress::md.packet_epoch                                        |
+|           |       |                 |                                                                |
+|W1         |I-HW   |                 |ingress::hdr.ladder.budget                                      |
+|           |       |                 |                                                                |
+|W2         |I-HW   |                 |ingress::hdr.tev.epoch                                          |
+|           |       |                 |                                                                |
+|W3         |I-HW   |                 |ingress::md.budget_cap                                          |
+|           |       |                 |                                                                |
+|W4         |I-HW   |                 |ingress::ig_intr_md_from_prsr.global_tstamp[39:8]               |
+|           |       |                 |ingress::md.seen0_diff                                          |
+|           |       |                 |                                                                |
+|W5         |I-HW   |                 |ingress::md.gap                                                 |
+|           |       |                 |ingress::md.dup_diff                                            |
+|           |       |                 |                                                                |
+|W6         |I-HW   |                 |ingress::md.now                                                 |
+|           |       |                 |ingress::md.resp_diff                                           |
+|           |       |                 |                                                                |
+|W7         |I-HW   |                 |ingress::md.now_m_gap                                           |
+|           |       |[7:0]            |ingress::md.resp_go                                             |
+|           |       |                 |                                                                |
+|W8         |I-HW   |                 |ingress::hdr.tev.t0q                                            |
+|           |       |                 |                                                                |
+|W9         |I-HW   |                 |ingress::hdr.tev.wgen                                           |
+|           |       |                 |                                                                |
+|W10        |I-HW   |[30:0]           |ingress::md.epoch_delta[30:0]                                   |
+|           |       |[31]             |ingress::md.epoch_delta[31]                                     |
+|           |       |                 |ingress::md.commit_diff                                         |
+|           |       |                 |                                                                |
+|W11        |I-HW   |                 |ingress::md.e_bad                                               |
+|           |       |                 |                                                                |
+|W12        |I-HW   |                 |ingress::md.gap_delta                                           |
+|           |       |                 |                                                                |
+|W13        |I-HW   |                 |ingress::md.enabled                                             |
+|           |       |                 |                                                                |
+|W14        |I-HW   |                 |ingress::md.ack_diff                                            |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|W16        |E-HW   |[15:0]           |egress::hdr.rh.iin                                              |
+|           |       |[23:16]          |egress::hdr.rh.func                                             |
+|           |       |[27:24]          |egress::hdr.rh.app_seq                                          |
+|           |       |[31:28]          |egress::hdr.rh.app_ff                                           |
+|           |       |                 |                                                                |
+|W17        |E-HW   |[15:0]           |egress::hdr.plu.app[15:0]                                       |
+|           |       |[23:16]          |egress::hdr.plu.app[23:16]                                      |
+|           |       |[27:24]          |egress::hdr.plu.app[27:24]                                      |
+|           |       |[31:28]          |egress::hdr.plu.app[31:28]                                      |
+|           |       |                 |                                                                |
+|W18        |E-HW   |[15:0]           |egress::hdr.dl.src                                              |
+|           |       |[31:16]          |egress::hdr.dl.dst                                              |
+|           |       |                 |                                                                |
+|W19        |E-HW   |[15:0]           |egress::hdr.pll.src                                             |
+|           |       |[31:16]          |egress::hdr.pll.dst                                             |
+|           |       |                 |                                                                |
+|W20        |E-HW   |[7:0]            |egress::hdr.robj.g_stop                                         |
+|           |       |[15:8]           |egress::hdr.robj.g_start                                        |
+|           |       |[23:16]          |egress::hdr.robj.g_qual                                         |
+|           |       |[31:24]          |egress::hdr.robj.g_var                                          |
+|           |       |                 |                                                                |
+|W21        |E-HW   |[15:0]           |egress::hdr.tcp.dport                                           |
+|           |       |[31:16]          |egress::hdr.tcp.sport                                           |
+|           |       |                 |                                                                |
+|W22        |E-HW   |                 |egress::hdr.ip.dst                                              |
+|           |       |                 |                                                                |
+|W23        |E-HW   |                 |egress::hdr.ip.src                                              |
+|           |       |                 |                                                                |
+|W24        |E-HW   |                 |egress::hdr.p03.d                                               |
+|           |       |                 |                                                                |
+|W25        |E-HW   |                 |egress::hdr.plu.padobj[31:0]                                    |
+|           |       |                 |                                                                |
+|W26        |E-HW   |[0]              |egress::hdr.tev.$valid                                          |
+|           |       |[1]              |egress::hdr.eth.$valid                                          |
+|           |       |[2]              |egress::hdr.ip.$valid                                           |
+|           |       |[3]              |egress::hdr.tcp.$valid                                          |
+|           |       |[4]              |egress::hdr.tso.$valid                                          |
+|           |       |[5]              |egress::hdr.dl.$valid                                           |
+|           |       |[6]              |egress::hdr.rh.$valid                                           |
+|           |       |[7]              |egress::hdr.robj.$valid                                         |
+|           |       |[8]              |egress::hdr.p03.$valid                                          |
+|           |       |[9]              |egress::hdr.p45.$valid                                          |
+|           |       |[10]             |egress::hdr.c0.$valid                                           |
+|           |       |[11]             |egress::hdr.pll.$valid                                          |
+|           |       |[12]             |egress::hdr.plu.$valid                                          |
+|           |       |[13]             |egress::hdr.pluc.$valid                                         |
+|           |       |[14]             |egress::hdr.zpm.$valid                                          |
+|           |       |[15]             |egress::hdr.zpi.$valid                                          |
+|           |       |                 |                                                                |
+|W27        |E-HW   |[15:0]           |egress::m.len_delta                                             |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TB0        |E      |                 |egress::hdr.min_parse_depth_padding_1[0].packet_payload[87:80]  |
+|           |       |                 |egress::hdr.ip.proto                                            |
+|           |       |                 |                                                                |
+|TH0        |E      |                 |egress::m.residual                                              |
+|           |       |                 |                                                                |
+|TW0        |E      |[15:0]           |egress::hdr.tcp.window                                          |
+|           |       |[23:16]          |egress::hdr.tcp.flags                                           |
+|           |       |[27:24]          |egress::hdr.tcp.reserved                                        |
+|           |       |[31:28]          |egress::hdr.tcp.offset                                          |
+|           |       |                 |egress::hdr.min_parse_depth_padding_1[0].packet_payload[31:0]   |
+|           |       |                 |                                                                |
+|TB1        |E      |                 |egress::hdr.min_parse_depth_padding_1[1].packet_payload[87:80]  |
+|           |       |                 |egress::hdr.ip.ttl                                              |
+|           |       |                 |                                                                |
+|TH1        |E      |                 |egress::hdr.dl.start                                            |
+|           |       |                 |                                                                |
+|TW1        |E      |[15:0]           |egress::hdr.tev.reserved                                        |
+|           |       |[23:16]          |egress::hdr.tev.stage                                           |
+|           |       |[31:24]          |egress::hdr.tev.kind                                            |
+|           |       |                 |                                                                |
+|TB2        |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[87:80]  |
+|           |       |[4:0]            |egress::hdr.ip.frag[12:8]                                       |
+|           |       |[7:5]            |egress::hdr.ip.flags                                            |
+|           |       |                 |                                                                |
+|TH2        |E      |                 |egress::hdr.ip.id                                               |
+|           |       |                 |egress::hdr.min_parse_depth_padding_1[1].packet_payload[47:32]  |
+|           |       |                 |                                                                |
+|TW2        |E      |                 |egress::hdr.tev.t0q                                             |
+|           |       |                 |                                                                |
+|TB3        |E      |                 |egress::hdr.min_parse_depth_padding_1[3].packet_payload[87:80]  |
+|           |       |                 |egress::hdr.ip.frag[7:0]                                        |
+|           |       |                 |                                                                |
+|TH3        |E      |                 |egress::hdr.tev.epoch[15:0]                                     |
+|           |       |                 |                                                                |
+|TW3        |E      |                 |egress::hdr.tev.wgen                                            |
+|           |       |                 |                                                                |
+|TH4        |E      |                 |egress::hdr.tev.epoch[31:16]                                    |
+|           |       |                 |                                                                |
+|TH5        |E      |                 |egress::hdr.tso.c[15:0]                                         |
+|           |       |                 |                                                                |
+|TB4        |I      |                 |ingress::ig_intr_md_from_prsr.global_tstamp[7:0]                |
+|           |       |                 |                                                                |
+|TW4        |I      |                 |ingress::hdr.eth.src[31:0]                                      |
+|           |       |                 |                                                                |
+|TB5        |I      |                 |ingress::ig_intr_md_from_prsr.global_tstamp[47:40]              |
+|           |       |                 |                                                                |
+|TW5        |I      |                 |ingress::hdr.eth.dst[31:0]                                      |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TH6        |I      |                 |ingress::hdr.eth.type                                           |
+|           |       |                 |                                                                |
+|TW6        |I      |                 |ingress::hdr.clone.tag                                          |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TH7        |I      |                 |ingress::hdr.eth.src[47:32]                                     |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TH8        |I      |                 |ingress::hdr.eth.dst[47:32]                                     |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TB8        |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[7:0]    |
+|           |       |                 |egress::hdr.ip.checksum[7:0]                                    |
+|           |       |                 |                                                                |
+|TW8        |E      |                 |egress::hdr.eth.src[31:0]                                       |
+|           |       |                 |                                                                |
+|TB9        |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[15:8]   |
+|           |       |                 |egress::hdr.ip.checksum[15:8]                                   |
+|           |       |                 |                                                                |
+|TW9        |E      |                 |egress::hdr.eth.dst[31:0]                                       |
+|           |       |                 |                                                                |
+|TB10       |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[23:16]  |
+|           |       |                 |egress::hdr.tcp.urgent[7:0]                                     |
+|           |       |                 |                                                                |
+|TW10       |E      |                 |egress::hdr.tcp.ack                                             |
+|           |       |                 |egress::hdr.min_parse_depth_padding_1[0].packet_payload[63:32]  |
+|           |       |                 |                                                                |
+|TB11       |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[31:24]  |
+|           |       |                 |egress::hdr.tcp.urgent[15:8]                                    |
+|           |       |                 |                                                                |
+|TW11       |E      |                 |egress::hdr.tcp.seq                                             |
+|           |       |                 |egress::hdr.min_parse_depth_padding_1[1].packet_payload[31:0]   |
+|           |       |                 |                                                                |
+|TH12       |E      |                 |egress::hdr.tso.c[31:16]                                        |
+|           |       |                 |                                                                |
+|TH13       |E      |                 |egress::hdr.tso.b[15:0]                                         |
+|           |       |                 |                                                                |
+|TH14       |E      |                 |egress::hdr.tso.b[31:16]                                        |
+|           |       |                 |                                                                |
+|TH15       |E      |                 |egress::hdr.tso.a[15:0]                                         |
+|           |       |                 |                                                                |
+|TH16       |E      |                 |egress::hdr.tso.a[31:16]                                        |
+|           |       |                 |                                                                |
+|TH17       |E      |                 |egress::hdr.min_parse_depth_padding_1[1].packet_payload[63:48]  |
+|           |       |[7:0]            |egress::hdr.ip.tos                                              |
+|           |       |[11:8]           |egress::hdr.ip.ihl                                              |
+|           |       |[15:12]          |egress::hdr.ip.version                                          |
+|           |       |                 |                                                                |
+|TB12       |E      |                 |egress::hdr.min_parse_depth_padding_1[3].packet_payload[71:64]  |
+|           |       |                 |                                                                |
+|TW12       |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[63:32]  |
+|           |       |                 |                                                                |
+|TB13       |E      |                 |egress::hdr.min_parse_depth_padding_1[3].packet_payload[79:72]  |
+|           |       |                 |                                                                |
+|TW13       |E      |                 |egress::hdr.min_parse_depth_padding_1[3].packet_payload[31:0]   |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TW14       |E      |                 |egress::hdr.min_parse_depth_padding_1[3].packet_payload[63:32]  |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
+|TH18       |E      |                 |egress::hdr.eth.type                                            |
+|           |       |                 |                                                                |
+|TH19       |E      |                 |egress::hdr.eth.src[47:32]                                      |
+|           |       |                 |                                                                |
+|TH20       |E      |                 |egress::hdr.eth.dst[47:32]                                      |
+|           |       |                 |                                                                |
+|TH21       |E      |                 |egress::hdr.tcp.checksum                                        |
+|           |       |                 |egress::hdr.min_parse_depth_padding_1[0].packet_payload[79:64]  |
+|           |       |                 |                                                                |
+|TH22       |E      |                 |egress::hdr.min_parse_depth_padding_1[1].packet_payload[79:64]  |
+|           |       |                 |                                                                |
+|TH23       |E      |                 |egress::hdr.min_parse_depth_padding_1[2].packet_payload[79:64]  |
+|           |       |                 |                                                                |
+|...        |       |                 |                                                                |
+|           |       |                 |                                                                |
++-----------+-------+-----------------+----------------------------------------------------------------+
+
+
+POV Allocation (ingress):
++-----------+-----------------+----------------------------+
+|Container  |Container Slice  |Field Slice                 |
++-----------+-----------------+----------------------------+
+|B5         |[0]              |ingress::hdr.tev.$valid     |
+|           |[1]              |ingress::hdr.eth.$valid     |
+|           |[2]              |ingress::hdr.ladder.$valid  |
+|           |[3]              |ingress::hdr.clone.$valid   |
+|           |[4]              |ingress::hdr.timer.$valid   |
++-----------+-----------------+----------------------------+
+|           |Total Bits Used  |5 / 256 ( 1.95 %)           |
+|           |Pack Density     |5 / 8 ( 62.5 %)             |
++-----------+-----------------+----------------------------+
+
+POV Allocation (egress):
++-----------+-----------------+----------------------------------------------------+
+|Container  |Container Slice  |Field Slice                                         |
++-----------+-----------------+----------------------------------------------------+
+|B20        |[0]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[0]  |
+|           |[1]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[1]  |
+|           |[2]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[2]  |
+|           |[3]              |egress::hdr.min_parse_depth_padding_1.$stkvalid[3]  |
+|           |[4]              |egress::hdr.ip.checksum.$deparse_original_csum      |
+|           |[5]              |egress::hdr.ip.checksum.$deparse_updated_csum_0     |
++-----------+-----------------+----------------------------------------------------+
+|H17        |[0]              |egress::hdr.zb.$stkvalid[0]                         |
+|           |[1]              |egress::hdr.zb.$stkvalid[1]                         |
+|           |[2]              |egress::hdr.zb.$stkvalid[2]                         |
+|           |[3]              |egress::hdr.zb.$stkvalid[3]                         |
+|           |[4]              |egress::hdr.zb.$stkvalid[4]                         |
+|           |[5]              |egress::hdr.zb.$stkvalid[5]                         |
+|           |[6]              |egress::hdr.zb.$stkvalid[6]                         |
+|           |[7]              |egress::hdr.zb.$stkvalid[7]                         |
+|           |[8]              |egress::hdr.zb.$stkvalid[8]                         |
+|           |[9]              |egress::hdr.tcp.checksum.$deparse_original_csum     |
+|           |[10]             |egress::hdr.tcp.checksum.$deparse_updated_csum_0    |
++-----------+-----------------+----------------------------------------------------+
+|W26        |[0]              |egress::hdr.tev.$valid                              |
+|           |[1]              |egress::hdr.eth.$valid                              |
+|           |[2]              |egress::hdr.ip.$valid                               |
+|           |[3]              |egress::hdr.tcp.$valid                              |
+|           |[4]              |egress::hdr.tso.$valid                              |
+|           |[5]              |egress::hdr.dl.$valid                               |
+|           |[6]              |egress::hdr.rh.$valid                               |
+|           |[7]              |egress::hdr.robj.$valid                             |
+|           |[8]              |egress::hdr.p03.$valid                              |
+|           |[9]              |egress::hdr.p45.$valid                              |
+|           |[10]             |egress::hdr.c0.$valid                               |
+|           |[11]             |egress::hdr.pll.$valid                              |
+|           |[12]             |egress::hdr.plu.$valid                              |
+|           |[13]             |egress::hdr.pluc.$valid                             |
+|           |[14]             |egress::hdr.zpm.$valid                              |
+|           |[15]             |egress::hdr.zpi.$valid                              |
++-----------+-----------------+----------------------------------------------------+
+|           |Total Bits Used  |33 / 256 ( 12.9 %)                                  |
+|           |Pack Density     |33 / 56 ( 58.9 %)                                   |
++-----------+-----------------+----------------------------------------------------+
+
++----------------------------------------------------------------+------------+-----------+----------------+-----------------+
+|Field Slice                                                     |Live Range  |Container  |Container Type  |Container Slice  |
++----------------------------------------------------------------+------------+-----------+----------------+-----------------+
+|ingress::ig_intr_md_from_prsr.global_tstamp[7:0]                |[-1r, 7w]   |TB4        |TB              |                 |
+|ingress::ig_intr_md_from_prsr.global_tstamp[47:40]              |[-1r, 7w]   |TB5        |TB              |                 |
+|ingress::ig_intr_md_from_prsr.global_tstamp[39:8]               |[-1r, 7w]   |W4         |W               |                 |
+|ingress::ig_intr_md.ingress_port                                |[-1r, 7w]   |H12        |H               |[8:0]            |
+|ingress::hdr.tev.epoch                                          |[-1r, 7w]   |W2         |W               |                 |
+|ingress::hdr.tev.wgen                                           |[-1r, 7w]   |W9         |W               |                 |
+|ingress::hdr.tev.t0q                                            |[-1r, 7w]   |W8         |W               |                 |
+|ingress::hdr.tev.kind                                           |[-1r, 7w]   |H8         |H               |[15:8]           |
+|ingress::hdr.tev.stage                                          |[-1r, 7w]   |H8         |H               |[7:0]            |
+|ingress::hdr.tev.reserved[7:0]                                  |[-1r, 7w]   |B3         |B               |                 |
+|ingress::hdr.tev.reserved[15:8]                                 |[-1r, 7w]   |B4         |B               |                 |
+|ingress::md.token_ok                                            |[-1r, 7w]   |B7         |B               |                 |
+|ingress::md.gap                                                 |[-1r, 7w]   |W5         |W               |                 |
+|ingress::md.budget_cap                                          |[-1r, 7w]   |W3         |W               |                 |
+|ingress::md.enabled                                             |[-1r, 7w]   |W13        |W               |                 |
+|ingress::md.now                                                 |[-1r, 7w]   |W6         |W               |                 |
+|ingress::md.e_bad                                               |[-1r, 7w]   |W11        |W               |                 |
+|ingress::md.packet_epoch                                        |[-1r, 7w]   |W0         |W               |                 |
+|ingress::md.epoch_delta[30:0]                                   |[-1r, 7w]   |W10        |W               |[30:0]           |
+|ingress::md.epoch_delta[31]                                     |[-1r, 7w]   |W10        |W               |[31]             |
+|ingress::md.event_kind                                          |[-1r, 7w]   |B6         |B               |                 |
+|ingress::md.cur_gen[15:0]                                       |[-1r, 7w]   |H4         |H               |                 |
+|ingress::md.cur_gen[31:16]                                      |[-1r, 7w]   |H13        |H               |                 |
+|ingress::md.lgen_diff                                           |[-1r, 7w]   |H7         |H               |                 |
+|ingress::md.seen0_diff                                          |[-1r, 7w]   |W4         |W               |                 |
+|ingress::md.dup_diff                                            |[-1r, 7w]   |W5         |W               |                 |
+|ingress::md.commit_diff                                         |[-1r, 7w]   |W10        |W               |                 |
+|ingress::md.ack_go                                              |[-1r, 7w]   |B8         |B               |                 |
+|ingress::md.resp_go                                             |[-1r, 7w]   |W7         |W               |[7:0]            |
+|ingress::md.ack_diff                                            |[-1r, 7w]   |W14        |W               |                 |
+|ingress::md.resp_diff                                           |[-1r, 7w]   |W6         |W               |                 |
+|ingress::md.now_m_gap                                           |[-1r, 7w]   |W7         |W               |                 |
+|ingress::md.gap_delta                                           |[-1r, 7w]   |W12        |W               |                 |
+|ingress::md.clone_tag[15:0]                                     |[-1r, 7w]   |H5         |H               |                 |
+|ingress::md.clone_tag[31:16]                                    |[-1r, 7w]   |H11        |H               |                 |
+|ingress::md.rd_tok_diff                                         |[-1r, 7w]   |H5         |H               |                 |
+|ingress::md.clone_ses                                           |[-1r, 7w]   |H1         |H               |[9:0]            |
+|ingress::hdr.eth.dst[47:32]                                     |[-1r, 7w]   |TH8        |TH              |                 |
+|ingress::hdr.eth.dst[31:0]                                      |[-1r, 7w]   |TW5        |TW              |                 |
+|ingress::hdr.eth.src[47:32]                                     |[-1r, 7w]   |TH7        |TH              |                 |
+|ingress::hdr.eth.src[31:0]                                      |[-1r, 7w]   |TW4        |TW              |                 |
+|ingress::hdr.eth.type                                           |[-1r, 7w]   |TH6        |TH              |                 |
+|ingress::hdr.ladder.role                                        |[-1r, 7w]   |H9         |H               |[15:8]           |
+|ingress::hdr.ladder.child                                       |[-1r, 7w]   |H9         |H               |[7:0]            |
+|ingress::hdr.ladder.generation                                  |[-1r, 7w]   |H6         |H               |                 |
+|ingress::hdr.ladder.budget                                      |[-1r, 7w]   |W1         |W               |                 |
+|ingress::hdr.clone.tag                                          |[-1r, 7w]   |TW6        |TW              |                 |
+|ingress::hdr.timer._pad1                                        |[-1r, 7w]   |B2         |B               |[7:5]            |
+|ingress::hdr.timer.pipe_id                                      |[-1r, 7w]   |B2         |B               |[4:3]            |
+|ingress::hdr.timer.app_id                                       |[-1r, 7w]   |B2         |B               |[2:0]            |
+|ingress::hdr.timer._pad2                                        |[-1r, 7w]   |B3         |B               |                 |
+|ingress::hdr.timer.batch_id                                     |[-1r, 7w]   |H3         |H               |                 |
+|ingress::hdr.timer.packet_id                                    |[-1r, 7w]   |H10        |H               |                 |
+|ingress::ig_intr_md_for_dprsr.drop_ctl                          |[-1r, 7w]   |B1         |B               |[7:5]            |
+|ingress::ig_intr_md_for_dprsr.mirror_type                       |[-1r, 7w]   |B0         |B               |[2:0]            |
+|ingress::ig_intr_md_for_tm.ucast_egress_port                    |[-1r, 7w]   |H0         |H               |[8:0]            |
+|ingress::ig_intr_md_for_tm.qid                                  |[-1r, 7w]   |B1         |B               |[4:0]            |
+|ingress::$tmp4                                                  |[-1r, 7w]   |H2         |H               |[9:0]            |
+|egress::eg_intr_md.egress_port                                  |[-1r, 7w]   |H18        |H               |[8:0]            |
+|egress::hdr.tev.epoch[15:0]                                     |[-1r, 7w]   |TH3        |TH              |                 |
+|egress::hdr.tev.epoch[31:16]                                    |[-1r, 7w]   |TH4        |TH              |                 |
+|egress::hdr.tev.wgen                                            |[-1r, 7w]   |TW3        |TW              |                 |
+|egress::hdr.tev.t0q                                             |[-1r, 7w]   |TW2        |TW              |                 |
+|egress::hdr.tev.kind                                            |[-1r, 7w]   |TW1        |TW              |[31:24]          |
+|egress::hdr.tev.stage                                           |[-1r, 7w]   |TW1        |TW              |[23:16]          |
+|egress::hdr.tev.reserved                                        |[-1r, 7w]   |TW1        |TW              |[15:0]           |
+|egress::hdr.eth.dst[47:32]                                      |[-1r, 7w]   |TH20       |TH              |                 |
+|egress::hdr.eth.dst[31:0]                                       |[-1r, 7w]   |TW9        |TW              |                 |
+|egress::hdr.eth.src[47:32]                                      |[-1r, 7w]   |TH19       |TH              |                 |
+|egress::hdr.eth.src[31:0]                                       |[-1r, 7w]   |TW8        |TW              |                 |
+|egress::hdr.eth.type                                            |[-1r, 7w]   |TH18       |TH              |                 |
+|egress::hdr.ip.version                                          |[-1r, 7w]   |TH17       |TH              |[15:12]          |
+|egress::hdr.ip.ihl                                              |[-1r, 7w]   |TH17       |TH              |[11:8]           |
+|egress::hdr.ip.tos                                              |[-1r, 7w]   |TH17       |TH              |[7:0]            |
+|egress::hdr.ip.len                                              |[-1r, 7w]   |H22        |H               |                 |
+|egress::hdr.ip.id                                               |[-1r, 7w]   |TH2        |TH              |                 |
+|egress::hdr.ip.flags                                            |[-1r, 7w]   |TB2        |TB              |[7:5]            |
+|egress::hdr.ip.frag[12:8]                                       |[-1r, 7w]   |TB2        |TB              |[4:0]            |
+|egress::hdr.ip.frag[7:0]                                        |[-1r, 7w]   |TB3        |TB              |                 |
+|egress::hdr.ip.ttl                                              |[-1r, 7w]   |TB1        |TB              |                 |
+|egress::hdr.ip.proto                                            |[-1r, 7w]   |TB0        |TB              |                 |
+|egress::hdr.ip.checksum[7:0]                                    |[-1r, 7w]   |TB8        |TB              |                 |
+|egress::hdr.ip.checksum[15:8]                                   |[-1r, 7w]   |TB9        |TB              |                 |
+|egress::hdr.ip.src                                              |[-1r, 7w]   |W23        |W               |                 |
+|egress::hdr.ip.dst                                              |[-1r, 7w]   |W22        |W               |                 |
+|egress::hdr.tcp.sport                                           |[-1r, 7w]   |W21        |W               |[31:16]          |
+|egress::hdr.tcp.dport                                           |[-1r, 7w]   |W21        |W               |[15:0]           |
+|egress::hdr.tcp.seq                                             |[-1r, 7w]   |TW11       |TW              |                 |
+|egress::hdr.tcp.ack                                             |[-1r, 7w]   |TW10       |TW              |                 |
+|egress::hdr.tcp.offset                                          |[-1r, 7w]   |TW0        |TW              |[31:28]          |
+|egress::hdr.tcp.reserved                                        |[-1r, 7w]   |TW0        |TW              |[27:24]          |
+|egress::hdr.tcp.flags                                           |[-1r, 7w]   |TW0        |TW              |[23:16]          |
+|egress::hdr.tcp.window                                          |[-1r, 7w]   |TW0        |TW              |[15:0]           |
+|egress::hdr.tcp.checksum                                        |[-1r, 7w]   |TH21       |TH              |                 |
+|egress::hdr.tcp.urgent[7:0]                                     |[-1r, 7w]   |TB10       |TB              |                 |
+|egress::hdr.tcp.urgent[15:8]                                    |[-1r, 7w]   |TB11       |TB              |                 |
+|egress::m.residual                                              |[-1r, 7w]   |TH0        |TH              |                 |
+|egress::m.len_delta                                             |[-1r, 7w]   |W27        |W               |[15:0]           |
+|egress::m.co_seq                                                |[-1r, 7w]   |B18        |B               |[5:0]            |
+|egress::m.pl_uc[7:0]                                            |[-1r, 7w]   |H23        |H               |[7:0]            |
+|egress::m.pl_uc[15:8]                                           |[-1r, 7w]   |H23        |H               |[15:8]           |
+|egress::m.pl_uc2[7:0]                                           |[-1r, 7w]   |H25        |H               |[7:0]            |
+|egress::m.pl_uc2[15:8]                                          |[-1r, 7w]   |H25        |H               |[15:8]           |
+|egress::m.pl_uc3[7:0]                                           |[-1r, 7w]   |H24        |H               |[7:0]            |
+|egress::m.pl_uc3[15:8]                                          |[-1r, 7w]   |H24        |H               |[15:8]           |
+|egress::m.co_c0[7:0]                                            |[-1r, 7w]   |H27        |H               |[7:0]            |
+|egress::m.co_c0[15:8]                                           |[-1r, 7w]   |H27        |H               |[15:8]           |
+|egress::m.in_rb0                                                |[-1r, 7w]   |H16        |H               |                 |
+|egress::m.pad                                                   |[-1r, 7w]   |B20        |B               |[6]              |
+|egress::m.full                                                  |[-1r, 7w]   |B20        |B               |[7]              |
+|egress::m.full787                                               |[-1r, 7w]   |H17        |H               |[11]             |
+|egress::m.conn_ok                                               |[-1r, 7w]   |H17        |H               |[12]             |
+|egress::m.mx                                                    |[-1r, 7w]   |H17        |H               |[13]             |
+|egress::hdr.tso.a[15:0]                                         |[-1r, 7w]   |TH15       |TH              |                 |
+|egress::hdr.tso.a[31:16]                                        |[-1r, 7w]   |TH16       |TH              |                 |
+|egress::hdr.tso.b[15:0]                                         |[-1r, 7w]   |TH13       |TH              |                 |
+|egress::hdr.tso.b[31:16]                                        |[-1r, 7w]   |TH14       |TH              |                 |
+|egress::hdr.tso.c[15:0]                                         |[-1r, 7w]   |TH5        |TH              |                 |
+|egress::hdr.tso.c[31:16]                                        |[-1r, 7w]   |TH12       |TH              |                 |
+|egress::hdr.dl.start                                            |[-1r, 7w]   |TH1        |TH              |                 |
+|egress::hdr.dl.len                                              |[-1r, 7w]   |H20        |H               |[15:8]           |
+|egress::hdr.dl.ctrl                                             |[-1r, 7w]   |H20        |H               |[7:0]            |
+|egress::hdr.dl.dst                                              |[-1r, 7w]   |W18        |W               |[31:16]          |
+|egress::hdr.dl.src                                              |[-1r, 7w]   |W18        |W               |[15:0]           |
+|egress::hdr.dl.crc                                              |[-1r, 7w]   |H29        |H               |                 |
+|egress::hdr.rh.tp_ff                                            |[-1r, 7w]   |B17        |B               |[7:6]            |
+|egress::hdr.rh.tp_seq                                           |[-1r, 7w]   |B17        |B               |[5:0]            |
+|egress::hdr.rh.app_ff                                           |[-1r, 7w]   |W16        |W               |[31:28]          |
+|egress::hdr.rh.app_seq                                          |[-1r, 7w]   |W16        |W               |[27:24]          |
+|egress::hdr.rh.func                                             |[-1r, 7w]   |W16        |W               |[23:16]          |
+|egress::hdr.rh.iin                                              |[-1r, 7w]   |W16        |W               |[15:0]           |
+|egress::hdr.robj.g_group                                        |[-1r, 7w]   |B21        |B               |                 |
+|egress::hdr.robj.g_var                                          |[-1r, 7w]   |W20        |W               |[31:24]          |
+|egress::hdr.robj.g_qual                                         |[-1r, 7w]   |W20        |W               |[23:16]          |
+|egress::hdr.robj.g_start                                        |[-1r, 7w]   |W20        |W               |[15:8]           |
+|egress::hdr.robj.g_stop                                         |[-1r, 7w]   |W20        |W               |[7:0]            |
+|egress::hdr.p03.d                                               |[-1r, 7w]   |W24        |W               |                 |
+|egress::hdr.p45.d                                               |[-1r, 7w]   |H31        |H               |                 |
+|egress::hdr.c0.crc[7:0]                                         |[-1r, 7w]   |H28        |H               |[7:0]            |
+|egress::hdr.c0.crc[15:8]                                        |[-1r, 7w]   |H28        |H               |[15:8]           |
+|egress::hdr.min_parse_depth_padding_1[0].packet_payload[87:80]  |[-1r, 7w]   |TB0        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[0].packet_payload[79:64]  |[-1r, 7w]   |TH21       |TH              |                 |
+|egress::hdr.min_parse_depth_padding_1[0].packet_payload[31:0]   |[-1r, 7w]   |TW0        |TW              |                 |
+|egress::hdr.min_parse_depth_padding_1[0].packet_payload[63:32]  |[-1r, 7w]   |TW10       |TW              |                 |
+|egress::hdr.min_parse_depth_padding_1[1].packet_payload[87:80]  |[-1r, 7w]   |TB1        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[1].packet_payload[47:32]  |[-1r, 7w]   |TH2        |TH              |                 |
+|egress::hdr.min_parse_depth_padding_1[1].packet_payload[63:48]  |[-1r, 7w]   |TH17       |TH              |                 |
+|egress::hdr.min_parse_depth_padding_1[1].packet_payload[79:64]  |[-1r, 7w]   |TH22       |TH              |                 |
+|egress::hdr.min_parse_depth_padding_1[1].packet_payload[31:0]   |[-1r, 7w]   |TW11       |TW              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[87:80]  |[-1r, 7w]   |TB2        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[7:0]    |[-1r, 7w]   |TB8        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[15:8]   |[-1r, 7w]   |TB9        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[23:16]  |[-1r, 7w]   |TB10       |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[31:24]  |[-1r, 7w]   |TB11       |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[79:64]  |[-1r, 7w]   |TH23       |TH              |                 |
+|egress::hdr.min_parse_depth_padding_1[2].packet_payload[63:32]  |[-1r, 7w]   |TW12       |TW              |                 |
+|egress::hdr.min_parse_depth_padding_1[3].packet_payload[87:80]  |[-1r, 7w]   |TB3        |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[3].packet_payload[71:64]  |[-1r, 7w]   |TB12       |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[3].packet_payload[79:72]  |[-1r, 7w]   |TB13       |TB              |                 |
+|egress::hdr.min_parse_depth_padding_1[3].packet_payload[31:0]   |[-1r, 7w]   |TW13       |TW              |                 |
+|egress::hdr.min_parse_depth_padding_1[3].packet_payload[63:32]  |[-1r, 7w]   |TW14       |TW              |                 |
+|egress::hdr.pll.start                                           |[-1r, 7w]   |H19        |H               |                 |
+|egress::hdr.pll.len                                             |[-1r, 7w]   |H21        |H               |[15:8]           |
+|egress::hdr.pll.ctrl                                            |[-1r, 7w]   |H21        |H               |[7:0]            |
+|egress::hdr.pll.dst                                             |[-1r, 7w]   |W19        |W               |[31:16]          |
+|egress::hdr.pll.src                                             |[-1r, 7w]   |W19        |W               |[15:0]           |
+|egress::hdr.pll.crc                                             |[-1r, 7w]   |H30        |H               |                 |
+|egress::hdr.plu.tp_ff                                           |[-1r, 7w]   |B19        |B               |[7:6]            |
+|egress::hdr.plu.tp_seq                                          |[-1r, 7w]   |B19        |B               |[5:0]            |
+|egress::hdr.plu.app[15:0]                                       |[-1r, 7w]   |W17        |W               |[15:0]           |
+|egress::hdr.plu.app[23:16]                                      |[-1r, 7w]   |W17        |W               |[23:16]          |
+|egress::hdr.plu.app[27:24]                                      |[-1r, 7w]   |W17        |W               |[27:24]          |
+|egress::hdr.plu.app[31:28]                                      |[-1r, 7w]   |W17        |W               |[31:28]          |
+|egress::hdr.plu.padobj[55:48]                                   |[-1r, 7w]   |B22        |B               |                 |
+|egress::hdr.plu.padobj[47:32]                                   |[-1r, 7w]   |H32        |H               |                 |
+|egress::hdr.plu.padobj[31:0]                                    |[-1r, 7w]   |W25        |W               |                 |
+|egress::hdr.plu.padobj2[7:0]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.plu.padobj2[15:8]                                   |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.plu.padobj2[23:16]                                  |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.plu.padobj2[31:24]                                  |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.pluc.crc[7:0]                                       |[-1r, 7w]   |H26        |H               |[7:0]            |
+|egress::hdr.pluc.crc[15:8]                                      |[-1r, 7w]   |H26        |H               |[15:8]           |
+|egress::hdr.zb[0].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[0].crc                                           |[-1r, 7w]   |H33        |H               |                 |
+|egress::hdr.zb[1].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[1].crc                                           |[-1r, 7w]   |H34        |H               |                 |
+|egress::hdr.zb[2].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[2].crc                                           |[-1r, 7w]   |H35        |H               |                 |
+|egress::hdr.zb[3].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[3].crc                                           |[-1r, 7w]   |H36        |H               |                 |
+|egress::hdr.zb[4].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[4].crc                                           |[-1r, 7w]   |H37        |H               |                 |
+|egress::hdr.zb[5].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[5].crc                                           |[-1r, 7w]   |H38        |H               |                 |
+|egress::hdr.zb[6].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[6].crc                                           |[-1r, 7w]   |H39        |H               |                 |
+|egress::hdr.zb[7].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[7].crc                                           |[-1r, 7w]   |H40        |H               |                 |
+|egress::hdr.zb[8].d[7:0]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[15:8]                                       |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[23:16]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[31:24]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[39:32]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[47:40]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[55:48]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[63:56]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[71:64]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[79:72]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[87:80]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[95:88]                                      |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[103:96]                                     |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[111:104]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[119:112]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].d[127:120]                                    |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zb[8].crc                                           |[-1r, 7w]   |H41        |H               |                 |
+|egress::hdr.zpm.d[7:0]                                          |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[15:8]                                         |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[23:16]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[31:24]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[39:32]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[47:40]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[55:48]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[63:56]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[71:64]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.d[79:72]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpm.crc                                             |[-1r, 7w]   |H42        |H               |                 |
+|egress::hdr.zpi.d[7:0]                                          |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpi.d[15:8]                                         |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpi.d[23:16]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpi.d[31:24]                                        |[-1r, 7w]   |B16        |B               |                 |
+|egress::hdr.zpi.crc                                             |[-1r, 7w]   |H43        |H               |                 |
+|egress::hdr.ip.checksum.$deparse_original_csum                  |[-1r, 7w]   |B20        |B               |[4]              |
+|egress::hdr.ip.checksum.$deparse_updated_csum_0                 |[-1r, 7w]   |B20        |B               |[5]              |
+|egress::hdr.tcp.checksum.$deparse_original_csum                 |[-1r, 7w]   |H17        |H               |[9]              |
+|egress::hdr.tcp.checksum.$deparse_updated_csum_0                |[-1r, 7w]   |H17        |H               |[10]             |
+|ingress::hdr.tev.$valid                                         |[-1r, 7w]   |B5         |B               |[0]              |
+|ingress::hdr.eth.$valid                                         |[-1r, 7w]   |B5         |B               |[1]              |
+|ingress::hdr.ladder.$valid                                      |[-1r, 7w]   |B5         |B               |[2]              |
+|ingress::hdr.clone.$valid                                       |[-1r, 7w]   |B5         |B               |[3]              |
+|ingress::hdr.timer.$valid                                       |[-1r, 7w]   |B5         |B               |[4]              |
+|egress::hdr.tev.$valid                                          |[-1r, 7w]   |W26        |W               |[0]              |
+|egress::hdr.eth.$valid                                          |[-1r, 7w]   |W26        |W               |[1]              |
+|egress::hdr.ip.$valid                                           |[-1r, 7w]   |W26        |W               |[2]              |
+|egress::hdr.tcp.$valid                                          |[-1r, 7w]   |W26        |W               |[3]              |
+|egress::hdr.tso.$valid                                          |[-1r, 7w]   |W26        |W               |[4]              |
+|egress::hdr.dl.$valid                                           |[-1r, 7w]   |W26        |W               |[5]              |
+|egress::hdr.rh.$valid                                           |[-1r, 7w]   |W26        |W               |[6]              |
+|egress::hdr.robj.$valid                                         |[-1r, 7w]   |W26        |W               |[7]              |
+|egress::hdr.p03.$valid                                          |[-1r, 7w]   |W26        |W               |[8]              |
+|egress::hdr.p45.$valid                                          |[-1r, 7w]   |W26        |W               |[9]              |
+|egress::hdr.c0.$valid                                           |[-1r, 7w]   |W26        |W               |[10]             |
+|egress::hdr.pll.$valid                                          |[-1r, 7w]   |W26        |W               |[11]             |
+|egress::hdr.plu.$valid                                          |[-1r, 7w]   |W26        |W               |[12]             |
+|egress::hdr.pluc.$valid                                         |[-1r, 7w]   |W26        |W               |[13]             |
+|egress::hdr.zpm.$valid                                          |[-1r, 7w]   |W26        |W               |[14]             |
+|egress::hdr.zpi.$valid                                          |[-1r, 7w]   |W26        |W               |[15]             |
+|egress::hdr.min_parse_depth_padding_1.$stkvalid[0]              |[-1r, 7w]   |B20        |B               |[0]              |
+|egress::hdr.min_parse_depth_padding_1.$stkvalid[1]              |[-1r, 7w]   |B20        |B               |[1]              |
+|egress::hdr.min_parse_depth_padding_1.$stkvalid[2]              |[-1r, 7w]   |B20        |B               |[2]              |
+|egress::hdr.min_parse_depth_padding_1.$stkvalid[3]              |[-1r, 7w]   |B20        |B               |[3]              |
+|egress::hdr.zb.$stkvalid[0]                                     |[-1r, 7w]   |H17        |H               |[0]              |
+|egress::hdr.zb.$stkvalid[1]                                     |[-1r, 7w]   |H17        |H               |[1]              |
+|egress::hdr.zb.$stkvalid[2]                                     |[-1r, 7w]   |H17        |H               |[2]              |
+|egress::hdr.zb.$stkvalid[3]                                     |[-1r, 7w]   |H17        |H               |[3]              |
+|egress::hdr.zb.$stkvalid[4]                                     |[-1r, 7w]   |H17        |H               |[4]              |
+|egress::hdr.zb.$stkvalid[5]                                     |[-1r, 7w]   |H17        |H               |[5]              |
+|egress::hdr.zb.$stkvalid[6]                                     |[-1r, 7w]   |H17        |H               |[6]              |
+|egress::hdr.zb.$stkvalid[7]                                     |[-1r, 7w]   |H17        |H               |[7]              |
+|egress::hdr.zb.$stkvalid[8]                                     |[-1r, 7w]   |H17        |H               |[8]              |
++----------------------------------------------------------------+------------+-----------+----------------+-----------------+
+
+
+
+
+
+PHV Allocation State
+
+MAU Groups:
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+|     MAU Group     | Containers Used |   Bits Used    | Bits Used on Ingress | Bits Used on Egress |  Bits Allocated  | Bits Allocated on Ingress | Bits Allocated on Egress | Available Bits |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+|       B0-15       |   9 ( 56.2 %)   |  64 (  50  %)  |     64 (  50  %)     |     0 (   0  %)     |   72 ( 56.2 %)   |       72 ( 56.2 %)        |       0 (   0  %)        |      128       |
+|      B16-31       |   7 ( 43.8 %)   |  54 ( 42.2 %)  |     0 (   0  %)      |    54 ( 42.2 %)     | 1342 (1.05e+03%) |        0 (   0  %)        |     1342 (1.05e+03%)     |      128       |
+|      B32-47       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      128       |
+|      B48-63       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      128       |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+|       H0-15       |  14 ( 87.5 %)   | 198 ( 77.3 %)  |    198 ( 77.3 %)     |     0 (   0  %)     |  214 ( 83.6 %)   |       214 ( 83.6 %)       |       0 (   0  %)        |      256       |
+|      H16-31       |  16 (  100 %)   | 247 ( 96.5 %)  |     0 (   0  %)      |    247 ( 96.5 %)    |  247 ( 96.5 %)   |        0 (   0  %)        |      247 ( 96.5 %)       |      256       |
+|      H32-47       |  12 (  75  %)   | 192 (  75  %)  |     0 (   0  %)      |    192 (  75  %)    |  192 (  75  %)   |        0 (   0  %)        |      192 (  75  %)       |      256       |
+|      H48-63       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      256       |
+|      H64-79       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      256       |
+|      H80-95       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      256       |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+|       W0-15       |  15 ( 93.8 %)   | 480 ( 93.8 %)  |    480 ( 93.8 %)     |     0 (   0  %)     |  616 (  120 %)   |       616 (  120 %)       |       0 (   0  %)        |      512       |
+|      W16-31       |  12 (  75  %)   | 352 ( 68.8 %)  |     0 (   0  %)      |    352 ( 68.8 %)    |  352 ( 68.8 %)   |        0 (   0  %)        |      352 ( 68.8 %)       |      512       |
+|      W32-47       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      512       |
+|      W48-63       |   0 (   0  %)   |  0 (   0  %)   |     0 (   0  %)      |     0 (   0  %)     |   0 (   0  %)    |        0 (   0  %)        |       0 (   0  %)        |      512       |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+|   Usage for 8b    |  16 (  25  %)   | 118 (  23  %)  |     64 ( 12.5 %)     |    54 ( 10.5 %)     |  1414 (  276 %)  |       72 ( 14.1 %)        |      1342 (  262 %)      |      512       |
+|   Usage for 16b   |  42 ( 43.8 %)   | 637 ( 41.5 %)  |    198 ( 12.9 %)     |    439 ( 28.6 %)    |  653 ( 42.5 %)   |       214 ( 13.9 %)       |      439 ( 28.6 %)       |      1536      |
+|   Usage for 32b   |  27 ( 42.2 %)   | 832 ( 40.6 %)  |    480 ( 23.4 %)     |    352 ( 17.2 %)    |  968 ( 47.3 %)   |       616 ( 30.1 %)       |      352 ( 17.2 %)       |      2048      |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+| Overall PHV Usage |  85 ( 37.9 %)   | 1587 ( 38.7 %) |    742 ( 18.1 %)     |    845 ( 20.6 %)    |  3035 ( 74.1 %)  |       902 (  22  %)       |      2133 ( 52.1 %)      |      4096      |
++-------------------+-----------------+----------------+----------------------+---------------------+------------------+---------------------------+--------------------------+----------------+
+
+
+Tagalong Collections:
++------------+-------+--------------------+---------------------+---------------------+---------------+----------------+
+|  Collection|  Gress|  8b Containers Used|  16b Containers Used|  32b Containers Used|      Bits Used|  Bits Allocated|
++------------+-------+--------------------+---------------------+---------------------+---------------+----------------+
+|           0|      E|         4 (  100 %)|          6 (  100 %)|          4 (  100 %)|  256 (  100 %)|   336 (  131 %)|
+|           1|      I|         2 (  50  %)|          3 (  50  %)|          3 (  75  %)|  160 ( 62.5 %)|   160 ( 62.5 %)|
+|           2|      E|         4 (  100 %)|          6 (  100 %)|          4 (  100 %)|  256 (  100 %)|   368 (  144 %)|
+|           3|      E|         2 (  50  %)|          6 (  100 %)|          3 (  75  %)|  208 ( 81.2 %)|   224 ( 87.5 %)|
+|           4|       |         0 (   0  %)|          0 (   0  %)|          0 (   0  %)|    0 (   0  %)|     0 (   0  %)|
+|           5|       |         0 (   0  %)|          0 (   0  %)|          0 (   0  %)|    0 (   0  %)|     0 (   0  %)|
+|           6|       |         0 (   0  %)|          0 (   0  %)|          0 (   0  %)|    0 (   0  %)|     0 (   0  %)|
+|           7|       |         0 (   0  %)|          0 (   0  %)|          0 (   0  %)|    0 (   0  %)|     0 (   0  %)|
++------------+-------+--------------------+---------------------+---------------------+---------------+----------------+
+|       Total|       |        12 ( 37.5 %)|         21 ( 43.8 %)|         14 ( 43.8 %)|  880 (  43  %)|  1088 ( 53.1 %)|
++------------+-------+--------------------+---------------------+---------------------+---------------+----------------+
+
+
+

@@ -1,0 +1,1983 @@
+{
+ "input": "p4/response_only_b13.p4",
+ "input_sha256": "2fcc678c2caa1e6b78eee2d25beb162db175c88fa9876b8669c286bad3524375",
+ "output": "p4/response_only_b14_nosbo.p4",
+ "output_sha256": "f1f5c8587a717dc7860de29b3747dc1664b2879672339681105506839662f605",
+ "generator": "scripts/devices/derive_b14_nosbo.py",
+ "generator_sha256": "8a587dca75942c22668a26693319b3f4b7e30dba90470f1f142b05dcd3c0a4ec",
+ "check": {
+  "b13_lines": 5116,
+  "out_lines": 4316,
+  "b13_lines_removed_or_rewritten": 1231,
+  "rewritten_lines": [
+   "                m.leff : ternary; m.read_shape : ternary; m.badh : ternary;",
+   "                m.read_shape : ternary; m.badh : ternary;",
+   "            (0, 0, _, _, _, _, _, _, _, _): out_translate();",
+   "            (0, _, _, _, _, _, _, _, _, _): out_commit();",
+   "            (1, 8w0x85) : set_ina(294);",
+   "            (1, 8w0x85): fwd_prep_read(32w0xfffffeda, 32w294);",
+   "            (1, 8w0x89) : set_ina(294);",
+   "            (1, 8w0x89): fwd_prep_read(32w0xfffffeda, 32w294);",
+   "            (1, 8w0xaf) : set_ina(293);",
+   "            (1, 8w0xaf): fwd_prep_read(32w0xfffffedb, 32w293);",
+   "            (32w0 &&& 32w0x80000000, _, _, _, _, _, _, _, _, _): out_drop(r_OUT_DROP_AHEAD);",
+   "            (32w134, _, _, _, _, _, _, _, _, 8w0x04 &&& 8w0x04): out_reset_front_rd(32w0xffffff7a);",
+   "            (32w140, _, _, _, _, _, _, _, _, 8w0x04 &&& 8w0x04): out_reset_front_rd(32w0xffffff74);",
+   "            (32w91, _, _, _, _, _, _, _, _, 8w0x04 &&& 8w0x04): out_reset_front_rd(32w0xffffffa5);",
+   "            (8w0xe4, 2, (bit<3>)r_SH_ACK, _, _, _, _, _, _): do_acct_rev();",
+   "            (8w0xe5, 2, (bit<3>)r_SH_ACK, _, _, _, _, _, _): do_acct_rev();",
+   "            (8w0xe7, 1, (bit<3>)r_SH_SYNACK_OK, _, _, _, _, _, _): do_acct_arm();",
+   "            (8w13, 2, (bit<3>)r_SH_ACK, _, _, _, _, _, _): do_acct_rev();",
+   "            (_, 1, 3w4 &&& 3w7, 0, 1, 8w0 &&& 8w0x07, 134, 1, 0): do_acct_try();",
+   "            (_, 1, 3w4 &&& 3w7, 0, 1, 8w0 &&& 8w0x07, 140, 1, 0): do_acct_try();",
+   "            (_, 1, 3w4 &&& 3w7, 0, 1, 8w0 &&& 8w0x07, 91, 1, 0): do_acct_try();",
+   "            (_, 1, 3w4 &&& 3w7, 0, _, _, _, _, _): do_acct_grow();",
+   "            (_, _, 32w0 &&& 32w0x80000000, _, _, _, _, _, _, _): out_translate();",
+   "            (_, _, 32w0xffffff74, 0, 32w0, _, _, _, _, _): out_zero_img_294();",
+   "            (_, _, 32w0xffffff7a, 0, 32w0, _, _, _, _, _): out_zero_img_294();",
+   "            (_, _, 32w0xffffffa5, 0, 32w0, _, _, _, _, _): out_zero_img_293();",
+   "            (_, _, 32w0xffffffc3, 0, 32w0, _, _, _, _, _): out_zero_img_61();",
+   "            (_, _, _, 0, _, _, _, _, _, _): out_zero();",
+   "            (_, _, _, _, 0, 0, _, 1, 0, 8w0 &&& 8w0x01): out_replay();",
+   "            (_, _, _, _, 0, 1, _, 1, 0, 8w1 &&& 8w0x01): out_replay();",
+   "            (_, _, _, _, 0, 32w0 &&& 32w0x80000000, _, 1, 0, _): out_drop(r_OUT_DROP_MERGED);",
+   "            (_, _, _, _, _, _, 0, _, _, _): out_stale();",
+   "            (_, _, _, _, _, _, 32w0x80000000 &&& 32w0x80000000, _, _, _): out_stale();",
+   "        actions = { do_acct_arm; do_acct_try; do_acct_grow; do_acct_rev; NoAction; } size = 9;",
+   "        actions = { leff_off; NoAction; } size = 10; const default_action = NoAction();",
+   "        actions = { set_ina; NoAction; } size = 3; const default_action = NoAction();",
+   "        default_action = NoAction(); size = 16;",
+   "        default_action = NoAction(); size = 4;",
+   "        default_action = bad_gen(); size = 9;",
+   "        m.read_shape = 0;",
+   "        size = 18; const default_action = rev_drop();",
+   "        size = 23;",
+   "        size = 3;",
+   "        transition accept;",
+   "        } default_action = NoAction(); size = 6;",
+   "        } default_action = drop_old_epoch(); size = 19;",
+   "     (2w1,8w1,32w1,8w0,_):claim_syn();",
+   "     (2w1,8w11,32w1,8w0,_):owner_phase(16w15);",
+   "     (2w1,8w17,32w1,8w0,1w0):close_owner();",
+   "     (2w1,8w2,32w1,8w0,_):owner_next();",
+   "     (2w1,8w3,32w1,8w0,_):owner_next();",
+   "     (2w1,8w4,32w4,8w0,1w0):close_owner();",
+   "     (2w1,8w9,32w1,8w0,_):owner_phase(16w13);",
+   "     (2w2,8w1,32w2,8w0,_):owner_next();",
+   "     (2w2,8w11,32w2,8w0,_):owner_phase(16w5);",
+   "     (2w2,8w2,32w2,8w0,_):owner_next();",
+   "     (2w2,8w255,32w2,8w0,1w1):owner_phase(16w6);",
+   "     (2w2,8w3,32w2,8w0,_):publish_ack();",
+   "     (2w2,8w9,32w2,8w0,_):owner_phase(16w14);",
+   "     (2w3,8w255,32w3,8w0,1w1):owner_phase(16w6);",
+   "     (8w1,1w0,32w0,32w0,_,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w1,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10&&&32w0x8000001e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100&&&32w0x800001fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000&&&32w0x80001ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000&&&32w0x8001fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100000&&&32w0x801ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000000&&&32w0x81fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000000&&&32w0x9ffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2&&&32w0x80000002,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20&&&32w0x8000003e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200&&&32w0x800003fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000&&&32w0x80003ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000&&&32w0x8003fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200000&&&32w0x803ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000000&&&32w0x83fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000000&&&32w0xbffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4&&&32w0x80000006,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40&&&32w0x8000007e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400&&&32w0x800007fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000&&&32w0x80007ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000&&&32w0x8007fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400000&&&32w0x807ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000000&&&32w0x87fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000000&&&32w0xfffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8&&&32w0x8000000e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80&&&32w0x800000fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800&&&32w0x80000ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000&&&32w0x8000fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80000&&&32w0x800ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800000&&&32w0x80fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w17760256&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000000&&&32w0x8ffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10&&&32w0x8000001e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100&&&32w0x800001fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000&&&32w0x80001ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000&&&32w0x8001fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100000&&&32w0x801ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000000&&&32w0x81fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000000&&&32w0x9ffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2&&&32w0x80000002,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20&&&32w0x8000003e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200&&&32w0x800003fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000&&&32w0x80003ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000&&&32w0x8003fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200000&&&32w0x803ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000000&&&32w0x83fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000000&&&32w0xbffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4&&&32w0x80000006,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40&&&32w0x8000007e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400&&&32w0x800007fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000&&&32w0x80007ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000&&&32w0x8007fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400000&&&32w0x807ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000000&&&32w0x87fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000000&&&32w0xfffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8&&&32w0x8000000e,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80&&&32w0x800000fe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800&&&32w0x80000ffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000&&&32w0x8000fffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80000&&&32w0x800ffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800000&&&32w0x80fffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,1w0,32w33554432&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000000&&&32w0x8ffffffe,_,_,_,_,_,_):first_syn();",
+   "     (8w1,_,32w0xffff&&&32w0xffff,_,_,_,_,_,_,_,_):NoAction();",
+   "     (8w1,_,32w17760256&&&32w0xffff0000,_,_,_,_,_,1w1,_,_):NoAction();",
+   "     (8w1,_,32w33554432&&&32w0xffff0000,_,_,_,_,_,1w1,_,_):NoAction();",
+   "     (8w10,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0x1010000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w257);",
+   "     (8w10,_,32w0x1010000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w265);",
+   "     (8w10,_,32w0x1020000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w258);",
+   "     (8w10,_,32w0x1030000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w259);",
+   "     (8w10,_,32w0x1030000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w267);",
+   "     (8w10,_,32w0x1040000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w260);",
+   "     (8w10,_,32w0x1050000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w261);",
+   "     (8w10,_,32w0x1050000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w269);",
+   "     (8w10,_,32w0x1060000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w262);",
+   "     (8w10,_,32w0x1070000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w263);",
+   "     (8w10,_,32w0x1070000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w10,_,32w0x1080000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w264);",
+   "     (8w10,_,32w0x1090000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w265);",
+   "     (8w10,_,32w0x1090000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w265);",
+   "     (8w10,_,32w0x10a0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w266);",
+   "     (8w10,_,32w0x10b0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w267);",
+   "     (8w10,_,32w0x10b0000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w267);",
+   "     (8w10,_,32w0x10c0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w268);",
+   "     (8w10,_,32w0x10d0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w269);",
+   "     (8w10,_,32w0x10d0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w269);",
+   "     (8w10,_,32w0x10e0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w270);",
+   "     (8w10,_,32w0x10f0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w10,_,32w0x10f0000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w10,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w10,_,32w0x50000&&&32w0xffff0000,32w0xffffff74&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w2,8w16,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0x50000&&&32w0xffff0000,32w0xffffff7a&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w2,8w16,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0x50000&&&32w0xffff0000,32w0xffffffa5&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w2,8w16,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0x50000&&&32w0xffff0000,32w0xffffffcf&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w2,8w16,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w10,_,32w0xa0000&&&32w0xffff0000,32w0xffffffcf&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w2,8w16,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w10,_,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code_t0(8w10);",
+   "     (8w11,1w1,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code_t0(8w11);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff74&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff74&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0x50000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w25);",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff74&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff74&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff74&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff74&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffff7a&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffa5&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,2w1,_):forward_retry_duplicate();",
+   "     (8w11,_,32w0xe0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w11,_,_,_,_,_,_,_,_,_,_):count_refused();",
+   "     (8w12,1w0,32w0x90000&&&32w0xffff0000,32w0xffffffff&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w12);",
+   "     (8w12,1w0,32w0xc0000&&&32w0xffff0000,32w0xffffffff&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_event_code(8w12);",
+   "     (8w12,_,_,_,_,_,_,_,_,_,_):count_replay_refused();",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10&&&32w0x8000001e,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100&&&32w0x800001fe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000&&&32w0x80001ffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000&&&32w0x8001fffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x100000&&&32w0x801ffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x1000000&&&32w0x81fffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x10000000&&&32w0x9ffffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2&&&32w0x80000002,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20&&&32w0x8000003e,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200&&&32w0x800003fe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000&&&32w0x80003ffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000&&&32w0x8003fffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x200000&&&32w0x803ffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x2000000&&&32w0x83fffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x20000000&&&32w0xbffffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4&&&32w0x80000006,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40&&&32w0x8000007e,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400&&&32w0x800007fe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000&&&32w0x80007ffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000&&&32w0x8007fffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x400000&&&32w0x807ffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x4000000&&&32w0x87fffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x40000000&&&32w0xfffffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8&&&32w0x8000000e,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80&&&32w0x800000fe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800&&&32w0x80000ffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000&&&32w0x8000fffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x80000&&&32w0x800ffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x800000&&&32w0x80fffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x8000000&&&32w0x8ffffffe,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x20001,32w0,_,_,_,_,_,_,_):first_event_code(8w2);",
+   "     (8w2,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w2,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w2,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_ack();",
+   "     (8w3,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w3,_,32w0x1010000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w257);",
+   "     (8w3,_,32w0x1020000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w258);",
+   "     (8w3,_,32w0x1020000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w262);",
+   "     (8w3,_,32w0x1030000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w259);",
+   "     (8w3,_,32w0x1030000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w263);",
+   "     (8w3,_,32w0x1040000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w260);",
+   "     (8w3,_,32w0x1050000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w261);",
+   "     (8w3,_,32w0x1060000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w262);",
+   "     (8w3,_,32w0x1060000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w262);",
+   "     (8w3,_,32w0x1070000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w263);",
+   "     (8w3,_,32w0x1070000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w263);",
+   "     (8w3,_,32w0x1080000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w264);",
+   "     (8w3,_,32w0x1090000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w265);",
+   "     (8w3,_,32w0x10a0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w266);",
+   "     (8w3,_,32w0x10a0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w270);",
+   "     (8w3,_,32w0x10b0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w267);",
+   "     (8w3,_,32w0x10b0000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w3,_,32w0x10c0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w268);",
+   "     (8w3,_,32w0x10d0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w269);",
+   "     (8w3,_,32w0x10e0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w270);",
+   "     (8w3,_,32w0x10e0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w270);",
+   "     (8w3,_,32w0x10f0000&&&32w0xffff0000,32w1,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w3,_,32w0x10f0000&&&32w0xffff0000,32w1,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x10&&&8w0xff,_,_,_,_):first_close_ack_qualified(16w271);",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0x20000&&&32w0xffff0000,_,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x14&&&8w0xff,32w1,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x30000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0xffffff74&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0xffffff7a&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0xffffffa5&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0xffffffcf&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x80000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0xffffffcf&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xb0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xd0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xd0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xd0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xd0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xd0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xe0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,1w0,32w0xf0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x101);",
+   "     (8w4,1w0,32w0xf0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w0x102);",
+   "     (8w4,1w0,32w0xf0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xf0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,1w0,32w0xf0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_close();",
+   "     (8w4,_,32w0x1010000&&&32w0xfff10000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1010000&&&32w0xfff10000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1010000&&&32w0xfff10000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1010000&&&32w0xfff10000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1010000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w257);",
+   "     (8w4,_,32w0x1010000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w259);",
+   "     (8w4,_,32w0x1010000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x1020000&&&32w0xfff30000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1020000&&&32w0xfff30000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1020000&&&32w0xfff30000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1020000&&&32w0xfff30000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1020000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w259);",
+   "     (8w4,_,32w0x1020000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w258);",
+   "     (8w4,_,32w0x1020000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1030000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w259);",
+   "     (8w4,_,32w0x1030000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w259);",
+   "     (8w4,_,32w0x1030000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1030000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x1040000&&&32w0xfff70000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1040000&&&32w0xfff70000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1040000&&&32w0xfff70000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1040000&&&32w0xfff70000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1040000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w261);",
+   "     (8w4,_,32w0x1040000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w262);",
+   "     (8w4,_,32w0x1050000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w261);",
+   "     (8w4,_,32w0x1050000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1050000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x1060000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1060000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w262);",
+   "     (8w4,_,32w0x1060000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1070000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1070000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1070000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w263);",
+   "     (8w4,_,32w0x1070000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w265);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w266);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x1&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x14&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1080000&&&32w0xffff0000,32w0x0&&&32w0xfffffffe,32w0x0&&&32w0xfffffffe,2w0x2&&&2w0x3,8w0x4&&&8w0xff,_,_,_,_):first_close_qualified(16w0x200);",
+   "     (8w4,_,32w0x1090000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w265);",
+   "     (8w4,_,32w0x1090000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x1090000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x10a0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x10a0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w266);",
+   "     (8w4,_,32w0x10a0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10b0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x10b0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x10b0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10b0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w267);",
+   "     (8w4,_,32w0x10c0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w269);",
+   "     (8w4,_,32w0x10c0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w270);",
+   "     (8w4,_,32w0x10d0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w269);",
+   "     (8w4,_,32w0x10d0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10d0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10e0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10e0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w270);",
+   "     (8w4,_,32w0x10e0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10f0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10f0000&&&32w0xffff0000,32w0,32w0x0&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10f0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x1&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w4,_,32w0x10f0000&&&32w0xffff0000,32w0,32w0x1&&&32w0xffffffff,2w0x2&&&2w0x3,8w0x11&&&8w0xf7,_,_,_,_):first_close_qualified(16w271);",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe5,32w0x00000000,2w1,8w24,_,_,_,8w0x14):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe5,32w0xffffff74,2w1,8w24,_,_,_,8w0x14):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe5,32w0xffffff7a,2w1,8w24,_,_,_,8w0x14):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe5,32w0xffffffa5,2w1,8w24,_,_,_,8w0x14):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe7,32w0x00000000,2w1,8w24,_,_,_,8w0x12):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe7,32w0xffffff74,2w1,8w24,_,_,_,8w0x12):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe7,32w0xffffff7a,2w1,8w24,_,_,_,8w0x12):first_request_dup();",
+   "     (8w9,1w1,32w0x50000&&&32w0xffff0000,32w0xffffffe7,32w0xffffffa5,2w1,8w24,_,_,_,8w0x12):first_request_dup();",
+   "     (8w9,1w1,32w0xe0000&&&32w0xffff0000,32w0xffffffe5,32w0x00000000,2w1,8w24,_,_,_,8w0x14):first_request_dup();",
+   "     (8w9,1w1,32w0xe0000&&&32w0xffff0000,32w0xffffffe7,32w0x00000000,2w1,8w24,_,_,_,8w0x12):first_request_dup();",
+   "     (8w9,_,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_read_request();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_read_request();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffe5&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffe5&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffe7&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffe7&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffec&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0x50000&&&32w0xffff0000,32w0xffffffec&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_):first_read_request();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffe5&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffe5&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffe7&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffe7&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffec&&&32w0xffffffff,32w0x0&&&32w0x7fffffff,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,32w0xe0000&&&32w0xffff0000,32w0xffffffec&&&32w0xffffffff,32w0x80000000&&&32w0x80000000,_,_,_,_,_,_):forward_original();",
+   "     (8w9,_,_,_,_,_,_,_,_,_,_):count_refused();",
+   "     actions={read_shape;NoAction;}size=3;const default_action=NoAction();",
+   "     actions={read_shape;ctl_shape;NoAction;}size=3;const default_action=NoAction();",
+   "     size=1;",
+   "     size=24;",
+   "     size=2;",
+   "     size=7;",
+   "     tc.subtract(8w0);",
+   "    Checksum() ip_new; Checksum() tcp_mx;",
+   "    bit<1> read_shape;",
+   "    size=17;",
+   "    size=27;",
+   "    size=3;",
+   "    size=5;",
+   "    state ip_len { transition select(hdr.ip.len) { 16w143: ip_frag; 16w186: ip_frag; 16w192: ip_frag; default: accept; } }",
+   "    table fwd_prep_t { key = { m.read_shape : ternary; hdr.dl.len : ternary; }",
+   "    table ina_img_t { key = { m.read_shape : exact; hdr.dl.len : ternary; }",
+   "   if(m.packet_kind==8w9||m.packet_kind==8w11){",
+   " actions={first_close_qualified;first_close_ack_qualified;first_close_ack;first_syn;first_event_code;first_ack;first_close;first_operate;first_read_request;first_event_code_t0;count_refused;count_resent;count_replay_refused;forward_original;forward_retry_duplicate;first_request_dup;close_forward;NoAction;}",
+   " actions={first_close_qualified;first_close_ack_qualified;first_close_ack;first_syn;first_event_code;first_ack;first_close;first_read_request;first_event_code_t0;count_refused;count_resent;count_replay_refused;forward_original;forward_retry_duplicate;first_request_dup;close_forward;NoAction;}",
+   " size=14;",
+   " size=17;",
+   " size=367;",
+   "@pa_solitary(\"egress\",\"m.read_shape\")",
+   "const bit<8> t_KIND_RESET = 13; const bit<8> t_KIND_OPEN = 14;",
+   "size=40;"
+  ],
+  "absent_identifier_patterns": 70
+ },
+ "removals": [
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "(4w4,4w5,8w6,16w97):native_ip_flags;",
+   "reason": "S1: IPv4 length 97 = SELECT/OPERATE request",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "(4w4,4w5,8w6,16w101):ts_read_response_ip_flags;",
+   "reason": "S1: IPv4 length 101 = SELECT/OPERATE response (49 octets)",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_ip_flags",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_tcp",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 11
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_tcp_ts",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 8
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_command_reject",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_dl",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_block",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "native_tail",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "select_finish",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "operate_finish",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "ts_read_response_ip_flags",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "ts_read_response_tcp",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "ts_read_response_opt",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 8
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "read_response_dl",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 8
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "response_or_read",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 8
+  },
+  {
+   "pipe": "N",
+   "kind": "state",
+   "name": "rtail37",
+   "reason": "S1: reachable only from the IPv4-length 97/101 transitions",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0105:origin;",
+   "reason": "S1: return-lap event code 5 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0106:origin;",
+   "reason": "S1: return-lap event code 6 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0107:read_t0;",
+   "reason": "S1: return-lap event code 7 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0205:origin;",
+   "reason": "S1: return-lap event code 5 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0206:origin;",
+   "reason": "S1: return-lap event code 6 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0207:read_t0;",
+   "reason": "S1: return-lap event code 7 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0305:origin;",
+   "reason": "S1: return-lap event code 5 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0306:origin;",
+   "reason": "S1: return-lap event code 6 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0307:read_t0;",
+   "reason": "S1: return-lap event code 7 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0110:origin;",
+   "reason": "S1: return-lap event code 16 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0210:origin;",
+   "reason": "S1: return-lap event code 16 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser path",
+   "name": "16w0x0310:origin;",
+   "reason": "S1: return-lap event code 16 is written only by SBO first_event rows",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "parser init",
+   "name": "m.response=(bit<1>)(8w0);",
+   "reason": "S2: m.response is set only by state rtail37",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "header",
+   "name": "n_tail_h",
+   "reason": "S2: SELECT/OPERATE request tail / response tail / status block",
+   "lines": 11
+  },
+  {
+   "pipe": "N",
+   "kind": "header",
+   "name": "n_rtail_h",
+   "reason": "S2: SELECT/OPERATE request tail / response tail / status block",
+   "lines": 10
+  },
+  {
+   "pipe": "N",
+   "kind": "header",
+   "name": "n_cstatus_h",
+   "reason": "S2: SELECT/OPERATE request tail / response tail / status block",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "header instance",
+   "name": "n_tail_h tail;",
+   "reason": "S2: extracted only by removed parser states",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "header instance",
+   "name": "n_rtail_h rtail;",
+   "reason": "S2: extracted only by removed parser states",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "header instance",
+   "name": "n_cstatus_h cstatus;",
+   "reason": "S2: extracted only by removed parser states",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<1> response;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<16> decoy_index;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<8> decoy_code;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<8> decoy_repeat;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> decoy_on;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> decoy_off;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_real_links;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<8> diff_real_links;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_real_tcp_dst;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<8> diff_real_tcp_dst;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_real_tcp_ports;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_native_start;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_native_end;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<8> diff_native_end;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_server_start;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<32> compare_application;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "metadata",
+   "name": "bit<16> diff_application;",
+   "reason": "S2: written/read only by removed SBO tables and actions",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "pragma",
+   "name": "@pa_solitary(\"ingress\",\"m.diff_real_links\")",
+   "reason": "S2: names a removed metadata field",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "pragma",
+   "name": "@pa_solitary(\"ingress\", \"m.diff_real_tcp_dst\")",
+   "reason": "S2: names a removed metadata field",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "pragma",
+   "name": "@pa_solitary(\"ingress\", \"m.diff_native_end\")",
+   "reason": "S2: names a removed metadata field",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "compiler workaround",
+   "name": "read_request_full",
+   "reason": "W1: bf-p4c 9.13.2 parser-checksum parity check; a zero constant emits no checksum primitive, so finish is reached at one parity (44 octets from ack/close, 72/70 from the READ requests)"
+  },
+  {
+   "pipe": "N",
+   "kind": "compiler workaround",
+   "name": "read_request_mx",
+   "reason": "W1: bf-p4c 9.13.2 parser-checksum parity check; a zero constant emits no checksum primitive, so finish is reached at one parity (44 octets from ack/close, 72/70 from the READ requests)"
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "configure",
+   "reason": "S3: action of data_connection (sets m.enabled and the decoy CROB fields)",
+   "lines": 8
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "data_connection",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 14
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "profile",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7 (SELECT/OPERATE request profile keyed on hdr.tail)",
+   "lines": 31
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "input_tail",
+   "reason": "S3: action of input_tail_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "tail_crc_bad",
+   "reason": "S3: action of input_tail_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "input_tail_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7 (request tail CRC)",
+   "lines": 14
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "response_profile",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7 (SBO response profile keyed on hdr.rtail)",
+   "lines": 27
+  },
+  {
+   "pipe": "N",
+   "kind": "hash",
+   "name": "hash_rtail",
+   "reason": "S3: CRC of the SBO response tail; used only by response_crct",
+   "lines": 3
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "response_crct",
+   "reason": "S3: action of response_crct_t",
+   "lines": 4
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "response_crct_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "hash",
+   "name": "hash_status",
+   "reason": "S3: CRC of the SBO status block; used only by response_status_crc",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "response_status_crc",
+   "reason": "S3: action of response_status_crc_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "response_status_crc_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "crc_t",
+   "reason": "S4: packet kinds 5/6/7",
+   "rows_removed": 3,
+   "rows_kept": 2,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "8w5:crc_head_first();",
+    "8w6:crc_head_first();",
+    "8w7:crc_head_first();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "client_t",
+   "reason": "S4: event kinds 5/7",
+   "rows_removed": 2,
+   "rows_kept": 2,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(2w1,8w5,32w1,8w2,8w0):store_client();",
+    "(2w1,8w7,32w1,8w2,8w0):store_client();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "server_t",
+   "reason": "S4: event kinds 6/16",
+   "rows_removed": 2,
+   "rows_kept": 2,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(2w1,8w6,32w1,8w2,8w0):store_server();",
+    "(2w1,8w16,32w1,8w2,8w0):store_server();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "next_seq_t",
+   "reason": "S4: packet kinds 5/6/7",
+   "rows_removed": 3,
+   "rows_kept": 5,
+   "keys_removed": [],
+   "actions_unlisted": [
+    "next_control",
+    "next_response"
+   ],
+   "removed": [
+    "(8w5,_):next_control();",
+    "(8w7,_):next_control();",
+    "(8w6,_):next_response();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "next_control",
+   "reason": "S3: used only by next_seq_t rows for packet kinds 5/7",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "next_response",
+   "reason": "S3: used only by the next_seq_t row for packet kind 6",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "sequence_diff",
+   "reason": "S4: packet kinds 5/6/7",
+   "rows_removed": 3,
+   "rows_kept": 12,
+   "keys_removed": [],
+   "actions_unlisted": [
+    "diff_response"
+   ],
+   "removed": [
+    "(8w5,_,_):diff_forward();",
+    "(8w6,_,_):diff_response();",
+    "(8w7,_,_):diff_forward();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "diff_response",
+   "reason": "S3: used only by the sequence_diff row for packet kind 6",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "owner_command",
+   "reason": "S4: event kinds 5/6/7/16; S5: the status/IIN key columns were used only by a kind-6 row",
+   "rows_removed": 9,
+   "rows_kept": 14,
+   "keys_removed": [
+    "hdr.rtail.status",
+    "hdr.cstatus.status",
+    "hdr.first.b4"
+   ],
+   "actions_unlisted": [],
+   "removed": [
+    "(2w1,8w5,32w1,8w0,_,_,_,_):owner_phase(16w8);",
+    "(2w2,8w5,32w2,8w0,_,_,_,_):owner_phase(16w9);",
+    "(2w1,8w6,32w1,8w0,_,_,_,_):owner_phase(16w10);",
+    "(2w2,8w6,32w2,8w0,_,8w0,8w0,8w0):owner_phase(16w10);",
+    "(2w2,8w6,32w2,8w0,_,_,_,_):owner_phase(16w5);",
+    "(2w1,8w7,32w1,8w0,_,_,_,_):owner_phase(16w11);",
+    "(2w2,8w7,32w2,8w0,_,_,_,_):owner_phase(16w12);",
+    "(2w1,8w16,32w1,8w0,_,_,_,_):owner_phase(16w16);",
+    "(2w2,8w16,32w2,8w0,_,_,_,_):owner_phase(16w5);"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "first_event",
+   "reason": "S4: event kinds 5/6/7; S5: the application/real-link/TCP/native-end/response columns were used only by them",
+   "rows_removed": 34,
+   "rows_kept": 346,
+   "keys_removed": [
+    "m.diff_application",
+    "m.diff_real_links",
+    "m.diff_real_tcp_dst",
+    "m.diff_native_end",
+    "m.response"
+   ],
+   "actions_unlisted": [
+    "first_select",
+    "first_operate"
+   ],
+   "removed": [
+    "(8w5,_,32w0x90000&&&32w0xffff0000,32w0xffffffd3,32w0x00000000,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w5,_,32w0x90000&&&32w0xffff0000,32w0xffffffd3,32w0xffffffcf,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w5,_,32w0xa0000&&&32w0xffff0000,32w0xffffffd3,32w0x00000000,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w5,_,32w0xa0000&&&32w0xffff0000,32w0xffffffd3,32w0xffffffcf,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w5,_,32w0x50000&&&32w0xffff0000,32w0xffffffd3,32w0x00000000,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w5,_,32w0x50000&&&32w0xffff0000,32w0xffffffd3,32w0xffffffcf,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_request_dup();",
+    "(8w7,_,32w0xc0000&&&32w0xffff0000,32w0xffffffd3,32w0x00000000,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_event_code_t0(8w24);",
+    "(8w7,_,32w0xc0000&&&32w0xffff0000,32w0xffffffd3,32w0xffffffcf,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_event_code_t0(8w24);",
+    "(8w7,_,32w0x50000&&&32w0xffff0000,32w0xffffffd3,32w0x00000000,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_event_code_t0(8w24);",
+    "(8w7,_,32w0x50000&&&32w0xffff0000,32w0xffffffd3,32w0xffffffcf,2w1,8w24,_,_,_,8w0x24,16w0x0&&&16w0xffff,_,_,_,_):first_event_code_t0(8w24);",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,2w1,_,_,_,_,_,_):forward_retry_duplicate();",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,2w1,_,_,_,_,_,_):forward_retry_duplicate();",
+    "(8w5,1w0,32w0x40000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_select();",
+    "(8w5,1w0,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_select();",
+    "(8w6,_,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0x300&&&16w0xffff,8w0,8w0,8w0,1w1):first_event_code(8w6);",
+    "(8w6,_,32w0x90000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0x400&&&16w0xffff,8w0,8w0,8w0,1w1):first_event_code(8w6);",
+    "(8w7,_,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0xfeff&&&16w0xffff,8w0,8w0,8w0,1w0):first_operate();",
+    "(8w7,_,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0xff0f&&&16w0xffff,8w0,8w0,8w0,1w0):first_operate();",
+    "(8w5,1w0,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_select();",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0x300&&&16w0xffff,8w0,8w0,8w0,1w1):first_event_code(8w16);",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0x400&&&16w0xffff,8w0,8w0,8w0,1w1):first_event_code(8w16);",
+    "(8w6,_,32w0xa0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_event_code(8w25);",
+    "(8w6,_,32w0xa0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_event_code(8w25);",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):forward_original();",
+    "(8w6,_,32w0xc0000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):forward_original();",
+    "(8w6,_,32w0x50000&&&32w0xffff0000,32w0x0&&&32w0x7fffffff,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_event_code(8w25);",
+    "(8w6,_,32w0x50000&&&32w0xffff0000,32w0x80000000&&&32w0x80000000,32w0xffffffcf&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):first_event_code(8w25);",
+    "(8w5,_,32w0x90000&&&32w0xffff0000,32w0xffffffd3&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):forward_original();",
+    "(8w7,_,32w0xc0000&&&32w0xffff0000,32w0xffffffd3&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,16w0x0&&&16w0xffff,_,_,_,_):first_event_code_t0(8w24);",
+    "(8w5,_,_,32w0xffffffd3&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):count_resent();",
+    "(8w7,_,_,32w0xffffffd3&&&32w0xffffffff,32w0x0&&&32w0xffffffff,_,_,_,_,_,_,_,_,_,_,_):count_resent();",
+    "(8w5,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_):count_refused();",
+    "(8w6,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_):count_refused();",
+    "(8w7,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_):count_refused();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "first_select",
+   "reason": "S3: used only by first_event rows for event kind 5",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "first_operate",
+   "reason": "S3: used only by first_event rows for event kind 7",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "register",
+   "name": "pair_real_links_native_start",
+   "reason": "S3: SBO transaction identity, accessed only by real_links_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "write_real_links",
+   "reason": "S3: register action of pair_real_links_native_start",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "read_real_links",
+   "reason": "S3: register action of pair_real_links_native_start",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "write_native_start",
+   "reason": "S3: register action of pair_real_links_native_start",
+   "lines": 6
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "store_real_links",
+   "reason": "S3: action of real_links_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "store_native_start",
+   "reason": "S3: action of real_links_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_real_links",
+   "reason": "S3: action of real_links_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "real_links_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 22
+  },
+  {
+   "pipe": "N",
+   "kind": "register",
+   "name": "pair_real_tcp_dst_real_tcp_ports",
+   "reason": "S3: SBO transaction identity, accessed only by real_tcp_dst_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "write_real_tcp_dst",
+   "reason": "S3: register action of pair_real_tcp_dst_real_tcp_ports",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "read_real_tcp_dst",
+   "reason": "S3: register action of pair_real_tcp_dst_real_tcp_ports",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "store_real_tcp_dst",
+   "reason": "S3: action of real_tcp_dst_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_real_tcp_dst",
+   "reason": "S3: action of real_tcp_dst_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "real_tcp_dst_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 20
+  },
+  {
+   "pipe": "N",
+   "kind": "register",
+   "name": "pair_native_end_server_start",
+   "reason": "S3: SBO transaction identity, accessed only by native_end_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "write_native_end",
+   "reason": "S3: register action of pair_native_end_server_start",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "read_native_end",
+   "reason": "S3: register action of pair_native_end_server_start",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "store_native_end",
+   "reason": "S3: action of native_end_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_native_end",
+   "reason": "S3: action of native_end_t",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "native_end_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 21
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_response_inputs",
+   "reason": "S3: fills the SBO compare_* metadata",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "compare_response_inputs_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_operate_inputs",
+   "reason": "S3: fills the SBO compare_* metadata",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_operate_store_inputs",
+   "reason": "S3: fills the SBO compare_* metadata",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "compare_operate_inputs_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 14
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_select_inputs",
+   "reason": "S3: fills the SBO compare_* metadata",
+   "lines": 9
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "compare_select_inputs_t",
+   "reason": "S3: applied only when m.packet_kind is 5, 6 or 7",
+   "lines": 7
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "write_control_state",
+   "reason": "S3: SBO half (crob) of application_state; used only for kinds 5/6/7",
+   "lines": 6
+  },
+  {
+   "pipe": "N",
+   "kind": "RegisterAction",
+   "name": "check_control_state",
+   "reason": "S3: SBO half (crob) of application_state; used only for kinds 5/6/7",
+   "lines": 5
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "store_control_state",
+   "reason": "S3: SBO application-state action",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "compare_control_state",
+   "reason": "S3: SBO application-state action",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "action",
+   "name": "control_state_delta",
+   "reason": "S3: SBO application-state action",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "table",
+   "name": "control_state_delta_t",
+   "reason": "S3: applied only for event kinds 5/6/7",
+   "lines": 1
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "application_state_t",
+   "reason": "S4: event kinds 5/6/7",
+   "rows_removed": 5,
+   "rows_kept": 3,
+   "keys_removed": [],
+   "actions_unlisted": [
+    "store_control_state",
+    "compare_control_state"
+   ],
+   "removed": [
+    "(2w1,8w5,32w1,8w0):store_control_state();",
+    "(2w1,8w7,32w1,8w0):store_control_state();",
+    "(2w0,8w5,32w4,_):compare_control_state();",
+    "(2w0,8w7,32w4,_):compare_control_state();",
+    "(2w0,8w6,32w4,_):compare_control_state();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "committed_t",
+   "reason": "S4: commit of T kinds OPERATE (12) / OPERATE_DUP (15)",
+   "rows_removed": 2,
+   "rows_kept": 1,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(8w230,8w12):committed_to_t(16w0x0c00);",
+    "(8w230,8w15):committed_to_t(16w0x0f00);"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "continuation_t",
+   "reason": "S4: event kinds 5/6/7/16, packet kind 5, or action data T OPERATE/OPERATE_DUP (READ duplicates are matched by the earlier direction-1 packet-kind-9 row)",
+   "rows_removed": 6,
+   "rows_kept": 27,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(32w3,8w0,8w24,_,_,32w0,2w1,8w5):emit_tev(16w0x1000);",
+    "(32w3,8w0,8w7,_,_,32w0,_,_):commit_before_t(8w12);",
+    "(32w3,8w0,8w24,_,_,32w0,_,_):commit_before_t(8w15);",
+    "(32w3,8w0,8w5,_,_,32w0,_,_):commit_before_t(8w9);",
+    "(32w3,8w0,8w6,_,_,32w0,_,_):emit_tev(16w0x0b00);",
+    "(32w3,8w0,8w16,_,_,32w0,_,_):emit_tev(16w0x0b00);"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "busy_t",
+   "reason": "S4: event kinds 5/6/7",
+   "rows_removed": 5,
+   "rows_kept": 17,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(8w6,2w0,_):busy_retry();",
+    "(8w6,2w1,6w1):busy_exhausted();",
+    "(8w6,2w1,_):busy_retry_next();",
+    "(8w5,_,_):busy_drop();",
+    "(8w7,_,_):busy_drop();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "guard",
+   "reason": "S4: packet kinds 5/6/7 or event kinds 5/6/7/16",
+   "rows_removed": 14,
+   "rows_kept": 38,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(_,8w5,8w24,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(2w0,8w6,8w0,2w2,1w1,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,2w1):go_retry(8w6);",
+    "(_,8w5,8w8,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(_,8w6,8w8,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,_):go_ret_work();",
+    "(_,8w6,8w25,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,_):go_ret_work();",
+    "(_,8w7,8w8,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(_,8w7,8w24,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(2w0,8w5,8w0,2w1,1w1,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_new(8w5);",
+    "(2w0,8w6,8w0,2w2,1w1,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,_):go_new(8w6);",
+    "(2w0,8w7,8w0,2w1,1w1,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_new(8w7);",
+    "(_,8w5,8w5,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(_,8w6,8w6,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,_):go_ret_work();",
+    "(_,8w7,8w7,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,_,16w0x993a,_,_):go_ret_work();",
+    "(_,8w6,8w16,_,_,1w1,8w1,1w0,16w0x993a,16w0x993a,16w0x993a,16w0x993a,_,_):go_ret_work();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "const rows",
+   "name": "network",
+   "reason": "S4: event kinds 5/6/7/16",
+   "rows_removed": 8,
+   "rows_kept": 23,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(1w1,8w5,8w16,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w5,8w24,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w6,8w16,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w6,8w24,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w7,8w16,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w7,8w24,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w16,8w16,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();",
+    "(1w1,8w16,8w24,false,16w0xffeb,8w1..8w255,4w0,16w0):network_accept();"
+   ]
+  },
+  {
+   "pipe": "N",
+   "kind": "apply",
+   "name": "SBO profile/CRC branch",
+   "reason": "S3: the packet-kind 5/6/7 branch; READ keeps its own branch"
+  },
+  {
+   "pipe": "N",
+   "kind": "apply",
+   "name": "packet kind 13 deny",
+   "reason": "S4: packet kind 13 is set only by state native_command_reject (IPv4 length 97)",
+   "lines": 4
+  },
+  {
+   "pipe": "N",
+   "kind": "apply",
+   "name": "SBO compare inputs",
+   "reason": "S3: compare_*_inputs_t are applied only for packet kinds 5/6/7",
+   "lines": 11
+  },
+  {
+   "pipe": "N",
+   "kind": "apply",
+   "name": "SBO paired-register calls",
+   "reason": "S3: real_links_t/real_tcp_dst_t/native_end_t are applied only for packet kinds 5/6/7",
+   "lines": 3
+  },
+  {
+   "pipe": "N",
+   "kind": "apply",
+   "name": "control_state_delta_t call",
+   "reason": "S3",
+   "lines": 3
+  },
+  {
+   "pipe": "E",
+   "kind": "parser path",
+   "name": "8w0x15:read_pp;   // SELECT/OPERATE first frame, prepared by x",
+   "reason": "S1: link LEN 0x15 = x's prepared SBO first frame",
+   "lines": 1
+  },
+  {
+   "pipe": "E",
+   "kind": "parser path",
+   "name": "8w0x26:accept;",
+   "reason": "S1: LEN 0x26 = SBO native response (same as default)",
+   "lines": 1
+  },
+  {
+   "pipe": "E",
+   "kind": "metadata",
+   "name": "ctl_shape",
+   "reason": "S2: set only by action ctl_shape"
+  },
+  {
+   "pipe": "E",
+   "kind": "parser init",
+   "name": "ctl_shape",
+   "reason": "S2"
+  },
+  {
+   "pipe": "E",
+   "kind": "pragma",
+   "name": "m.ctl_shape",
+   "reason": "S2: names a removed field"
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "read_profile",
+   "reason": "S4: prepared SBO first frame (LEN 0x15)",
+   "rows_removed": 1,
+   "rows_kept": 3,
+   "keys_removed": [],
+   "actions_unlisted": [
+    "ctl_shape"
+   ],
+   "removed": [
+    "(16w0x0564,8w0x15,8w0x40&&&8w0xC0,8w0xC0&&&8w0xF0,8w0x81,8w0x0c,8w0x01,8w0x17,8w0x02,8w0x01):ctl_shape();"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "action",
+   "name": "ctl_shape",
+   "reason": "S3: used only by the removed read_profile row",
+   "lines": 1
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "leff_t",
+   "reason": "S4: prepared SBO first frame (LEN 0x15)",
+   "rows_removed": 2,
+   "rows_kept": 10,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(8w0x01 &&& 8w0x01, true, 8w0x15, true, 8w0x0c, 8w0x01, 8w0x17, 4w8) : leff_off(32w0xffffffc2);",
+    "(8w0x00 &&& 8w0x01, true, 8w0x15, true, 8w0x0c, 8w0x01, 8w0x17, 4w8) : leff_off(32w0xffffffc1);"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "lifecycle_access",
+   "reason": "S4: provenance kind 12 = T OPERATE",
+   "rows_removed": 1,
+   "rows_kept": 16,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(true, _, 8w12, _): check_epoch();"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "ina_img_t",
+   "reason": "S4: ctl_shape 1 (60-octet SBO image); S5",
+   "rows_removed": 1,
+   "rows_kept": 3,
+   "keys_removed": [
+    "m.ctl_shape"
+   ],
+   "actions_unlisted": [],
+   "removed": [
+    "(0, 1, _) : set_ina(60);"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "acct_t",
+   "reason": "S4: SBO native length 49 with ctl_shape 1; S5",
+   "rows_removed": 1,
+   "rows_kept": 8,
+   "keys_removed": [
+    "m.ctl_shape"
+   ],
+   "actions_unlisted": [],
+   "removed": [
+    "(_, 1, 3w4 &&& 3w7, 0, 1, 8w0 &&& 8w0x07, 49, _, 1, 0): do_acct_try();"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "fwd_prep_t",
+   "reason": "S4: ctl_shape 1; S5",
+   "rows_removed": 1,
+   "rows_kept": 3,
+   "keys_removed": [
+    "m.ctl_shape"
+   ],
+   "actions_unlisted": [
+    "fwd_prep_ctl"
+   ],
+   "removed": [
+    "(_, 1, _): fwd_prep_ctl();"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "action",
+   "name": "fwd_prep_ctl",
+   "reason": "S3: used only by the removed fwd_prep_t row",
+   "lines": 6
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "classify_fwd",
+   "reason": "S4: ctl_shape 1, or the SBO native length 49 (front_ret 49, q = -49); S5",
+   "rows_removed": 5,
+   "rows_kept": 17,
+   "keys_removed": [
+    "m.ctl_shape"
+   ],
+   "actions_unlisted": [
+    "out_zero_img_60"
+   ],
+   "removed": [
+    "(32w49, _, _, _, _, _, _, _, _, _, 8w0x04 &&& 8w0x04): out_reset_front_rd(32w0xffffffcf);",
+    "(_, _, 32w0xffffffcf, 0, 32w0, _, _, _, _, _, _): out_zero_img_60();",
+    "(_, _, _, _, 0, 0, _, _, 1, 0, 8w0 &&& 8w0x01): out_replay();",
+    "(_, _, _, _, 0, 1, _, _, 1, 0, 8w1 &&& 8w0x01): out_replay();",
+    "(_, _, _, _, 0, 32w0 &&& 32w0x80000000, _, _, 1, 0, _): out_drop(r_OUT_DROP_MERGED);"
+   ]
+  },
+  {
+   "pipe": "E",
+   "kind": "action",
+   "name": "out_zero_img_60",
+   "reason": "S3: used only by the removed q = -49 row (49 -> 60 SBO image)",
+   "lines": 1
+  },
+  {
+   "pipe": "E",
+   "kind": "const rows",
+   "name": "classify_rev",
+   "reason": "S4: SBO native length 49",
+   "rows_removed": 4,
+   "rows_kept": 18,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(32w0xffffffc4 &&& 32w0xfffffffc, 8w49) : rev_withhold_open();",
+    "(32w0xffffffc8 &&& 32w0xfffffff8, 8w49) : rev_withhold_open();",
+    "(32w0xffffffd0 &&& 32w0xfffffff0, 8w49) : rev_withhold_open();",
+    "(32w0xffffffe0 &&& 32w0xffffffe0, 8w49) : rev_withhold_open();"
+   ]
+  },
+  {
+   "pipe": "T",
+   "kind": "parser path",
+   "name": "(12, 0) : opaque_ethernet;",
+   "reason": "S1: tev kind 12 = OPERATE (parse_tev and parse_clone_tev)",
+   "lines": 2
+  },
+  {
+   "pipe": "T",
+   "kind": "parser path",
+   "name": "(t_KIND_OPERATE_DUP, 0) : opaque_ethernet;",
+   "reason": "S1: tev kind 15 = OPERATE_DUP",
+   "lines": 1
+  },
+  {
+   "pipe": "T",
+   "kind": "constant",
+   "name": "t_KIND_OPERATE",
+   "reason": "S2: no remaining use"
+  },
+  {
+   "pipe": "T",
+   "kind": "comment",
+   "name": "t_KIND_OPERATE_DUP comment",
+   "reason": "S2: comment of t_KIND_OPERATE_DUP",
+   "lines": 1
+  },
+  {
+   "pipe": "T",
+   "kind": "constant",
+   "name": "const bit<8> t_KIND_OPERATE_DUP = 15;",
+   "reason": "S2: no remaining use",
+   "lines": 1
+  },
+  {
+   "pipe": "T",
+   "kind": "const rows",
+   "name": "gen_access",
+   "reason": "S4: OPERATE",
+   "rows_removed": 2,
+   "rows_kept": 9,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(t_T_IN, t_KIND_OPERATE, 0, _, 0) : live_gen();",
+    "(t_T_IN, t_KIND_OPERATE, _, _, 0) : live_admit_gen();"
+   ]
+  },
+  {
+   "pipe": "T",
+   "kind": "const rows",
+   "name": "child_seen0_access",
+   "reason": "S4: OPERATE_DUP",
+   "rows_removed": 1,
+   "rows_kept": 4,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(t_T_IN,t_KIND_OPERATE_DUP,_,0,_):read_seen0();"
+   ]
+  },
+  {
+   "pipe": "T",
+   "kind": "const rows",
+   "name": "response_completion_access",
+   "reason": "S4: OPERATE_DUP",
+   "rows_removed": 1,
+   "rows_kept": 6,
+   "keys_removed": [],
+   "actions_unlisted": [],
+   "removed": [
+    "(t_T_IN, t_KIND_OPERATE_DUP, 0, _, _, _, _) : response_done_wait();"
+   ]
+  },
+  {
+   "pipe": "T",
+   "kind": "const rows",
+   "name": "tin_verdict",
+   "reason": "S4: OPERATE/OPERATE_DUP",
+   "rows_removed": 7,
+   "rows_kept": 19,
+   "keys_removed": [],
+   "actions_unlisted": [
+    "passthrough_operate_dup"
+   ],
+   "removed": [
+    "(t_KIND_OPERATE, _, 0, _, _, _, _, _, 32w0xffff) : drop_exhausted();",
+    "(t_KIND_OPERATE_DUP, 0, 0, _, _, _, _, _, _) : passthrough_operate_dup();",
+    "(t_KIND_OPERATE_DUP, _, 0, _, 0, _, _, _, _) : passthrough_operate_dup();",
+    "(t_KIND_OPERATE_DUP, _, 0, _, _, _, 0, _, _) : drop_request_duplicate();",
+    "(t_KIND_OPERATE_DUP, _, 0, _, _, _, _, _, _) : passthrough_operate_dup();",
+    "(t_KIND_OPERATE, 0, 0, _, _, _, _, _, _) : passthrough_tev_relay();",
+    "(t_KIND_OPERATE, _, 0, _, _, _, _, _, _) : admit_request();"
+   ]
+  },
+  {
+   "pipe": "T",
+   "kind": "comment",
+   "name": "passthrough_operate_dup comment",
+   "reason": "S3: comment of passthrough_operate_dup",
+   "lines": 1
+  },
+  {
+   "pipe": "T",
+   "kind": "action",
+   "name": "passthrough_operate_dup",
+   "reason": "S3: used only by the removed OPERATE_DUP rows",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "header",
+   "name": "x_ctl_tail_h/x_ctl_status_h/x_ctl_seg2_h/x_ctl_seg3_h",
+   "reason": "S2: SBO native tail and prepared second frame",
+   "lines": 26
+  },
+  {
+   "pipe": "x",
+   "kind": "header instance",
+   "name": "x_ctl_tail_h ctn;",
+   "reason": "S2: SBO tail (parsed) / second frame (built)",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "header instance",
+   "name": "x_ctl_status_h cstatus;",
+   "reason": "S2: SBO tail (parsed) / second frame (built)",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "header instance",
+   "name": "x_dl_h cd2;",
+   "reason": "S2: SBO tail (parsed) / second frame (built)",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "header instance",
+   "name": "x_ctl_seg2_h cs2;",
+   "reason": "S2: SBO tail (parsed) / second frame (built)",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "header instance",
+   "name": "x_ctl_seg3_h cs3;",
+   "reason": "S2: SBO tail (parsed) / second frame (built)",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "metadata",
+   "name": "bit<16> in_ct;",
+   "reason": "S2: SBO residues, second-frame CRCs and the ctl flag",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "metadata",
+   "name": "bit<16> in_rt;",
+   "reason": "S2: SBO residues, second-frame CRCs and the ctl flag",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "metadata",
+   "name": "bit<16> cs2_crc;",
+   "reason": "S2: SBO residues, second-frame CRCs and the ctl flag",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "metadata",
+   "name": "bit<16> cs3_crc;",
+   "reason": "S2: SBO residues, second-frame CRCs and the ctl flag",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "metadata",
+   "name": "bit<1> ctl;",
+   "reason": "S2: SBO residues, second-frame CRCs and the ctl flag",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "parser init",
+   "name": "m.ctl = 0;",
+   "reason": "S2",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "parser path",
+   "name": "ip_len 101",
+   "reason": "S1: IPv4 length 101 = SBO response"
+  },
+  {
+   "pipe": "x",
+   "kind": "parser path",
+   "name": "8w0x26: dl_start;",
+   "reason": "S1: link LEN 0x26 = SBO response",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "parser path",
+   "name": "b0 -> ctl_tail",
+   "reason": "S1: LEN 0x26 no longer reaches b0"
+  },
+  {
+   "pipe": "x",
+   "kind": "state",
+   "name": "ctl_tail",
+   "reason": "S1: SBO tail blocks 1-2",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "tables+hashes",
+   "name": "hash_in_ct/in_rt/cs3/cs2; in_ct_t, in_rt_t, crc_cs3_t, crc_cs2_t, ctl_profile, prepare_ctl_t and their actions (pad_ctl, prepare_ctl)",
+   "reason": "S3: the SBO two-frame reframe",
+   "lines": 84
+  },
+  {
+   "pipe": "x",
+   "kind": "apply",
+   "name": "SBO branch",
+   "reason": "S3: hdr.ctn is valid only for SBO frames; the READ else-branch body is kept verbatim",
+   "lines": 10
+  },
+  {
+   "pipe": "x",
+   "kind": "apply",
+   "name": "closing brace of the removed else",
+   "reason": "S3"
+  },
+  {
+   "pipe": "x",
+   "kind": "checksum",
+   "name": "tcp_ctl",
+   "reason": "S3: TCP checksum of the SBO image"
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser",
+   "name": "tcp_ctl update",
+   "reason": "S3",
+   "lines": 11
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser emit",
+   "name": "pkt.emit(hdr.ctn);",
+   "reason": "S2: removed header instance",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser emit",
+   "name": "pkt.emit(hdr.cstatus);",
+   "reason": "S2: removed header instance",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser emit",
+   "name": "pkt.emit(hdr.cd2);",
+   "reason": "S2: removed header instance",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser emit",
+   "name": "pkt.emit(hdr.cs2);",
+   "reason": "S2: removed header instance",
+   "lines": 1
+  },
+  {
+   "pipe": "x",
+   "kind": "deparser emit",
+   "name": "pkt.emit(hdr.cs3);",
+   "reason": "S2: removed header instance",
+   "lines": 1
+  }
+ ]
+}
