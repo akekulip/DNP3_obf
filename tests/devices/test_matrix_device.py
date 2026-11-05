@@ -137,3 +137,21 @@ def test_the_b13_read_only_two_relay_draft_alternates_relays_without_sbo(tmp_pat
         assert block['arms'] == template['arms'] and block['config'] == template['config']
         assert block['tool'] == 'campaign' and block['arguments'] == []
     assert spec['blocks'] == 10
+
+
+def test_the_b13_two_relay_evaluation_is_the_designs_order_with_c72s_blocks():
+    """Approved 5 Nov (Philip: 16 repetitions): results/analysis/two_device_design block_order (A-B-B-A pairs, ids
+    eNNN_dD_rRR, device in the config) over c72's evaluation blocks (same D, repetition and arm rotation), READ only."""
+    definition, spec = matrix.load_definition('b13_two_relay_eval')
+    blocks = definition['blocks']
+    design = json.loads((ROOT / 'results/analysis/two_device_design/power_two_device.json').read_text())
+    [order] = [o for o in design['block_order'] if o['repetitions'] == 16]
+    devices = {'SEL-751': SEL751, 'SEL-787': SEL787}
+    assert [(b['id'], b['device']) for b in blocks] == [(s['id'], devices[s['device']]) for s in order['steps']]
+    c72 = {(b['config']['timing_params_ns']['gap'], b['id'].rsplit('_r', 1)[1]): b
+           for b in matrix.load_definition('evaluation')[0]['blocks']}
+    for block in blocks:
+        twin = c72[(block['config']['timing_params_ns']['gap'], block['id'].rsplit('_r', 1)[1])]
+        assert block['arms'] == twin['arms'] and block['config'] == twin['config'] and block['tool'] == twin['tool']
+        assert block['traffic'] == dict({k: v for k, v in twin['traffic'].items() if k != 'sbo_cycles'}, run_sbo=False)
+    assert (spec['blocks'], len(blocks)) == (128, 128)

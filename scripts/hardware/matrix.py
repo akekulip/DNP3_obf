@@ -65,6 +65,8 @@ DEFINITIONS.update({name: dict(file='lab_recovery_c74.json', blocks=1, exchanges
 SELECT_ONLY = ('e4b_select_only', 'e4b_select_only_c74', 'e4b_select_only_c75')
 # b13, both profiled relays, READ only (scripts/hardware/lab_b13_two_relay.json): DRAFT for Philip's approval, not run
 DEFINITIONS['b13_two_relay_read'] = dict(file='lab_b13_two_relay.json', blocks=10, exchanges=1304)
+# b13 two-relay evaluation (scripts/hardware/lab_b13_two_relay_eval.json), approved 5 Nov: 16 repetitions, READ only
+DEFINITIONS['b13_two_relay_eval'] = dict(file='lab_b13_two_relay_eval.json', blocks=128, exchanges=33280)
 DEFINITIONS['e4b_select_only_c74'] = dict(file='lab_e4b_c74.json', blocks=1, exchanges=144)
 # c75 confirmation (results/analysis/c75_confirmation/DESIGN.json): the same eight shapes on c75 (c72 plus the request
 # retries only), new block ids and master ports; the recovery entries also declare their expected recovery outcome.
@@ -189,6 +191,27 @@ def expand_two_relay_read(spec):
     return dict(common=base['common'], blocks=blocks)
 
 
+def expand_two_relay_evaluation(spec):
+    """c72's evaluation blocks (expand_evaluation: D cycles, arm order rotates per repetition) as time-matched pairs,
+    one block per relay, READ only. Pair (repetition r, D index i) runs order[0] first when r - 1 + i is even
+    (results/analysis/two_device_design, power_two_device.block_order); ids eNNN_dD_rRR; the device is in the block."""
+    base = json.loads((HERE / spec['evaluation']).read_text())
+    c72 = {(b['config']['timing_params_ns']['gap'] // 1000000, int(b['id'].rsplit('_r', 1)[1])): b
+           for b in expand_evaluation(base)['blocks']}
+    common = json.loads((HERE / base['base']).read_text())['common']
+    blocks = []
+    for r in range(1, base['blocks_per_d'] + 1):
+        for i, d_ms in enumerate(base['d_ms']):
+            for name in (spec['order'] if (r - 1 + i) % 2 == 0 else spec['order'][::-1]):
+                block = copy.deepcopy(c72[(d_ms, r)])
+                block['id'] = 'e%03d_d%d_r%02d' % (len(blocks) + 1, d_ms, r)
+                block['device'] = spec['devices'][name]
+                block['traffic']['run_sbo'] = False
+                block['traffic'].pop('sbo_cycles', None)
+                blocks.append(block)
+    return dict(common=common, blocks=blocks)
+
+
 def expand_strict_cycle(spec):
     """The reference block as plain trials per registered strict-cycle condition: only D, the arm, the trial and READ
     counts, the SBO cycles with sbo_strict_cycle and the master ports change."""
@@ -252,6 +275,8 @@ def load_definition(name):
         definition = expand_select_only(definition)
     elif name == 'b13_two_relay_read':
         definition = expand_two_relay_read(definition)
+    elif name == 'b13_two_relay_eval':
+        definition = expand_two_relay_evaluation(definition)
     elif name in STRICT_BLOCKS:
         full = expand_strict_cycle(definition)
         definition = dict(common=full['common'], blocks=[b for b in full['blocks'] if b['id'] == STRICT_BLOCKS[name]])

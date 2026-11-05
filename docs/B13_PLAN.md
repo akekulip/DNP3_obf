@@ -114,6 +114,19 @@ added pipe-1 pressure (`results/builds/b13_probe_t_recut*`). The per-device pref
     stopped at the first SEL-787 block in the install dry run (rows.endpoints refused .8; fixed in cb3293b86).
     Campaign `_02`: 10/10 blocks, 22/22 trials, 1304/1304 READs, padded sizes 293/294 on both relays with the declared
     splits and padding objects, timing-arm CLRT medians within 0.31 ms of D for both relays.
+- **Evaluation, approved 5 Nov 2026** (Philip: 16 repetitions; ACK delay measured first, as a residual feature; the
+  spread's cause later). Definition `b13_two_relay_eval` (`scripts/hardware/lab_b13_two_relay_eval.json`): c72's 64
+  evaluation blocks as 64 time-matched relay pairs in the design's A-B-B-A order, READ only; 128 blocks, 33,280 READs,
+  about 14 h. Stated before contact, from `results/analysis/two_device_design/DESIGN.json` with two changes:
+  - F1 is size only (claim scope): on size_only and combined, any READ of a class whose size differs between the
+    relays or from 293/294 falsifies it. The integrity split (160 + 134 against 154 + 140) is reported as a residual.
+  - F2 (IP DF, TCP TSval rate) is EXPECTED to fail: b13 step 1 normalizes neither (SYN-ACK DF clear on the SEL-751,
+    set on the SEL-787, devices/*.json). Reported as residual features.
+  - F3 (timing-arm CLRT medians at D within the off-arm spread; late fractions alike), F4 (positive control on the off
+    arm), F5 (PRIMARY: retrained observer, CLRT, K = 8, permutation test) and F6 (pooled bound) as in the draft.
+  - Residual features measured with the same analysis: request-to-ACK delay (Philip, 5 Nov), frame split, DF, TSval.
+  - Run under `scripts/hardware/evaluation_campaign.py` (no retries; stop at the first failed block; an unverified
+    restore stops all hardware).
 
 ## Goal
 
