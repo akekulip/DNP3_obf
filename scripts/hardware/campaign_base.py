@@ -505,7 +505,21 @@ def device_refusals(cfg, arms, device):
             out.append('build %s cannot be checked for device %s: %s' % (name, device['identity']['ip'], error))
             continue
         out += ['build %s cannot serve device %s: %s' % (name, device['identity']['ip'], r) for r in plan['refusals']]
+        if plan['ok']:
+            try:                        # the installer's --integrity-action, resolved before the switch is touched
+                servable.integrity_action(plan)
+            except ValueError as error:
+                out.append('build %s: no integrity action for device %s: %s' % (name, device['identity']['ip'], error))
     return out
+
+
+def device_integrity_action(device, build):
+    """The x action that serves the device's integrity READ in this build (servable: the build's declared shape)."""
+    servable = device_servable()
+    result = servable.check(device, build_dir(build))
+    if not result['ok']:
+        raise ValueError('build cannot serve device %s: %s' % (device['identity']['ip'], '; '.join(result['refusals'])))
+    return servable.integrity_action(result)
 
 
 ONE_DEVICE_KEYS = ('device', 'endpoints', 'outstation_ip')
@@ -858,11 +872,12 @@ class Campaign:
         self.step('switch', 'make remote directories', 'mkdir -p %s %s/src %s/snap' % (aux, R, R))
         tools = switch_tools()
         self.step('local', 'copy the switch tools (ports, snapshot, observe, relay slot, swap/launch) into aux', 'scp -q %s %s:%s/' % (' '.join((q(p) for p, _n in tools)), host, aux))
-        rel = [os.path.relpath(p, ARCH) for p in installer_sources()]
+        devices = [] if self.device is None else [path_of(c['device']['file'])]     # the block's device file
+        rel = [os.path.relpath(p, ARCH) for p in installer_sources() + devices]
         self.step('local', 'copy the installer source tree to the switch (repo-relative paths)', 'rsync -aR --exclude __pycache__ %s %s %s:%s/src/' % (' '.join(rel), RESPONSE_ONLY, host, R), cwd=ARCH)
         for build in sorted({a['build'] for a in self.arms}):
             self.step('local', 'copy build %s out/ to the switch' % build, 'rsync -a %s/ %s:%s/' % (q(path_of(c['builds'][build]['out_dir'])), host, '%s/out_%s' % (R, build)))
-        src = [(p, '%s/src/%s' % (R, os.path.relpath(p, ARCH))) for p in installer_sources() + installer_hw_files()]
+        src = [(p, '%s/src/%s' % (R, os.path.relpath(p, ARCH))) for p in installer_sources() + installer_hw_files() + devices]
         want = [(p, '%s/%s' % (aux, n)) for p, n in tools] + src
         r = self.step('switch', 'verify every deployed tool and installer source file by sha256', 'sha256sum ' + ' '.join((remote for _p, remote in want)))
         if not self.rn.dry:
@@ -1288,6 +1303,10 @@ class Campaign:
                                     shaping_args(c, preset=preset), padding))
         if 'diag_mirror' in c:
             cmd += ' --diag-mirror %s' % c['diag_mirror']['state']
+        if self.device is not None:     # the block's device rows (bringup_composite.device_rows)
+            cmd += ' --device %s --integrity-action %s' % (    # the path deploy_switch ships it to
+                q('%s/src/%s' % (self.R, os.path.relpath(path_of(c['device']['file']), ARCH))),
+                device_integrity_action(self.device, c['builds'][build]))
         return cmd
 
     def snapshot(self, out_remote, name, check=True, preset=None):

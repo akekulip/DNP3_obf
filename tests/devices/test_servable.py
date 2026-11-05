@@ -54,3 +54,55 @@ def test_profile_rows_pairs_responses_by_name_and_refuses_an_unknown_one():
     profile['read']['responses'].append(dict(name='events', user_octets=50))
     with pytest.raises(ValueError, match='events'):
         profile_rows.rows(profile)
+
+
+@pytest.mark.skipif(not (ROOT / 'results/builds/b13/compile_local/out/bfrt.json').exists(),
+                    reason='b13 compile outputs (git-ignored compile_local/out) not restored')
+def test_b13_declares_the_sel787_integrity_shape_and_serves_each_relay_with_its_own_x_action():
+    sys.path.insert(0, str(ROOT / 'scripts/devices'))
+    import derive_b13
+    template = json.loads((ROOT / 'p4/profile_template.json').read_text())
+    assert template['read_shapes']['full_sel787'] == derive_b13.read_shape(SEL787, 'integrity')
+    b13 = ROOT / 'results/builds/b13'
+    for device, action in ((SEL751, 'x_Egress.pad_full'), (SEL787, 'x_Egress.pad_full787')):
+        result = servable.check(device, b13)
+        assert result['ok'], result['refusals']
+        [row] = [r for r in result['rows'] if r[0] == 'p1.x_Egress.read_profile' and dict(r[1])['hdr.dl.len'] > 100]
+        assert row[2] == action and servable.integrity_action(result) == action
+    assert not servable.check(SEL787, B12)['ok']                              # b12 declares no such shape
+
+
+def test_read_shape_formula_reproduces_the_declared_sel751_shape():
+    sys.path.insert(0, str(ROOT / 'scripts/devices'))
+    import derive_b13
+    template = json.loads((ROOT / 'p4/profile_template.json').read_text())
+    shape = derive_b13.read_shape(SEL751, 'integrity')
+    assert {k: v for k, v in shape.items() if k != 'x_action'} == template['read_shapes']['full']
+    assert derive_b13.read_shape(SEL787, 'integrity')['x_action'] == 'x_Egress.pad_full787'
+
+
+def test_declared_shape_is_the_build_shape_for_a_device_class_and_native():
+    shapes = json.loads((ROOT / 'p4/profile_template.json').read_text())['read_shapes']
+    assert servable.declared_shape(shapes, 'mixed', 91) is shapes['mixed']
+    assert servable.declared_shape(shapes, 'integrity', 134) is shapes['full']
+    assert servable.declared_shape(shapes, 'integrity', 140) is shapes['full_sel787']
+    assert servable.declared_shape(shapes, 'integrity', 141) is None and servable.declared_shape(shapes, 'mixed', 140) is None
+
+
+def test_two_declared_shapes_for_one_native_are_refused_not_chosen():
+    shapes = dict(full=dict(native_total=134), full_other=dict(native_total=134))
+    with pytest.raises(ValueError, match='ambiguous'):
+        servable.declared_shape(shapes, 'integrity', 134)
+
+
+@pytest.mark.skipif(not (ROOT / 'results/builds/b13/compile_local/out/bfrt.json').exists(),
+                    reason='b13 compile outputs (git-ignored compile_local/out) not restored')
+def test_a_declared_x_action_the_build_does_not_have_is_refused(monkeypatch):
+    real = servable.declared_shape
+
+    def renamed(shapes, cls, native):
+        shape = real(shapes, cls, native)
+        return dict(shape, x_action='x_Egress.pad_missing') if shape and cls == 'integrity' else shape
+    monkeypatch.setattr(servable, 'declared_shape', renamed)
+    result = servable.check(SEL787, ROOT / 'results/builds/b13')
+    assert not result['ok'] and any('x_Egress.pad_missing' in r for r in result['refusals'])

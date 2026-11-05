@@ -50,7 +50,10 @@ GOLDEN_TRIAL_RECORD = {'Campaign': '818ca5dc7795580eea616de23b6a2aafb7c5eb0812cf
                        # re-pinned again (step 2, T2a): differs from a1e47732... only in candidate_source_identity's
                        # hash of scripts/model/profile_rows.py (explicit READ response pairing), verified by
                        # substituting the previous commit's hash, which reproduces a1e47732... exactly
-                       'CandidateCampaign': 'f63d31165f752e717aed5e84a52979df48a4d19ec835c12c91bdd5b9b8eb4c78'}
+                       # re-pinned again (b13 device rows): differs from f63d3116... only in candidate_source_identity's
+                       # hash of scripts/hardware/bringup_composite.py (--device/--integrity-action/relay check), verified by
+                       # substituting the previous commit's hash, which reproduces f63d3116... exactly
+                       'CandidateCampaign': '59a718d99c9ae755ccd915d3f0fef1393260bf676bcfdd0fc2b169957c7d5111'}
 GOLDEN_ENDPOINT_CONTROLS = dict(read_pause_ms=25, run_sbo=True, close_grace_ms=0, sbo_cycles=64,
                                 read_schedule='mixed_full')
 # vision_run.main -> run_connection keyword arguments at ca0db02d1

@@ -23,12 +23,29 @@ CLASS_SHAPE = {'mixed': 'mixed', 'integrity': 'full'}       # device READ class 
 REQUEST = {'mixed': 'request_ranges', 'integrity': 'request_full'}   # device profile read key per class
 
 
+def table_actions(build, table):
+    """The action names a table admits in the build's compiled bfrt.json."""
+    tables = json.loads((Path(build) / 'compile_local/out/bfrt.json').read_text())['tables']
+    return {a['name'] for t in tables if t['name'] == table for a in t.get('action_specs', [])}
+
+
 def table_sizes(build):
     """{qualified table name: declared size} from the build's compiled bfrt.json."""
     path = Path(build) / 'compile_local/out/bfrt.json'
     if not path.exists():
         raise ValueError('build %s has no compiled bfrt.json to check table sizes' % build)
     return {t['name']: t.get('size') for t in json.loads(path.read_text())['tables']}
+
+
+def declared_shape(shapes, cls, native):
+    """The build's read_shapes entry for a device READ class with this native size: 'mixed' for mixed; 'full' or a
+    further 'full_<name>' (with its own x_action) for integrity. None if the build declares none; two are refused."""
+    base = CLASS_SHAPE[cls]
+    keys = [base] + (sorted(k for k in shapes if k.startswith(base + '_')) if cls == 'integrity' else [])
+    matches = [k for k in keys if k in shapes and shapes[k].get('native_total') == native]
+    if len(matches) > 1:
+        raise ValueError('ambiguous: the build declares %s for READ %s native %d' % (matches, cls, native))
+    return shapes[matches[0]] if matches else None
 
 
 def check(device, build):
@@ -39,8 +56,12 @@ def check(device, build):
     inputs = json.loads(inputs_path.read_text())
     natives = device['identity']['natives']
     refusals = []
+    shapes = inputs.get('read_shapes') or {}
+    actions = {}
     for cls, shape in CLASS_SHAPE.items():
-        declared = (inputs.get('read_shapes') or {}).get(shape, {})
+        declared = declared_shape(shapes, cls, natives[cls]['wire_octets']) or shapes.get(shape, {})
+        if cls == 'integrity':
+            actions[cls] = declared.get('x_action')
         served = declared.get('native_total')
         if natives[cls]['wire_octets'] != served:
             refusals.append('READ %s: build %s serves native %s octets; device %s has %d' % (
@@ -60,6 +81,12 @@ def check(device, build):
             build.name, sbo, natives['select_operate']['wire_octets']))
     live = profile_rows.runtime_tables(build / 'response_only.p4')
     rows = [r for r in profile_rows.rows(device['profile']) if r[0] in live]
+    if actions.get('integrity'):        # the declared shape's own x action replaces the default integrity action
+        if actions['integrity'] not in table_actions(build, 'p1.x_Egress.read_profile'):
+            refusals.append('READ integrity: declared x action %s is not in build %s\'s p1.x_Egress.read_profile'
+                            % (actions['integrity'], build.name))
+        rows = [(t, k, actions['integrity'] if a == profile_rows.READ_IMAGE_ACTIONS['integrity'] else a, d, p)
+                for t, k, a, d, p in rows]
     sizes = table_sizes(build)
     occupancy = {}
     for table in sorted({r[0] for r in rows}):
@@ -108,3 +135,11 @@ def connection_problems(manifest, device_ip):
     if not named:
         problems.append('no installed IP-keyed row names the device %s' % device_ip)
     return problems
+
+
+def integrity_action(result):
+    """The x action of the integrity READ row check() planned (the installer's --integrity-action)."""
+    actions = {r[2] for r in result['rows'] if r[0] == 'p1.x_Egress.read_profile'} - {profile_rows.READ_IMAGE_ACTIONS['mixed']}
+    if len(actions) != 1:
+        raise ValueError('expected one integrity x action, planned %s' % sorted(actions))
+    return actions.pop()

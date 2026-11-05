@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MODEL = ROOT / 'scripts/model'
-sys.path[:0] = [str(MODEL), str(ROOT / 'scripts/checks'), str(ROOT / 'scripts/hardware'), str(ROOT / 'lin')]
+sys.path[:0] = [str(MODEL), str(ROOT / 'scripts/checks'), str(ROOT / 'scripts/hardware'), str(ROOT / 'lin'), str(HERE)]
 import model_packets as mp  # noqa: E402
 import model_policy as pol  # noqa: E402
 import padding_planner as planner  # noqa: E402
@@ -28,7 +28,7 @@ import profile_rows  # noqa: E402
 DEVICES = {'SEL-751': ROOT / 'devices/schweitzer_0030a7024ca2.json',
            'SEL-787': ROOT / 'devices/schweitzer_0030a7232fea.json'}
 TARGET = {'mixed': 293, 'integrity': 294}
-X_INTEGRITY_ACTION = {134: 'x_Egress.pad_full', 140: 'x_Egress.pad_full787'}     # b13's x actions by native size
+from derive_b13 import X_INTEGRITY_ACTION  # noqa: E402    # b13's x action per integrity native size
 
 
 def extra_rows(device, live):

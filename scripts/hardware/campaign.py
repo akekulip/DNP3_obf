@@ -160,9 +160,16 @@ class CandidateCampaign(base.Campaign):
             raise HEADROOM.HeadroomError('SEL-751 profile does not bind the observed timestamp/header contract')
         images = encoding.get('read_images') or {}
         shapes = inputs.get('read_shapes') or {}
-        declared = {'mixed': images.get('91'), 'integrity': images.get('134')}
-        padding = {'mixed': (shapes.get('mixed') or {}).get('padding_points'),
-                   'integrity': (shapes.get('full') or {}).get('padding_points')}
+        device = base.endpoint_profiles.device_for(cfg)
+        if device is None:
+            declared = {'mixed': images.get('91'), 'integrity': images.get('134')}
+            padding = {'mixed': (shapes.get('mixed') or {}).get('padding_points'),
+                       'integrity': (shapes.get('full') or {}).get('padding_points')}
+        else:       # the block's device: the build's declared shape for each of its READ natives
+            own = {c: base.device_servable().declared_shape(shapes, c, device['identity']['natives'][c]['wire_octets'])
+                   or {} for c in ('mixed', 'integrity')}
+            declared = {c: s.get('target') for c, s in own.items()}
+            padding = {c: s.get('padding_points') for c, s in own.items()}
         objects = build.get('read_padding_objects') or {}
         if set(objects) != {'mixed', 'integrity'} or any(type(o) is not dict or o.get('last', -1) - o.get('first', 0) + 1 != padding[c]
                                                          for c, o in objects.items()):

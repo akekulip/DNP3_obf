@@ -2,6 +2,7 @@
 """Candidate-only installer entrypoint; baseline SHA/mirror gates retained."""
 import argparse
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -158,6 +159,40 @@ def configure(build_out):
     return sealed
 
 
+_DEFAULT_ROWS = dict(load=candidate_cp.profile_rows.load,
+                     actions=dict(candidate_cp.profile_rows.READ_IMAGE_ACTIONS))
+
+
+def device_rows(argv):
+    """--device FILE --integrity-action ACTION (the campaign passes both for a block that names a device): cp's
+    device-profile rows come from that device's profile, its integrity READ row served by ACTION (the build's
+    declared shape, servable.integrity_action). Returns argv without them; without them nothing changes."""
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument('--device')
+    parser.add_argument('--integrity-action')
+    known, rest = parser.parse_known_args(argv)
+    if (known.device is None) != (known.integrity_action is None):
+        raise SystemExit('REFUSED: --device and --integrity-action go together')
+    if known.device is not None:
+        device = json.loads(Path(known.device).read_text())
+        relay = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+        relay.add_argument('--relay-ip', default='192.168.10.7')               # installer_base's default
+        relay_ip = relay.parse_known_args(rest)[0].relay_ip
+        if device['identity']['ip'] != relay_ip:
+            raise SystemExit('REFUSED: --device is %s but the installer\'s --relay-ip is %s'
+                             % (device['identity']['ip'], relay_ip))
+        profile = device['profile']
+        rows = candidate_cp.profile_rows
+        rows.load = lambda path=None: profile
+        rows.READ_IMAGE_ACTIONS = dict(rows.READ_IMAGE_ACTIONS, integrity=known.integrity_action)
+    return rest
+
+
+def restore_rows():
+    rows = candidate_cp.profile_rows
+    rows.load, rows.READ_IMAGE_ACTIONS = _DEFAULT_ROWS['load'], dict(_DEFAULT_ROWS['actions'])
+
+
 def build_argument(argv):
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--build-out', required=True)
@@ -165,7 +200,7 @@ def build_argument(argv):
 
 
 def main(argv=None):
-    args = sys.argv[1:] if argv is None else argv
+    args = device_rows(sys.argv[1:] if argv is None else argv)
     if '--help' not in args and '-h' not in args:
         configure(build_argument(args))
     return installer.main(args)

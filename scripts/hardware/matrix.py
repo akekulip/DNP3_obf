@@ -321,8 +321,19 @@ def prepare(build, native, output, campaign_id, definition='qualification'):
     return target
 
 
-def native_probe(build, output, label, port, apply=False):
-    """The existing native READ preflight, through the same deployed producer and offload restoration."""
+def device_config(common, device_file):
+    """A copy of the common config naming the device (repo-relative file, sha256) and its endpoint: the outstation IP
+    and DNP3 link address from the device file (registry.for_config checks both against it)."""
+    cfg = copy.deepcopy(common)
+    identity = json.loads((ROOT / device_file).read_text())['identity']
+    cfg['device'] = dict(file=device_file, sha256=sha(ROOT / device_file))
+    cfg['endpoints'].update(outstation_ip=identity['ip'], read_dst=identity['link_address'])
+    return cfg
+
+
+def native_probe(build, output, label, port, apply=False, device=None):
+    """The existing native READ preflight, through the same deployed producer and offload restoration. device: a
+    repo-relative device file; the probe then targets that relay (else the SEL-751 path, unchanged)."""
     build, output = Path(build).resolve(), Path(output).resolve()
     if output.exists() or not re.fullmatch(r'[A-Za-z0-9_]+', label) or not 1024 <= port <= 65535:
         raise ValueError('native preflight needs a fresh output, safe label and fixed master port')
@@ -336,10 +347,12 @@ def native_probe(build, output, label, port, apply=False):
             raise ValueError('native preflight prerequisites: ' + '; '.join(problems))
         output.mkdir(parents=True)
     cfg = json.loads((HERE / 'lab.json').read_text())['common']
+    if device is not None:
+        cfg = device_config(cfg, device)
     engine = campaign_base.Campaign.__new__(campaign_base.Campaign)
     engine.cfg, engine.R, engine.V = cfg, cfg['hosts']['switch_remote_dir'], cfg['hosts']['vision_run_dir']
     engine.root, engine.record, engine.out = str(output), {}, print
-    engine.device = None          # the native preflight is the SEL-751 path (no device file; step 3 adds one)
+    engine.device = campaign_base.endpoint_profiles.device_for(cfg)        # None: the SEL-751 path
     engine.rn = campaign_base.ShellRunner(cfg['hosts']) if apply else campaign_base.DryRunner()
     guard = evaluation_campaign.testbed_guard(output, {'evidence_kind':'hardware'}, {'kind':'block'}) if apply else nullcontext(None)
     with guard as ownership:
@@ -384,14 +397,16 @@ def _native_probe_run(engine,output,label,port,apply):
     engine.relay_vision_identity()
     command = (campaign_base.RELAY_PYTHON + ' %s/vision_run.py run %s --master-port %d --reads 2 '
                '--range 8 --gap-ms 0 --start-delay-ms 0 --read-pause-ms 25 --read-schedule mixed_full '
-               '--run-sbo 0 --endpoint-profile sel751 --apply') % (q(engine.V), label, port)
+               '--run-sbo 0 --endpoint-profile sel751%s --apply') % (q(engine.V), label, port, engine.device_arg())
     engine.record['traffic_attempted'] = bool(apply)
     result = engine.step('vision', 'two native READs with capture; no SELECT/OPERATE', command, check=False)
     engine.step('local', 'retain native probe evidence', 'rsync -a %s:%s/ %s/' %
                 (cfg['hosts']['vision'], q(engine.V + '/runs/' + label), q(output)))
     if not apply:
         return dict(status='dry-run', hardware_contact=False)
-    report = relay_check.analyze(output, port, dict(READ=2, SELECT=0, OPERATE=0), 'mixed_full')
+    device = {} if engine.device is None else dict(relay_ip=engine.device['identity']['ip'],
+        read_schemas=campaign_base.device_read_schemas(engine.device), relay_mac=engine.device['identity']['mac'])
+    report = relay_check.analyze(output, port, dict(READ=2, SELECT=0, OPERATE=0), 'mixed_full', **device)
     if result.rc:
         report['failures'].append('native master did not complete both READs')
     report['ok'] = not report['failures']
@@ -418,9 +433,11 @@ def main(argv=None):
     native.add_argument('--label', required=True)
     native.add_argument('--master-port', type=int, required=True)
     native.add_argument('--apply', action='store_true')
+    native.add_argument('--device', help='repo-relative device file (devices/*.json); default: the SEL-751 path')
     args = parser.parse_args(argv)
     if args.command == 'native-probe':
-        print(json.dumps(native_probe(args.build, args.output, args.label, args.master_port, args.apply), indent=2))
+        print(json.dumps(native_probe(args.build, args.output, args.label, args.master_port, args.apply, args.device),
+                         indent=2))
         return 0
     target = prepare(args.build, args.native_observation, args.output, args.campaign_id, args.definition)
     print(target)
