@@ -42,6 +42,20 @@ Options that keep SBO (each changes how SBO responses are verified; Philip decid
   exchange, so the two sets are never live together. No behaviour change if the claim is true; a wrong pragma
   corrupts silently, so the full model gate decides.
 
+### Finding 2b — the compiler already overlays SBO compares by live stage (p0/logs/phv.json, 19:25)
+
+| container | SBO-only field (live in stage 5) | shares the container with |
+|---|---|---|
+| W39 | m.compare_native_start | m.crc1 (stages 2-4) |
+| W40 | m.compare_native_end | m.tcrc (stages 1-4) |
+| W44 | m.compare_application | m.hcrc, m.output_port, m.stage |
+
+So Option C (pragmas) mostly repeats what live-range overlay already does. The targets that remain:
+`m.compare_real_links` (W46) and `m.compare_real_tcp_ports` (W55) each hold a whole 32-bit container and
+`phv.json` records no stage for either (writes at `p4/response_only.p4:2113, 2129, 2138` for the ports copy; reads in
+the pair RegisterActions at 1985 and 2034). First probe: find why they get dedicated containers and whether the
+pair registers can take those values from fields already in PHV (`hdr.tcp.sport/dport` share W50).
+
 ## Finding 3 — stages (lin/resource_inventory.py; results/analysis/efficiency_20261106/per_control_b13_b14.txt)
 
 N is placed in 10 stages against a dependency depth of 8 (crowding in p0 stages 0-3); E, T and x sit at their
@@ -63,5 +77,6 @@ in 7 copies, several of them deliberately independent.
 | probe | cut | expected | status |
 |---|---|---|---|
 | (dropped) | Finding 4 has no dead pragma to remove | - | none to run |
-| b15_probe_overlay | Option C pragmas | fewer p0 32-bit containers, no behaviour change | to run |
+| b15_probe_pair_inputs | Finding 2b: W46/W55 inputs | up to 2 p0 32-bit containers | to run after O1-O2 |
+| b15_probe_overlay | Option C pragmas | likely little (2b) | lower priority |
 | b15_probe_hash_identity | Option A | frees most SBO compare containers | design first; Philip decides |
