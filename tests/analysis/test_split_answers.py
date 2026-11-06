@@ -50,3 +50,25 @@ def test_the_summary_counts_pieces_and_frames_per_request_kind():
     report = sa.analyze([path / 'out.pcap', path / 'in.pcap'], outstation_ip='192.168.10.7')
     rows = {(s['request_function'], s['octets'], s['pieces'], tuple(s['frames'])): s['n'] for s in report['summary']}
     assert rows[(1, 293, 1, (202, 91))] == 33 and rows[(1, 294, 1, (160, 134))] == 32
+
+
+S2 = ROOT / 'results/hardware/split/s2_20261105_01'
+
+
+@pytest.mark.parametrize('name,ip,large,second', [('sel751', '192.168.10.7', 347, 55), ('sel787', '192.168.10.8', 369, 77)])
+def test_each_relay_splits_its_own_large_response_into_two_tcp_packets(name, ip, large, second):
+    """S2 (docs/B13_PLAN.md): one READ of g1v2, g10v2, g30v4, g30v1, g30v2 answered as one application fragment in two
+    link frames, each in its own TCP packet; the master acknowledges piece 1 before piece 2 arrives."""
+    report = sa.analyze([S2 / name / 'out.pcap', S2 / name / 'in.pcap'], outstation_ip=ip)
+    big = [r for r in report['exchanges'] if r['octets'] == large]
+    assert len(big) == 20 and all([p['len'] for p in r['pieces']] == [292, second] and r['frames'] == [292, second]
+                                  for r in big)
+    assert all(r['pieces'][1]['seq'] == (r['pieces'][0]['seq'] + 292) % 2 ** 32 for r in big)
+    assert all(any(a['ack'] == r['pieces'][1]['seq'] and a['t_ns'] < r['pieces'][1]['t_ns'] for a in r['acks_between'])
+               for r in big)
+    first, last = big[0]['frame_details']
+    assert (first['fir'], first['fin'], last['fir'], last['fin']) == (True, False, False, True)
+    assert first['app_fir'] and first['app_fin'] and not first['app_con'] and first['iin'] == '8000'
+    assert all(r['clrt_last_ms'] > r['clrt_first_ms'] > 0 for r in big)
+    control = [r for r in report['exchanges'] if r['request_function'] == 1 and r['octets'] != large]
+    assert len(control) == 21 and all(len(r['pieces']) == 1 for r in control)
