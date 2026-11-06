@@ -36,8 +36,9 @@
 ## Added after the report: b15 (DF normalization)
 
 b15 = b13 plus IPv4 DF set on every relay-to-master packet, for the F2 residual. It compiles with b13's stages and
-32-bit PHV (one more PHV container, table and gateway); its 17-driver model gate is running
-(results/lin_runs/b15_gate_20261106_01). A candidate only: b13 stays the current build, and hardware needs your go.
+32-bit PHV (one more PHV container, table and gateway). Its model gate could not run: the model's observation map
+(scripts/model/action_observations.json) is pinned to b13's source, and re-pinning it would invalidate b13's passed
+gate (decision 6). b13 stays the current build.
 
 ## Decisions waiting for you
 
@@ -49,5 +50,7 @@ b15 = b13 plus IPv4 DF set on every relay-to-master packet, for the F2 residual.
    1) (docs/CODE_REVIEW_20261106.md).
 4. **Before any two-relay READ + SBO run**: a native SBO smoke on the SEL-787 (points {1,3}), which has never run SBO.
 5. **Switch snapshot de-duplication**: changes the reviewed restoration path, so only with your approval.
+6. **Gating b15 (DF)**: re-pin the model observation map to b15 and rerun b13's and b15's gates, or let a package
+   carry its own pinned map (today only functional profiles can).
 
 Nothing was pushed. Origin `main` is still `182e13625`.

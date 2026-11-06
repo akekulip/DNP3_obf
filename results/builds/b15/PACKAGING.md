@@ -11,4 +11,9 @@ current_build.json still names b13; hardware needs Philip's go.
    b13's (p4/profile_template.json unchanged).
 2. Compile probe of the same source (results/builds/b15_probe_df): p0 stages 10/9 and 32-bit PHV 64 as b13; all PHV
    containers 122 -> 123, logical tables 94 -> 95, gateways 49 -> 50; SRAM, TCAM, stateful ALUs unchanged; p1 identical.
-3. Model gate: results/lin_runs/b15_gate_20261106_01 (17 drivers, b13's runner order).
+3. Model gate attempt results/lin_runs/b15_gate_20261106_01 (17 drivers, b13's runner order): REFUSED before any
+   driver ran. `scripts/model/run_model.py` -> `telemetry_from_log.verified_observations` (telemetry_from_log.py:61):
+   "model observation semantics need review for a different canonical source". `scripts/model/action_observations.json`
+   pins source_sha256 to b13 (2fcc678c...); only "functional" profiles may carry their own package-pinned map
+   (observations_path). Re-pinning the map to b15 would invalidate b13's passed gate (closure file). Philip decides:
+   re-pin and rerun b13's and b15's gates, or extend the per-package map to this profile. No results/models/b15 exists.

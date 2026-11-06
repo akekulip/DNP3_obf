@@ -625,7 +625,8 @@ and not the final"; do not stop agents.
   dir 1 = relay->master, verified: classify_fwd commits padded images on dir 1, rev_conn sets 2). First probe used
   dir 2 (wrong direction) and an OR in the deparser condition (Tofino needs one bit); both corrected before compiling.
 - Compile: stages/32-bit PHV as b13; +1 PHV container, +1 table, +1 gateway (results/builds/b15_probe_df). Package
-  verified (3e63a2cf1). Model gate running: unit `b15-gate`, results/lin_runs/b15_gate_20261106_01 (no pytest meanwhile).
+  verified (3e63a2cf1). Model gate REFUSED before any driver: action_observations.json pins b13's source sha; re-pinning
+  invalidates b13's gate -> Philip's decision (results/builds/b15/PACKAGING.md step 3).
 - Model vectors are built with DF set (scripts/model/vectors.py:24,46); drivers replaying SEL-751 captures (DF 0) are
   where a mismatch could show. If a driver fails on DF, stop: fixing expectations edits the c72/b13 gate closures.
 - Rule R (ACK delay) not implemented: Philip's decision (reintroduces the request anchor).
