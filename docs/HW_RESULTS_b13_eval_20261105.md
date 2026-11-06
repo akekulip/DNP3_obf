@@ -42,6 +42,18 @@ READs per relay, class, D and arm (`verdicts.json` F3 `late`).
 | integrity frame split | deterministic: 160 + 134 against 154 + 140 in every padded integrity response | - | stated residual of the claim scope |
 | IP DF | deterministic (F2) | - | not normalized by b13 |
 
+## Secondary strata: READ:mixed and READ:integrity (DESIGN.json analysis plan item 7)
+
+`fingerprint_permutation.py --by-read-class` and `device_fingerprint.py --by-read-class` (16 cells per feature;
+`results/analysis/b13_eval/by_read_class/`):
+- **CLRT stays defended in both classes:** no cell family-wise significant (smallest p 0.858); pooled timing_only
+  0.500 [0.464, 0.544] (integrity) and 0.500 [0.456, 0.540] (mixed), within 0.05 of chance; pooled combined integrity
+  0.468 [0.435, 0.496] and mixed 0.524 [0.496, 0.556], neither wholly above 0.5 (F6's falsifier), half-widths
+  0.031 and 0.030.
+- **The ACK delay names the relay per class:** ack_ms is family-wise significant in 4 of 16 cells: combined D10 mixed
+  0.812 (p 0.012), combined D20 integrity 0.797 (p 0.019) and mixed 0.844 (p 0.006), timing_only D15 mixed 0.804
+  (p 0.015); pooled 0.605-0.722. The residual is real and class-specific; rule R is its fix.
+
 ## Clustering (Formby GMM on window mean and variance)
 
 On no arm does the unsupervised GMM separate the relays, the off arm included: accuracy 0.500-0.552, ARI at most 0.009

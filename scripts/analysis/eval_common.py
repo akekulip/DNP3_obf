@@ -37,6 +37,12 @@ def rows_by_device(rows):
     return out
 
 
+def by_read_class(rows):
+    """READ rows relabelled READ:<read_class>, the secondary strata of results/analysis/two_device_design/DESIGN.json
+    (analysis plan item 7). The device stays the only label; the input rows are not modified."""
+    return [dict(r, operation='READ:%s' % r['read_class']) if r['operation'] == 'READ' else r for r in rows]
+
+
 def load_rows(path, combined=False):
     """rows.csv as typed dicts. A file whose rows name more than one device is refused unless combined=True (then split
     it with rows_by_device): every single-device tool would otherwise pool two relays (step-2 failure #12)."""

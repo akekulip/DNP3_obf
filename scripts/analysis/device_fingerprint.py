@@ -142,9 +142,11 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--k', type=int, nargs='+', default=list(KS))
     parser.add_argument('--feature', choices=FEATURES, default='clrt_ms')
+    parser.add_argument('--by-read-class', action='store_true', help='strata READ:mixed and READ:integrity (--rows)')
     args = parser.parse_args(argv)
     if args.rows is not None:
-        devices = eval_common.rows_by_device(eval_common.load_rows(args.rows, combined=True))
+        rows = eval_common.load_rows(args.rows, combined=True)
+        devices = eval_common.rows_by_device(eval_common.by_read_class(rows) if args.by_read_class else rows)
         inputs = dict(rows=dict(path=str(args.rows), sha256=hashlib.sha256(args.rows.read_bytes()).hexdigest()))
     else:
         pairs = [item.split('=', 1) for item in args.device]

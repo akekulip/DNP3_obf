@@ -33,8 +33,8 @@
 
 ## Decisions waiting for you
 
-1. **ACK-delay rule R** (docs/ACK_DELAY_DESIGN_20261105.md): the remaining leak (rt_ms combined D20 family-wise
-   p 0.0093).
+1. **ACK-delay rule R** (docs/ACK_DELAY_DESIGN_20261105.md): the remaining leak. Per read class the ACK delay names
+   the relay at 0.80-0.84 in 4 of 16 defended cells (family-wise p 0.006-0.019); rt_ms combined D20 p 0.0093.
 2. **One bring-up per block** (docs/ONE_BRINGUP_DESIGN_20261105.md): RST close between arms, and the arm order; about
    halves a campaign.
 3. **p0 headroom with SBO kept**: Option A (one hash for the SBO identity, probabilistic) or B (move the check to pipe

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts/analysis'))
@@ -45,3 +46,19 @@ def test_the_observed_score_is_device_fingerprints_retrained_score():
     theirs = {(r['arm'], r['d_ms'], r['operation']): r['ba']['estimate'] for r in fp.run(data, ks=(8,))['results']
               if r['observer'] == 'retrained'}
     assert mine.keys() == theirs.keys() and all(abs(mine[k] - theirs[k]) < 1e-12 for k in mine)
+
+
+POOLED = ROOT / 'results/analysis/b13_eval/rows_pooled/rows.csv'      # b13 two-relay evaluation, hardware rows
+
+
+@pytest.mark.skipif(not POOLED.is_file(), reason='b13 pooled rows absent')
+def test_by_read_class_splits_each_cell_by_read_class_and_without_it_nothing_changes():
+    import eval_common
+    rows = eval_common.load_rows(POOLED, combined=True)
+    split = eval_common.by_read_class(rows)
+    assert {r['operation'] for r in split} == {'READ:mixed', 'READ:integrity'} and len(split) == len(rows)
+    assert all(a['operation'] == 'READ' for a in rows)                       # the input is not modified
+    plain = fpp.run(eval_common.rows_by_device(rows), permutations=5)
+    strata = fpp.run(eval_common.rows_by_device(split), permutations=5)
+    assert {c['operation'] for c in plain['cells']} == {'READ'} and len(plain['cells']) == 8
+    assert {c['operation'] for c in strata['cells']} == {'READ:mixed', 'READ:integrity'} and len(strata['cells']) == 16
