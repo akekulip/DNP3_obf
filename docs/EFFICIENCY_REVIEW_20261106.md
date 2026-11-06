@@ -55,6 +55,22 @@ What it says:
   block. To be sized exactly before any change to the recorders (vision_run.py, restore_verify.py and campaign_base.py
   are bound by every campaign freeze, so a change lands between campaigns, with tests).
 
+## 2b. Disk outside git (du, 5 Nov 19:10)
+
+| area | size | largest parts |
+|---|---|---|
+| Archive/ (git-ignored, historical) | 228 GB | Archive/local 216.9 GB, Archive/tracked 9.2 GB, Archive/c76_wip 1.4 GB |
+| results/models | 79 GB | c72 20.7, c72_diag_mirror 10.6, b13 8.4, c73 8.0, b12 7.3, c75 6.9 GB |
+| results/lin_runs (git-ignored) | 69 GB | validation 61.1, gate_c72_merge_01 3.8, lane_c72_model_runs 3.8 GB |
+| results/builds | 26 GB | b12, b13 and about 20 b13/b14 compile probes |
+| .git | 15 GB | |
+
+All of it is synced by Syncthing, which has stalled model gates before (memory note lin-offline-debloat). Proposal,
+not applied: keep the gate records each qualified build's summary binds (results/models/<build> files listed by its
+model_summary) and the committed evidence; move superseded probe outputs (compile `out/` trees of rejected probes),
+superseded model workspaces (c73, c75, c72_diag_mirror) and results/lin_runs/validation out of the synced tree or
+into compressed archives. Philip decides what is superseded; nothing is deleted here.
+
 ## 3. Code duplication (inventory; see the cost column before merging anything)
 
 - DNP3 CRC (0xA6BC): 7 implementations — scripts/checks/pcaptk.py, scripts/checks/wire_check.py,
