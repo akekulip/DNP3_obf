@@ -56,6 +56,20 @@ So Option C (pragmas) mostly repeats what live-range overlay already does. The t
 the pair RegisterActions at 1985 and 2034). First probe: find why they get dedicated containers and whether the
 pair registers can take those values from fields already in PHV (`hdr.tcp.sport/dport` share W50).
 
+### Finding 2c — why W46/W55 exist (source read 19:45; probe not run)
+
+The input-selection tables (`compare_select_inputs_t`, `compare_operate_inputs_t`, `compare_response_inputs_t`,
+`p4/response_only.p4:2112-2160`) build direction-normalized copies one stage before the pair tables
+(`real_links_t`, `real_tcp_dst_t`, `native_end_t`, from 2007) execute the RegisterActions. A RegisterAction takes a
+fixed pair of 32-bit PHV inputs, and the same register is written in the request's orientation and compared in the
+response's (kinds 5, 6, 7 select the action), so the copies are structural. Removing them would need the value read
+in the stage that writes it; expected gain at most 2 containers. Not probed: the measurable p0 levers stay Option A
+(hash) and Option B (pipe 1), both Philip's decision.
+
+**Where the full READ + SBO run gains most** (docs/FULL_RUN_RESOURCE_REVIEW_20261106.md): time (bring-ups are 97.5%
+of a block; one bring-up per block halves the campaign) and storage (81% of evidence is redundant records). b13's
+data plane already fits READ + SBO.
+
 ## Finding 3 — stages (lin/resource_inventory.py; results/analysis/efficiency_20261106/per_control_b13_b14.txt)
 
 N is placed in 10 stages against a dependency depth of 8 (crowding in p0 stages 0-3); E, T and x sit at their
@@ -77,6 +91,6 @@ in 7 copies, several of them deliberately independent.
 | probe | cut | expected | status |
 |---|---|---|---|
 | (dropped) | Finding 4 has no dead pragma to remove | - | none to run |
-| b15_probe_pair_inputs | Finding 2b: W46/W55 inputs | up to 2 p0 32-bit containers | to run after O1-O2 |
+| b15_probe_pair_inputs | Finding 2b: W46/W55 inputs | at most 2 containers | not run: structural (2c) |
 | b15_probe_overlay | Option C pragmas | likely little (2b) | lower priority |
 | b15_probe_hash_identity | Option A | frees most SBO compare containers | design first; Philip decides |
