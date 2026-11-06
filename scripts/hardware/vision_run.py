@@ -155,7 +155,7 @@ def run_relay_connection(run_dir, label, master_port, reads, gap_ms=0, read_paus
                               loss_target=loss_owner[0] if loss_owner[0] is not None and loss_owner[0].identity
                               else None, **({'select_only': select_only} if select_only is not False else {}),
                               **({'strict_cycle': strict_cycle} if strict_cycle is not False else {}))
-            json.dump(master, open(os.path.join(run_dir, 'master.json'), 'w'), indent=2)
+            write_master(lean_master(master), os.path.join(run_dir, 'master.json'))
             result.update(ok=master['ok'], master_rc=0 if master['ok'] else 1)
             result['close_observation'] = wait_relay_close(run_dir, master_port, close_mode)
         except Exception as error:
@@ -309,6 +309,22 @@ READ_SCHEDULES = ('rotate4', 'mixed_full', 'mixed', 'full')
 PAD_EXPECT_RE = re.compile('(range|analog|class0|integrity|mixed)=[1-9][0-9]{0,3}(,(range|analog|class0|integrity|mixed)=[1-9][0-9]{0,3})*')
 DBS = ('base', 'large')
 MIRROR_IFACE = re.compile('[A-Za-z0-9_.-]{1,15}')
+# record fields no reader uses outside their writer (active_harness/session.py); the pcaps hold the same bytes.
+# request/response_frames_hex stay: relay_check cross-checks them against the wire and application copies (:362-364)
+REDUNDANT_RECORD_FIELDS = ('received_frames_hex', 'received_wire_hex', 'response_objects')
+
+
+def lean_master(master):
+    """master.json content without REDUNDANT_RECORD_FIELDS (docs/EFFICIENCY_REVIEW_20261106.md, 2a)."""
+    return dict(master, records=[{k: v for k, v in r.items() if k not in REDUNDANT_RECORD_FIELDS}
+                                 for r in master.get('records', [])])
+
+
+def write_master(master, path):
+    with open(path, 'w') as stream:
+        json.dump(master, stream, separators=(',', ':'))
+
+
 MIRROR_FILES = ('mirror.pcap', 'mirror_iface_before.json', 'mirror_iface_after.json', 'mirror_offloads.json',
                 'mirror_capture.json')
 

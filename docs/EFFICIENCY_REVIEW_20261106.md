@@ -56,14 +56,17 @@ What it says:
   block. To be sized exactly before any change to the recorders (vision_run.py, restore_verify.py and campaign_base.py
   are bound by every campaign freeze, so a change lands between campaigns, with tests).
 
-### 2a. R5 change, ready for after the campaign (both files are freeze-bound until `_cont` ends)
+### 2a. R5 change, applied after the campaigns ended (scripts/hardware/vision_run.py, test tests/hardware/test_lean_master.py)
 
-- `scripts/hardware/vision_run.py:158` writes master.json with `indent=2`; write it compact.
-- Five record fields have no reader outside their writer `scripts/hardware/active_harness/session.py` (grep of
-  scripts/ and lin/; no test reads them): `request_frames_hex`, `response_frames_hex`,
-  `received_frames_hex`, `received_wire_hex`, `response_objects`. Stop writing them. The four read by checkers
-  (`request_wire_hex`, `request_app_hex`, `response_wire_hex`, `response_app_hex`) stay.
-- Check: on real trials, relay_check and standards on a slimmed master.json give verdicts identical to the original.
+- master.json is now written compact and without three record fields no reader uses: `received_frames_hex`,
+  `received_wire_hex`, `response_objects` (`vision_run.lean_master`). The pcaps keep the same bytes.
+- First attempt dropped five fields and the test caught it: relay_check builds field names at run time
+  (`rec[prefix + '_frames_hex']`, `scripts/checks/relay_check.py:362-364`) and cross-checks the request/response frames
+  copies against the wire and application copies, so those two stay. A plain grep had missed it.
+- Proof on a real SEL-787 padded trial (e002 combined): relay_check, called with the campaign's arguments, gives the
+  same report on the lean file as on the original (apart from the file's own hash); the original reproduces the stored
+  relay_wire.json verdict. Size 1,710,370 -> 163,458 bytes (9.6%). tests/hardware + tests/devices + tests/checks: 708
+  passed.
 
 ## 2b. Disk outside git (du, 5 Nov evening)
 
