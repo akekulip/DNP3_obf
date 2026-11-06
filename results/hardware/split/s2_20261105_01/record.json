@@ -1,0 +1,75 @@
+{
+ "schema": "split-probe-record-v1",
+ "command": [
+  "scripts/devices/split_probe.py",
+  "--output",
+  "/home/philip/Projects/DNP3/results/hardware/split/s2_20261105_01",
+  "--reads",
+  "20"
+ ],
+ "started": "2026-11-05T21:59:12-0500",
+ "git_head": "3f23a92e54c12c3cd6de015b54efb543564a92d9",
+ "tool_sha256": "ec02145db6c1f8b0c0d21d8b5a04a610959b109a748790b1a473bffc2a39e111",
+ "agent_sha256": "497ab4c9e14fbdb5a15d0d6e296c48c87e91ac7d60cefd8cb53b198bd09adde3",
+ "relays": {
+  "sel751": {
+   "ip": "192.168.10.7",
+   "device": "devices/schweitzer_0030a7024ca2.json",
+   "rc": 0,
+   "stderr": "",
+   "pcaps": {
+    "out": {
+     "sha256": "7d006f76114c82d97a151a4640bdafa3d2d0dd3ddf63ad47821b50cd2271b85a",
+     "octets": 10096,
+     "tcpdump_stderr": "tcpdump: listening on enp59s0f0np0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n108 packets captured\n215 packets received by filter\n0 packets dropped by kernel\n"
+    },
+    "in": {
+     "sha256": "e21ce89db06e50f2a53a3eff961daef6a22d3b009d025cad6b2c4113274d1186",
+     "octets": 18574,
+     "tcpdump_stderr": "tcpdump: listening on enp59s0f0np0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n107 packets captured\n215 packets received by filter\n0 packets dropped by kernel\n"
+    }
+   },
+   "tcpdump_started": true
+  },
+  "sel787": {
+   "ip": "192.168.10.8",
+   "device": "devices/schweitzer_0030a7232fea.json",
+   "rc": 0,
+   "stderr": "",
+   "pcaps": {
+    "out": {
+     "sha256": "1819c24a7afda1b47bc28ed421c62235e89eb4115ba409286bc127f9e8c40ca9",
+     "octets": 10096,
+     "tcpdump_stderr": "tcpdump: listening on enp59s0f0np0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n108 packets captured\n215 packets received by filter\n0 packets dropped by kernel\n"
+    },
+    "in": {
+     "sha256": "de1df8a7783808ecdd6963d548cc24f4678799038b16539cf4987ef440476497",
+     "octets": 19140,
+     "tcpdump_stderr": "tcpdump: listening on enp59s0f0np0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n107 packets captured\n215 packets received by filter\n0 packets dropped by kernel\n"
+    }
+   },
+   "tcpdump_started": true
+  }
+ },
+ "ownership_before": {
+  "active": false,
+  "campaign_dir": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_cont_20261105_01/b13_two_relay_eval_cont_20261105_01",
+  "step_id": "e128_d20_r16",
+  "terminal_sha256": "1dee9fc203e269ff4027004f5ce502288feb80973cf297bfc891dfab34a065ef",
+  "unit": "dnp3-eval-b13_two_relay_eval_cont_20261105_01-f28d9704be11-step-e128_d20_r16.service",
+  "unsafe_restoration": false
+ },
+ "switch_program": {
+  "rc": 0,
+  "bf_switchd": "853372 /home/decps/Downloads/bf-sde-9.13.2/install/bin/bf_switchd --install-dir /home/decps/Downloads/bf-sde-9.13.2/install --conf-file /home/decps/Philip_repo/logs/bringup_20261005/case4_response_path_conf.json --init-mode=cold --status-port 7777"
+ },
+ "ownership_after": {
+  "active": false,
+  "campaign_dir": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_cont_20261105_01/b13_two_relay_eval_cont_20261105_01",
+  "step_id": "e128_d20_r16",
+  "terminal_sha256": "1dee9fc203e269ff4027004f5ce502288feb80973cf297bfc891dfab34a065ef",
+  "unit": "dnp3-eval-b13_two_relay_eval_cont_20261105_01-f28d9704be11-step-e128_d20_r16.service",
+  "unsafe_restoration": false
+ },
+ "finished": "2026-11-05T21:59:40-0500"
+}

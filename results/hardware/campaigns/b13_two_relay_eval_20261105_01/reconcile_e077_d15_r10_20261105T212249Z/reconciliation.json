@@ -1,0 +1,50 @@
+{
+  "at": 1793913769.5997202,
+  "bound_sha256": {
+    "config": "df96c937ca9ac06563465d08b1d8c31d6a9c6e9fd194cdf7dddeba334610c87e",
+    "original_restore_verify": "ebbcf006b83e71221cbe58095b78f6a2069b6942376a2cc096584a4bca09a9f7",
+    "ownership": "8d8ba1cedcf6fb6df2837fca8494b449fb3cbdbeddd9126970c7e2a02c6e3c4f",
+    "terminal": "b8e086a617135d5f28f1a6fdc66cf6007aba2c78aad0b02438ac64b2b61b8285"
+  },
+  "campaign_dir": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/b13_two_relay_eval_20261105_01",
+  "command": [
+    "/usr/bin/python3",
+    "/home/philip/Projects/DNP3/scripts/hardware/restore_verify.py",
+    "--config",
+    "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/configs/e077_d15_r10.json",
+    "--run-root",
+    "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/reconcile_e077_d15_r10_20261105T212249Z"
+  ],
+  "config": "/home/philip/Projects/DNP3/results/hardware/campaigns/b13_two_relay_eval_20261105_01/configs/e077_d15_r10.json",
+  "earlier_reverifies": {},
+  "fresh_restore_verify": "a9d6522289bfcd978ed3242a50e7ca7707c1c1f746b5af2732e602d91c942f01",
+  "original_failures": [
+    "tables differ from the pre-run snapshot: ['$PORT']"
+  ],
+  "rc": 0,
+  "restore_verify_tool": {
+    "last_commit": "b2634701dabcc2b7aa48c0c99e7ff1de2b2951f7 2026-10-28T10:00:51-04:00 Adopt the shallow current layout and record the c72 qualification evidence",
+    "path": "/home/philip/Projects/DNP3/scripts/hardware/restore_verify.py",
+    "rule_note": "comparison rules as committed; the original failed check may predate later rule commits (see last_commit)",
+    "sha256": "66520e537927facdc749e4045ec8dc7352a10a94b673a0f3a0e6c0b7908d28b2",
+    "stripped_statistics": [
+      "$COUNTER_SPEC_BYTES",
+      "$COUNTER_SPEC_PKTS",
+      "drop_count_bytes",
+      "drop_count_packets",
+      "guaranteed_min_usage_cells",
+      "shared_pool_usage_cells",
+      "usage_cells",
+      "watermark_cells"
+    ],
+    "uncommitted_changes": false,
+    "volatile_tables": [
+      "$PORT_STAT",
+      "log_tbl_counter",
+      "tbl_dbg_counter",
+      "tf1.log_tbl_counter"
+    ]
+  },
+  "result": "restoration verified afresh; ownership update follows (the clear is proven by reconciliation_sha256 in ownership.json)",
+  "step_id": "e077_d15_r10"
+}
