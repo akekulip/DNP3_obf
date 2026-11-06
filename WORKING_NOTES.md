@@ -575,7 +575,7 @@ and not the final"; do not stop agents.
     and results/analysis/split_answers/S2_<relay>_20261105_01.json; log s2.log.
 - Units running: dnp3-eval controller (_cont), `b13-post-run` (analysis after the run), `b13-s2` (split capture after the run).
 - Next offline (no frozen file edits before the run ends): O5 efficiency audit, O4 full-run resource review; O3 after O1.
-- 19:10 progress: HANDOVER.md top section rewritten for 5 Nov night (8c962d200).
+- Evening progress: HANDOVER.md top section rewritten for 5 Nov night (8c962d200).
   - O5 draft `docs/EFFICIENCY_REVIEW_20261106.md` (5e8e261ff, b906dcf73): p0 32-bit PHV 64/64 is the binding limit;
     SBO costs p0 42 SRAM / 6 W containers / 15 tables; only N has stage slack (10 placed vs depth 8); evidence storage
     860 MB = master.json 41% (each response hex x5, pretty-printed) + switch snapshots 40% (pre-run identical across
@@ -584,7 +584,7 @@ and not the final"; do not stop agents.
   - O4 draft `docs/FULL_RUN_RESOURCE_REVIEW_20261106.md`: measured block pace c72 READ+SBO 404.1 s vs b13 READ 400.8 s,
     so SBO ~3 s/block; bring-ups dominate; one-bring-up 7.5-8.6 h vs 14.4 h; SEL-787 SBO never run (smoke first).
   - split_answers.py now reuses dnp3_std.frame_length (d5eedf1eb, S1 unchanged).
-- 19:30 R (Philip: code review + cut inefficiencies BEFORE the two-relay READ+SBO run) added to the plan as a required
+- R (Philip: code review + cut inefficiencies BEFORE the two-relay READ+SBO run) added to the plan as a required
   gate (6ac405e76). R1 `docs/CODE_REVIEW_20261106.md` (88efb03b3, f55ef5ad7):
   - b13 already carries SBO and gates; what is missing is headroom (p0 32-bit PHV 64/64).
   - SBO's p0 cost = 7 x 32-bit identity-compare inputs + decoy_on/off (b14 derivation). Options keeping SBO: A hash
