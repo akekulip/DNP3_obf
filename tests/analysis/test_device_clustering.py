@@ -74,3 +74,20 @@ def test_formby_metrics_match_eqs_2_to_4():
     assert per['A'] == dict(accuracy=0.75, precision=1.0, recall=pytest.approx(2 / 3))
     assert per['B'] == dict(accuracy=0.75, precision=0.5, recall=1.0)
     assert summary['precision'] == dict(average=0.75, minimum=0.5)
+
+
+POOLED = ROOT / 'results/analysis/b13_eval/rows_pooled/rows.csv'      # b13 two-relay evaluation, hardware rows
+
+
+@pytest.mark.skipif(not POOLED.is_file(), reason='b13 pooled rows absent')
+def test_arm_keeps_only_that_arms_windows_and_no_arm_is_unchanged(tmp_path):
+    import json
+    import eval_common
+    devices = eval_common.rows_by_device(eval_common.load_rows(POOLED, combined=True))
+    assert dc.main(['--rows', str(POOLED), '--arm', 'off', '--k', '8', '--output', str(tmp_path / 'off')]) == 0
+    off = json.loads((tmp_path / 'off/device_clustering.json').read_text())
+    expected = dc.run({d: [r for r in rows if r['arm'] == 'off'] for d, rows in devices.items()}, ks=(8,))
+    assert off['arm'] == 'off' and off['results'] == expected['results']
+    assert dc.main(['--rows', str(POOLED), '--k', '8', '--output', str(tmp_path / 'all')]) == 0
+    every = json.loads((tmp_path / 'all/device_clustering.json').read_text())
+    assert 'arm' not in every and every['results'] == dc.run(devices, ks=(8,))['results']

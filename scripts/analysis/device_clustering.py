@@ -111,6 +111,7 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--k', type=int, nargs='+', default=list(KS))
     parser.add_argument('--feature', choices=device_fingerprint.FEATURES, default='clrt_ms')
+    parser.add_argument('--arm', help='cluster only this arm\'s rows (default: every arm)')
     args = parser.parse_args(argv)
     if args.rows is not None:
         devices = eval_common.rows_by_device(eval_common.load_rows(args.rows, combined=True))
@@ -123,7 +124,11 @@ def main(argv=None):
         devices = {name: eval_common.load_rows(path) for name, path in paths.items()}
         inputs = {name: dict(path=path, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest())
                   for name, path in paths.items()}
+    if args.arm:
+        devices = {name: [r for r in rows if r['arm'] == args.arm] for name, rows in devices.items()}
     report = run(devices, ks=tuple(args.k), feature=args.feature)
+    if args.arm:
+        report['arm'] = args.arm
     report['inputs'] = inputs
     report['command'] = list(sys.argv[1:] if argv is None else argv)
     args.output.mkdir(parents=True, exist_ok=False)
