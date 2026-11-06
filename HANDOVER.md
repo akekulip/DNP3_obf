@@ -5,7 +5,7 @@ WORKING_NOTES.md (newest sections first: "OVERNIGHT 5-6 Nov", "STOP 5 Nov 15:43"
 Origin (`akekulip/DNP3_obf`) still holds `main` at `182e13625`; local `main` is 79 commits ahead, not pushed. Push only
 when Philip asks.
 
-## State (5 Nov, about 19:10)
+## State (5 Nov, evening)
 
 - **Build:** b13 is the current build (`results/analysis/stage_cut/current_build.json`): `p4/response_only.p4`
   SHA-256 `2fcc678c...`, in-place 17-driver model gate passed (`results/builds/b13/model_summary_v3.json`). READ only,
