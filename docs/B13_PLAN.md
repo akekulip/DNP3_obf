@@ -299,7 +299,7 @@ If a relay never uses more than one TCP packet, questions 5-6 are reported as no
   guarded points {1,3}), measured against compile headroom.
 - Output: `docs/FULL_RUN_RESOURCE_REVIEW_20261106.md` with options, hours and the decisions only Philip can take.
 
-**O5. Efficiency and refactoring audit, then safe cuts.**
+**O5. Efficiency and refactoring audit (feeds R1 below).**
 - Data plane (compile reports only, offline): stages, PHV, match-action tables, SRAM, TCAM, action data and parser
   states per pipe for b13 and the b14 probe; the largest consumers, dead or duplicated tables and fields, and what each
   cut saves. Candidate cuts are compiled as probes under results/builds/; none is loaded on the switch or replaces b13.
@@ -311,7 +311,34 @@ If a relay never uses more than one TCP packet, questions 5-6 are reported as no
   deleted or rewritten.
 - Output: `docs/EFFICIENCY_REVIEW_20261106.md` with measured savings and what was changed.
 
+**R. Code review and resource reduction: a REQUIRED gate before the two-relay READ + SBO run (Philip, 5 Nov).**
+Fact first: b13 already compiles and gates with the SBO path, but p0 has no free 32-bit PHV container (64/64) and
+N carries 2 stages of placement crowding (docs/EFFICIENCY_REVIEW_20261106.md). The two-relay READ + SBO run waits
+for a leaner build with stated headroom. O5's draft is R1's input.
+- **R1 Code review** (`docs/CODE_REVIEW_20261106.md`, findings with file:line):
+  - P4 (b13 source): per control, every table, action, register and metadata field: used or dead; declared size
+    against rows installed; what fills p0's 64 32-bit containers; keyless single-action tables; computations repeated
+    across N, E, x and T; dead pragmas and deprecated calls (57 compiler warnings).
+  - Control plane and harness: installer rows, campaign bring-ups (97.5% of block time), recorders (master.json and
+    switch snapshots are 81% of evidence storage), duplicated helpers.
+- **R2 Cut probes:** each candidate cut compiled alone, offline (bf-p4c 9.13.2), under `results/builds/b15_probe_*`,
+  measured with `scripts/devices/b14_resource_compare.py` and `lin/resource_inventory.py`; a cut is kept only if it
+  compiles and frees something measurable.
+- **R3 Candidate b15** = b13 + the kept cuts, READ for both relays plus SBO. Written as a new file while `_cont` runs
+  (`p4/response_only.p4` is bound by its freeze), moved into `p4/response_only.p4` after it ends, packaged as in
+  `results/builds/b13/PACKAGING.md`. Acceptance: stages no more than b13 (p0 10/9, p1 7/4); PHV, SRAM and TCAM no
+  more than b13, with the freed amounts stated, at least one free 32-bit container in p0; both relays' READ images and
+  the SBO image byte-identical to b13's on the model; all four arms.
+- **R4 Model gate:** in-place 17-driver gate on b15, `model_summary --enforce`; whether the SBO drivers cover the
+  SEL-787's SBO bytes is checked, and a gap is stated, not hidden.
+- **R5 Harness:** lean recorders (compact master.json, snapshots stored once by content hash), each with tests,
+  landing between campaigns; a two-relay READ + SBO matrix definition with dry runs.
+- **R6 Hardware, Philip's go only:** a native SBO smoke on the SEL-787 (points {1,3}), then the two-relay READ + SBO
+  run (one bring-up per block if Philip approves RST close).
+- Tonight: R1 and R2 now; R3 and the start of R4 after `_cont` ends; R5 where it does not touch a frozen file.
+
 **O6. Morning report.** One page for Philip: what finished, each answer with its evidence, what failed or was skipped
 and why, and the decisions waiting for him. WORKING_NOTES carries the progress through the night.
 
-Order: O1 and O2 first (they hold the hardware), then O3, O4 and O5 offline, then O6.
+Order: O1 and O2 first (they hold the hardware); R1-R2 now, offline; R3-R4 after `_cont` ends; O3 and O4
+offline in between; O6 last. No two-relay READ + SBO run before R4 passes and Philip says go.
