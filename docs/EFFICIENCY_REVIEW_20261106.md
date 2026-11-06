@@ -29,9 +29,10 @@ What it says:
 
 ## 1c. Compiler warnings (results/builds/b13/compile_local/compile.log: 57; grouped in results/analysis/efficiency_20261106/b13_compile_warnings.txt)
 
-- Dead pragmas, "No matching PHV field in the pipe ... Ignoring pragma": `hdr.tcp.checksum.$deparse_updated_csum_*`
-  (4), `md.clone_ses` (3), `m.in_rb*`, `m.expected_work_phase`, `hdr.event.phase`, `hdr.event.code` (2 each). The
-  compiler ignores them; they are source to delete, with no resource effect expected.
+- "No matching PHV field in the pipe ... Ignoring pragma" (14 fields): CORRECTED 5 Nov 19:20 — not dead. A pragma
+  applies to the whole program; each of the 14 fields is ignored in exactly one pipe (the one that lacks it) and
+  still applies in the other (`md.clone_ses`, `m.in_rb0` and the TCP checksum field in p0 only; the other 11 in p1
+  only). None is ignored in both pipes, so there is nothing to delete.
 - 6 uses of the deprecated `checksum.get()` (the compiler names `subtract_all_and_deposit` as the replacement).
 - Any P4 edit makes a new build that needs its own model gate before hardware, so these are listed, not applied.
 

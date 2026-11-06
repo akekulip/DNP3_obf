@@ -49,8 +49,9 @@ depth. Stages are not the limit for READ + SBO; they matter only if a later feat
 
 ## Finding 4 — source hygiene (57 compiler warnings; results/analysis/efficiency_20261106/b13_compile_warnings.txt)
 
-Dead pragmas on fields with no PHV allocation in that pipe, 6 deprecated `checksum.get()` calls, table keys with
-slices the compiler widens. Cleanup only; no resource change expected.
+The 14 "Ignoring pragma" warnings are per pipe: each field is ignored only in the pipe that lacks it and the
+pragma still applies in the other, so none is dead (checked 19:20; an earlier draft called them dead, wrongly).
+What remains: 6 deprecated `checksum.get()` calls and table keys with slices the compiler widens. Cleanup only.
 
 ## Finding 5 — harness and storage (docs/EFFICIENCY_REVIEW_20261106.md sections 2 and 3)
 
@@ -61,6 +62,6 @@ in 7 copies, several of them deliberately independent.
 
 | probe | cut | expected | status |
 |---|---|---|---|
-| b15_probe_hygiene | Finding 4 dead pragmas removed | no resource change | to run |
+| (dropped) | Finding 4 has no dead pragma to remove | - | none to run |
 | b15_probe_overlay | Option C pragmas | fewer p0 32-bit containers, no behaviour change | to run |
 | b15_probe_hash_identity | Option A | frees most SBO compare containers | design first; Philip decides |
