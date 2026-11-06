@@ -56,6 +56,12 @@ after piece 1) and another pure ACK after piece 2 (20 of 20). Consequences:
 equals piece 1's plus 292 in every split response (example SEL-751 S2 `in.pcap` packets 7 and 8: 1801433207 and
 1801433499). Consecutive responses advance the same way (S1 example: 2044264048, then 2044264341 = + 293).
 
+## Figure
+
+`results/analysis/b13_eval/figures/fig_split_timeline.pdf` (`scripts/analysis/fig_b13_split_clrt.py`): per relay, the
+large response with the median inter-piece gap, in ms after the READ: request, the relay's ACK, piece 1 (292), the
+master's ACK, piece 2 (55 / 77).
+
 ## What it means
 
 - Our padding already does what a two-frame response needs, but inside one packet, so the timing defence releases the

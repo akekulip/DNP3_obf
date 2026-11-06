@@ -62,6 +62,13 @@ holding a first-request retransmission (`ack_ms` / `rt_ms` up to about 220 ms ag
 the two components, the failure noted on the native data on 4 Nov. The supervised observer (F4-F6) is the test that
 shows the defence for this pair.
 
+## Figure
+
+`results/analysis/b13_eval/figures/fig_clrt_ecdf.pdf` (`scripts/analysis/fig_b13_split_clrt.py`): each relay's CLRT
+distribution over all READs at D = 20 ms (1,040 per relay), (a) off arm, x cut at 12 ms where the curves reach about
+0.97; (b) timing_only, 18-23 ms, with about 1% of READs below 18 ms (the known spread about D, cause unverified).
+Undefended the two curves differ; under timing they coincide.
+
 ## Evidence
 
 Blocks and campaigns: `67789e18b` (`_01`), `c80a42f8f` (`_cont`, S2 captures). Analysis: `41745b1ec`
