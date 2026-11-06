@@ -615,7 +615,9 @@ and not the final"; do not stop agents.
 - R2/R3: no b15 built: no behaviour-preserving, measurable data-plane cut (docs/CODE_REVIEW_20261106.md status);
   options A/B (SBO identity hash / pipe 1) wait for Philip.
 - Cost sweep rerun on all 76 `_01` blocks -> results/analysis/two_device_design/cost_sweep_20261106 (running).
-- Next: O6 morning report (docs/MORNING_REPORT_20261106.md).
+- O6 DONE: docs/MORNING_REPORT_20261106.md (7570ce072). Also: secondary strata by read class (d33f34f54: CLRT
+  defended in both classes; ack_ms family-wise significant in 4 of 16 cells, 0.80-0.84) and two figures for Monday
+  (297879026: fig_split_timeline, fig_clrt_ecdf). Overnight plan complete; decisions wait for Philip (morning report).
 
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z

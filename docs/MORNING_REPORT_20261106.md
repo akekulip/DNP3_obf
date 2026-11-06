@@ -9,6 +9,8 @@
 | O3 classification and clustering | supervised observer on CLRT, ACK delay and request-to-response; Formby GMM per arm separates nothing, even undefended (retransmission outliers dominate the fit) | results/analysis/b13_eval/ |
 | R1 code review | p0 has no free 32-bit PHV container; SBO's p0 cost is its identity compares; no cut found that is both behaviour-preserving and measurable | docs/CODE_REVIEW_20261106.md |
 | R5 storage | master.json 90% smaller from the next campaign on, checker verdicts identical on a real trial | 5d7ab3c7a |
+| Figures | split timeline per relay; CLRT distributions undefended vs timing at D = 20 ms | results/analysis/b13_eval/figures/ |
+| Secondary strata | READ:mixed / READ:integrity: CLRT still defended; ACK delay names the relay at 0.80-0.84 in 4 of 16 cells | docs/HW_RESULTS_b13_eval_20261105.md |
 | O4 cost | 390.5 s of every 400.8 s block is bring-up and teardown (76 blocks); SBO adds about 3 s | docs/FULL_RUN_RESOURCE_REVIEW_20261106.md |
 
 ## Dr. Lin's split questions, in one line each
