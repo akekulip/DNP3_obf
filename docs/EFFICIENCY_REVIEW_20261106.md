@@ -56,6 +56,15 @@ What it says:
   block. To be sized exactly before any change to the recorders (vision_run.py, restore_verify.py and campaign_base.py
   are bound by every campaign freeze, so a change lands between campaigns, with tests).
 
+### 2a. R5 change, ready for after the campaign (both files are freeze-bound until `_cont` ends)
+
+- `scripts/hardware/vision_run.py:158` writes master.json with `indent=2`; write it compact.
+- Five record fields have no reader outside their writer `scripts/hardware/active_harness/session.py` (grep of
+  scripts/ and lin/, 19:50; no test reads them): `request_frames_hex`, `response_frames_hex`,
+  `received_frames_hex`, `received_wire_hex`, `response_objects`. Stop writing them. The four read by checkers
+  (`request_wire_hex`, `request_app_hex`, `response_wire_hex`, `response_app_hex`) stay.
+- Check: on real trials, relay_check and standards on a slimmed master.json give verdicts identical to the original.
+
 ## 2b. Disk outside git (du, 5 Nov 19:10)
 
 | area | size | largest parts |
