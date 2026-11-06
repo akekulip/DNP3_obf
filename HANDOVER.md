@@ -1,39 +1,36 @@
-# Current handover (2026-11-05, night)
+# Current handover (2026-11-06, morning)
 
-Read PLAN.md for scope and rules, docs/B13_PLAN.md for the b13 work and tonight's plan ("Overnight plan" O1-O6), and
-WORKING_NOTES.md (newest sections first: "OVERNIGHT 5-6 Nov", "STOP 5 Nov 15:43", "HANDOFF 5 Nov") for the journal.
-Origin (`akekulip/DNP3_obf`) still holds `main` at `182e13625`; local `main` is 79 commits ahead, not pushed. Push only
-when Philip asks.
+Read PLAN.md for scope and rules, docs/MORNING_REPORT_20261106.md for the night's outcome and decisions, docs/B13_PLAN.md
+for the b13 plan, and WORKING_NOTES.md (chronological; newest sections last) for the journal. Origin (`akekulip/DNP3_obf`) still holds
+`main` at `182e13625`; local `main` is 118 commits ahead, not pushed. Push only when Philip asks.
 
-## State (5 Nov, evening)
+## State (6 Nov, morning)
 
-- **Build:** b13 is the current build (`results/analysis/stage_cut/current_build.json`): `p4/response_only.p4`
-  SHA-256 `2fcc678c...`, in-place 17-driver model gate passed (`results/builds/b13/model_summary_v3.json`). READ only,
-  both relays: SEL-751 (192.168.10.7) and SEL-787 (192.168.10.8), per-device prefix images. Stages p0 10/9, p1 7/4.
-- **Evaluation `_01`** (`b13_two_relay_eval_20261105_01`, 128 blocks planned): stopped after block 77 (restore check:
-  switch lane 15/2 down after the block, not on the experiment path; Vision then powered off). 76 blocks completed,
-  e077's trials ran rc 0. Evidence committed (`67789e18b`). A stopped campaign is terminal.
-- **Recovery (Philip at the rack):** Vision rebooted; its VEPA namespaces rebuilt with Vision's
-  `/home/decps/pad58b_20261011/vepa_namespaces.py` (= committed `d3d2fe634`); the ns_vepa_b route rewritten to its
-  recorded form; cables 2 and 3 of the cage-15 breakout in Vision's two SFPs, 1 and 4 unplugged (cable n = lane
-  15/(n-1)). The reconcile of e077 then passed and cleared the flag (16:22).
-- **Continuation `_cont`** (`b13_two_relay_eval_cont_20261105_01`, blocks e079-e128, definition `b6124f8b4`): running
-  since 16:22, no failures; ends about 22:00. Watch: `watch -n 30 /usr/bin/python3
-  ~/Projects/DNP3/results/lin_runs/watch_b13_cont.py`.
-- **Armed units (systemd --user, survive the session):** `b13-post-run` (analysis of both campaigns after `_cont`
-  ends, into `results/analysis/b13_eval/`), `b13-s2` (the split capture S2 after `_cont` ends). Logs in
-  `results/lin_runs/b13_cont_launch/`.
-- **Dr. Lin's split questions (for Monday):** questions, tests and falsifiers in docs/B13_PLAN.md. Evidence rule
-  (Philip): real relays and hardware captures only.
-  - S1 done (`486f85b97`): 19,760 `_01` READ responses, every one one TCP packet; padded 293 = 202+91, 294 = 160+134
-    (SEL-751) / 154+140 (SEL-787), one application fragment across both frames.
-  - S2 (each relay's own large READ, predicted 292+55 / 292+77 link frames) runs after `_cont`
-    (`scripts/devices/split_probe.py`, `6d9616cd1`). Answers go to `docs/SPLIT_ANSWERS_20261105.md`.
-- **Night results (5 Nov):** `_cont` finished 50/50; results in docs/HW_RESULTS_b13_eval_20261105.md (CLRT defence
-  holds on both relays: F5 not falsified, F6 within 0.05 of chance; ACK-delay residual remains), split answers in
-  docs/SPLIT_ANSWERS_20261105.md (relays split >292-octet responses into two TCP packets; our padding keeps one).
-- **Decisions waiting for Philip:** ACK-delay rule R (`docs/ACK_DELAY_DESIGN_20261105.md`); RST close and arm order
-  for the one-bring-up design (`docs/ONE_BRINGUP_DESIGN_20261105.md`); b14 (no SBO) on the model.
+- **Build:** b13 is the current build (`results/analysis/stage_cut/current_build.json`; source `2fcc678c...`, in-place
+  17-driver model gate passed). READ only, SEL-751 (192.168.10.7) and SEL-787 (192.168.10.8), per-device prefix images.
+- **Evaluation done** (docs/HW_RESULTS_b13_eval_20261105.md): `_01` 76 blocks (stopped at block 77 on an unrelated
+  switch lane; recovered at the rack) + `_cont` 50/50 = 126 blocks, 63 relay pairs, 32,760 READs.
+  - CLRT defence holds on both relays: F5 not falsified (smallest family-wise p 0.396), F6 within 0.05 of chance
+    (0.482 / 0.492), F4 control passes (off arm 0.69-0.85); F1 and F3 hold.
+  - Open residuals: ACK delay (per read class it names the relay at 0.80-0.84 in 4 of 16 defended cells, family-wise
+    p 0.006-0.019); IP DF (F2: clear on the SEL-751, set on the SEL-787).
+- **Dr. Lin's split questions** (docs/SPLIT_ANSWERS_20261105.md, relay pcaps only): our padding above 292 octets =
+  two link frames in one TCP packet; each relay's own large READ = two TCP packets (292+55 / 292+77), gap median
+  0.677 / 0.528 ms, each piece ACKed, contiguous sequence numbers; CLRT ends at the last piece. Figures in
+  `results/analysis/b13_eval/figures/`.
+- **Efficiency (R):** docs/CODE_REVIEW_20261106.md, docs/EFFICIENCY_REVIEW_20261106.md,
+  docs/FULL_RUN_RESOURCE_REVIEW_20261106.md. master.json now 90% smaller (`5d7ab3c7a`, identical checker verdicts).
+  No behaviour-preserving data-plane cut found; bring-ups are 390.5 s of every 400.8 s block.
+- **b15 candidate** (b13 + IPv4 DF set on every relay-to-master packet; `3e63a2cf1`, test `1d437fa51`): compiles with
+  b13's stages and 32-bit PHV (+1 PHV container, table, gateway). Its model gate was refused before any driver:
+  `scripts/model/action_observations.json` pins b13's source sha (results/builds/b15/PACKAGING.md step 3).
+- **Testbed:** no campaign or unit running; ownership inactive, unsafe_restoration false; Vision rebuilt after its
+  reboot (namespaces via `/home/decps/pad58b_20261011/vepa_namespaces.py`, then the ns_vepa_b route as a user route);
+  cage-15 breakout: cable n = lane 15/(n-1), Vision on cables 2 (master, 15/1) and 3 (15/2).
+- **Decisions waiting for Philip** (docs/MORNING_REPORT_20261106.md): (1) ACK-delay rule R; (2) one bring-up per
+  block (RST close, arm order); (3) p0 headroom with SBO kept, option A or B; (4) native SBO smoke on the SEL-787 before
+  any READ + SBO run; (5) switch snapshot de-duplication; (6) gating b15 (re-pin the observation map and rerun b13's and
+  b15's gates, or a per-package map).
 
 # Previous handover (2026-11-04, evening; superseded where the section above differs)
 

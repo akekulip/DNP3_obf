@@ -631,6 +631,17 @@ and not the final"; do not stop agents.
   where a mismatch could show. If a driver fails on DF, stop: fixing expectations edits the c72/b13 gate closures.
 - Rule R (ACK delay) not implemented: Philip's decision (reintroduces the request anchor).
 
+## CURRENT STATE 6 Nov morning (resume here)
+
+- Overnight plan O1-O6 complete; summary docs/MORNING_REPORT_20261106.md; state in HANDOVER.md (top section).
+- Results: docs/HW_RESULTS_b13_eval_20261105.md (CLRT defence holds on both relays), docs/SPLIT_ANSWERS_20261105.md
+  (Dr. Lin's questions, relay pcaps), figures results/analysis/b13_eval/figures/.
+- Open residuals: ACK delay (rule R, Philip) and DF (b15 built and tested, `3e63a2cf1`/`1d437fa51`; its model gate needs
+  the observation map re-pinned, which invalidates b13's gate -> Philip).
+- Nothing running; testbed free and safe; nothing pushed (origin main 182e13625).
+- Waiting for Philip: the six decisions in the morning report. Do not start hardware, edit gate-closure files or change
+  the current build before he decides.
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
