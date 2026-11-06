@@ -564,6 +564,18 @@ and not the final"; do not stop agents.
     results/analysis/b13_eval/{rows_01,rows_cont,rows_pooled,qualification_*,fingerprint_*,perm_*}; log
     results/lin_runs/b13_cont_launch/post_run.log. Then: review, write docs/HW_RESULTS_b13_eval_<date>.md, commit.
 
+## OVERNIGHT 5-6 Nov (Philip: "I will leave you to run overnight") -- plan: docs/B13_PLAN.md "Overnight plan" O1-O6
+
+- Split questions (S1-S2, evidence rule: real relays and hardware captures only; no software-endpoint or synthetic pcap):
+  - S1 DONE (486f85b97): `scripts/analysis/split_answers.py --trials` on all 304 `_01` trials ->
+    `results/analysis/split_answers/S1_eval_20261105_01.json`: 19,760 READ responses, every one ONE TCP packet; padded
+    293 = 202+91 (both), 294 = 160+134 (.7) / 154+140 (.8), one application fragment (FIR..FIN) across both frames.
+  - S2 driver `scripts/devices/split_probe.py` (6d9616cd1); unit `b13-s2` (results/lin_runs/b13_cont_launch/
+    s2_after_eval.sh) runs it after the continuation ends -> results/hardware/split/s2_20261105_01/<relay>/{in,out}.pcap
+    and results/analysis/split_answers/S2_<relay>_20261105_01.json; log s2.log.
+- Units running: dnp3-eval controller (_cont), `b13-post-run` (analysis after the run), `b13-s2` (split capture after the run).
+- Next offline (no frozen file edits before the run ends): O5 efficiency audit, O4 full-run resource review; O3 after O1.
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
