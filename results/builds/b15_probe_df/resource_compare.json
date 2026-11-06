@@ -1,0 +1,804 @@
+{
+ "b13": {
+  "p0": {
+   "stages": 10,
+   "stages_ingress": 10,
+   "stages_egress": 9,
+   "critical_path": 9,
+   "mau_totals": {
+    "Exact Match Input xbar": 482,
+    "Ternary Match Input xbar": 272,
+    "Hash Bit": 1031,
+    "Hash Dist Unit": 22,
+    "Gateway": 49,
+    "SRAM": 168,
+    "Map RAM": 38,
+    "TCAM": 73,
+    "VLIW Instr": 111,
+    "Meter ALU": 19,
+    "Logical TableID": 94
+   },
+   "per_stage": {
+    "Hash Dist Unit": [
+     3,
+     6,
+     5,
+     1,
+     1,
+     0,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Meter ALU": [
+     1,
+     1,
+     3,
+     1,
+     3,
+     1,
+     2,
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    "SRAM": [
+     14,
+     24,
+     34,
+     30,
+     10,
+     10,
+     7,
+     22,
+     14,
+     3,
+     0,
+     0
+    ],
+    "TCAM": [
+     7,
+     10,
+     3,
+     6,
+     6,
+     4,
+     9,
+     9,
+     9,
+     10,
+     0,
+     0
+    ]
+   },
+   "phv": {
+    "8b": {
+     "containers": 28,
+     "percent": 43.8,
+     "bits": 187,
+     "bits_ingress": 105,
+     "bits_egress": 82
+    },
+    "16b": {
+     "containers": 30,
+     "percent": 31.2,
+     "bits": 453,
+     "bits_ingress": 315,
+     "bits_egress": 138
+    },
+    "32b": {
+     "containers": 64,
+     "percent": 100.0,
+     "bits": 2020,
+     "bits_ingress": 1284,
+     "bits_egress": 736
+    },
+    "all": {
+     "containers": 122,
+     "percent": 54.5,
+     "bits": 2660,
+     "bits_ingress": 1704,
+     "bits_egress": 956
+    },
+    "tagalong_collections": {
+     "0": "E",
+     "1": "I",
+     "2": "E",
+     "3": "I",
+     "4": "E",
+     "5": "-",
+     "6": "-",
+     "7": "-"
+    },
+    "tagalong_containers_8_16_32": [
+     9,
+     21,
+     17
+    ],
+    "containers_by_gress": {
+     "I": {
+      "B": 15,
+      "H": 21,
+      "W": 41,
+      "TB": 2,
+      "TH": 9,
+      "TW": 8
+     },
+     "E": {
+      "B": 13,
+      "H": 9,
+      "W": 23,
+      "TB": 7,
+      "TH": 12,
+      "TW": 9
+     }
+    }
+   },
+   "per_gress": {
+    "egress": {
+     "logical": 37,
+     "sram": 54,
+     "tcam": 30,
+     "hash_dist": 16,
+     "salu": 8
+    },
+    "ingress": {
+     "logical": 57,
+     "sram": 114,
+     "tcam": 43,
+     "salu": 11,
+     "hash_dist": 6
+    }
+   },
+   "stateful_users": {
+    "ingress": [
+     "n_Ingress.application_state",
+     "n_Ingress.client",
+     "n_Ingress.counter",
+     "n_Ingress.epoch",
+     "n_Ingress.owner",
+     "n_Ingress.pair_native_end_server_start",
+     "n_Ingress.pair_real_links_native_start",
+     "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+     "n_Ingress.retry_epoch",
+     "n_Ingress.server",
+     "n_Ingress.work.work"
+    ],
+    "egress": [
+     "r_Egress.acct",
+     "r_Egress.epoch",
+     "r_Egress.front",
+     "r_Egress.img_end",
+     "r_Egress.img_start",
+     "r_Egress.img_wend",
+     "r_Egress.master_isn",
+     "r_Egress.mode"
+    ]
+   },
+   "per_gress_check": {
+    "SRAM": {
+     "per_gress_sum": 168,
+     "totals_row": 168,
+     "ok": true
+    },
+    "TCAM": {
+     "per_gress_sum": 73,
+     "totals_row": 73,
+     "ok": true
+    },
+    "Hash Dist Unit": {
+     "per_gress_sum": 22,
+     "totals_row": 22,
+     "ok": true
+    },
+    "Meter ALU": {
+     "per_gress_sum": 19,
+     "totals_row": 19,
+     "ok": true
+    },
+    "Logical TableID": {
+     "per_gress_sum": 94,
+     "totals_row": 94,
+     "ok": true
+    }
+   }
+  },
+  "p1": {
+   "stages": 7,
+   "stages_ingress": 7,
+   "stages_egress": 4,
+   "critical_path": 7,
+   "mau_totals": {
+    "Exact Match Input xbar": 193,
+    "Ternary Match Input xbar": 140,
+    "Hash Bit": 292,
+    "Hash Dist Unit": 9,
+    "Gateway": 24,
+    "SRAM": 52,
+    "Map RAM": 14,
+    "TCAM": 33,
+    "VLIW Instr": 46,
+    "Meter ALU": 7,
+    "Logical TableID": 43
+   },
+   "per_stage": {
+    "Hash Dist Unit": [
+     6,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Meter ALU": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "SRAM": [
+     8,
+     19,
+     8,
+     4,
+     6,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TCAM": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     14,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "phv": {
+    "8b": {
+     "containers": 23,
+     "percent": 35.9,
+     "bits": 174,
+     "bits_ingress": 64,
+     "bits_egress": 110
+    },
+    "16b": {
+     "containers": 48,
+     "percent": 50.0,
+     "bits": 733,
+     "bits_ingress": 198,
+     "bits_egress": 535
+    },
+    "32b": {
+     "containers": 36,
+     "percent": 56.2,
+     "bits": 1141,
+     "bits_ingress": 480,
+     "bits_egress": 661
+    },
+    "all": {
+     "containers": 107,
+     "percent": 47.8,
+     "bits": 2048,
+     "bits_ingress": 742,
+     "bits_egress": 1306
+    },
+    "tagalong_collections": {
+     "0": "E",
+     "1": "I",
+     "2": "E",
+     "3": "E",
+     "4": "-",
+     "5": "-",
+     "6": "-",
+     "7": "-"
+    },
+    "tagalong_containers_8_16_32": [
+     10,
+     21,
+     14
+    ],
+    "containers_by_gress": {
+     "I": {
+      "B": 9,
+      "H": 14,
+      "W": 15,
+      "TB": 2,
+      "TH": 3,
+      "TW": 3
+     },
+     "E": {
+      "B": 14,
+      "H": 34,
+      "W": 21,
+      "TB": 8,
+      "TH": 18,
+      "TW": 11
+     }
+    }
+   },
+   "per_gress": {
+    "egress": {
+     "logical": 20,
+     "sram": 26,
+     "hash_dist": 9
+    },
+    "ingress": {
+     "logical": 23,
+     "sram": 26,
+     "tcam": 33,
+     "salu": 7
+    }
+   },
+   "stateful_users": {
+    "ingress": [
+     "t_Ingress.ack_commit_at_reg",
+     "t_Ingress.ack_commit_gen_reg",
+     "t_Ingress.ack_done_reg",
+     "t_Ingress.child_seen0_reg",
+     "t_Ingress.cur_epoch_reg",
+     "t_Ingress.gen_alloc_reg",
+     "t_Ingress.resp_done_reg"
+    ]
+   },
+   "per_gress_check": {
+    "SRAM": {
+     "per_gress_sum": 52,
+     "totals_row": 52,
+     "ok": true
+    },
+    "TCAM": {
+     "per_gress_sum": 33,
+     "totals_row": 33,
+     "ok": true
+    },
+    "Hash Dist Unit": {
+     "per_gress_sum": 9,
+     "totals_row": 9,
+     "ok": true
+    },
+    "Meter ALU": {
+     "per_gress_sum": 7,
+     "totals_row": 7,
+     "ok": true
+    },
+    "Logical TableID": {
+     "per_gress_sum": 43,
+     "totals_row": 43,
+     "ok": true
+    }
+   }
+  }
+ },
+ "b15_df": {
+  "p0": {
+   "stages": 10,
+   "stages_ingress": 10,
+   "stages_egress": 9,
+   "critical_path": 9,
+   "mau_totals": {
+    "Exact Match Input xbar": 484,
+    "Ternary Match Input xbar": 269,
+    "Hash Bit": 1031,
+    "Hash Dist Unit": 22,
+    "Gateway": 50,
+    "SRAM": 168,
+    "Map RAM": 38,
+    "TCAM": 73,
+    "VLIW Instr": 110,
+    "Meter ALU": 19,
+    "Logical TableID": 95
+   },
+   "per_stage": {
+    "Hash Dist Unit": [
+     3,
+     6,
+     5,
+     1,
+     1,
+     0,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Meter ALU": [
+     1,
+     1,
+     3,
+     1,
+     3,
+     1,
+     2,
+     4,
+     3,
+     0,
+     0,
+     0
+    ],
+    "SRAM": [
+     14,
+     24,
+     34,
+     30,
+     10,
+     10,
+     7,
+     22,
+     14,
+     3,
+     0,
+     0
+    ],
+    "TCAM": [
+     7,
+     10,
+     3,
+     6,
+     6,
+     4,
+     9,
+     9,
+     9,
+     10,
+     0,
+     0
+    ]
+   },
+   "phv": {
+    "8b": {
+     "containers": 29,
+     "percent": 45.3,
+     "bits": 193,
+     "bits_ingress": 105,
+     "bits_egress": 88
+    },
+    "16b": {
+     "containers": 30,
+     "percent": 31.2,
+     "bits": 455,
+     "bits_ingress": 315,
+     "bits_egress": 140
+    },
+    "32b": {
+     "containers": 64,
+     "percent": 100.0,
+     "bits": 2020,
+     "bits_ingress": 1284,
+     "bits_egress": 736
+    },
+    "all": {
+     "containers": 123,
+     "percent": 54.9,
+     "bits": 2668,
+     "bits_ingress": 1704,
+     "bits_egress": 964
+    },
+    "tagalong_collections": {
+     "0": "E",
+     "1": "I",
+     "2": "E",
+     "3": "I",
+     "4": "E",
+     "5": "-",
+     "6": "-",
+     "7": "-"
+    },
+    "tagalong_containers_8_16_32": [
+     10,
+     21,
+     17
+    ],
+    "containers_by_gress": {
+     "I": {
+      "B": 15,
+      "H": 21,
+      "W": 41,
+      "TB": 2,
+      "TH": 9,
+      "TW": 8
+     },
+     "E": {
+      "B": 14,
+      "H": 9,
+      "W": 23,
+      "TB": 8,
+      "TH": 12,
+      "TW": 9
+     }
+    }
+   },
+   "per_gress": {
+    "egress": {
+     "logical": 38,
+     "sram": 54,
+     "tcam": 30,
+     "hash_dist": 16,
+     "salu": 8
+    },
+    "ingress": {
+     "logical": 57,
+     "sram": 114,
+     "tcam": 43,
+     "salu": 11,
+     "hash_dist": 6
+    }
+   },
+   "stateful_users": {
+    "ingress": [
+     "n_Ingress.application_state",
+     "n_Ingress.client",
+     "n_Ingress.counter",
+     "n_Ingress.epoch",
+     "n_Ingress.owner",
+     "n_Ingress.pair_native_end_server_start",
+     "n_Ingress.pair_real_links_native_start",
+     "n_Ingress.pair_real_tcp_dst_real_tcp_ports",
+     "n_Ingress.retry_epoch",
+     "n_Ingress.server",
+     "n_Ingress.work.work"
+    ],
+    "egress": [
+     "r_Egress.acct",
+     "r_Egress.epoch",
+     "r_Egress.front",
+     "r_Egress.img_end",
+     "r_Egress.img_start",
+     "r_Egress.img_wend",
+     "r_Egress.master_isn",
+     "r_Egress.mode"
+    ]
+   },
+   "per_gress_check": {
+    "SRAM": {
+     "per_gress_sum": 168,
+     "totals_row": 168,
+     "ok": true
+    },
+    "TCAM": {
+     "per_gress_sum": 73,
+     "totals_row": 73,
+     "ok": true
+    },
+    "Hash Dist Unit": {
+     "per_gress_sum": 22,
+     "totals_row": 22,
+     "ok": true
+    },
+    "Meter ALU": {
+     "per_gress_sum": 19,
+     "totals_row": 19,
+     "ok": true
+    },
+    "Logical TableID": {
+     "per_gress_sum": 95,
+     "totals_row": 95,
+     "ok": true
+    }
+   }
+  },
+  "p1": {
+   "stages": 7,
+   "stages_ingress": 7,
+   "stages_egress": 4,
+   "critical_path": 7,
+   "mau_totals": {
+    "Exact Match Input xbar": 193,
+    "Ternary Match Input xbar": 140,
+    "Hash Bit": 292,
+    "Hash Dist Unit": 9,
+    "Gateway": 24,
+    "SRAM": 52,
+    "Map RAM": 14,
+    "TCAM": 33,
+    "VLIW Instr": 46,
+    "Meter ALU": 7,
+    "Logical TableID": 43
+   },
+   "per_stage": {
+    "Hash Dist Unit": [
+     6,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Meter ALU": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "SRAM": [
+     8,
+     19,
+     8,
+     4,
+     6,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "TCAM": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     14,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "phv": {
+    "8b": {
+     "containers": 23,
+     "percent": 35.9,
+     "bits": 174,
+     "bits_ingress": 64,
+     "bits_egress": 110
+    },
+    "16b": {
+     "containers": 48,
+     "percent": 50.0,
+     "bits": 733,
+     "bits_ingress": 198,
+     "bits_egress": 535
+    },
+    "32b": {
+     "containers": 36,
+     "percent": 56.2,
+     "bits": 1141,
+     "bits_ingress": 480,
+     "bits_egress": 661
+    },
+    "all": {
+     "containers": 107,
+     "percent": 47.8,
+     "bits": 2048,
+     "bits_ingress": 742,
+     "bits_egress": 1306
+    },
+    "tagalong_collections": {
+     "0": "E",
+     "1": "I",
+     "2": "E",
+     "3": "E",
+     "4": "-",
+     "5": "-",
+     "6": "-",
+     "7": "-"
+    },
+    "tagalong_containers_8_16_32": [
+     10,
+     21,
+     14
+    ],
+    "containers_by_gress": {
+     "I": {
+      "B": 9,
+      "H": 14,
+      "W": 15,
+      "TB": 2,
+      "TH": 3,
+      "TW": 3
+     },
+     "E": {
+      "B": 14,
+      "H": 34,
+      "W": 21,
+      "TB": 8,
+      "TH": 18,
+      "TW": 11
+     }
+    }
+   },
+   "per_gress": {
+    "egress": {
+     "logical": 20,
+     "sram": 26,
+     "hash_dist": 9
+    },
+    "ingress": {
+     "logical": 23,
+     "sram": 26,
+     "tcam": 33,
+     "salu": 7
+    }
+   },
+   "stateful_users": {
+    "ingress": [
+     "t_Ingress.ack_commit_at_reg",
+     "t_Ingress.ack_commit_gen_reg",
+     "t_Ingress.ack_done_reg",
+     "t_Ingress.child_seen0_reg",
+     "t_Ingress.cur_epoch_reg",
+     "t_Ingress.gen_alloc_reg",
+     "t_Ingress.resp_done_reg"
+    ]
+   },
+   "per_gress_check": {
+    "SRAM": {
+     "per_gress_sum": 52,
+     "totals_row": 52,
+     "ok": true
+    },
+    "TCAM": {
+     "per_gress_sum": 33,
+     "totals_row": 33,
+     "ok": true
+    },
+    "Hash Dist Unit": {
+     "per_gress_sum": 9,
+     "totals_row": 9,
+     "ok": true
+    },
+    "Meter ALU": {
+     "per_gress_sum": 7,
+     "totals_row": 7,
+     "ok": true
+    },
+    "Logical TableID": {
+     "per_gress_sum": 43,
+     "totals_row": 43,
+     "ok": true
+    }
+   }
+  }
+ }
+}
