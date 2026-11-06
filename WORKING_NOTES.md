@@ -596,6 +596,21 @@ and not the final"; do not stop agents.
     "Ignoring pragma" warnings are per pipe and each pragma still applies in the other pipe: none is dead (8eb2104ac).
   - Compile probe cost: about 67 s (b14 manifest elapsed_seconds 66.8, nice -n 19).
 
+## NIGHT RESULTS 5 Nov (O1-O3 DONE)
+
+- `_cont` 50/50 rc 0 (16:23-21:58). Pooled 126 blocks / 63 pairs / 32,760 READs, rows sha256 9a12ccbe...
+  (reproducible from scratch with scripts/analysis/pool_rows.py). Evidence c80a42f8f, analysis 41745b1ec.
+- docs/HW_RESULTS_b13_eval_20261105.md (f25fb77ee): F1 holds (293/294 both relays), F2 fails as expected (DF clear
+  on .7, set on .8; TSval ~1000/s both), F3 holds (medians D+0.002..0.011 ms), F4 passes (off arm K8 0.69-0.85, all
+  intervals > 0.5), F5 not falsified (8 cells, min p_fw 0.396), F6 within 0.05 of chance (0.482 / 0.492). Residual:
+  ack_ms pooled ~0.586, rt_ms combined D20 p_fw 0.0093 -> rule R. Formby GMM degenerate (retransmission outliers),
+  separates nothing even on off.
+- docs/SPLIT_ANSWERS_20261105.md (90d795197): our padding >292 = 2 link frames in 1 TCP packet (32,760/32,760); each
+  relay's own large READ (347 = 292+55, 369 = 292+77) = 2 TCP packets, one fragment, gap median 0.677 / 0.528 ms,
+  each piece ACKed by the master, seq contiguous; CLRT ends at the last piece; whether the relay waits for the ACK is
+  not decided by this capture. Test pinned on S2 (9b1aac4bc).
+- Next: R5 lean recorders (freeze lifted), then R2/R3 as far as useful, O6 morning report.
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 

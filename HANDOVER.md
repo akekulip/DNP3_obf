@@ -29,6 +29,9 @@ when Philip asks.
     (SEL-751) / 154+140 (SEL-787), one application fragment across both frames.
   - S2 (each relay's own large READ, predicted 292+55 / 292+77 link frames) runs after `_cont`
     (`scripts/devices/split_probe.py`, `6d9616cd1`). Answers go to `docs/SPLIT_ANSWERS_20261105.md`.
+- **Night results (5 Nov):** `_cont` finished 50/50; results in docs/HW_RESULTS_b13_eval_20261105.md (CLRT defence
+  holds on both relays: F5 not falsified, F6 within 0.05 of chance; ACK-delay residual remains), split answers in
+  docs/SPLIT_ANSWERS_20261105.md (relays split >292-octet responses into two TCP packets; our padding keeps one).
 - **Decisions waiting for Philip:** ACK-delay rule R (`docs/ACK_DELAY_DESIGN_20261105.md`); RST close and arm order
   for the one-bring-up design (`docs/ONE_BRINGUP_DESIGN_20261105.md`); b14 (no SBO) on the model.
 
