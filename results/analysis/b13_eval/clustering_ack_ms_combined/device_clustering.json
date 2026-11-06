@@ -1,0 +1,187 @@
+{
+ "arm": "combined",
+ "command": [
+  "--rows",
+  "results/analysis/b13_eval/rows_pooled/rows.csv",
+  "--feature",
+  "ack_ms",
+  "--arm",
+  "combined",
+  "--output",
+  "results/analysis/b13_eval/clustering_ack_ms_combined"
+ ],
+ "excluded_piggyback": {
+  "devices/schweitzer_0030a7024ca2.json": 0,
+  "devices/schweitzer_0030a7232fea.json": 0
+ },
+ "feature": "(mean, variance) of ack_ms per window of K (Formby Sec. IV-A3)",
+ "inputs": {
+  "rows": {
+   "path": "results/analysis/b13_eval/rows_pooled/rows.csv",
+   "sha256": "9a12ccbe9dc296a265fc2d0f073c27d2d3fd385a896b10f74b76454e3d657202"
+  }
+ },
+ "label": "device",
+ "labels": [
+  "devices/schweitzer_0030a7024ca2.json",
+  "devices/schweitzer_0030a7232fea.json"
+ ],
+ "labels_used_for": "scoring only",
+ "results": [
+  {
+   "ari": -7.756420255672567e-06,
+   "cluster_to_device": {
+    "0": "devices/schweitzer_0030a7232fea.json",
+    "1": "devices/schweitzer_0030a7024ca2.json"
+   },
+   "feature": "(mean, variance) of ack_ms per window",
+   "gmm_means": {
+    "devices/schweitzer_0030a7024ca2.json": [
+     31.99206249999999,
+     4928.014228773436
+    ],
+    "devices/schweitzer_0030a7232fea.json": [
+     5.27539745508982,
+     14.74584963388847
+    ]
+   },
+   "k": 8,
+   "method": "formby_gmm",
+   "per_class": {
+    "devices/schweitzer_0030a7024ca2.json": {
+     "accuracy": 0.501984126984127,
+     "precision": 0.6666666666666666,
+     "recall": 0.007936507936507936
+    },
+    "devices/schweitzer_0030a7232fea.json": {
+     "accuracy": 0.501984126984127,
+     "precision": 0.500998003992016,
+     "recall": 0.996031746031746
+    }
+   },
+   "purity": 0.501984126984127,
+   "summary": {
+    "accuracy": {
+     "average": 0.501984126984127,
+     "minimum": 0.501984126984127
+    },
+    "precision": {
+     "average": 0.5838323353293413,
+     "minimum": 0.500998003992016
+    },
+    "recall": {
+     "average": 0.501984126984127,
+     "minimum": 0.007936507936507936
+    }
+   },
+   "windows": {
+    "devices/schweitzer_0030a7024ca2.json": 504,
+    "devices/schweitzer_0030a7232fea.json": 504
+   }
+  },
+  {
+   "ari": -0.00011849174072400462,
+   "cluster_to_device": {
+    "0": "devices/schweitzer_0030a7232fea.json",
+    "1": "devices/schweitzer_0030a7024ca2.json"
+   },
+   "feature": "(mean, variance) of ack_ms per window",
+   "gmm_means": {
+    "devices/schweitzer_0030a7024ca2.json": [
+     12.50559375,
+     1366.4384140182287
+    ],
+    "devices/schweitzer_0030a7232fea.json": [
+     5.261957698170731,
+     16.580359547736435
+    ]
+   },
+   "k": 32,
+   "method": "formby_gmm",
+   "per_class": {
+    "devices/schweitzer_0030a7024ca2.json": {
+     "accuracy": 0.5079365079365079,
+     "precision": 0.6666666666666666,
+     "recall": 0.031746031746031744
+    },
+    "devices/schweitzer_0030a7232fea.json": {
+     "accuracy": 0.5079365079365079,
+     "precision": 0.5040650406504065,
+     "recall": 0.9841269841269841
+    }
+   },
+   "purity": 0.5079365079365079,
+   "summary": {
+    "accuracy": {
+     "average": 0.5079365079365079,
+     "minimum": 0.5079365079365079
+    },
+    "precision": {
+     "average": 0.5853658536585366,
+     "minimum": 0.5040650406504065
+    },
+    "recall": {
+     "average": 0.5079365079365079,
+     "minimum": 0.031746031746031744
+    }
+   },
+   "windows": {
+    "devices/schweitzer_0030a7024ca2.json": 126,
+    "devices/schweitzer_0030a7232fea.json": 126
+   }
+  },
+  {
+   "ari": -0.00044408110535824224,
+   "cluster_to_device": {
+    "0": "devices/schweitzer_0030a7232fea.json",
+    "1": "devices/schweitzer_0030a7024ca2.json"
+   },
+   "feature": "(mean, variance) of ack_ms per window",
+   "gmm_means": {
+    "devices/schweitzer_0030a7024ca2.json": [
+     9.29624739583333,
+     697.5881090535073
+    ],
+    "devices/schweitzer_0030a7232fea.json": [
+     5.241334114583334,
+     17.050641964107264
+    ]
+   },
+   "k": 64,
+   "method": "formby_gmm",
+   "per_class": {
+    "devices/schweitzer_0030a7024ca2.json": {
+     "accuracy": 0.5158730158730159,
+     "precision": 0.6666666666666666,
+     "recall": 0.06349206349206349
+    },
+    "devices/schweitzer_0030a7232fea.json": {
+     "accuracy": 0.5158730158730159,
+     "precision": 0.5083333333333333,
+     "recall": 0.9682539682539683
+    }
+   },
+   "purity": 0.5158730158730159,
+   "summary": {
+    "accuracy": {
+     "average": 0.5158730158730159,
+     "minimum": 0.5158730158730159
+    },
+    "precision": {
+     "average": 0.5874999999999999,
+     "minimum": 0.5083333333333333
+    },
+    "recall": {
+     "average": 0.5158730158730158,
+     "minimum": 0.06349206349206349
+    }
+   },
+   "windows": {
+    "devices/schweitzer_0030a7024ca2.json": 63,
+    "devices/schweitzer_0030a7232fea.json": 63
+   }
+  }
+ ],
+ "schema": "device-clustering-v1",
+ "seed": 20261027
+}

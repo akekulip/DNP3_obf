@@ -1,0 +1,198 @@
+{
+ "schema": "fingerprint-permutation-v1",
+ "labels": [
+  "devices/schweitzer_0030a7024ca2.json",
+  "devices/schweitzer_0030a7232fea.json"
+ ],
+ "feature": "rt_ms",
+ "k": 8,
+ "arms": [
+  "timing_only",
+  "combined"
+ ],
+ "permutations": 10000,
+ "seed": 20261027,
+ "pairs": 63,
+ "cells": [
+  {
+   "arm": "combined",
+   "d_ms": 5,
+   "operation": "READ",
+   "ba": 0.5703125,
+   "interval": {
+    "estimate": 0.5703125,
+    "lower": 0.5078125,
+    "upper": 0.65625,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.0665933406659334,
+   "p_familywise": 0.5154484551544846,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 35.875155750000005
+  },
+  {
+   "arm": "combined",
+   "d_ms": 10,
+   "operation": "READ",
+   "ba": 0.546875,
+   "interval": {
+    "estimate": 0.546875,
+    "lower": 0.515625,
+    "upper": 0.5859375,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.1488851114888511,
+   "p_familywise": 0.7656234376562344,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 39.14803199999999
+  },
+  {
+   "arm": "combined",
+   "d_ms": 15,
+   "operation": "READ",
+   "ba": 0.5714285714285714,
+   "interval": {
+    "estimate": 0.5714285714285714,
+    "lower": 0.5178571428571429,
+    "upper": 0.625,
+    "blocks": 7,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.10588941105889411,
+   "p_familywise": 0.4567543245675432,
+   "train_windows": 128,
+   "test_windows": 112,
+   "h_ms": 50.86555424999998
+  },
+  {
+   "arm": "combined",
+   "d_ms": 20,
+   "operation": "READ",
+   "ba": 0.703125,
+   "interval": {
+    "estimate": 0.703125,
+    "lower": 0.640625,
+    "upper": 0.765625,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.0045995400459954,
+   "p_familywise": 0.009299070092990702,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 52.24664024999998
+  },
+  {
+   "arm": "timing_only",
+   "d_ms": 5,
+   "operation": "READ",
+   "ba": 0.5703125,
+   "interval": {
+    "estimate": 0.5703125,
+    "lower": 0.53125,
+    "upper": 0.6171875,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.07119288071192881,
+   "p_familywise": 0.5154484551544846,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 30.081943499999966
+  },
+  {
+   "arm": "timing_only",
+   "d_ms": 10,
+   "operation": "READ",
+   "ba": 0.5859375,
+   "interval": {
+    "estimate": 0.5859375,
+    "lower": 0.5390625,
+    "upper": 0.640625,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.046295370462953706,
+   "p_familywise": 0.35596440355964404,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 37.59310799999997
+  },
+  {
+   "arm": "timing_only",
+   "d_ms": 15,
+   "operation": "READ",
+   "ba": 0.5446428571428571,
+   "interval": {
+    "estimate": 0.5446428571428571,
+    "lower": 0.5089285714285714,
+    "upper": 0.5982142857142857,
+    "blocks": 7,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.22977702229777022,
+   "p_familywise": 0.7895210478952105,
+   "train_windows": 128,
+   "test_windows": 112,
+   "h_ms": 40.817705249999975
+  },
+  {
+   "arm": "timing_only",
+   "d_ms": 20,
+   "operation": "READ",
+   "ba": 0.53125,
+   "interval": {
+    "estimate": 0.53125,
+    "lower": 0.5078125,
+    "upper": 0.5625,
+    "blocks": 8,
+    "resamples": 10000,
+    "seed": 20261027
+   },
+   "p_unadjusted": 0.2385761423857614,
+   "p_familywise": 0.9041095890410958,
+   "train_windows": 128,
+   "test_windows": 128,
+   "h_ms": 51.061132499999985
+  }
+ ],
+ "pooled": [
+  {
+   "arm": "combined",
+   "operation": "READ",
+   "estimate": 0.5987903225806451,
+   "lower": 0.5625,
+   "upper": 0.6350806451612904,
+   "blocks": 31,
+   "resamples": 10000,
+   "seed": 20261027,
+   "within_005_of_chance": false
+  },
+  {
+   "arm": "timing_only",
+   "operation": "READ",
+   "estimate": 0.5584677419354839,
+   "lower": 0.5362903225806451,
+   "upper": 0.5826612903225806,
+   "blocks": 31,
+   "resamples": 10000,
+   "seed": 20261027,
+   "within_005_of_chance": false
+  }
+ ],
+ "skipped": [],
+ "test": "within-pair label permutation, one-sided, Westfall-Young max-T over 8 cells",
+ "rows": "/home/philip/Projects/DNP3/results/analysis/b13_eval/rows_pooled/rows.csv",
+ "rows_sha256": "9a12ccbe9dc296a265fc2d0f073c27d2d3fd385a896b10f74b76454e3d657202"
+}

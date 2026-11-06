@@ -1,0 +1,622 @@
+{
+ "schema": "b13-eval-verdicts-v1",
+ "rows": "results/analysis/b13_eval/rows_pooled/rows.csv",
+ "rows_sha256": "9a12ccbe9dc296a265fc2d0f073c27d2d3fd385a896b10f74b76454e3d657202",
+ "tool_sha256": "d3be6afff0436aba158b961b4f6768f4399024e568ebd989de9537b6dda1f589",
+ "devices": [
+  "devices/schweitzer_0030a7024ca2.json",
+  "devices/schweitzer_0030a7232fea.json"
+ ],
+ "F1": {
+  "falsified": false,
+  "violations": {},
+  "cells": 8
+ },
+ "F2": {
+  "192.168.10.7/combined": {
+   "df": [
+    false
+   ],
+   "tsval_per_s_median": 999.278168475948,
+   "trials": 63
+  },
+  "192.168.10.7/off": {
+   "df": [
+    false
+   ],
+   "tsval_per_s_median": 1002.2754857145995,
+   "trials": 63
+  },
+  "192.168.10.7/size_only": {
+   "df": [
+    false
+   ],
+   "tsval_per_s_median": 1000.8335646216456,
+   "trials": 63
+  },
+  "192.168.10.7/timing_only": {
+   "df": [
+    false
+   ],
+   "tsval_per_s_median": 999.9116961099538,
+   "trials": 63
+  },
+  "192.168.10.8/combined": {
+   "df": [
+    true
+   ],
+   "tsval_per_s_median": 1001.2623056925338,
+   "trials": 63
+  },
+  "192.168.10.8/off": {
+   "df": [
+    true
+   ],
+   "tsval_per_s_median": 1000.8335709741813,
+   "trials": 63
+  },
+  "192.168.10.8/size_only": {
+   "df": [
+    true
+   ],
+   "tsval_per_s_median": 1001.0273169232263,
+   "trials": 63
+  },
+  "192.168.10.8/timing_only": {
+   "df": [
+    true
+   ],
+   "tsval_per_s_median": 1001.4974341515438,
+   "trials": 63
+  }
+ },
+ "F3": {
+  "falsified": false,
+  "cells": [
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 5,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 5.002,
+    "minus_d_ms": 0.0019999999999997797,
+    "off_spread_ms": 0.4940000000000002,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.080078125,
+     ">D+2": 0.00390625,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 5,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 5.002,
+    "minus_d_ms": 0.0019999999999997797,
+    "off_spread_ms": 0.4940000000000002,
+    "relay_spread_ms": 0.001000000000000334,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.1171875,
+     ">D+2": 0.009765625,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 10,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 10.002,
+    "minus_d_ms": 0.002000000000000668,
+    "off_spread_ms": 0.3205,
+    "relay_spread_ms": 0.0039999999999995595,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.08984375,
+     ">D+2": 0.001953125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 10,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 10.005,
+    "minus_d_ms": 0.005000000000000782,
+    "off_spread_ms": 0.3205,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.12109375,
+     ">D+2": 0.0078125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 15,
+    "arm": "combined",
+    "n": 480,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.27200000000000024,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.10416666666666667,
+     ">D+2": 0.008333333333333333,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 15,
+    "arm": "timing_only",
+    "n": 480,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.27200000000000024,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.10833333333333334,
+     ">D+2": 0.008333333333333333,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 20,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.3015000000000003,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.107421875,
+     ">D+2": 0.0078125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "integrity",
+    "d_ms": 20,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.3015000000000003,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.091796875,
+     ">D+2": 0.005859375,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 5,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 5.002,
+    "minus_d_ms": 0.0019999999999997797,
+    "off_spread_ms": 0.2759999999999998,
+    "relay_spread_ms": 0.001000000000000334,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.07196969696969698,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 5,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 5.0015,
+    "minus_d_ms": 0.0015000000000000568,
+    "off_spread_ms": 0.2759999999999998,
+    "relay_spread_ms": 0.0004999999999997229,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.05303030303030303,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 10,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 10.005,
+    "minus_d_ms": 0.005000000000000782,
+    "off_spread_ms": 0.2124999999999999,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.10416666666666667,
+     ">D+2": 0.00946969696969697,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 10,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 10.006,
+    "minus_d_ms": 0.006000000000000227,
+    "off_spread_ms": 0.2124999999999999,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.13446969696969696,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 15,
+    "arm": "combined",
+    "n": 495,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.2370000000000001,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.12323232323232323,
+     ">D+2": 0.006060606060606061,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 15,
+    "arm": "timing_only",
+    "n": 495,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.2370000000000001,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.13333333333333333,
+     ">D+2": 0.006060606060606061,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 20,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.15399999999999991,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.10227272727272728,
+     ">D+2": 0.011363636363636364,
+     ">D+5": 0.001893939393939394
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7024ca2.json",
+    "read_class": "mixed",
+    "d_ms": 20,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.15399999999999991,
+    "relay_spread_ms": 0.0009999999999976694,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.12121212121212122,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 5,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 5.002,
+    "minus_d_ms": 0.0019999999999997797,
+    "off_spread_ms": 0.4940000000000002,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.09765625,
+     ">D+2": 0.0078125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 5,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 5.003,
+    "minus_d_ms": 0.0030000000000001137,
+    "off_spread_ms": 0.4940000000000002,
+    "relay_spread_ms": 0.001000000000000334,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.095703125,
+     ">D+2": 0.005859375,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 10,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 10.006,
+    "minus_d_ms": 0.006000000000000227,
+    "off_spread_ms": 0.3205,
+    "relay_spread_ms": 0.0039999999999995595,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.12890625,
+     ">D+2": 0.005859375,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 10,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 10.004,
+    "minus_d_ms": 0.0039999999999995595,
+    "off_spread_ms": 0.3205,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.138671875,
+     ">D+2": 0.013671875,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 15,
+    "arm": "combined",
+    "n": 480,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.27200000000000024,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.11666666666666667,
+     ">D+2": 0.014583333333333334,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 15,
+    "arm": "timing_only",
+    "n": 480,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.27200000000000024,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.1,
+     ">D+2": 0.0020833333333333333,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 20,
+    "arm": "combined",
+    "n": 512,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.3015000000000003,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.107421875,
+     ">D+2": 0.0078125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "integrity",
+    "d_ms": 20,
+    "arm": "timing_only",
+    "n": 512,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.3015000000000003,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.107421875,
+     ">D+2": 0.0078125,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 5,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 5.003,
+    "minus_d_ms": 0.0030000000000001137,
+    "off_spread_ms": 0.2759999999999998,
+    "relay_spread_ms": 0.001000000000000334,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.0928030303030303,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 5,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 5.002,
+    "minus_d_ms": 0.0019999999999997797,
+    "off_spread_ms": 0.2759999999999998,
+    "relay_spread_ms": 0.0004999999999997229,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.08143939393939394,
+     ">D+2": 0.007575757575757576,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 10,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 10.004,
+    "minus_d_ms": 0.0039999999999995595,
+    "off_spread_ms": 0.2124999999999999,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.10606060606060606,
+     ">D+2": 0.013257575757575758,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 10,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 10.006,
+    "minus_d_ms": 0.006000000000000227,
+    "off_spread_ms": 0.2124999999999999,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.11174242424242424,
+     ">D+2": 0.015151515151515152,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 15,
+    "arm": "combined",
+    "n": 495,
+    "median_ms": 15.009,
+    "minus_d_ms": 0.009000000000000341,
+    "off_spread_ms": 0.2370000000000001,
+    "relay_spread_ms": 0.0010000000000012221,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.09090909090909091,
+     ">D+2": 0.00808080808080808,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 15,
+    "arm": "timing_only",
+    "n": 495,
+    "median_ms": 15.008,
+    "minus_d_ms": 0.007999999999999119,
+    "off_spread_ms": 0.2370000000000001,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.09292929292929293,
+     ">D+2": 0.006060606060606061,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 20,
+    "arm": "combined",
+    "n": 528,
+    "median_ms": 20.011,
+    "minus_d_ms": 0.010999999999999233,
+    "off_spread_ms": 0.15399999999999991,
+    "relay_spread_ms": 0.0,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.0928030303030303,
+     ">D+2": 0.005681818181818182,
+     ">D+5": 0.0
+    }
+   },
+   {
+    "device": "devices/schweitzer_0030a7232fea.json",
+    "read_class": "mixed",
+    "d_ms": 20,
+    "arm": "timing_only",
+    "n": 528,
+    "median_ms": 20.01,
+    "minus_d_ms": 0.010000000000001563,
+    "off_spread_ms": 0.15399999999999991,
+    "relay_spread_ms": 0.0009999999999976694,
+    "falsified": false,
+    "late": {
+     ">D+1": 0.07196969696969698,
+     ">D+2": 0.001893939393939394,
+     ">D+5": 0.0
+    }
+   }
+  ]
+ }
+}
