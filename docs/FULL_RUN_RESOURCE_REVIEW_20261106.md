@@ -10,7 +10,7 @@ From `results/hardware/control/run_block.log` (median START->next START, which i
 |---|---|---|---|
 | rc01_hw_c72_eval_20261027_01 | 65 READ + 64 SBO cycles, SEL-751 | 64 | 404.1 s |
 | b13_two_relay_eval_20261105_01 | 65 READ, both relays | 77 | 400.8 s |
-| b13_two_relay_eval_cont_20261105_01 | 65 READ, both relays | 25 (so far) | 400.6 s |
+| b13_two_relay_eval_cont_20261105_01 | 65 READ, both relays | 50 | 400.6 s |
 
 So SBO adds about 3 s to a 400 s block. The time goes to the four cold bring-ups per block
 (docs/ONE_BRINGUP_DESIGN_20261105.md), not to traffic. A two-relay READ + SBO evaluation with the same design
@@ -29,8 +29,8 @@ traffic 17.5 s. So about 97% of a block is bring-up and teardown, with or withou
    one install; estimated 205-236 s per block, 128 blocks in 7.5-8.6 h instead of about 14.2 h. Needs RST close
    between arms (graceful close leaves 62.0-64.0 s of TIME-WAIT, line 29) and a new `set_padding.py`. Decisions:
    RST close for evaluation arms; keep the arm rotation or use a balanced (Williams) order.
-2. **Repetitions from precision, not habit:** the cost sweep (`results/analysis/two_device_design/cost_sweep_20261105/`)
-   found precision set by the number of pairs; to be rerun on the full b13 data (O3) before choosing R.
+2. **Repetitions from precision, not habit:** the cost sweeps (5 Nov on 10 blocks, 6 Nov on 76) find precision set
+   by the number of pairs; `designs.csv` gives the interval half-width and hours for each R, M and analysis.
 3. **READ and SBO in the same blocks** (as c72 did): SBO costs about 3 s per block, so a separate SBO campaign would
    pay the bring-ups twice.
 
