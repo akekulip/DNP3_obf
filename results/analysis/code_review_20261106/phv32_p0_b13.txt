@@ -1,0 +1,67 @@
+32-bit normal containers in p0: 64
+by gress: {'ingress': 41, 'egress': 23}
+bits used: 2470 of 2048
+egress  W58  32/32 bits  mau-reads 2  hdr.prov.epoch
+egress  W21  32/32 bits  mau-reads 0  hdr.prov.wgen
+egress  W57  32/32 bits  mau-reads 0  hdr.prov.aux
+egress  W59  32/32 bits  mau-reads 2  hdr.ip.dst
+egress  W56  32/32 bits  mau-reads 2  hdr.tcp.dport, hdr.tcp.sport
+egress  W26  32/32 bits  mau-reads 2  hdr.tcp.seq
+egress  W20  32/32 bits  mau-reads 3  hdr.tcp.ack
+egress  W31  32/32 bits  mau-reads 6  hdr.tcp.flags, hdr.tcp.offset, hdr.tcp.reserved, hdr.tcp.window
+egress  W19  32/32 bits  mau-reads 6  m.leff
+egress  W28  32/32 bits  mau-reads 1  m.s_end
+egress  W29  32/32 bits  mau-reads 0  m.ina
+egress  W23  32/32 bits  mau-reads 1  m.y
+egress  W24  32/32 bits  mau-reads 1  m.z
+egress  W22  32/32 bits  mau-reads 3  m.pm
+egress  W25  32/32 bits  mau-reads 0  m.t
+egress  W27  32/32 bits  mau-reads 1  m.qx
+egress  W18  32/32 bits  mau-reads 5  m.r
+egress  W30  32/32 bits  mau-reads 2  m.wnd
+egress  W54  32/32 bits  mau-reads 4  hdr.dl.ctrl, hdr.dl.dst, hdr.dl.len
+egress  W53  32/32 bits  mau-reads 6  hdr.robj.g_qual, hdr.robj.g_start, hdr.robj.g_stop, hdr.robj.g_var
+egress  W17  64/32 bits  mau-reads 9  m.life_bad, m.p
+egress  W63  64/32 bits  mau-reads 2  m.front_ret, m.open_bound
+egress  W16  64/32 bits  mau-reads 10 $tmp75, m.q
+ingress W34   9/32 bits  mau-reads 0  ig_intr_md_for_tm.ucast_egress_port
+ingress W7   32/32 bits  mau-reads 3  hdr.envelope.epoch
+ingress W8   32/32 bits  mau-reads 4  hdr.work_generation.generation
+ingress W12  32/32 bits  mau-reads 10 hdr.expected_cell.expected_cell
+ingress W1   32/32 bits  mau-reads 7  m.wire_ack
+ingress W0   32/32 bits  mau-reads 7  m.normalized_epoch
+ingress W9   32/32 bits  mau-reads 0  m.next_owner_gen
+ingress W46  32/32 bits  mau-reads 0  m.compare_real_links
+ingress W52  32/32 bits  mau-reads 0  m.compare_real_tcp_dst
+ingress W55  32/32 bits  mau-reads 0  m.compare_real_tcp_ports
+ingress W41  32/32 bits  mau-reads 0  m.compare_server_start
+ingress W6   32/32 bits  mau-reads 8  m.generation
+ingress W2   32/32 bits  mau-reads 6  m.epoch
+ingress W38  32/32 bits  mau-reads 3  m.new_seq
+ingress W43  32/32 bits  mau-reads 1  m.server_diff
+ingress W13  32/32 bits  mau-reads 0  m.expected
+ingress W10  32/32 bits  mau-reads 4  m.desired
+ingress W5   32/32 bits  mau-reads 6  hdr.origin.wire_ack
+ingress W11  32/32 bits  mau-reads 0  hdr.origin.normalized_epoch
+ingress W49  32/32 bits  mau-reads 5  hdr.ip.src
+ingress W48  32/32 bits  mau-reads 6  hdr.ip.dst
+ingress W50  32/32 bits  mau-reads 14 hdr.tcp.dport, hdr.tcp.sport
+ingress W32  32/32 bits  mau-reads 14 hdr.tcp.seq
+ingress W33  32/32 bits  mau-reads 10 hdr.tcp.ack
+ingress W45  32/32 bits  mau-reads 17 hdr.dl.ctrl, hdr.dl.dst, hdr.dl.len
+ingress W35  32/32 bits  mau-reads 4  hdr.dl.crc, hdr.dl.src
+ingress W47  32/32 bits  mau-reads 2  hdr.first.w2
+ingress W51  32/32 bits  mau-reads 2  hdr.first.w3
+ingress W62  32/32 bits  mau-reads 1  hdr.rtail.off
+ingress W4   32/32 bits  mau-reads 2  hdr.t0.t0q
+ingress W3   34/32 bits  mau-reads 4  m.lap, m.observed, m.return_abort
+ingress W44  43/32 bits  mau-reads 21 m.compare_application, m.hcrc, m.output_port, m.stage
+ingress W39  48/32 bits  mau-reads 1  m.compare_native_start, m.crc1
+ingress W40  48/32 bits  mau-reads 1  m.compare_native_end, m.tcrc
+ingress W37  48/32 bits  mau-reads 8  m.bcrc, m.server
+ingress W42  64/32 bits  mau-reads 2  m.client_diff, m.expected_work_phase
+ingress W36  64/32 bits  mau-reads 7  m.client, m.link_dst, m.link_src
+ingress W61  64/32 bits  mau-reads 2  hdr.rtail.on2, hdr.tail.on2
+ingress W60  64/32 bits  mau-reads 2  hdr.rtail.off2, hdr.tail.off2
+ingress W14  96/32 bits  mau-reads 14 hdr.first.b4, hdr.first.b5, hdr.first.b6, hdr.first.b7, hdr.rd_req_full.o3, hdr.rd_req_full.o4, hdr.rd_req_mx.o2
+ingress W15  128/32 bits  mau-reads 11 hdr.rd_req_full.o1, hdr.rd_req_full.o2, hdr.rd_req_mx.o1, hdr.rtail.code2, hdr.rtail.count2, hdr.rtail.index2, hdr.rtail.status, hdr.tail.code2, hdr.t
