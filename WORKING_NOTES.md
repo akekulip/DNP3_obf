@@ -609,7 +609,13 @@ and not the final"; do not stop agents.
   relay's own large READ (347 = 292+55, 369 = 292+77) = 2 TCP packets, one fragment, gap median 0.677 / 0.528 ms,
   each piece ACKed by the master, seq contiguous; CLRT ends at the last piece; whether the relay waits for the ACK is
   not decided by this capture. Test pinned on S2 (9b1aac4bc).
-- Next: R5 lean recorders (freeze lifted), then R2/R3 as far as useful, O6 morning report.
+- R5 DONE (5d7ab3c7a): vision_run writes master.json compact without received_frames_hex, received_wire_hex,
+  response_objects (1.71 MB -> 0.16 MB on a real trial, identical relay_check report). A first 5-field version broke
+  relay_check (run-time names `prefix + '_frames_hex'`); the real-trial test caught it.
+- R2/R3: no b15 built: no behaviour-preserving, measurable data-plane cut (docs/CODE_REVIEW_20261106.md status);
+  options A/B (SBO identity hash / pipe 1) wait for Philip.
+- Cost sweep rerun on all 76 `_01` blocks -> results/analysis/two_device_design/cost_sweep_20261106 (running).
+- Next: O6 morning report (docs/MORNING_REPORT_20261106.md).
 
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
