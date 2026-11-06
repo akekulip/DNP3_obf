@@ -29,7 +29,7 @@ What it says:
 
 ## 1c. Compiler warnings (results/builds/b13/compile_local/compile.log: 57; grouped in results/analysis/efficiency_20261106/b13_compile_warnings.txt)
 
-- "No matching PHV field in the pipe ... Ignoring pragma" (14 fields): CORRECTED 5 Nov 19:20 — not dead. A pragma
+- "No matching PHV field in the pipe ... Ignoring pragma" (14 fields): CORRECTED 5 Nov — not dead. A pragma
   applies to the whole program; each of the 14 fields is ignored in exactly one pipe (the one that lacks it) and
   still applies in the other (`md.clone_ses`, `m.in_rb0` and the TCP checksum field in p0 only; the other 11 in p1
   only). None is ignored in both pipes, so there is nothing to delete.
@@ -60,12 +60,12 @@ What it says:
 
 - `scripts/hardware/vision_run.py:158` writes master.json with `indent=2`; write it compact.
 - Five record fields have no reader outside their writer `scripts/hardware/active_harness/session.py` (grep of
-  scripts/ and lin/, 19:50; no test reads them): `request_frames_hex`, `response_frames_hex`,
+  scripts/ and lin/; no test reads them): `request_frames_hex`, `response_frames_hex`,
   `received_frames_hex`, `received_wire_hex`, `response_objects`. Stop writing them. The four read by checkers
   (`request_wire_hex`, `request_app_hex`, `response_wire_hex`, `response_app_hex`) stay.
 - Check: on real trials, relay_check and standards on a slimmed master.json give verdicts identical to the original.
 
-## 2b. Disk outside git (du, 5 Nov 19:10)
+## 2b. Disk outside git (du, 5 Nov evening)
 
 | area | size | largest parts |
 |---|---|---|

@@ -42,7 +42,7 @@ Options that keep SBO (each changes how SBO responses are verified; Philip decid
   exchange, so the two sets are never live together. No behaviour change if the claim is true; a wrong pragma
   corrupts silently, so the full model gate decides.
 
-### Finding 2b — the compiler already overlays SBO compares by live stage (p0/logs/phv.json, 19:25)
+### Finding 2b — the compiler already overlays SBO compares by live stage (p0/logs/phv.json)
 
 | container | SBO-only field (live in stage 5) | shares the container with |
 |---|---|---|
@@ -56,7 +56,7 @@ So Option C (pragmas) mostly repeats what live-range overlay already does. The t
 the pair RegisterActions at 1985 and 2034). First probe: find why they get dedicated containers and whether the
 pair registers can take those values from fields already in PHV (`hdr.tcp.sport/dport` share W50).
 
-### Finding 2c — why W46/W55 exist (source read 19:45; probe not run)
+### Finding 2c — why W46/W55 exist (source read; probe not run)
 
 The input-selection tables (`compare_select_inputs_t`, `compare_operate_inputs_t`, `compare_response_inputs_t`,
 `p4/response_only.p4:2112-2160`) build direction-normalized copies one stage before the pair tables
@@ -78,7 +78,7 @@ depth. Stages are not the limit for READ + SBO; they matter only if a later feat
 ## Finding 4 — source hygiene (57 compiler warnings; results/analysis/efficiency_20261106/b13_compile_warnings.txt)
 
 The 14 "Ignoring pragma" warnings are per pipe: each field is ignored only in the pipe that lacks it and the
-pragma still applies in the other, so none is dead (checked 19:20; an earlier draft called them dead, wrongly).
+pragma still applies in the other, so none is dead (an earlier draft called them dead, wrongly).
 What remains: 6 deprecated `checksum.get()` calls and table keys with slices the compiler widens. Cleanup only.
 
 ## Finding 5 — harness and storage (docs/EFFICIENCY_REVIEW_20261106.md sections 2 and 3)
