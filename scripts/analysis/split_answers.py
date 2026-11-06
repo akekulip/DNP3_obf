@@ -25,8 +25,9 @@ from pathlib import Path
 import statistics
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'checks'))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'checks'), str(Path(__file__).resolve().parents[1] / 'model')]
 import wire_check as wc  # noqa: E402
+from dnp3_std import frame_length  # noqa: E402
 
 ACK = 0x10
 
@@ -36,7 +37,7 @@ def frames_of(stream):
     sizes, details, i = [], [], 0
     while i + 10 <= len(stream) and stream[i:i + 2] == b'\x05\x64':
         user = stream[i + 2] - 5
-        size = 10 + user + 2 * math.ceil(user / 16)
+        size = frame_length(user)
         data = b''.join(stream[i + 10 + 18 * k:i + 10 + 18 * k + 16] for k in range(math.ceil(user / 16)))[:user]
         detail = dict(octets=size, user=user)
         if data:
