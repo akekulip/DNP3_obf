@@ -123,7 +123,7 @@ def analyze(pcaps, outstation_ip=None, port=20000):
                             clrt_last_ms_median=statistics.median(clrt) if clrt else None,
                             piggyback=sum(e['piggyback'] for e in mine)))
     return dict(schema='split-answers-v1', inputs=inputs, outstation_ip=outstation_ip, port=port,
-                exchanges=out, summary=summary)
+                outstations=sorted({s['src'] for s in segs if is_out(s)}), exchanges=out, summary=summary)
 
 
 def trials(directories, port=20000):
@@ -131,8 +131,7 @@ def trials(directories, port=20000):
     rows, totals = [], Counter()
     for directory in directories:
         report = analyze([Path(directory) / 'out.pcap', Path(directory) / 'in.pcap'], None, port)
-        relays = sorted({s['src'] for path in (Path(directory) / 'in.pcap',) for s in wc.parse(path)[0]
-                         if s['sport'] == port})
+        relays = report['outstations']
         rows.append(dict(trial=str(directory), outstation=relays, inputs=report['inputs'], summary=report['summary']))
         for s in report['summary']:
             totals[(','.join(relays), s['request_function'], s['octets'], s['pieces'], tuple(s['frames']))] += s['n']
