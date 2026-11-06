@@ -1,4 +1,4 @@
-# Code review for resource reduction (R1, docs/B13_PLAN.md "R") — b13, 5 Nov evening (in progress)
+# Code review for resource reduction (R1, docs/B13_PLAN.md "R") — b13, 5 Nov
 
 Goal (Philip, 5 Nov): remove inefficiencies and free resources before the two-relay READ + SBO run. Each finding
 cites the compiler output or source line it rests on; each proposed cut is measured by a compile probe (R2) before it
@@ -94,3 +94,16 @@ in 7 copies, several of them deliberately independent.
 | b15_probe_pair_inputs | Finding 2b: W46/W55 inputs | at most 2 containers | not run: structural (2c) |
 | b15_probe_overlay | Option C pragmas | likely little (2b) | lower priority |
 | b15_probe_hash_identity | Option A | frees most SBO compare containers | design first; Philip decides |
+
+## Status at the end of the night (R2-R5)
+
+- **R2/R3 data plane: no b15 built.** No candidate cut is both behaviour-preserving and measurable: the 14 ignored
+  pragmas apply in the other pipe (Finding 4), the compiler already overlays SBO compares by live stage (2b), and the
+  W46/W55 copies are structural to the two-input pair registers (2c). The cuts that free p0 32-bit containers with SBO
+  kept are Option A (hash identity, probabilistic) and Option B (identity check in pipe 1); both change how SBO
+  responses are verified, so they wait for Philip. b13 already carries READ + SBO.
+- **R5 storage: done** (`5d7ab3c7a`): master.json compact and without three unread fields, 1,710,370 -> 163,458 bytes
+  on a real trial with an identical relay_check report. Snapshot de-duplication is left as a proposal: it changes the
+  reviewed restoration path (reconcile binds exactly one pre-run snapshot per block).
+- **Time (the largest saving for the full run):** one bring-up per block (docs/ONE_BRINGUP_DESIGN_20261105.md) needs
+  Philip's decisions on RST close and arm order.
