@@ -60,6 +60,19 @@ What it says:
     scripts/model/*.py is inside model-gate closures (changing it re-identifies c72's and b13's gates).
 - Done tonight: scripts/analysis/split_answers.py reuses dnp3_std.frame_length instead of its own copy (d5eedf1eb).
 
+## 1b. Stages per control (lin/resource_inventory.py; output results/analysis/efficiency_20261106/per_control_b13_b14.txt)
+
+| control | b13 stages | dependency depth | logical | SRAM | TCAM | SALU | b14 SRAM |
+|---|---|---|---|---|---|---|---|
+| N (p0 ingress) | 10 | 8 | 42 | 114 | 43 | 11 | 72 |
+| E (p0 egress) | 9 | 9 | 31 | 52 | 30 | 8 | 52 |
+| T (p1 ingress) | 7 | 7 | 12 | 26 | 33 | 7 | 26 |
+| x (p1 egress) | 3 | 3 | 17 | 24 | 0 | 0 | 10 |
+
+Only N has stage slack: 2 stages above its dependency depth, from crowding in p0's early stages (SRAM per stage
+14 / 24 / 34 / 30 in stages 0-3, resource_compare.json). Removing SBO frees 42 of N's 114 SRAM but N stays at
+10 stages. E, T and x sit at their dependency depth.
+
 ## Still to do tonight
 
 - Per-table placement for b13 (which tables sit later than their minimum stage, keyless single-action tables), as
