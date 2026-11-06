@@ -1,4 +1,4 @@
-# Full READ + SBO run on both relays: what it costs and how to cut it (O4, docs/B13_PLAN.md) — DRAFT, 5 Nov
+# Full READ + SBO run on both relays: what it costs and how to cut it (O4, docs/B13_PLAN.md) — 6 Nov
 
 Review only; nothing here was run. Every number is from a file or command cited in place.
 
@@ -15,6 +15,13 @@ From `results/hardware/control/run_block.log` (median START->next START, which i
 So SBO adds about 3 s to a 400 s block. The time goes to the four cold bring-ups per block
 (docs/ONE_BRINGUP_DESIGN_20261105.md), not to traffic. A two-relay READ + SBO evaluation with the same design
 (128 blocks) is therefore about 128 x 404 s = 14.4 h today.
+
+### 1b. Cost sweep on all 76 completed `_01` blocks (results/analysis/two_device_design/cost_sweep_20261106/)
+
+`scripts/analysis/power_cost_sweep.py` (same arguments as the 5 Nov run, without --max-blocks): fixed cost per block
+390.5 s (5 Nov, 10 blocks: 390.4 s), traffic 10.1 s, pace 400.8 s; c72's READ + SBO cross-check: fixed 386.6 s,
+traffic 17.5 s. So about 97% of a block is bring-up and teardown, with or without SBO. Hours per design are in
+`designs.csv` (for example 16 repetitions, 65 READs, four D values: 14.2 h; two D values: 7.1 h).
 
 ## 2. Levers, largest first
 
