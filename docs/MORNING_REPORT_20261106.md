@@ -33,6 +33,12 @@
   stateful-ALU reads; relay_check reads the frames copies under run-time names (a first five-field R5 cut broke it;
   the test caught it).
 
+## Added after the report: b15 (DF normalization)
+
+b15 = b13 plus IPv4 DF set on every relay-to-master packet, for the F2 residual. It compiles with b13's stages and
+32-bit PHV (one more PHV container, table and gateway); its 17-driver model gate is running
+(results/lin_runs/b15_gate_20261106_01). A candidate only: b13 stays the current build, and hardware needs your go.
+
 ## Decisions waiting for you
 
 1. **ACK-delay rule R** (docs/ACK_DELAY_DESIGN_20261105.md): the remaining leak. Per read class the ACK delay names

@@ -619,6 +619,17 @@ and not the final"; do not stop agents.
   defended in both classes; ack_ms family-wise significant in 4 of 16 cells, 0.80-0.84) and two figures for Monday
   (297879026: fig_split_timeline, fig_clrt_ecdf). Overnight plan complete; decisions wait for Philip (morning report).
 
+## b15 (DF normalization) 6 Nov, after the morning report
+
+- F2 residual (DF 0 on the SEL-751, 1 on the SEL-787): b15 = b13 + DF set on every relay-to-master packet (E, m.dir == 1;
+  dir 1 = relay->master, verified: classify_fwd commits padded images on dir 1, rev_conn sets 2). First probe used
+  dir 2 (wrong direction) and an OR in the deparser condition (Tofino needs one bit); both corrected before compiling.
+- Compile: stages/32-bit PHV as b13; +1 PHV container, +1 table, +1 gateway (results/builds/b15_probe_df). Package
+  verified (3e63a2cf1). Model gate running: unit `b15-gate`, results/lin_runs/b15_gate_20261106_01 (no pytest meanwhile).
+- Model vectors are built with DF set (scripts/model/vectors.py:24,46); drivers replaying SEL-751 captures (DF 0) are
+  where a mismatch could show. If a driver fails on DF, stop: fixing expectations edits the c72/b13 gate closures.
+- Rule R (ACK delay) not implemented: Philip's decision (reintroduces the request anchor).
+
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
