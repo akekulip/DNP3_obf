@@ -27,6 +27,14 @@ What it says:
   chains, not crowding. Fewer stages need shorter chains (docs/EFFICIENCY_AUDIT.md lists c72's chains), not fewer tables.
 - **The equal-framing re-cut costs p1:** +2 ingress stages and +94 PHV containers (85 -> 179) on b14.
 
+## 1c. Compiler warnings (results/builds/b13/compile_local/compile.log: 57; grouped in results/analysis/efficiency_20261106/b13_compile_warnings.txt)
+
+- Dead pragmas, "No matching PHV field in the pipe ... Ignoring pragma": `hdr.tcp.checksum.$deparse_updated_csum_*`
+  (4), `md.clone_ses` (3), `m.in_rb*`, `m.expected_work_phase`, `hdr.event.phase`, `hdr.event.code` (2 each). The
+  compiler ignores them; they are source to delete, with no resource effect expected.
+- 6 uses of the deprecated `checksum.get()` (the compiler names `subtract_all_and_deposit` as the replacement).
+- Any P4 edit makes a new build that needs its own model gate before hardware, so these are listed, not applied.
+
 ## 2. Storage and metadata (`_01` evidence, 860.4 MB in 6,468 files)
 
 | record | MB | share | files |
