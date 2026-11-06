@@ -584,6 +584,17 @@ and not the final"; do not stop agents.
   - O4 draft `docs/FULL_RUN_RESOURCE_REVIEW_20261106.md`: measured block pace c72 READ+SBO 404.1 s vs b13 READ 400.8 s,
     so SBO ~3 s/block; bring-ups dominate; one-bring-up 7.5-8.6 h vs 14.4 h; SEL-787 SBO never run (smoke first).
   - split_answers.py now reuses dnp3_std.frame_length (d5eedf1eb, S1 unchanged).
+- 19:30 R (Philip: code review + cut inefficiencies BEFORE the two-relay READ+SBO run) added to the plan as a required
+  gate (6ac405e76). R1 `docs/CODE_REVIEW_20261106.md` (88efb03b3, f55ef5ad7):
+  - b13 already carries SBO and gates; what is missing is headroom (p0 32-bit PHV 64/64).
+  - SBO's p0 cost = 7 x 32-bit identity-compare inputs + decoy_on/off (b14 derivation). Options keeping SBO: A hash
+    of the tuple (probabilistic; Philip decides), B move the check to pipe 1 (28 free W there), C overlay pragmas.
+  - The compiler ALREADY overlays SBO compares with READ CRC fields by live stage (W39/W40/W44), so C adds little;
+    remaining targets W46 (m.compare_real_links) and W55 (m.compare_real_tcp_ports): probe b15_probe_pair_inputs
+    after O1-O2.
+  - CORRECTIONS tonight: (1) phv.json does not list stateful-ALU inputs as reads, so "no read" != dead; (2) the 14
+    "Ignoring pragma" warnings are per pipe and each pragma still applies in the other pipe: none is dead (8eb2104ac).
+  - Compile probe cost: about 67 s (b14 manifest elapsed_seconds 66.8, nice -n 19).
 
 <!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-05T20:39:20Z -->
 ### Compaction handoff — 2026-11-05T20:39:20Z
