@@ -1,4 +1,12 @@
-# Current task: none open. c75 stopped and c72 restored as the build (2026-10-30)
+# DNP3 work plan
+
+## Current lab implementation · November 29, 2026
+
+The November 29 qualification is complete for the recorded hardware workload. [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json). The current scope is a single protected connection, with the SEL-751A and SEL-787 profiles tested in sequence. Treat broader layouts, simultaneous relay sessions and PRT as separate validation questions.
+
+## Prior work
+
+Current task: none open. c75 stopped and c72 restored as the build (2026-10-30)
 
 Philip stopped the c75 confirmation after three of its eight SEL-751 blocks and restored c72 as the build, keeping
 history and results (`results/analysis/c75_confirmation/CLOSING_NOTE.md`). c75 is not hardware-qualified. No candidate,

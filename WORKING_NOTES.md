@@ -1,5 +1,9 @@
 # Current execution journal
 
+## Current lab implementation · November 29, 2026
+
+The command parser now admits the native command request and routes its reply through the existing TCP accounting path. The sealed image passed five READs and five command pairs per relay with sizing and timing enabled. The hardware record gives timings, frame sizes, packet numbers and restoration. [Current P4 source](p4/matched_integrity/response_only.p4). [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json).
+
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 
 ## 2026-10-26 — approved repository simplification and stage-cut work

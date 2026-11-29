@@ -1,6 +1,12 @@
 # DNP3 current implementation
 
-This checkout contains the current SEL-751 response-obfuscation implementation and manuscript.
+## Current lab implementation · November 29, 2026
+
+The matched ADD/SPLIT build is the current implementation for the two qualified integrity READ layouts. The Tofino run covered the SEL-751A and SEL-787 with one active relay profile at a time. On each relay the protected TCP session completed five READs and five SELECT/OPERATE pairs. Sizing and timing applied to READ replies. The commands completed with their native DNP3 content and lengths. The previous source and its qualification records remain available for historical reproduction.
+
+[Current P4 source](p4/matched_integrity/response_only.p4). [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json).
+
+## Repository layout
 
 - `p4/`: editable P4 and the current semantic profile (`p4/README.md`: pipeline layout and build).
 - `scripts/`: supported build, model, hardware and checking tools (`scripts/hardware/README.md`: the master and a
