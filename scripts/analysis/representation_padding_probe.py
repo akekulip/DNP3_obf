@@ -29,7 +29,10 @@ def points(response):
     ]
 
 
-def recode(application, widen_first_two):
+def recode_mask(application, mask):
+    """Change only the range-qualifier width of selected existing objects."""
+    if not 0 <= mask < 8:
+        raise ValueError("expected one bit for each of the three native objects")
     parsed = parse_application_response(application)
     if parsed.problems or len(parsed.objects) != 3:
         raise ValueError(f"unexpected native response: {parsed.problems}")
@@ -44,7 +47,7 @@ def recode(application, widen_first_two):
         if application[offset + 5:offset + 5 + len(values)] != values:
             raise ValueError("native point bytes disagree with parsed points")
         offset += 5 + len(values)
-        if widen_first_two and position < 2:
+        if mask & (1 << position):
             output.extend((group, variation, 1))
             output.extend(first.to_bytes(2, "little"))
             output.extend(last.to_bytes(2, "little"))
@@ -54,6 +57,10 @@ def recode(application, widen_first_two):
     if offset != len(application):
         raise ValueError("unparsed native trailing bytes")
     return bytes(output)
+
+
+def recode(application, widen_first_two):
+    return recode_mask(application, 3 if widen_first_two else 0)
 
 
 def check_relay(relay):

@@ -44,11 +44,16 @@ def resolve_artifact(root, filename):
 
 def build_identity(build):
     sys.path.insert(0, str(HERE.parent))
+    import build_metadata
     import build_safety
 
-    derived = build_safety.derive((ROOT / "p4/matched_integrity/response_only.p4").read_text())
-    if (build / "response_only.p4").read_bytes() != derived.encode():
-        raise ValueError("Build differs from the exact checksum-validated and hold-bounded candidate")
+    sealed = (ROOT / "p4/matched_integrity/response_only.p4").read_text()
+    allowed = {build_safety.derive(sealed).encode(), build_metadata.derive(sealed).encode()}
+    actual_source = (build / "response_only.p4").read_bytes()
+    if actual_source not in allowed:
+        raise ValueError("Build differs from the exact safety or guarded metadata candidate")
+    metadata_variant = actual_source == build_metadata.derive(sealed).encode()
+    hold_ns = build_metadata.HOLD_NS if metadata_variant else build_safety.HOLD_NS
 
     manifest_file = build / "compile_local/manifest.json"
     inputs_file = build / "response_only.inputs.json"
@@ -79,6 +84,7 @@ def build_identity(build):
     if len(tables) != 1 or tables[0]["table_type"] != "Register" or tables[0]["size"] != 16:
         raise ValueError("Compiled image lacks the expected decision register")
     return {"source_sha256": digest, "base_source_sha256": ingress_witness.BASE_SHA256,
+            "metadata_variant": metadata_variant, "hold_ns": hold_ns,
             "manifest_sha256": sha(manifest_file), "inputs_sha256": sha(inputs_file),
             "decision_register": DECISION_REGISTER, "pins": pins,
             "stages": {name: manifest["resources"]["pipes"][name]["stages"] for name in ("p0", "p1")}}
@@ -96,6 +102,8 @@ def check_binding(report, identity, relay, mode, mirror):
             or meta["binding"]["compile_manifest_sha256"] != identity["manifest_sha256"]
             or meta["inputs_sha256"] != identity["inputs_sha256"]
             or meta["decision_register"] != identity["decision_register"]
+            or meta.get("hold_ns", 100_000_000) != identity.get("hold_ns", 100_000_000)
+            or meta.get("atomic_id_zero", False) != (identity.get("metadata_variant", False) and mode == "both")
             or meta["driver_sha256"] != sha(DRIVER)
             or meta["native_observations_sha256"] != sha(native)
             or meta["command_profile_receipt_sha256"] != sha(command_profile)
@@ -227,8 +235,8 @@ def check_safety(report, identity, relay):
         raise ValueError(f"Missing checksum or expiry SDK checks for {relay}: {sorted(missing)}")
     for label in ("ack_timeout_bad_checksum", "response_timeout"):
         age = cases[label]["age_ns"]
-        if not 100_000_000 <= age < 200_000_000:
-            raise ValueError(f"Hold expiry outside the 100 ms deadline for {relay}/{label}")
+        if not identity["hold_ns"] <= age < 2 * identity["hold_ns"]:
+            raise ValueError(f"Hold expiry outside the compiled deadline for {relay}/{label}")
     if (checks["ACK expiry and invalid-checksum READ fixture"]["observed"] != [True, False]
             or checks["ACK expiry and invalid-checksum READ no admitted response"]["observed"] is not None):
         raise ValueError(f"Bad TCP checksum was admitted for {relay}")
@@ -250,11 +258,11 @@ def qualify(build, reports, control, safety):
         if mode == "both":
             protected[relay] = responses
         evidence.append({"relay": relay, "mode": mode, "report": str(path), "sha256": sha(path)})
-    relay = "sel751"
+    control_relay = "sel751"
     report = read(control)
-    checks = check_binding(report, identity, relay, "both", mirror=False)
-    responses = check_workload(report, checks, relay, "both", mirror=False)
-    if protected[relay][:2] != responses[:2]:
+    checks = check_binding(report, identity, control_relay, "both", mirror=False)
+    responses = check_workload(report, checks, control_relay, "both", mirror=False)
+    if protected[control_relay][:2] != responses[:2]:
         raise ValueError("Mirror changed the exact master-facing ADD or SPLIT wire image")
     if len(safety) != len(RELAYS):
         raise ValueError("Expected two SDK checksum and expiry reports")
@@ -263,4 +271,4 @@ def qualify(build, reports, control, safety):
         finding = check_safety(read(path), identity, relay)
         faults.append({**finding, "report": str(path), "sha256": sha(path)})
     return {**identity, "evidence": evidence, "safety_evidence": faults,
-            "mirror_disabled_control": {"relay": relay, "mode": "both", "report": str(control), "sha256": sha(control)}}
+            "mirror_disabled_control": {"relay": control_relay, "mode": "both", "report": str(control), "sha256": sha(control)}}

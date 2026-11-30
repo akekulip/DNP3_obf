@@ -13,6 +13,7 @@ import argparse
 import os
 from pathlib import Path
 import sys
+import time
 import traceback
 
 import mixed_sdk_driver as sdk
@@ -96,11 +97,73 @@ def reencode(native, app_ctrl, transport_seq, k=None):
     return wire
 
 
+def atomic_ipv4_id_zero(frame):
+    """Expected relay packet after the candidate's IPv4 ID and checksum rewrite."""
+    if frame[12:14] != b"\x08\x00" or frame[14] != 0x45:
+        raise ValueError("Expected IPv4 packet without options")
+    out = bytearray(frame)
+    flags_and_offset = int.from_bytes(out[20:22], "big")
+    if flags_and_offset & 0x3FFF:
+        raise ValueError("Expected an atomic IPv4 packet")
+    out[20:22] = (flags_and_offset | 0x4000).to_bytes(2, "big")
+    out[18:20] = b"\x00\x00"
+    out[24:26] = b"\x00\x00"
+    words = [int.from_bytes(out[i:i + 2], "big") for i in range(14, 34, 2)]
+    total = sum(words)
+    while total >> 16:
+        total = (total & 0xFFFF) + (total >> 16)
+    out[24:26] = ((~total) & 0xFFFF).to_bytes(2, "big")
+    return bytes(out)
+
+
 class LongSession(TimedChecks):
-    def __init__(self, *args, reads, gen_preset, corrupt_tail, distinct_values, matched_layout, **kwargs):
+    def __init__(self, *args, reads, gen_preset, corrupt_tail, distinct_values, matched_layout,
+                 atomic_id_zero=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.reads, self.gen_preset, self.corrupt_tail = reads, gen_preset, corrupt_tail
         self.distinct_values, self.matched_layout = distinct_values, matched_layout
+        self.atomic_id_zero = atomic_id_zero
+
+    def match(self, label, sent, expected, observed):
+        if self.atomic_id_zero and expected[26:30] == self.relay.ip_int.to_bytes(4, "big"):
+            expected = atomic_ipv4_id_zero(expected)
+        super().match(label, sent, expected, observed)
+
+    def timed_departures(self, label, ack, response):
+        """Inject both relay packets before polling the software model.
+
+        The archived driver waited for event-log evidence of ACK admission
+        before injecting the response. That Python wait could consume the
+        compiled 100 ms hold deadline. The later timing checks still prove
+        that the ACK was held and the response triggered its release.
+        """
+        _, idle = self.clock.wait_idle(self.log)
+        self.check(label + " prior passes settled", True, idle)
+        live = self.timing.LiveIngress(self.log, self.log.stat().st_size)
+        captured = []
+        self.model.drain(self.ports)
+        self.model.send(self.relay.dev_port, ack)
+        self.model.send(self.relay.dev_port, response)
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            received = self.model.capture(self.ports, timeout=.01, quiet=.01)
+            captured.extend((port, raw) for port, frames in received.items() for raw in frames)
+            live.poll()
+            actions = {action for row in live.records for action in row["actions"]}
+            if (len(captured) >= 2 and "t_Ingress.hold_ack" in actions
+                    and "t_Ingress.release_ack_commit" in actions
+                    and "t_Ingress.release_response_counted" in actions):
+                break
+        else:
+            self.check(label + " response released", True, False,
+                       public=captured, timing_actions=sorted(actions))
+        self.check(label + " public departures", [self.master.dev_port] * 2,
+                   [port for port, _ in captured], frames=captured)
+        held, committed, released = (
+            [row for row in live.records if "t_Ingress." + action in row["actions"]]
+            for action in ("hold_ack", "release_ack_commit", "release_response_counted")
+        )
+        return captured, live.records, held, committed, released
 
     def decision_pair(self, slot):
         """(app-control byte or None, choice) from the decision register; handles the sealed bit<8> layout too."""
@@ -146,6 +209,9 @@ class LongSession(TimedChecks):
         for name, frame in (("ACK", public_ack), ("response", public_response)):
             self.check(label + " " + name + " IP/TCP checksums", [True, True],
                        list(self.wire_check.ip_tcp_checksum({"frame": frame})[:2]))
+            if self.atomic_id_zero:
+                self.check(label + " " + name + " atomic IPv4 ID", 0,
+                           int.from_bytes(frame[18:20], "big"))
         slot = self.slot_for(native[11])
         seen_app, choice = self.decision_pair(slot)
         if corrupt:
@@ -233,6 +299,8 @@ def main():
     parser.add_argument("--corrupt-tail", type=int, default=None, help="READ index whose final block CRC is broken")
     parser.add_argument("--distinct-values", action="store_true", help="nonzero analog values unique per READ and point")
     parser.add_argument("--matched-layout", action="store_true", help="require the SEL-787 object layout per action")
+    parser.add_argument("--atomic-id-zero", action="store_true",
+                        help="require the candidate's relay-side atomic IPv4 ID normalization")
     args = parser.parse_args()
     out, source, binding, inputs, pins = sdk.private_model(args.model_repo)
     import model_drive_composite as helpers
@@ -251,14 +319,14 @@ def main():
                             native_observations_sha256=sdk.digest(args.native_observations),
                             decision_register=decision_register, reads=args.reads, gen_preset=args.gen_preset,
                             corrupt_tail=args.corrupt_tail, distinct_values=args.distinct_values,
-                            matched_layout=args.matched_layout,
+                            matched_layout=args.matched_layout, atomic_id_zero=args.atomic_id_zero,
                             namespace=os.readlink("/proc/self/ns/net"))
     gate = None
     try:
         gate = LongSession(args.relay, report, helpers, tcp, wire_check, decision_register, output=out,
                            clock=clock, timing=timing, reads=args.reads, gen_preset=args.gen_preset,
                            corrupt_tail=args.corrupt_tail, distinct_values=args.distinct_values,
-                           matched_layout=args.matched_layout)
+                           matched_layout=args.matched_layout, atomic_id_zero=args.atomic_id_zero)
         gate.run(native_replies(args.native_observations, args.relay))
     except Exception:
         report.add("exception", "none", traceback.format_exc(), ok=False)

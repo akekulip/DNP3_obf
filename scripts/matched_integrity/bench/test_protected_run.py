@@ -179,14 +179,15 @@ def test_sdk_safety_gate_rejects_missing_or_tampered_fault_evidence():
         "response_timeout": {"age_ns": 104_000_000},
         "normal_recovery": normal,
     }}
+    identity = {"hold_ns": 100_000_000}
     with patch.object(qualify, "check_binding", return_value=checks):
-        assert qualify.check_safety(report, {}, "sel751")["ack_age_ns"] == 101_000_000
+        assert qualify.check_safety(report, identity, "sel751")["ack_age_ns"] == 101_000_000
         with pytest.raises(ValueError, match="Missing checksum"):
-            qualify.check_safety({**report, "safety_cases": {}}, {}, "sel751")
+            qualify.check_safety({**report, "safety_cases": {}}, identity, "sel751")
         with pytest.raises(ValueError, match="Hold expiry"):
             bad = copy.deepcopy(report)
             bad["safety_cases"]["response_timeout"]["age_ns"] = 99_000_000
-            qualify.check_safety(bad, {}, "sel751")
+            qualify.check_safety(bad, identity, "sel751")
         with pytest.raises(ValueError, match="Bad TCP checksum"):
             checks[required[0]]["observed"] = [True, True]
-            qualify.check_safety(report, {}, "sel751")
+            qualify.check_safety(report, identity, "sel751")

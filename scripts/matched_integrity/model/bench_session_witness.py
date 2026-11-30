@@ -7,7 +7,7 @@ import time
 import traceback
 
 import mixed_sdk_driver as sdk
-from long_session_witness import LongSession, legacy, native_replies, reencode
+from long_session_witness import LongSession, atomic_ipv4_id_zero, legacy, native_replies, reencode
 from ingress_witness import COPY_PORT, MAX_PKT_LEN, RELAY_PORT, SESSION_RX
 from model_witness import DECISION_REGISTERS
 from qualified import decoded
@@ -196,17 +196,20 @@ class BenchSession(LongSession):
         reply = self.packet(24, original, client, reverse=True, payload=native)
         tcp = 14 + 4 * (reply[14] & 0x0F)
         bad = reply[:tcp + 16] + bytes([reply[tcp + 16] ^ 1]) + reply[tcp + 17:]
+        public_ack = atomic_ipv4_id_zero(ack) if self.atomic_id_zero else ack
+        public_bad = atomic_ipv4_id_zero(bad) if self.atomic_id_zero else bad
         self.check(label + " fixture",
                    [True, False], list(self.wire_check.ip_tcp_checksum({"frame": bad})[:2]))
         self.model.send(self.relay.dev_port, ack)
         self.model.send(self.relay.dev_port, bad)
         self.collect_until(label, live, captured,
-                           lambda: live.action("release_ack_commit") and any(raw == ack for _, raw in captured))
+                           lambda: live.action("release_ack_commit") and any(raw == public_ack for _, raw in captured))
         age = expired(label, live, "hold_ack", "release_ack_commit")
         self.check(label + " no admitted response", None, live.action("admit_response"))
         self.check(label + " checksum failure neither repaired nor rewritten", True,
-                   captured in ([(self.master.dev_port, ack)], [(self.master.dev_port, ack), (self.master.dev_port, bad)],
-                                [(self.master.dev_port, bad), (self.master.dev_port, ack)]),
+                   captured in ([(self.master.dev_port, public_ack)],
+                                [(self.master.dev_port, public_ack), (self.master.dev_port, public_bad)],
+                                [(self.master.dev_port, public_bad), (self.master.dev_port, public_ack)]),
                    frames=captured)
         self.check(label + " unchanged decision", before, self.decision_pair(self.slot_for(0xC0)))
         self.check_copy(label, [ack, bad])
@@ -360,6 +363,7 @@ class BenchSession(LongSession):
 
 
 def main():
+    global HOLD_NS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--relay", choices=tuple(sdk.RELAYS), required=True)
     parser.add_argument("--native-observations", type=Path, required=True)
@@ -369,6 +373,10 @@ def main():
     parser.add_argument("--reads", type=int, default=10)
     parser.add_argument("--no-mirror", action="store_true", help="same-image mirror-disabled control")
     parser.add_argument("--safety-only", action="store_true", help="checksum and expiry SDK checks")
+    parser.add_argument("--atomic-id-zero", action="store_true",
+                        help="require atomic relay IPv4 ID normalization in this candidate")
+    parser.add_argument("--hold-ns", type=int, default=HOLD_NS,
+                        help="compiled held-packet fallback deadline")
     args = parser.parse_args()
     if args.reads < 6 and not args.safety_only:
         parser.error("At least six interleaved READs are required to cross application sequence wrap")
@@ -382,6 +390,10 @@ def main():
     config = sdk.read_json(inputs)["matched_integrity"]
     decision_register = config["decision_register"]
     source_text = source.read_text(encoding="utf-8")
+    if (args.hold_ns not in (100_000_000, 300_000_000)
+            or source_text.count(f"32w{args.hold_ns // 256}") != 4):
+        raise ValueError("SDK hold expectation differs from the compiled source")
+    HOLD_NS = args.hold_ns
     if (decision_register not in DECISION_REGISTERS or config["link_shapes"] != [[167], [154, 20]]
             or source_text.count(f"n_WITNESS_SESSION=10w{SESSION_RX}") != 1
             or source_text.count(f"n_WITNESS_RELAY_PORT=9w{RELAY_PORT}") != 1):
@@ -397,12 +409,15 @@ def main():
                             mode=args.mode, configured_gap_ns=sdk.GAP_NS,
                             capture_witness=dict(relay_port=RELAY_PORT, copy_port=COPY_PORT,
                                                  session=SESSION_RX, enabled=mirror),
+                            atomic_id_zero=args.atomic_id_zero,
+                            hold_ns=args.hold_ns,
                             namespace=os.readlink("/proc/self/ns/net"))
     gate = None
     try:
         gate = BenchSession(args.relay, report, helpers, tcp, wire_check, decision_register,
                             output=out, clock=clock, timing=timing, reads=args.reads,
                             gen_preset=None, corrupt_tail=None, distinct_values=True, matched_layout=True,
+                            atomic_id_zero=args.atomic_id_zero,
                             mode=args.mode, mirror=mirror, install_receipt=args.install_receipt)
         fixtures = native_replies(args.native_observations, args.relay)
         if args.safety_only:
