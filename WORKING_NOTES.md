@@ -6,9 +6,15 @@ The command parser now admits the native command request and routes its reply th
 
 Review the same evening (three read-only expert passes; load-bearing claims re-checked against the source and the raw captures):
 - The numbers in the hardware summary are correct. The scope was overstated: only READ replies at application sequence 0–4 with the two native lengths are rewritten, the protected arm was ordered to fit that, and each ADD/SPLIT choice is kept per sequence slot until reload.
-- The relays still differ in request → ACK, command ACK → reply, TCP timestamps and IP ID. Defects not reached by the five-READ run: admission stops at generation 0xffff, a corrupted final block is re-signed, held ACKs and replies have no timeout. Every protected reply carries padding points at index 1024 and above, sent ONLINE; their effect on a production master is untested.
+- The relays still differ in the READ object ranges (G30V4 0–20 vs 0–22; found by Philip's second review), request → ACK, command ACK → reply, TCP timestamps and IP ID. Defects not reached by the five-READ run: admission stops at generation 0xffff, a corrupted final block is re-signed, held ACKs and replies have no timeout. Every protected reply carries padding points at index 1024 and above, sent ONLINE; their effect on a production master is untested.
 - Git: origin's `64833ca` came from a detached release worktree; local `main` now merges it (`a333b4af6`), not pushed. The `paper/figures/nomad/` deletions stay uncommitted.
 - Reproducibility: the build generators, the base source, a rewritten text-helper module (proven by regenerating `f3a16d8a…` byte for byte), the captures and receipts, an independent PCAP audit and its tests are now committed.
+- Phase D (model first, no hardware): `scripts/matched_integrity/build_review_fixes.py` applies named fixes to the
+  sealed source. D1 generation_wrap and D4 every_sequence compile (stages unchanged; p1 TCAM 10.07 → 12.15%, SRAM
+  5.94 → 4.90%). First D4 attempt failed with "PHV allocation creates an invalid container action" (header byte copied
+  into metadata beside constants); fixed by reading the byte inside the RegisterAction. D2 tail_crc_check compiling.
+  Next: an SDK-model long-session driver (re-encoded fixtures at sequence 5–15 and across the wrap; pair-register
+  readback), then D3 hold budget. D5 request-anchored timing and D8 padding policy need Philip's design choice.
 
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 

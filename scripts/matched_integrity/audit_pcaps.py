@@ -81,18 +81,54 @@ def stats(values):
     return {"min": round(min(values), 3), "median": round(statistics.median(values), 3), "max": round(max(values), 3)}
 
 
+POINT_BYTES = {(1, 2): 1, (10, 2): 1, (30, 4): 2}  # G1V2, G10V2 status with flags; G30V4 16-bit analog, no flag
+PADDING_FROM = 1024
+
+
+def read_objects(app, where):
+    """Object headers of a READ response fragment as (group, variation, qualifier, start, stop)."""
+    check(app[1] == 0x81, f"{where}: not a solicited response")
+    objects, i = [], 4
+    while i < len(app):
+        group, var, qual = app[i:i + 3]
+        check((group, var) in POINT_BYTES, f"{where}: unexpected object G{group}V{var}")
+        if qual == 0x00:
+            start, stop, i = app[i + 3], app[i + 4], i + 5
+        elif qual == 0x01:
+            start, stop = int.from_bytes(app[i + 3:i + 5], "little"), int.from_bytes(app[i + 5:i + 7], "little")
+            i += 7
+        else:
+            raise AuditError(f"{where}: unexpected qualifier {qual:#x}")
+        check(stop >= start, f"{where}: empty range")
+        i += (stop - start + 1) * POINT_BYTES[group, var]
+        objects.append((group, var, qual, start, stop))
+    check(i == len(app), f"{where}: objects overrun the fragment")
+    return objects
+
+
+def admission_key(pkt, payload):
+    """The x_Egress matched_slots key fields, read from a relay-to-master segment."""
+    options = bytes(pkt[TCP])[20:24]
+    return (int.from_bytes(bytes(map(int, pkt[IP].src.split("."))), "big"), int.from_bytes(options, "big"),
+            int.from_bytes(payload[0:2], "big"), payload[3], int.from_bytes(payload[4:6], "big"),
+            int.from_bytes(payload[6:8], "big"), payload[2], pkt[IP].len, payload[10] >> 6, payload[11])
+
+
 def read_capture(path):
-    """Decode one capture into transactions (request, standalone ACK, reply frames) plus relay identifiers."""
+    """Decode one capture into transactions (request, standalone ACK, reply frames) plus relay identifiers.
+
+    Pairing is strict: one 4-tuple; both byte streams continuous from the handshake (a gap, overlap or
+    retransmission fails); the standalone ACK acknowledges exactly the request's last byte; every reply segment
+    acknowledges the request; and no master payload may appear between a request and the end of its reply."""
     packets = rdpcap(str(path))
-    flows, segments, seen, ids = set(), [], set(), {"tsval_mod30": set(), "df": set()}
-    relay_payload = set()
+    flows, segments, ids, relay_payload, next_seq = set(), [], {"tsval_mod30": set(), "df": set()}, set(), {}
     for number, pkt in enumerate(packets, 1):
         if IP not in pkt or TCP not in pkt:
             continue
         ip, tcp = pkt[IP], pkt[TCP]
         check(DNP3_PORT in (tcp.sport, tcp.dport), f"{path} #{number}: TCP not on port {DNP3_PORT}")
         from_relay = tcp.sport == DNP3_PORT
-        flows.add((ip.dst, tcp.dport) if from_relay else (ip.src, tcp.sport))
+        flows.add((ip.src, tcp.sport, ip.dst, tcp.dport) if not from_relay else (ip.dst, tcp.dport, ip.src, tcp.sport))
         payload = bytes(tcp.payload)
         if from_relay:
             for name, value in tcp.options:
@@ -103,14 +139,18 @@ def read_capture(path):
                 ids["synack_ip_id"] = ip.id
             elif payload and "first_data_ip_id" not in ids:
                 ids["first_data_ip_id"] = ip.id
-        if payload:
-            if from_relay:
-                relay_payload.add(number)
-            key = (from_relay, tcp.seq)
-            check(key not in seen, f"{path} #{number}: retransmitted payload segment")
-            seen.add(key)
+        if tcp.flags & 0x02:
+            next_seq[from_relay] = tcp.seq + 1
+        else:
+            check(from_relay in next_seq, f"{path} #{number}: data before the handshake")
+            check(tcp.seq == next_seq[from_relay],
+                  f"{path} #{number}: sequence {tcp.seq} breaks stream continuity (expected {next_seq[from_relay]})")
+            next_seq[from_relay] += len(payload) + (1 if tcp.flags & 0x01 else 0)
+        if payload and from_relay:
+            relay_payload.add(number)
         segments.append(dict(n=number, t=float(pkt.time), relay=from_relay, flags=int(tcp.flags), seq=tcp.seq,
-                             ack=tcp.ack, payload=payload, tcp_len=len(payload), ip_len=ip.len))
+                             ack=tcp.ack, payload=payload, tcp_len=len(payload), ip_len=ip.len,
+                             key=admission_key(pkt, payload) if from_relay and len(payload) >= 12 else None))
     check(len(flows) == 1, f"{path}: expected one TCP connection, found {len(flows)}")
     relay_ip = next(pkt[IP].src for pkt in packets if TCP in pkt and pkt[TCP].sport == DNP3_PORT)
     transactions, i = [], 0
@@ -132,12 +172,14 @@ def read_capture(path):
             if not r["relay"]:
                 if reply and reply[-1][2] & 0x80:
                     break
-                check(not r["payload"] or reply, f"{path} #{r['n']}: next request before the reply to #{s['n']}")
+                check(not r["payload"], f"{path} #{r['n']}: master data before the reply to #{s['n']} completed")
                 continue
             if not r["payload"]:
-                if ack is None and not reply and r["flags"] & 0x10 and not r["flags"] & 0x07 and r["ack"] >= end:
+                if ack is None and not reply and r["flags"] & 0x10 and not r["flags"] & 0x07:
+                    check(r["ack"] == end, f"{path} #{r['n']}: ACK {r['ack']} is not the end of request #{s['n']}")
                     ack = r
                 continue
+            check(r["ack"] == end, f"{path} #{r['n']}: reply segment does not acknowledge request #{s['n']}")
             for size, data in link_frames(r["payload"], f"{path} #{r['n']}"):
                 reply.append((r, size, data[0], data[1:]))
             if reply[-1][2] & 0x80:
@@ -149,17 +191,23 @@ def read_capture(path):
               f"{path} #{first[0]['n']}: reply does not start the response to #{s['n']}")
         check(all(not (f[2] & 0x40) for f in reply[1:]), f"{path}: second FIR inside one reply")
         packets_used = list(dict.fromkeys(f[0]["n"] for f in reply))
+        fragment = b"".join(f[3] for f in reply)
         tx.update(ack_packet=ack["n"], reply_packets=packets_used, frame_lengths=[f[1] for f in reply],
                   tcp_payload=[r["tcp_len"] for r in segments if r["n"] in packets_used],
                   ip_len=[r["ip_len"] for r in segments if r["n"] in packets_used],
                   transport_seq=[f[2] & 0x3F for f in reply], reply_app_ctrl=first[3][0],
-                  iin=first[3][2:4].hex(),
+                  iin=first[3][2:4].hex(), key=first[0]["key"],
                   req_to_ack_ms=(ack["t"] - s["t"]) * 1e3, ack_to_first_ms=(first[0]["t"] - ack["t"]) * 1e3,
                   req_to_complete_ms=(reply[-1][0]["t"] - s["t"]) * 1e3)
-        if tx["function"] != "READ":
-            app_reply = b"".join(f[3] for f in reply)
+        if tx["function"] == "READ":
+            objects = read_objects(fragment, f"{path} #{first[0]['n']}")
+            tx["objects"] = [f"G{g}V{v}:{a}-{b}" for g, v, _, a, b in objects]
+            tx["genuine"] = {f"G{g}V{v}": sorted({k for gg, vv, _, a, b in objects if (gg, vv) == (g, v)
+                                                  for k in range(a, b + 1) if k < PADDING_FROM})
+                             for g, v, _, _, _ in objects}
+        else:
             requested = objects_g12v1(tx["request_objects"], f"{path} #{s['n']}")
-            answered = objects_g12v1(app_reply[4:], f"{path} #{first[0]['n']}")
+            answered = objects_g12v1(fragment[4:], f"{path} #{first[0]['n']}")
             check([k for k, _ in answered] == [k for k, _ in requested], f"{path} #{first[0]['n']}: CROB points")
             tx.update(points=[k for k, _ in answered], crob_status=[v for _, v in answered])
         del tx["request_objects"]
@@ -173,10 +221,16 @@ def read_capture(path):
 
 
 def slot_table(source):
-    """(relay IPv4, reply app-control byte) -> decision slot, from the x_Egress matched_slots const entries."""
-    rows = re.findall(r"\(32w0x([0-9a-f]{8}),[^)]*,8w(\d+)\): matched_slot\(4w(\d+)\);", source.read_text())
+    """Full x_Egress matched_slots const entries: key tuple -> decision slot."""
+    rows = re.findall(r"^\s*\(([^)]*)\): matched_slot\(4w(\d+)\);", source.read_text(), re.M)
     check(rows, "no matched_slots entries in the source")
-    return {(".".join(str(b) for b in bytes.fromhex(ip)), int(ctrl)): int(slot) for ip, ctrl, slot in rows}
+    table = {}
+    for key, slot in rows:
+        fields = [f.strip() for f in key.split(",")]
+        check(len(fields) == 10 and all(re.fullmatch(r"\d+w(0x[0-9a-f]+|\d+)", f) for f in fields),
+              f"matched_slots row is not ten exact values: {key}")
+        table[tuple(int(f.split("w", 1)[1], 0) for f in fields)] = int(slot)
+    return table
 
 
 def readback(path):
@@ -215,8 +269,19 @@ def shown(path):
         return str(path)
 
 
+KEY_FIELDS = ("ip_src", "tcp_option_word", "link_start", "link_ctrl", "link_dst", "link_src", "link_len", "ip_len",
+              "transport_fir_fin", "app_ctrl")
+REWRITTEN = (6, 7, 8)  # link_len, ip_len and (SPLIT clears FIN) transport bits differ after the rewrite
+
+
+def equivalence_draws(margin=0.10, alpha=0.05, power=0.80, p=0.5):
+    """Draws per relay for two one-sided tests to show |p1 - p2| < margin when the true rates are equal."""
+    z = statistics.NormalDist().inv_cdf
+    return math.ceil((z(1 - alpha) + z(1 - (1 - power) / 2)) ** 2 * 2 * p * (1 - p) / margin ** 2)
+
+
 def audit(evidence, source):
-    slots, arms, native_len = slot_table(source), {}, {}
+    slots, arms, native = slot_table(source), {}, {}
     inputs = {"source": sha256(source)}
     for arm in ARMS:
         for relay in RELAYS:
@@ -226,23 +291,36 @@ def audit(evidence, source):
             reads = [t for t in txs if t["function"] == "READ"]
             check(reads, f"{pcap}: no READ transactions")
             if arm == "native":
-                native_len[relay] = {tuple(t["frame_lengths"]) for t in reads}
-                check(len(native_len[relay]) == 1 and len(next(iter(native_len[relay]))) == 1,
-                      f"{pcap}: native READ replies are not one constant single frame")
+                layouts = {(tuple(t["frame_lengths"]), tuple(t["objects"])) for t in reads}
+                check(len(layouts) == 1 and len(reads[0]["frame_lengths"]) == 1,
+                      f"{pcap}: native READ replies are not one constant single-frame layout")
+                lengths = {t["key"][6:9] for t in reads}
+                check(len(lengths) == 1, f"{pcap}: native link/IP lengths or transport bits vary")
+                native[relay] = dict(frames=reads[0]["frame_lengths"], genuine=reads[0]["genuine"],
+                                     lengths=lengths.pop())
+                for t in reads:
+                    t["matches_admission_row"] = t["key"] in slots
+                    check(any(k[:9] == t["key"][:9] for k in slots),
+                          f"{pcap} #{t['request_packet']}: no admission row for this relay's native layout")
             else:
                 path = evidence / "management" / relay / "decision_readback.json"
                 cache = readback(path)
                 inputs[str(path.relative_to(evidence))] = sha256(path)
                 for t in reads:
                     where = f"{pcap} #{t['request_packet']}"
-                    slot = slots.get((relay_ip, t["reply_app_ctrl"]))
-                    check(slot is not None, f"{where}: reply control {t['reply_app_ctrl']:#x} has no decision slot")
+                    key = tuple(native[relay]["lengths"][i - 6] if i in REWRITTEN else v for i, v in enumerate(t["key"]))
+                    slot = slots.get(key)
+                    check(slot is not None, f"{where}: reply key {key} matches no matched_slots row")
                     t["slot"], t["decision"] = slot, cache[slot]
                     check(t["decision"] in (2, 3), f"{where}: ASIC decision {t['decision']} was never drawn")
-                    # bit 0 of the saved decision selects SPLIT (two link frames); ADD must differ from native
-                    check((t["decision"] & 1) == (len(t["frame_lengths"]) == 2),
+                    # bit 0 of the saved decision selects SPLIT: exactly two link frames; ADD: exactly one
+                    check(len(t["frame_lengths"]) == (2 if t["decision"] & 1 else 1),
                           f"{where}: ASIC decision {t['decision']} vs frames {t['frame_lengths']}")
-                    check(tuple(t["frame_lengths"]) not in native_len[relay], f"{where}: reply was not rewritten")
+                    check(t["frame_lengths"] != native[relay]["frames"], f"{where}: reply was not rewritten")
+                    check(t["genuine"] == native[relay]["genuine"],
+                          f"{where}: genuine point indices differ from the native reply")
+                    padding = [o for o in t["objects"] if int(o.split(":")[1].split("-")[0]) >= PADDING_FROM]
+                    check(padding, f"{where}: no padding objects")
             by_function = {}
             for name in FUNCTIONS.values():
                 rows = [t for t in txs if t["function"] == name]
@@ -252,6 +330,7 @@ def audit(evidence, source):
             starts = [t["t_req"] for t in reads]
             for t in txs:
                 del t["t_req"]
+                t["key"] = dict(zip(KEY_FIELDS, t["key"])) if t["key"] else None
                 for key in ("req_to_ack_ms", "ack_to_first_ms", "req_to_complete_ms"):
                     t[key] = round(t[key], 3)
             arms.setdefault(arm, {})[relay] = {
@@ -259,6 +338,8 @@ def audit(evidence, source):
                 "read_seqs": [t["seq"] for t in reads],
                 "read_request_spacing_ms": stats([(b - a) * 1e3 for a, b in zip(starts, starts[1:])]),
                 "read_patterns": dict(Counter("+".join(map(str, t["frame_lengths"])) for t in reads)),
+                "read_object_layouts": dict(Counter(" ".join(t["objects"]) for t in reads)),
+                "genuine_point_ranges": {g: f"{v[0]}-{v[-1]}" for g, v in reads[0]["genuine"].items()},
                 "timing_ms": by_function, "identifiers": ids, "transactions": txs}
     compile_dir = evidence / "build/compile"
     for log in sorted(compile_dir.glob("p*/*.log")):
@@ -266,11 +347,13 @@ def audit(evidence, source):
     # Chance that two independent fair five-draw samples give equal ADD counts: sum_k C(5,k)^2 / 2^10.
     chance_equal = sum(math.comb(5, k) ** 2 for k in range(6)) / 2 ** 10
     return {"source": shown(source), "input_sha256": inputs,
-            "admitted_slots": [{"relay_ip": ip, "reply_app_ctrl": ctrl, "app_seq": ctrl & 0x0F, "slot": s}
-                               for (ip, ctrl), s in sorted(slots.items())],
+            "admission_rows": [dict(zip(KEY_FIELDS, k), slot=s) for k, s in sorted(slots.items())],
             "resources": resources(compile_dir),
             "chance_equal_add_counts_5_vs_5_at_p_half": round(chance_equal, 3),
-            "chance_same_order_5_draws_at_p_half": round(0.5 ** 5, 5), "arms": arms}
+            "chance_same_order_5_draws_at_p_half": round(0.5 ** 5, 5),
+            "draws_per_relay_to_show_add_rates_within_0_10": dict(
+                draws=equivalence_draws(), test="two one-sided tests", alpha=0.05, power=0.8, true_rate=0.5),
+            "arms": arms}
 
 
 def main(argv=None):

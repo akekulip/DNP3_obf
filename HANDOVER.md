@@ -4,7 +4,7 @@
 
 The matched ADD/SPLIT build is the current lab implementation, with source `p4/matched_integrity/response_only.p4`. It rewrites integrity READ replies from the SEL-751A and SEL-787 so that both relays send either a 167 B reply (ADD) or a 154 B + 20 B pair of link frames in one 174 B TCP segment (SPLIT). Each READ reply is held 5 ms after the relay's TCP ACK. On the Tofino, each relay completed five protected READs and five native SELECT/OPERATE pairs on one TCP connection, one relay at a time.
 
-The protection is narrower than that run shows. The rewrite tables match only READ replies at DNP3 application sequence 0–4 with the two native lengths. Each ADD/SPLIT choice is drawn once per sequence slot and kept until the program is reloaded. The request → ACK interval, command timing, TCP timestamps and IP ID still differ between the relays.
+The protection is narrower than that run shows. The rewrite tables match only READ replies at DNP3 application sequence 0–4 with the two native lengths. Each ADD/SPLIT choice is drawn once per sequence slot and kept until the program is reloaded. The READ object ranges (G30V4 0–20 vs 0–22), the request → ACK interval, command timing, TCP timestamps and IP ID still differ between the relays.
 
 [Hardware qualification, limits and known defects](results/matched_add_split_20261129/README.md). [Capture summary](results/matched_add_split_20261129/summary.json). `scripts/matched_integrity/regenerate.py` rebuilds the source from committed inputs, and `scripts/matched_integrity/audit_pcaps.py` recomputes every number from the committed captures.
 
