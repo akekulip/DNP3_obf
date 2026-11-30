@@ -1,5 +1,9 @@
 # Current execution journal
 
+## 2026-11-29 · unchanged-master compatibility review
+
+The test master deliberately permits padding indices >=1024; that acceptance does not prove an unchanged production master ignores them. Ignition documents automatic mapping of supported points returned by integrity polls. `docs/POINT_PADDING_COMPATIBILITY_20261129.md` records the receiver risk and a representation-only alternative. `python scripts/analysis/representation_padding_probe.py` rechecked all ten native READ observations per relay: recoding the SEL-751A G1V2 and G10V2 static range headers as 16-bit ranges changed 109 application / 134 link bytes to 113 / 140, matching the SEL-787's 113 / 140 without adding points. CRC parsing, repository READ validation, and exact point-byte preservation passed offline. This is not a Tofino build or a production-master result; a DNP3 parser can still see the different qualifiers and measurements.
+
 ## 2026-11-29 · exact-image safety fixes and one-Tofino rerun
 
 Generated `p4/matched_integrity/safety_candidate.p4` from the sealed source through `build_review_fixes.py`, ingress-witness insertion and `build_safety.py`. Source SHA-256 d581b215…; Intel SDE 9.13.2 compiled p0 10/12 and p1 12/5 ingress/egress stages. The parser now checks the entire 134/140 B READ response TCP checksum before rewrite. Held ACKs and replies have a 100 ms recirculation deadline; expired packets commit, while blocker packets stop. SDK fault reports: 107/107 per relay, including bad checksum, missing ACK/reply and recovery. The four normal SDK arms and mirror-disabled control passed 520/520 or 613/613 checks.

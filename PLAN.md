@@ -2,17 +2,17 @@
 
 ## Current lab implementation · November 29, 2026
 
-The November 29 hardware run passed for its recorded workload: five READs at application sequence 0–4, then five SELECT/OPERATE pairs, one relay and one connection at a time. [Hardware qualification, limits and known defects](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json).
+The current [single-Tofino hardware run](results/matched_safety_hardware_20261129/README.md) used the checksum-validated, hold-bounded `safety_candidate.p4`. Each relay completed ten native and ten protected integrity READs and ten SELECT/OPERATE pairs per mode. The paired full captures, SDK fault reports, exact source hash, and scope limits are in that result. The current pointer is [results/current.json](results/current.json). The older `matched_add_split_20261129` result below is historical.
 
-Review follow-up opened by Philip on 29 Nov. Hardware runs and any push need his separate go.
+Philip's unchanged-endpoint requirement makes added-point compatibility a first-class check. The lab master accepted the synthetic points, but a production master may ignore, expose, log, or reject them. The [receiver compatibility and representation-only probe](docs/POINT_PADDING_COMPATIBILITY_20261129.md) records a no-synthetic-point alternative for one integrity READ; it is offline evidence only.
 
 | Phase | Content | Status |
 |---|---|---|
-| B | Merge origin's `64833ca` into `main` without rewriting history | done, `ddea5cc9f` + merge `a333b4af6`; not pushed |
+| B | Merge origin's `64833ca` into `main` without rewriting history | done; later safety-qualified result pushed to `main` |
 | A | Correct the write-up: scope (sequence 0–4), request → ACK and command timing, TCP sizes, chance level of equal counts | done |
 | C | Commit generators, base source, captures and receipts; independent PCAP audit with fail-closed tests | done |
-| D | Data-plane fixes, model first | generation wrap, tail CRC check and every-sequence admission with a per-transaction draw: SDK model passed, sealed build fails both controls (`results/matched_review_candidate_20261129/`); no hardware. Philip's decisions (29 Nov): one Tofino at the outstation only; timing release unchanged; padding kept; protected object layouts to match (SEL-751A takes the SEL-787 layout, G30V4 0–22): candidate 519a6d58… passes the SDK model on both relays. Next: installer and certificate update for the pair register, then a hardware run on Philip's go. Open after that: hold timeout, TSval/IP ID, dead code |
-| E | Hardware evaluation able to carry an indistinguishability claim | not started; needs Philip |
+| D | Data-plane fixes, model first | generation wrap, tail CRC check, every-sequence admission, matched object layouts, incoming TCP checksum validation, and bounded ACK/reply holds passed the SDK model. The exact safety image ran the normal workload on hardware. Fault injection was SDK-only. TCP timestamp/IP ID normalization and dead-code review remain open. |
+| E | Hardware evaluation able to carry an indistinguishability claim | current fixed-profile hardware run complete; broader READ layouts, unchanged-master compatibility, PRT feedback, and an observer-defined device-identification evaluation remain open |
 
 ## Set aside 2026-11-04: c76, c72 with the READ padding points ONLINE
 
@@ -20,7 +20,7 @@ This 2 Nov plan was never committed. Commit cb41f8bfb moved the c76 work to the 
 the step statuses below are as of 2 Nov.
 
 Philip opened c76 on 2026-11-02: every READ padding point octet becomes 0x01 (g1v2 flags ONLINE, state 0) instead of
-0x00, so the padding no longer shows as Offline to a passive observer; the master ignores points >= 1024 by index.
+0x00, so the padding no longer shows as Offline to a passive observer; the historical plan assumed the master would ignore points >= 1024. That assumption has not been established for an unchanged production master.
 c72 stays the build until c76 is qualified. Other ways to spot the padding (unrequested indices >= 1024, 16-bit index
 width, constant first object, separate prefix frame) are unchanged and were discussed with Philip before he chose this.
 

@@ -6,6 +6,8 @@ The current single-Tofino lab image is [the checksum-validated, hold-bounded mat
 
 [Hardware result, source and exact evidence](results/matched_safety_hardware_20261129/README.md). The TCP-checksum and 100 ms held-packet expiry fault cases passed in the SDK model for both relay profiles. The hardware run used valid relay traffic and restored the reference switch configuration after every arm. The matched layouts still contain synthetic points, and plaintext values, request-to-ACK, command timing, TCP timestamps and IP IDs can still identify the relay. This is a fixed integrity-READ profile, not universal DNP3 coverage.
 
+Unchanged-master compatibility is not established. The lab master accepts added points by design; another master may map them into its point database. [Compatibility analysis and reproducible no-synthetic-point size probe](docs/POINT_PADDING_COMPATIBILITY_20261129.md): changing two SEL-751A static range qualifiers preserves all native points and equalizes this READ's link size to the SEL-787's 140 B, offline only.
+
 ## Earlier matched-layout hardware run (local Gambit record)
 
 The matched-layout image `4276d3da…` passed the one-Tofino bench campaign. Each relay completed ten integrity
