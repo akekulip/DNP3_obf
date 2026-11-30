@@ -2,7 +2,17 @@
 
 ## Current lab implementation · November 29, 2026
 
-The November 29 qualification is complete for the recorded hardware workload. [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json). The current scope is a single protected connection, with the SEL-751A and SEL-787 profiles tested in sequence. Treat broader layouts, simultaneous relay sessions and PRT as separate validation questions.
+The November 29 hardware run passed for its recorded workload: five READs at application sequence 0–4, then five SELECT/OPERATE pairs, one relay and one connection at a time. [Hardware qualification, limits and known defects](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json).
+
+Review follow-up opened by Philip on 29 Nov. Hardware runs and any push need his separate go.
+
+| Phase | Content | Status |
+|---|---|---|
+| B | Merge origin's `64833ca` into `main` without rewriting history | done, `ddea5cc9f` + merge `a333b4af6`; not pushed |
+| A | Correct the write-up: scope (sequence 0–4), request → ACK and command timing, TCP sizes, chance level of equal counts | done |
+| C | Commit generators, base source, captures and receipts; independent PCAP audit with fail-closed tests | done |
+| D | Data-plane fixes, model first: generation wrap, CRC check before re-signing, hold timeout, per-transaction draw for every sequence, request-anchored timing incl. commands, TSval/IP ID, dead code | open |
+| E | Hardware evaluation able to carry an indistinguishability claim | not started; needs Philip |
 
 ## Set aside 2026-11-04: c76, c72 with the READ padding points ONLINE
 

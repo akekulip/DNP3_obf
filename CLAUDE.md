@@ -2,13 +2,13 @@
 
 ## Current lab implementation · November 29, 2026
 
-Use the source and exact profile recorded in [the current hardware handover](HANDOVER.md) for the matched integrity READ work. [Current P4 source](p4/matched_integrity/response_only.p4). The older SEL-751 operating rules below apply to the archived fixed-target line.
+The matched integrity line is the current lab implementation. Its source `p4/matched_integrity/response_only.p4` is generated from `p4/matched_integrity/calibrated_reference.p4` by `scripts/matched_integrity/regenerate.py`: change the generators in `scripts/matched_integrity/`, regenerate, then compile. Its limits and known defects are in `results/matched_add_split_20261129/README.md`. The bullets below that name `p4/response_only.p4` and the guarded SEL-751 profile apply to the earlier fixed-target line (c72, b13).
 
 Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second status history.
 
-- Editable dataplane source: `p4/response_only.p4`. Build inputs are immutable snapshots of this file.
+- Fixed-target line editable dataplane source: `p4/response_only.p4`. Build inputs are immutable snapshots of this file.
 - Use explicit candidate/build identities. Never pick a candidate merely because its directory sorts last.
-- Current endpoint/profile: guarded SEL-751, response-ready ACK followed by D-delayed response, no OPERATE J.
+- Fixed-target line endpoint/profile: guarded SEL-751, response-ready ACK followed by D-delayed response, no OPERATE J.
 - The four arms use one binary with runtime T/padding settings. Timing parameters remain gap/budget/enabled.
 - No CLRT precision criterion. Report CLRT by class; keep piggyback exchanges separate.
 - The fingerprinting adversary (Formby et al.) classifies the DEVICE or device type from CLRT/PRT. The operation

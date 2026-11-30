@@ -6,9 +6,8 @@
   "source_sha256": "f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278",
   "qualification": "results/matched_add_split_20261129/README.md",
   "measurements": "results/matched_add_split_20261129/summary.json",
-  "scope": "SEL-751A and SEL-787 integrity READ with 5 ms timing and same-connection SELECT/OPERATE. One protected relay profile at a time.",
+  "scope": "SEL-751A and SEL-787 integrity READ replies at DNP3 application sequence 0-4 with the two native lengths; 5 ms ACK-to-reply hold; native SELECT/OPERATE on the same connection. One protected relay profile and connection at a time.",
   "handover": "HANDOVER.md",
-  "bench_archive": "onr_review/output/NOMAD_Mixed_Qualification_20261129",
   "previous_index": {
     "task": "b13: two-relay READ defence (SEL-751, SEL-787); see PLAN.md and HANDOVER.md",
     "current_build": "results/analysis/stage_cut/current_build.json",
@@ -41,5 +40,8 @@
       "reproduction": "clean checkout of 4e76d9f1f without Archive: compile and resources identical, model gate 17/17 reproduced; frozen hardware replay 2,242/2,440 (blocks 06-08 not replayable by the frozen tool) (results/analysis/reproduction/c72_20261028T140201054035Z.json)",
       "figures": "results/analysis/evaluation/final/figures/main (fig01-fig08) and supplementary (S01-S12), P4USE style; captions results/analysis/evaluation/CAPTIONS.md"
     }
-  }
+  },
+  "evidence": "results/matched_add_split_20261129/evidence",
+  "regenerate": "scripts/matched_integrity/regenerate.py",
+  "audit": "scripts/matched_integrity/audit_pcaps.py (writes results/matched_add_split_20261129/summary.json)"
 }
