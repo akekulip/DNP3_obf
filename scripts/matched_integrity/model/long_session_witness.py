@@ -24,6 +24,46 @@ from matched_probe import legacy, validate_reply
 
 GEN_REGISTER = "p1.t_Ingress.gen_alloc_reg"
 CHOICE = {"single": 2, "split": 3}
+POINT_BYTES = {(1, 2): 1, (10, 2): 1, (30, 4): 2}
+# The SEL-787 protected layouts seen on hardware (results/matched_add_split_20261129/summary.json); with
+# matched_object_layout both relays must send exactly these.
+MATCHED_LAYOUT = {
+    "single": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+    "split": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+}
+ADDED = {"sel751": {(30, 4, 21), (30, 4, 22)}, "sel787": set()}
+
+
+def read_points(app):
+    """(layout string, {(group, variation, index): value bytes}, duplicate count) of a READ response fragment."""
+    objects, values, duplicates, i = [], {}, 0, 4
+    while i < len(app):
+        group, var, qual = app[i:i + 3]
+        width = POINT_BYTES[group, var]
+        if qual == 0x00:
+            start, stop, i = app[i + 3], app[i + 4], i + 5
+        elif qual == 0x01:
+            start, stop = int.from_bytes(app[i + 3:i + 5], "little"), int.from_bytes(app[i + 5:i + 7], "little")
+            i += 7
+        else:
+            raise ValueError(f"Unexpected qualifier {qual:#x}")
+        for index in range(start, stop + 1):
+            key = (group, var, index)
+            duplicates += key in values
+            values[key] = app[i:i + width]
+            i += width
+        objects.append(f"G{group}V{var}:{start}-{stop}")
+    if i != len(app):
+        raise ValueError("Objects overrun the fragment")
+    return " ".join(objects), values, duplicates
+
+
+def distinct_analogs(app, k):
+    """The same fragment with every G30V4 value set to a nonzero value unique to this READ and point."""
+    at = app.index(bytes((30, 4, 0, 0)))
+    count = app[at + 4] + 1
+    values = b"".join((((k * 97 + i * 13) % 0xFEFE) + 0x0101).to_bytes(2, "little") for i in range(count))
+    return app[:at + 5] + values + app[at + 5 + 2 * count:]
 
 
 def native_replies(path, relay):
@@ -40,12 +80,16 @@ def native_replies(path, relay):
     return replies
 
 
-def reencode(native, app_ctrl, transport_seq):
-    """Native reply with a new application-control byte and transport sequence, FT3 CRCs recomputed."""
+def reencode(native, app_ctrl, transport_seq, k=None):
+    """Native reply with a new application-control byte and transport sequence (and, with k, distinct analog
+    values), FT3 CRCs recomputed."""
     frame, rest = legacy.parse_frame(native)
     if frame is None or rest or not frame.user_data:
         raise ValueError("Expected one complete native response")
-    user = bytes([(frame.user_data[0] & 0xC0) | (transport_seq & 0x3F), app_ctrl]) + frame.user_data[2:]
+    app = frame.user_data[1:]
+    if k is not None:
+        app = distinct_analogs(app, k)
+    user = bytes([(frame.user_data[0] & 0xC0) | (transport_seq & 0x3F), app_ctrl]) + app[1:]
     wire = native[:10] + b"".join(user[i:i + 16] + crc_le(user[i:i + 16]) for i in range(0, len(user), 16))
     if decoded(wire)[1][0] != app_ctrl or len(wire) != len(native):
         raise ValueError("Re-encoded reply failed round-trip")
@@ -53,9 +97,10 @@ def reencode(native, app_ctrl, transport_seq):
 
 
 class LongSession(TimedChecks):
-    def __init__(self, *args, reads, gen_preset, corrupt_tail, **kwargs):
+    def __init__(self, *args, reads, gen_preset, corrupt_tail, distinct_values, matched_layout, **kwargs):
         super().__init__(*args, **kwargs)
         self.reads, self.gen_preset, self.corrupt_tail = reads, gen_preset, corrupt_tail
+        self.distinct_values, self.matched_layout = distinct_values, matched_layout
 
     def decision_pair(self, slot):
         """(app-control byte or None, choice) from the decision register; handles the sealed bit<8> layout too."""
@@ -115,6 +160,7 @@ class LongSession(TimedChecks):
             self.check(label + " decision matches the wire", CHOICE.get(outcome), choice, slot=slot)
             if seen_app is not None:
                 self.check(label + " decision keyed to this reply", native[11], seen_app, slot=slot)
+            self.check_points(label, decoded(native)[1], app, outcome)
         arrival = next((row for row in ingress if row["pipe"] == 1 and row["port"] == self.h.PM.t_in
                         and response[34:46].hex() in row["frame"] and "t_Ingress.admit_response" in row["actions"]
                         and self.timing.dump_shows(row, native)), {})
@@ -134,6 +180,21 @@ class LongSession(TimedChecks):
                                decision=choice, response_wire_hex=payload.hex()))
         return client, original_seq, observed_seq
 
+    def check_points(self, label, native_app, app, outcome):
+        """Every genuine point exactly once with its original bytes; extra points only padding or the added set."""
+        layout, out, duplicates = read_points(app)
+        _, genuine, _ = read_points(native_app)
+        self.check(label + " no point sent twice", 0, duplicates)
+        self.check(label + " genuine points delivered with original values", [],
+                   sorted(key for key, value in genuine.items() if out.get(key) != value))
+        extra = sorted(key for key in out if key not in genuine)
+        self.check(label + " extra points are padding or added", [],
+                   [key for key in extra if key[2] < 1024 and key not in ADDED[self.relay_id]])
+        self.check(label + " added points are zero", [],
+                   [key for key in extra if key[2] < 1024 and out[key] != bytes(len(out[key]))])
+        if self.matched_layout:
+            self.check(label + " object layout matches the SEL-787 " + outcome, MATCHED_LAYOUT[outcome], layout)
+
     def run(self, fixtures):
         self.configure()
         if self.gen_preset is not None:
@@ -146,7 +207,8 @@ class LongSession(TimedChecks):
         state = (client, original_seq, original_seq)
         first_transport = fixtures[0][10] & 0x3F
         for k in range(self.reads):
-            native = reencode(fixtures[k % len(fixtures)], 0xC0 | (k & 0x0F), first_transport + k)
+            native = reencode(fixtures[k % len(fixtures)], 0xC0 | (k & 0x0F), first_transport + k,
+                              k if self.distinct_values else None)
             corrupt = k == self.corrupt_tail
             if corrupt:  # flip the last data byte of the final FT3 block; its CRC no longer matches
                 native = native[:-3] + bytes([native[-3] ^ 0x01]) + native[-2:]
@@ -169,6 +231,8 @@ def main():
     parser.add_argument("--reads", type=int, default=20)
     parser.add_argument("--gen-preset", type=lambda v: int(v, 0), default=None)
     parser.add_argument("--corrupt-tail", type=int, default=None, help="READ index whose final block CRC is broken")
+    parser.add_argument("--distinct-values", action="store_true", help="nonzero analog values unique per READ and point")
+    parser.add_argument("--matched-layout", action="store_true", help="require the SEL-787 object layout per action")
     args = parser.parse_args()
     out, source, binding, inputs, pins = sdk.private_model(args.model_repo)
     import model_drive_composite as helpers
@@ -186,13 +250,15 @@ def main():
                             compiler_artifact_sha256=pins, driver_sha256=sdk.digest(__file__),
                             native_observations_sha256=sdk.digest(args.native_observations),
                             decision_register=decision_register, reads=args.reads, gen_preset=args.gen_preset,
-                            corrupt_tail=args.corrupt_tail,
+                            corrupt_tail=args.corrupt_tail, distinct_values=args.distinct_values,
+                            matched_layout=args.matched_layout,
                             namespace=os.readlink("/proc/self/ns/net"))
     gate = None
     try:
         gate = LongSession(args.relay, report, helpers, tcp, wire_check, decision_register, output=out,
                            clock=clock, timing=timing, reads=args.reads, gen_preset=args.gen_preset,
-                           corrupt_tail=args.corrupt_tail)
+                           corrupt_tail=args.corrupt_tail, distinct_values=args.distinct_values,
+                           matched_layout=args.matched_layout)
         gate.run(native_replies(args.native_observations, args.relay))
     except Exception:
         report.add("exception", "none", traceback.format_exc(), ok=False)

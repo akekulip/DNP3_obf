@@ -16,8 +16,15 @@ Review the same evening (three read-only expert passes; load-bearing claims re-c
   SDK model (scripts/matched_integrity/model/): candidate 4564476b… passes 362/362 on each relay over 20 READs across the
   sequence and generation wraps, and 154/154 with a corrupted tail forwarded unchanged; the sealed build fails both
   controls (request dropped at generation 0xffff; corrupted tail re-signed). Evidence: results/matched_review_candidate_20261129/.
-  Pushed at Philip's request once these passed. Next: hold budget, then the design choices that need Philip
-  (request-anchored timing, READ object ranges, padding policy).
+  Pushed at Philip's request once these passed (57587bf96; temporary staging branch deleted by Philip).
+- Philip's decisions, 29 Nov evening: one Tofino at the outstation, no second switch or de-padding; keep the timing
+  release (ACK when the response is in, then D; D = 5/10/15/20 ms were evaluated); keep padding; make the protected
+  READ object layouts identical across relays for ADD and for SPLIT, then prove it on hardware with relay-side and
+  master-side captures. Implementation: the SEL-751A recipes take the SEL-787 layout (G30V4 0–22, points 21–22 added).
+  Result in the SDK model: candidate 519a6d58… (four fixes) passes 462/462 on each relay over 20 READs with distinct
+  nonzero analog values (every layout equal to the SEL-787's per action; every genuine value delivered once, unchanged)
+  and 189/189 with a corrupted tail. Measurements still differ by device (plaintext values). Hardware needs the
+  installers and SDK certificate step updated for the pair decision register, then Philip's go.
 
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 

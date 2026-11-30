@@ -11,7 +11,7 @@ Review follow-up opened by Philip on 29 Nov. Hardware runs and any push need his
 | B | Merge origin's `64833ca` into `main` without rewriting history | done, `ddea5cc9f` + merge `a333b4af6`; not pushed |
 | A | Correct the write-up: scope (sequence 0–4), request → ACK and command timing, TCP sizes, chance level of equal counts | done |
 | C | Commit generators, base source, captures and receipts; independent PCAP audit with fail-closed tests | done |
-| D | Data-plane fixes, model first | generation wrap, tail CRC check and every-sequence admission with a per-transaction draw: SDK model passed, sealed build fails both controls (`results/matched_review_candidate_20261129/`); no hardware. Open: hold timeout, request-anchored timing incl. commands, TSval/IP ID, dead code; READ object ranges and padding policy need Philip |
+| D | Data-plane fixes, model first | generation wrap, tail CRC check and every-sequence admission with a per-transaction draw: SDK model passed, sealed build fails both controls (`results/matched_review_candidate_20261129/`); no hardware. Philip's decisions (29 Nov): one Tofino at the outstation only; timing release unchanged; padding kept; protected object layouts to match (SEL-751A takes the SEL-787 layout, G30V4 0–22): candidate 519a6d58… passes the SDK model on both relays. Next: installer and certificate update for the pair register, then a hardware run on Philip's go. Open after that: hold timeout, TSval/IP ID, dead code |
 | E | Hardware evaluation able to carry an indistinguishability claim | not started; needs Philip |
 
 ## Set aside 2026-11-04: c76, c72 with the READ padding points ONLINE

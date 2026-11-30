@@ -22,14 +22,22 @@ D2 tail_crc_check: t_Ingress recomputed the CRC of the block that carries the ge
    covers all re-signed genuine bytes. On a mismatch the reply takes the existing unmatched-layout path (layout_ok = 0):
    it is forwarded unrewritten and the master rejects the bad CRC.
 
+D4b matched_object_layout: equal sizes still left the READ objects naming the relay (G30V4 0-20 on the SEL-751A,
+   0-22 on the SEL-787; different padding counts). On the single Tofino at the outstation, the SEL-751A recipes now take
+   the SEL-787 layout exactly: the G30V4 range header becomes 0-22 (ADD) or 0-21 (SPLIT, point 22 in the continuation),
+   the switch adds points 21-22 with value 0, and the padding objects are the SEL-787's. Per action, both relays then send
+   the same groups, variations, ranges, padding counts and link-frame sizes; frame sizes stay 167 and 154 + 20, so the TCP
+   accounting is unchanged. The master ignores points it did not configure (Philip, 29 Nov).
+
 Usage: python -I scripts/matched_integrity/build_review_fixes.py SEALED.p4 OUT.p4 [--fix NAME ...]
 """
 import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_matched_integrity import replace_one  # noqa: E402
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts/hardware/active_harness")]
+from build_matched_integrity import action, p4, replace_one  # noqa: E402
 
 FIXES = {
     "generation_wrap": [
@@ -106,11 +114,70 @@ FIXES = {
 }
 
 
+def matched_751_actions():
+    """live_shape_0 (ADD) and live_shape_1 (SPLIT) for the SEL-751A, built to the SEL-787 object layout."""
+    from build_live_integrity import layout, xor_crc
+    from wire_builders import _crc_le, build_frame
+    actions = []
+    for split in (0, 1):
+        bridge, rest = layout(1, split)  # the SEL-787 padding (profile 1)
+        first_link = build_frame(bytes(128 if split else 139), 1, 0, 0x44)
+        stop = 21 if split else 22
+        lines = ["md.matched_ok = 1;",
+                 f"md.matched_tcp_len = 16w{206 if split else 199};",
+                 f"hdr.ip.len = 16w{226 if split else 219};",
+                 f"hdr.dl.len = {p4(first_link[2:3])};",
+                 f"hdr.link_crc.crc = {p4(first_link[8:10])};",
+                 "hdr.live_full.setValid();",
+                 f"hdr.keep[4].data[103:96] = 8w{stop};",
+                 f"hdr.keep[4].crc = hdr.keep[4].crc ^ {xor_crc(20 ^ stop, 3)};",
+                 "hdr.keep[6].setValid();",
+                 "hdr.keep[6].data[127:16] = hdr.tail14.data;",
+                 "hdr.keep[6].data[15:0] = 16w0;"]  # added point 21
+        if split:
+            cont_link = build_frame(bytes(8), 1, 0, 0x44)
+            lines += [f"hdr.live_full.data = {p4(rest[:16])};",
+                      f"hdr.live_full.crc = {p4(_crc_le(rest[:16]))};",
+                      "hdr.keep[0].data[127:127] = 1w0;",
+                      f"hdr.keep[0].crc = hdr.keep[0].crc ^ {xor_crc(0x80, 0)};",
+                      "hdr.live_link.setValid();",
+                      f"hdr.live_link.data = {p4(cont_link[:10])};",
+                      "hdr.live_cont.setValid();",
+                      "hdr.live_cont.data[55:16] = 40w0x1e04001616;",
+                      "hdr.live_cont.data[15:0] = 16w0;"]  # added point 22 in the continuation
+        else:
+            full = bytes(2) + bridge  # added point 22, then the SEL-787 padding
+            lines += [f"hdr.live_full.data = {p4(full)};",
+                      f"hdr.live_full.crc = {p4(_crc_le(full))};",
+                      "hdr.live_short.setValid();",
+                      f"hdr.live_short.data = {p4(rest)};",
+                      f"hdr.live_short.crc = {p4(_crc_le(rest))};"]
+        lines += ["hdr.old_crc.setInvalid();", "hdr.tail2.setInvalid();", "hdr.tail14.setInvalid();"]
+        actions.append(action(f"live_shape_{split}", lines))
+    return "".join(actions)
+
+
+def matched_object_layout(source):
+    start, end = source.index(" action live_shape_0() {"), source.index(" action live_shape_2() {")
+    old = source[start:end]
+    if (source.count(" action live_shape_0() {") != 1 or "hdr.keep[6].data[127:16] = hdr.tail14.data;" not in old
+            or old.count(" action live_shape_") != 2):
+        raise ValueError("live_shape_0/1 are not the SEL-751A recipes this fix replaces")
+    return source[:start] + matched_751_actions() + source[end:]
+
+
 def apply(source, names):
     for name in names:
-        for before, after in FIXES[name]:
+        fix = FIXES[name]
+        if callable(fix):
+            source = fix(source)
+            continue
+        for before, after in fix:
             source = replace_one(source, before, after)
     return source
+
+
+FIXES["matched_object_layout"] = matched_object_layout
 
 
 def main(argv=None):

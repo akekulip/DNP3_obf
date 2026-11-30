@@ -1,0 +1,5250 @@
+{
+ "cases": [
+  {
+   "expected": 1,
+   "name": "timing enabled",
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "expected": true,
+   "name": "compiled threshold at least 5 ms",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 65531,
+   "name": "generation preset",
+   "observed": 65531,
+   "ok": true,
+   "readback": [
+    65531
+   ]
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "SYN public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500003c000140004006a562c0a80a01c0a80a07e8124e200010c8e000000000a002100061340000020405b40402080a000f42400000000001030307"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500003c000140004006a562c0a80a01c0a80a07e8124e200010c8e000000000a002100061340000020405b40402080a000f42400000000001030307"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "SYN IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500003c000140004006a562c0a80a01c0a80a07e8124e200010c8e000000000a002100061340000020405b40402080a000f42400000000001030307",
+   "name": "SYN exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500003c000140004006a562c0a80a01c0a80a07e8124e200010c8e000000000a002100061340000020405b40402080a000f42400000000001030307"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "SYN ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [],
+    "9": [
+     "3cfdfecc5dc00030a7024ca2080045000040000140004006a55ec0a80a07c0a80a014e20e81200118c300010c8e1b012100059820000020405b401030300010104020101080a000f6951000f4240"
+    ]
+   },
+   "sent_frame": "3cfdfecc5dc00030a7024ca2080045000040000140004006a55ec0a80a07c0a80a014e20e81200118c300010c8e1b012100059820000020405b401030300010104020101080a000f6951000f4240"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "SYN ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000040000140004006a55ec0a80a07c0a80a014e20e81200118c300010c8e1b012100059820000020405b401030300010104020101080a000f6951000f4240",
+   "name": "SYN ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000040000140004006a55ec0a80a07c0a80a014e20e81200118c300010c8e1b012100059820000020405b401030300010104020101080a000f6951000f4240"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "initial ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8e100118c31801010009a4b00000101080a000f4242000f6951"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8e100118c31801010009a4b00000101080a000f4242000f6951"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "initial ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8e100118c31801010009a4b00000101080a000f4242000f6951",
+   "name": "initial ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8e100118c31801010009a4b00000101080a000f4242000f6951"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 0 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8e100118c3180181000d75b00000101080a000f4243000f6951056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8e100118c3180181000d75b00000101080a000f4243000f6951056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 0 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8e100118c3180181000d75b00000101080a000f4243000f6951056414c40000010009d0c0c0013c02063c03063c04063c01068a51",
+   "name": "READ 0 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8e100118c3180181000d75b00000101080a000f4243000f6951056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+  },
+  {
+   "expected": true,
+   "name": "READ 0 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 0 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118c310010c8fc801010009a2b00000101080a000f6955000f4243"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118c310010c8fc801810000fa800000101080a000f6956000f424305649044010000003684fbc0818000010200000f8101010101019385010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001601010e011b0128013501420156954f015c0169017601830190019d01aa01a6a6b701c401d101de01eb01f801050200008873000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118c310010c8fc801010009a2b00000101080a000f6955000f4243"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118c310010c8fc801810000fa800000101080a000f6956000f424305649044010000003684fbc0818000010200000f8101010101019385010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001601010e011b0128013501420156954f015c0169017601830190019d01aa01a6a6b701c401d101de01eb01f801050200008873000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 0 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118c310010c8fc801010009a2b00000101080a000f6955000f4243",
+   "name": "READ 0 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118c310010c8fc801010009a2b00000101080a000f6955000f4243"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 0 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 0 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 0 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 192,
+   "name": "READ 0 application control preserved",
+   "observed": 192,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 0 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 192,
+   "name": "READ 0 decision keyed to this reply",
+   "observed": 192,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 0 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 0 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 0 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 0 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 0 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 0 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 57426756,
+    "held_ack_units": 56850584,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 18,
+    "response_arrival_units": 57368164,
+    "response_release_units": 57514648
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 0 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8fc00118cb78010100099a100000101080a000f4246000f6956"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8fc00118cd880101000998000000101080a000f4246000f6956"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 0 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8fc00118cb78010100099a100000101080a000f4246000f6956",
+   "name": "READ 0 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c8fc00118cb78010100099a100000101080a000f4246000f6956"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 1 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8fc00118cb780181000b8c000000101080a000f4247000f6956056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8fc00118cd880181000b89f00000101080a000f4247000f6956056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 1 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8fc00118cb780181000b8c000000101080a000f4247000f6956056414c40000010009d0c0c1013c02063c03063c04063c01067a6f",
+   "name": "READ 1 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c8fc00118cb780181000b8c000000101080a000f4247000f6956056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+  },
+  {
+   "expected": true,
+   "name": "READ 1 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 1 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118cd80010c91780101000996100000101080a000f6959000f4247"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118cd80010c91780181000b3bf00000101080a000f695a000f424705648544010000007e047cc1818000010200000f8101010101015a71010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001562016f017c0189019601a3011bfeb001bd01ca01d701e401f101fe010b02f9931802250232023f024c025902660200001dc001020100040004010a020100040004014e7a05640d4401000000218fbd1e040016160000de0b"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118cd80010c91780101000996100000101080a000f6959000f4247"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118cd80010c91780181000b3bf00000101080a000f695a000f424705648544010000007e047cc1818000010200000f8101010101015a71010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001562016f017c0189019601a3011bfeb001bd01ca01d701e401f101fe010b02f9931802250232023f024c025902660200001dc001020100040004010a020100040004014e7a05640d4401000000218fbd1e040016160000de0b"
+    ]
+   ],
+   "name": "READ 1 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118cd80010c91780101000996100000101080a000f6959000f4247",
+   "name": "READ 1 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118cd80010c91780101000996100000101080a000f6959000f4247"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 1 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 1 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 1 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 193,
+   "name": "READ 1 application control preserved",
+   "observed": 193,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 1 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 193,
+   "name": "READ 1 decision keyed to this reply",
+   "observed": 193,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 1 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 1 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 1 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 1 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 1 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 1 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 60166014,
+    "held_ack_units": 59492186,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 21,
+    "response_arrival_units": 60112304,
+    "response_release_units": 60234374
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 1 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c91700118d3d8010100098f800000101080a000f424a000f695a"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c91700118d868010100098af00000101080a000f424a000f695a"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 1 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c91700118d3d8010100098f800000101080a000f424a000f695a",
+   "name": "READ 1 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c91700118d3d8010100098f800000101080a000f424a000f695a"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 2 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c91700118d3d80181000fb2600000101080a000f424b000f695a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c91700118d8680181000fadd00000101080a000f424b000f695a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 2 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c91700118d3d80181000fb2600000101080a000f424b000f695a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c",
+   "name": "READ 2 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c91700118d3d80181000fb2600000101080a000f424b000f695a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+  },
+  {
+   "expected": true,
+   "name": "READ 2 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 2 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118d860010c93280101000989000000101080a000f695d000f424b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118d860010c9328018100046d800000101080a000f695e000f424b05649044010000003684fdc2818000010200000f810101010101f2b9010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016c301d001dd01ea01f7010402c03f11021e022b023802450252025f026c027eb0790286029302a002ad02ba02c7020000c2ad000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118d860010c93280101000989000000101080a000f695d000f424b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118d860010c9328018100046d800000101080a000f695e000f424b05649044010000003684fdc2818000010200000f810101010101f2b9010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016c301d001dd01ea01f7010402c03f11021e022b023802450252025f026c027eb0790286029302a002ad02ba02c7020000c2ad000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 2 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118d860010c93280101000989000000101080a000f695d000f424b",
+   "name": "READ 2 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118d860010c93280101000989000000101080a000f695d000f424b"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 2 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 2 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 2 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 194,
+   "name": "READ 2 application control preserved",
+   "observed": 194,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 2 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 194,
+   "name": "READ 2 decision keyed to this reply",
+   "observed": 194,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 2 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 2 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 2 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 2 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 2 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 2 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 63046874,
+    "held_ack_units": 62475584,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 18,
+    "response_arrival_units": 62998046,
+    "response_release_units": 63120116
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 2 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c93200118dc380101000984f00000101080a000f424e000f695e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c93200118e2d8010100097e500000101080a000f424e000f695e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 2 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c93200118dc380101000984f00000101080a000f424e000f695e",
+   "name": "READ 2 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c93200118dc380101000984f00000101080a000f424e000f695e"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 3 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c93200118dc380181000144d00000101080a000f424f000f695e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c93200118e2d8018100013e300000101080a000f424f000f695e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 3 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c93200118dc380181000144d00000101080a000f424f000f695e056414c40000010009d0c0c3013c02063c03063c04063c01069a12",
+   "name": "READ 3 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c93200118dc380181000144d00000101080a000f424f000f695e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+  },
+  {
+   "expected": true,
+   "name": "READ 3 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 3 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118e2d0010c94d8010100097c600000101080a000f6961000f424f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118e2d0010c94d80181000019800000101080a000f6962000f424f05648544010000007e047ec3818000010200000f8101010101017236010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015240231023e024b02580265021f0c72027f028c029902a602b302c002cd02a3c9da02e702f40201030e031b0328030000ff1501020100040004010a020100040004014e7a05640d4401000000218fbf1e040016160000fa27"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118e2d0010c94d8010100097c600000101080a000f6961000f424f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118e2d0010c94d80181000019800000101080a000f6962000f424f05648544010000007e047ec3818000010200000f8101010101017236010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015240231023e024b02580265021f0c72027f028c029902a602b302c002cd02a3c9da02e702f40201030e031b0328030000ff1501020100040004010a020100040004014e7a05640d4401000000218fbf1e040016160000fa27"
+    ]
+   ],
+   "name": "READ 3 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118e2d0010c94d8010100097c600000101080a000f6961000f424f",
+   "name": "READ 3 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118e2d0010c94d8010100097c600000101080a000f6961000f424f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 3 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 3 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 3 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 195,
+   "name": "READ 3 application control preserved",
+   "observed": 195,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 3 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 195,
+   "name": "READ 3 decision keyed to this reply",
+   "observed": 195,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 3 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 3 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 3 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 3 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 3 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 3 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 65888670,
+    "held_ack_units": 65375976,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 16,
+    "response_arrival_units": 65834960,
+    "response_release_units": 65961914
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 3 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c94d00118e498010100097a600000101080a000f4252000f6962"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c94d00118edb80101000971400000101080a000f4252000f6962"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 3 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c94d00118e498010100097a600000101080a000f4252000f6962",
+   "name": "READ 3 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c94d00118e498010100097a600000101080a000f4252000f6962"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 4 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c94d00118e49801810007bf200000101080a000f4253000f6962056414c40000010009d0c0c4013c02063c03063c04063c01064aaa"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c94d00118edb801810007b6000000101080a000f4253000f6962056414c40000010009d0c0c4013c02063c03063c04063c01064aaa"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 4 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c94d00118e49801810007bf200000101080a000f4253000f6962056414c40000010009d0c0c4013c02063c03063c04063c01064aaa",
+   "name": "READ 4 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c94d00118e49801810007bf200000101080a000f4253000f6962056414c40000010009d0c0c4013c02063c03063c04063c01064aaa"
+  },
+  {
+   "expected": true,
+   "name": "READ 4 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 4 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118edb0010c9688010100096f500000101080a000f6965000f4253"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118edb0010c968801810005fd200000101080a000f6966000f425305649044010000003684ffc4818000010200000f810101010101c30b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016850292029f02ac02b902c602266cd302e002ed02fa020703140321032e03a9df3b034803550362036f037c03890300005a59000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118edb0010c9688010100096f500000101080a000f6965000f4253"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e81200118edb0010c968801810005fd200000101080a000f6966000f425305649044010000003684ffc4818000010200000f810101010101c30b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016850292029f02ac02b902c602266cd302e002ed02fa020703140321032e03a9df3b034803550362036f037c03890300005a59000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 4 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118edb0010c9688010100096f500000101080a000f6965000f4253",
+   "name": "READ 4 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118edb0010c9688010100096f500000101080a000f6965000f4253"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 4 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 4 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 4 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 196,
+   "name": "READ 4 application control preserved",
+   "observed": 196,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 4 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 196,
+   "name": "READ 4 decision keyed to this reply",
+   "observed": 196,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 4 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 4 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 4 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 4 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 4 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 4 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 68686522,
+    "held_ack_units": 68125000,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 68632812,
+    "response_release_units": 68764648
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 4 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c96800118ecf8010100096fd00000101080a000f4256000f6966"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c96800118f8280101000964a00000101080a000f4256000f6966"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 4 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c96800118ecf8010100096fd00000101080a000f4256000f6966",
+   "name": "READ 4 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c96800118ecf8010100096fd00000101080a000f4256000f6966"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 5 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c96800118ecf8018100090d800000101080a000f4257000f6966056414c40000010009d0c0c5013c02063c03063c04063c0106ba94"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c96800118f8280181000902500000101080a000f4257000f6966056414c40000010009d0c0c5013c02063c03063c04063c0106ba94"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 5 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c96800118ecf8018100090d800000101080a000f4257000f6966056414c40000010009d0c0c5013c02063c03063c04063c0106ba94",
+   "name": "READ 5 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c96800118ecf8018100090d800000101080a000f4257000f6966056414c40000010009d0c0c5013c02063c03063c04063c0106ba94"
+  },
+  {
+   "expected": true,
+   "name": "READ 5 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 5 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118f820010c98380101000962b00000101080a000f6969000f4257"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118f820010c98380181000b07d00000101080a000f696a000f425705648544010000007e0440c5818000010200000f81010101010106a4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015e602f30200030d031a032703470e340341034e035b036803750382038f03b9479c03a903b603c303d003dd03ea0300001b2601020100040004010a020100040004014e7a05640d4401000000218f811e040016160000ed97"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118f820010c98380101000962b00000101080a000f6969000f4257"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e81200118f820010c98380181000b07d00000101080a000f696a000f425705648544010000007e0440c5818000010200000f81010101010106a4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015e602f30200030d031a032703470e340341034e035b036803750382038f03b9479c03a903b603c303d003dd03ea0300001b2601020100040004010a020100040004014e7a05640d4401000000218f811e040016160000ed97"
+    ]
+   ],
+   "name": "READ 5 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118f820010c98380101000962b00000101080a000f6969000f4257",
+   "name": "READ 5 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e81200118f820010c98380101000962b00000101080a000f6969000f4257"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 5 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 5 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 5 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 197,
+   "name": "READ 5 application control preserved",
+   "observed": 197,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 5 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 197,
+   "name": "READ 5 decision keyed to this reply",
+   "observed": 197,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 5 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 5 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 5 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 5 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 5 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 5 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 72006834,
+    "held_ack_units": 71469726,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 16,
+    "response_arrival_units": 71953124,
+    "response_release_units": 72080078
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 5 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c98300118f5580101000965400000101080a000f425a000f696a"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9830011903080101000957900000101080a000f425a000f696a"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 5 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c98300118f5580101000965400000101080a000f425a000f696a",
+   "name": "READ 5 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c98300118f5580101000965400000101080a000f425a000f696a"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 6 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c98300118f55801810004d3e00000101080a000f425b000f696a056414c40000010009d0c0c6013c02063c03063c04063c0106aad7"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c98300119030801810004c6300000101080a000f425b000f696a056414c40000010009d0c0c6013c02063c03063c04063c0106aad7"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 6 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c98300118f55801810004d3e00000101080a000f425b000f696a056414c40000010009d0c0c6013c02063c03063c04063c0106aad7",
+   "name": "READ 6 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c98300118f55801810004d3e00000101080a000f425b000f696a056414c40000010009d0c0c6013c02063c03063c04063c0106aad7"
+  },
+  {
+   "expected": true,
+   "name": "READ 6 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 6 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190300010c99e80101000955a00000101080a000f696d000f425b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001190300010c99e80181000abfc00000101080a000f696e000f425b05648544010000007e0441c6818000010200000f810101010101a25b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154703540361036e037b038803c50b9503a203af03bc03c903d603e303f003ca2dfd030a041704240431043e044b0400000f1c01020100040004010a020100040004014e7a05640d4401000000218f821e040016160000dbad"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190300010c99e80101000955a00000101080a000f696d000f425b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001190300010c99e80181000abfc00000101080a000f696e000f425b05648544010000007e0441c6818000010200000f810101010101a25b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154703540361036e037b038803c50b9503a203af03bc03c903d603e303f003ca2dfd030a041704240431043e044b0400000f1c01020100040004010a020100040004014e7a05640d4401000000218f821e040016160000dbad"
+    ]
+   ],
+   "name": "READ 6 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190300010c99e80101000955a00000101080a000f696d000f425b",
+   "name": "READ 6 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190300010c99e80101000955a00000101080a000f696d000f425b"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 6 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 6 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 6 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 198,
+   "name": "READ 6 application control preserved",
+   "observed": 198,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 6 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 198,
+   "name": "READ 6 decision keyed to this reply",
+   "observed": 198,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 6 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 6 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 6 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 6 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 6 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 6 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 75009764,
+    "held_ack_units": 74340820,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 20,
+    "response_arrival_units": 74956054,
+    "response_release_units": 75087890
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 6 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c99e00118fdb8010100095ab00000101080a000f425e000f696e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c99e001190de8010100094a800000101080a000f425e000f696e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 6 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c99e00118fdb8010100095ab00000101080a000f425e000f696e",
+   "name": "READ 6 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c99e00118fdb8010100095ab00000101080a000f425e000f696e"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 7 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c99e00118fdb801810003ae400000101080a000f425f000f696e056414c40000010009d0c0c7013c02063c03063c04063c01065ae9"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c99e001190de8018100039e100000101080a000f425f000f696e056414c40000010009d0c0c7013c02063c03063c04063c01065ae9"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 7 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c99e00118fdb801810003ae400000101080a000f425f000f696e056414c40000010009d0c0c7013c02063c03063c04063c01065ae9",
+   "name": "READ 7 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c99e00118fdb801810003ae400000101080a000f425f000f696e056414c40000010009d0c0c7013c02063c03063c04063c01065ae9"
+  },
+  {
+   "expected": true,
+   "name": "READ 7 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 7 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190de0010c9b980101000948900000101080a000f6971000f425f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001190de0010c9b98018100094f400000101080a000f6972000f425f05649044010000003684c2c7818000010200000f81010101010122d4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016a803b503c203cf03dc03e903b30ff603030410041d042a043704440451041ebf5e046b047804850492049f04ac0400001f65000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190de0010c9b980101000948900000101080a000f6971000f425f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001190de0010c9b98018100094f400000101080a000f6972000f425f05649044010000003684c2c7818000010200000f81010101010122d4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016a803b503c203cf03dc03e903b30ff603030410041d042a043704440451041ebf5e046b047804850492049f04ac0400001f65000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 7 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190de0010c9b980101000948900000101080a000f6971000f425f",
+   "name": "READ 7 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001190de0010c9b980101000948900000101080a000f6971000f425f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 7 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 7 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 7 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 199,
+   "name": "READ 7 application control preserved",
+   "observed": 199,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 7 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 199,
+   "name": "READ 7 decision keyed to this reply",
+   "observed": 199,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 7 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 7 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 7 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 7 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 7 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 7 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 77778320,
+    "held_ack_units": 77192382,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 18,
+    "response_arrival_units": 77729492,
+    "response_release_units": 77851562
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 7 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9b90011906180101000950200000101080a000f4262000f6972"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9b9001191858010100093de00000101080a000f4262000f6972"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 7 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9b90011906180101000950200000101080a000f4262000f6972",
+   "name": "READ 7 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9b90011906180101000950200000101080a000f4262000f6972"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 8 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9b90011906180181000382100000101080a000f4263000f6972056414c40000010009d0c0c8013c02063c03063c04063c010673eb"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9b9001191858018100036fd00000101080a000f4263000f6972056414c40000010009d0c0c8013c02063c03063c04063c010673eb"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 8 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9b90011906180181000382100000101080a000f4263000f6972056414c40000010009d0c0c8013c02063c03063c04063c010673eb",
+   "name": "READ 8 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9b90011906180181000382100000101080a000f4263000f6972056414c40000010009d0c0c8013c02063c03063c04063c010673eb"
+  },
+  {
+   "expected": true,
+   "name": "READ 8 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 8 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001191850010c9d48010100093bf00000101080a000f6975000f4263"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001191850010c9d480181000e97c00000101080a000f6976000f426305648544010000007e0443c8818000010200000f810101010101d84e010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001509041604230430043d044a041b285704640471047e048b049804a504b20412bfbf04cc04d904e604f30400050d050000312201020100040004010a020100040004014e7a05640d4401000000218f841e040016160000b7d9"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001191850010c9d48010100093bf00000101080a000f6975000f4263"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001191850010c9d480181000e97c00000101080a000f6976000f426305648544010000007e0443c8818000010200000f810101010101d84e010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001509041604230430043d044a041b285704640471047e048b049804a504b20412bfbf04cc04d904e604f30400050d050000312201020100040004010a020100040004014e7a05640d4401000000218f841e040016160000b7d9"
+    ]
+   ],
+   "name": "READ 8 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001191850010c9d48010100093bf00000101080a000f6975000f4263",
+   "name": "READ 8 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001191850010c9d48010100093bf00000101080a000f6975000f4263"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 8 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 8 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 8 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 200,
+   "name": "READ 8 application control preserved",
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 8 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 200,
+   "name": "READ 8 decision keyed to this reply",
+   "observed": 200,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 8 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 8 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 8 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 8 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 8 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 8 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 80825194,
+    "held_ack_units": 80258788,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 80771484,
+    "response_release_units": 80908202
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 8 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9d4001190e780101000945900000101080a000f4266000f6976"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9d40011923380101000930d00000101080a000f4266000f6976"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 8 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9d4001190e780101000945900000101080a000f4266000f6976",
+   "name": "READ 8 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9d4001190e780101000945900000101080a000f4266000f6976"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 9 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9d4001190e7801810004d6700000101080a000f4267000f6976056414c40000010009d0c0c9013c02063c03063c04063c010683d5"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9d400119233801810004c1b00000101080a000f4267000f6976056414c40000010009d0c0c9013c02063c03063c04063c010683d5"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 9 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9d4001190e7801810004d6700000101080a000f4267000f6976056414c40000010009d0c0c9013c02063c03063c04063c010683d5",
+   "name": "READ 9 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9d4001190e7801810004d6700000101080a000f4267000f6976056414c40000010009d0c0c9013c02063c03063c04063c010683d5"
+  },
+  {
+   "expected": true,
+   "name": "READ 9 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 9 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192330010c9ef8010100092ee00000101080a000f6979000f4267"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001192330010c9ef80181000557d00000101080a000f697a000f426705649044010000003684c4c9818000010200000f81010101010111ba010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000166a047704840491049e04ab0483ddb804c504d204df04ec04f904060513058ab720052d053a054705540561056e0500004583000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192330010c9ef8010100092ee00000101080a000f6979000f4267"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001192330010c9ef80181000557d00000101080a000f697a000f426705649044010000003684c4c9818000010200000f81010101010111ba010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000166a047704840491049e04ab0483ddb804c504d204df04ec04f904060513058ab720052d053a054705540561056e0500004583000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 9 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192330010c9ef8010100092ee00000101080a000f6979000f4267",
+   "name": "READ 9 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192330010c9ef8010100092ee00000101080a000f6979000f4267"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 9 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 9 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 9 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 201,
+   "name": "READ 9 application control preserved",
+   "observed": 201,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 9 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 201,
+   "name": "READ 9 decision keyed to this reply",
+   "observed": 201,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 9 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 9 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 9 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 9 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 9 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 9 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 83706054,
+    "held_ack_units": 83149414,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 83657226,
+    "response_release_units": 83779296
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 9 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9ef0011916d8010100093b000000101080a000f426a000f697a"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9ef001192da80101000924300000101080a000f426a000f697a"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 9 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9ef0011916d8010100093b000000101080a000f426a000f697a",
+   "name": "READ 9 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010c9ef0011916d8010100093b000000101080a000f426a000f697a"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 10 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9ef0011916d801810008bad00000101080a000f426b000f697a056414c40000010009d0c0ca013c02063c03063c04063c01069396"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9ef001192da801810008a4000000101080a000f426b000f697a056414c40000010009d0c0ca013c02063c03063c04063c01069396"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 10 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9ef0011916d801810008bad00000101080a000f426b000f697a056414c40000010009d0c0ca013c02063c03063c04063c01069396",
+   "name": "READ 10 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010c9ef0011916d801810008bad00000101080a000f426b000f697a056414c40000010009d0c0ca013c02063c03063c04063c01069396"
+  },
+  {
+   "expected": true,
+   "name": "READ 10 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 10 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192da0010ca0a80101000922400000101080a000f697d000f426b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001192da0010ca0a8018100044ca00000101080a000f697e000f426b05648544010000007e0445ca818000010200000f810101010101b972010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015cb04d804e504f204ff040c05b65119052605330540054d055a05670574052cf881058e059b05a805b505c205cf050000738501020100040004010a020100040004014e7a05640d4401000000218f861e04001616000093f5"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192da0010ca0a80101000922400000101080a000f697d000f426b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001192da0010ca0a8018100044ca00000101080a000f697e000f426b05648544010000007e0445ca818000010200000f810101010101b972010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015cb04d804e504f204ff040c05b65119052605330540054d055a05670574052cf881058e059b05a805b505c205cf050000738501020100040004010a020100040004014e7a05640d4401000000218f861e04001616000093f5"
+    ]
+   ],
+   "name": "READ 10 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192da0010ca0a80101000922400000101080a000f697d000f426b",
+   "name": "READ 10 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001192da0010ca0a80101000922400000101080a000f697d000f426b"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 10 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 10 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 10 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 202,
+   "name": "READ 10 application control preserved",
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 10 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 202,
+   "name": "READ 10 decision keyed to this reply",
+   "observed": 202,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 10 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 10 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 10 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 10 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 10 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 10 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 86420898,
+    "held_ack_units": 85825194,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 19,
+    "response_arrival_units": 86367186,
+    "response_release_units": 86489256
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 10 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca0a001191f380101000930700000101080a000f426e000f697e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca0a0011938880101000917200000101080a000f426e000f697e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 10 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca0a001191f380101000930700000101080a000f426e000f697e",
+   "name": "READ 10 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca0a001191f380101000930700000101080a000f426e000f697e"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 11 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca0a001191f380181000793300000101080a000f426f000f697e056414c40000010009d0c0cb013c02063c03063c04063c010663a8"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca0a0011938880181000779e00000101080a000f426f000f697e056414c40000010009d0c0cb013c02063c03063c04063c010663a8"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 11 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca0a001191f380181000793300000101080a000f426f000f697e056414c40000010009d0c0cb013c02063c03063c04063c010663a8",
+   "name": "READ 11 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca0a001191f380181000793300000101080a000f426f000f697e056414c40000010009d0c0cb013c02063c03063c04063c010663a8"
+  },
+  {
+   "expected": true,
+   "name": "READ 11 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 11 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001193880010ca2580101000915300000101080a000f6981000f426f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001193880010ca258018100071f600000101080a000f6982000f426f05649044010000003684c6cb818000010200000f81010101010139fd010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000162c0539054605530560056d0542617a0587059405a105ae05bb05c805d505022ae205ef05fc0509061606230630060000dd23000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001193880010ca2580101000915300000101080a000f6981000f426f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001193880010ca258018100071f600000101080a000f6982000f426f05649044010000003684c6cb818000010200000f81010101010139fd010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000162c0539054605530560056d0542617a0587059405a105ae05bb05c805d505022ae205ef05fc0509061606230630060000dd23000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 11 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001193880010ca2580101000915300000101080a000f6981000f426f",
+   "name": "READ 11 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001193880010ca2580101000915300000101080a000f6981000f426f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 11 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 11 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 11 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 203,
+   "name": "READ 11 application control preserved",
+   "observed": 203,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 11 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 203,
+   "name": "READ 11 decision keyed to this reply",
+   "observed": 203,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 11 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 11 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 11 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 11 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 11 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 11 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 89360350,
+    "held_ack_units": 88872070,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 14,
+    "response_arrival_units": 89311522,
+    "response_release_units": 89433592
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 11 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca250011927980101000925e00000101080a000f4272000f6982"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca250011942f8010100090a800000101080a000f4272000f6982"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 11 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca250011927980101000925e00000101080a000f4272000f6982",
+   "name": "READ 11 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca250011927980101000925e00000101080a000f4272000f6982"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 12 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca250011927980181000103a00000101080a000f4273000f6982056414c40000010009d0c0cc013c02063c03063c04063c0106b310"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca250011942f801810000e8400000101080a000f4273000f6982056414c40000010009d0c0cc013c02063c03063c04063c0106b310"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 12 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca250011927980181000103a00000101080a000f4273000f6982056414c40000010009d0c0cc013c02063c03063c04063c0106b310",
+   "name": "READ 12 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca250011927980181000103a00000101080a000f4273000f6982056414c40000010009d0c0cc013c02063c03063c04063c0106b310"
+  },
+  {
+   "expected": true,
+   "name": "READ 12 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 12 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011942f0010ca4080101000908900000101080a000f6985000f4273"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011942f0010ca4080181000af8900000101080a000f6986000f427305649044010000003684c7cc818000010200000f81010101010184f7010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000168d059a05a705b405c105ce053c57db05e805f50502060f061c0629063606943a430650065d066a067706840691060000d1bc000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011942f0010ca4080101000908900000101080a000f6985000f4273"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011942f0010ca4080181000af8900000101080a000f6986000f427305649044010000003684c7cc818000010200000f81010101010184f7010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000168d059a05a705b405c105ce053c57db05e805f50502060f061c0629063606943a430650065d066a067706840691060000d1bc000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 12 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011942f0010ca4080101000908900000101080a000f6985000f4273",
+   "name": "READ 12 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011942f0010ca4080101000908900000101080a000f6985000f4273"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 12 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 12 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 12 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 204,
+   "name": "READ 12 application control preserved",
+   "observed": 204,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 12 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 204,
+   "name": "READ 12 decision keyed to this reply",
+   "observed": 204,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 12 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 12 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 12 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 12 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 12 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 12 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 92006834,
+    "held_ack_units": 91450194,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 91958006,
+    "response_release_units": 92075194
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 12 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca40001192ff8010100091b500000101080a000f4276000f6986"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca40001194d6801010008fde00000101080a000f4276000f6986"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 12 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca40001192ff8010100091b500000101080a000f4276000f6986",
+   "name": "READ 12 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca40001192ff8010100091b500000101080a000f4276000f6986"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 13 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca40001192ff80181000f1ff00000101080a000f4277000f6986056414c40000010009d0c0cd013c02063c03063c04063c0106432e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca40001194d680181000f02800000101080a000f4277000f6986056414c40000010009d0c0cd013c02063c03063c04063c0106432e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 13 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca40001192ff80181000f1ff00000101080a000f4277000f6986056414c40000010009d0c0cd013c02063c03063c04063c0106432e",
+   "name": "READ 13 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca40001192ff80181000f1ff00000101080a000f4277000f6986056414c40000010009d0c0cd013c02063c03063c04063c0106432e"
+  },
+  {
+   "expected": true,
+   "name": "READ 13 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 13 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001194d60010ca5b801010008fbf00000101080a000f6989000f4277"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001194d60010ca5b80181000553a00000101080a000f698a000f427705649044010000003684c8cd818000010200000f810101010101d3c2010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016ee05fb050806150622062f0691013c0649065606630670067d068a06970674b2a406b106be06cb06d806e506f2060000b14b000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001194d60010ca5b801010008fbf00000101080a000f6989000f4277"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e812001194d60010ca5b80181000553a00000101080a000f698a000f427705649044010000003684c8cd818000010200000f810101010101d3c2010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016ee05fb050806150622062f0691013c0649065606630670067d068a06970674b2a406b106be06cb06d806e506f2060000b14b000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 13 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001194d60010ca5b801010008fbf00000101080a000f6989000f4277",
+   "name": "READ 13 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001194d60010ca5b801010008fbf00000101080a000f6989000f4277"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 13 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 13 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 13 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 205,
+   "name": "READ 13 application control preserved",
+   "observed": 205,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 13 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 205,
+   "name": "READ 13 decision keyed to this reply",
+   "observed": 205,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 13 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 13 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 13 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 13 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 13 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 13 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 94848632,
+    "held_ack_units": 94326170,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 94799804,
+    "response_release_units": 94916992
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 13 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca5b0011938580101000910c00000101080a000f427a000f698a"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca5b0011957d801010008f1400000101080a000f427a000f698a"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 13 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca5b0011938580101000910c00000101080a000f427a000f698a",
+   "name": "READ 13 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca5b0011938580101000910c00000101080a000f427a000f698a"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 14 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca5b0011938580181000b24500000101080a000f427b000f698a056414c40000010009d0c0ce013c02063c03063c04063c0106536d"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca5b0011957d80181000b04d00000101080a000f427b000f698a056414c40000010009d0c0ce013c02063c03063c04063c0106536d"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 14 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca5b0011938580181000b24500000101080a000f427b000f698a056414c40000010009d0c0ce013c02063c03063c04063c0106536d",
+   "name": "READ 14 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca5b0011938580181000b24500000101080a000f427b000f698a056414c40000010009d0c0ce013c02063c03063c04063c0106536d"
+  },
+  {
+   "expected": true,
+   "name": "READ 14 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 14 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011957d0010ca76801010008ef500000101080a000f698d000f427b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e8120011957d0010ca7680181000160e00000101080a000f698e000f427b05648544010000007e0449ce818000010200000f8101010101017b0a010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154f065c06690676068306900623ed9d06aa06b706c406d106de06eb06f806c163050712071f072c073907460753070000482801020100040004010a020100040004014e7a05640d4401000000218f8a1e0400161600004b1d"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011957d0010ca76801010008ef500000101080a000f698d000f427b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e8120011957d0010ca7680181000160e00000101080a000f698e000f427b05648544010000007e0449ce818000010200000f8101010101017b0a010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154f065c06690676068306900623ed9d06aa06b706c406d106de06eb06f806c163050712071f072c073907460753070000482801020100040004010a020100040004014e7a05640d4401000000218f8a1e0400161600004b1d"
+    ]
+   ],
+   "name": "READ 14 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011957d0010ca76801010008ef500000101080a000f698d000f427b",
+   "name": "READ 14 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011957d0010ca76801010008ef500000101080a000f698d000f427b"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 14 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 14 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 14 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 206,
+   "name": "READ 14 application control preserved",
+   "observed": 206,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 14 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 206,
+   "name": "READ 14 decision keyed to this reply",
+   "observed": 206,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 14 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 14 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 14 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 14 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 14 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 14 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 97495116,
+    "held_ack_units": 96894530,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 19,
+    "response_arrival_units": 97441406,
+    "response_release_units": 97563476
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 14 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca760011940b80101000906300000101080a000f427e000f698e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca760011962b801010008e4300000101080a000f427e000f698e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 14 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca760011940b80101000906300000101080a000f427e000f698e",
+   "name": "READ 14 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca760011940b80101000906300000101080a000f427e000f698e"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 15 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca760011940b80181000cb4b00000101080a000f427f000f698e056414c40000010009d0c0cf013c02063c03063c04063c0106a353"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca760011962b80181000c92b00000101080a000f427f000f698e056414c40000010009d0c0cf013c02063c03063c04063c0106a353"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 15 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca760011940b80181000cb4b00000101080a000f427f000f698e056414c40000010009d0c0cf013c02063c03063c04063c0106a353",
+   "name": "READ 15 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca760011940b80181000cb4b00000101080a000f427f000f698e056414c40000010009d0c0cf013c02063c03063c04063c0106a353"
+  },
+  {
+   "expected": true,
+   "name": "READ 15 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 15 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011962b0010ca91801010008e2400000101080a000f6991000f427f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011962b0010ca91801810004c2c00000101080a000f6992000f427f05649044010000003684cacf818000010200000f810101010101fb85010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016b006bd06ca06d706e406f106c23efe060b071807250732073f074c07590718486607730780078d079a07a707b4070000d016000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011962b0010ca91801010008e2400000101080a000f6991000f427f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011962b0010ca91801810004c2c00000101080a000f6992000f427f05649044010000003684cacf818000010200000f810101010101fb85010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016b006bd06ca06d706e406f106c23efe060b071807250732073f074c07590718486607730780078d079a07a707b4070000d016000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 15 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011962b0010ca91801010008e2400000101080a000f6991000f427f",
+   "name": "READ 15 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011962b0010ca91801010008e2400000101080a000f6991000f427f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 15 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 15 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 15 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 207,
+   "name": "READ 15 application control preserved",
+   "observed": 207,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 15 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 207,
+   "name": "READ 15 decision keyed to this reply",
+   "observed": 207,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 15 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 15 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 15 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 15 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 15 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 15 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 101376952,
+    "held_ack_units": 100810546,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 18,
+    "response_arrival_units": 101328124,
+    "response_release_units": 101445312
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 15 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca9100119491801010008fba00000101080a000f4282000f6992"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca91001196d2801010008d7900000101080a000f4282000f6992"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 15 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca9100119491801010008fba00000101080a000f4282000f6992",
+   "name": "READ 15 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010ca9100119491801010008fba00000101080a000f4282000f6992"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 16 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca910011949180181000ccca00000101080a000f4283000f6992056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca91001196d280181000ca8900000101080a000f4283000f6992056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 16 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca910011949180181000ccca00000101080a000f4283000f6992056414c40000010009d0c0c0013c02063c03063c04063c01068a51",
+   "name": "READ 16 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010ca910011949180181000ccca00000101080a000f4283000f6992056414c40000010009d0c0c0013c02063c03063c04063c01068a51"
+  },
+  {
+   "expected": true,
+   "name": "READ 16 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 16 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001196d20010caac801010008d5a00000101080a000f6995000f4283"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001196d20010caac8018100055ef00000101080a000f6996000f428305648544010000007e044bc0818000010200000f810101010101011f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001511071e072b07380745075207e0e85f076c07790786079307a007ad07ba074c45c707d407e107ee07fb070808150800006e6c01020100040004010a020100040004014e7a05640d4401000000218f8c1e0400161600002769"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001196d20010caac801010008d5a00000101080a000f6995000f4283"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001196d20010caac8018100055ef00000101080a000f6996000f428305648544010000007e044bc0818000010200000f810101010101011f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001511071e072b07380745075207e0e85f076c07790786079307a007ad07ba074c45c707d407e107ee07fb070808150800006e6c01020100040004010a020100040004014e7a05640d4401000000218f8c1e0400161600002769"
+    ]
+   ],
+   "name": "READ 16 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001196d20010caac801010008d5a00000101080a000f6995000f4283",
+   "name": "READ 16 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001196d20010caac801010008d5a00000101080a000f6995000f4283"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 16 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 16 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 16 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 192,
+   "name": "READ 16 application control preserved",
+   "observed": 192,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 16 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 192,
+   "name": "READ 16 decision keyed to this reply",
+   "observed": 192,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 16 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 16 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 16 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 16 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 16 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 16 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 104301756,
+    "held_ack_units": 103701170,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 19,
+    "response_arrival_units": 104252928,
+    "response_release_units": 104375000
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 16 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010caac00119517801010008f1100000101080a000f4286000f6996"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010caac00119780801010008ca800000101080a000f4286000f6996"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 16 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010caac00119517801010008f1100000101080a000f4286000f6996",
+   "name": "READ 16 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010caac00119517801010008f1100000101080a000f4286000f6996"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 17 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010caac0011951780181000ae3000000101080a000f4287000f6996056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010caac0011978080181000abc700000101080a000f4287000f6996056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 17 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010caac0011951780181000ae3000000101080a000f4287000f6996056414c40000010009d0c0c1013c02063c03063c04063c01067a6f",
+   "name": "READ 17 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010caac0011951780181000ae3000000101080a000f4287000f6996056414c40000010009d0c0c1013c02063c03063c04063c01067a6f"
+  },
+  {
+   "expected": true,
+   "name": "READ 17 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 17 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001197800010cac7801010008c8900000101080a000f6999000f4287"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001197800010cac7801810005e7c00000101080a000f699a000f428705648544010000007e044cc1818000010200000f810101010101c4dc010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001572077f078c079907a607b3075bfac007cd07da07e707f40701080e081b0846872808350842084f085c0869087608000026de01020100040004010a020100040004014e7a05640d4401000000218f8d1e040016160000357f"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001197800010cac7801010008c8900000101080a000f6999000f4287"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001197800010cac7801810005e7c00000101080a000f699a000f428705648544010000007e044cc1818000010200000f810101010101c4dc010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001572077f078c079907a607b3075bfac007cd07da07e707f40701080e081b0846872808350842084f085c0869087608000026de01020100040004010a020100040004014e7a05640d4401000000218f8d1e040016160000357f"
+    ]
+   ],
+   "name": "READ 17 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001197800010cac7801010008c8900000101080a000f6999000f4287",
+   "name": "READ 17 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001197800010cac7801010008c8900000101080a000f6999000f4287"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 17 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 17 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 17 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 193,
+   "name": "READ 17 application control preserved",
+   "observed": 193,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 17 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 193,
+   "name": "READ 17 decision keyed to this reply",
+   "observed": 193,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 17 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 17 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 17 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 17 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 17 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 17 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 106953124,
+    "held_ack_units": 106342772,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 19,
+    "response_arrival_units": 106899414,
+    "response_release_units": 107021484
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 17 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cac70011959d801010008e6800000101080a000f428a000f699a"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cac70011982e801010008bd700000101080a000f428a000f699a"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 17 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cac70011959d801010008e6800000101080a000f428a000f699a",
+   "name": "READ 17 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cac70011959d801010008e6800000101080a000f428a000f699a"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 18 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cac70011959d80181000f09600000101080a000f428b000f699a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cac70011982e80181000ee0500000101080a000f428b000f699a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 18 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cac70011959d80181000f09600000101080a000f428b000f699a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c",
+   "name": "READ 18 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cac70011959d80181000f09600000101080a000f428b000f699a056414c40000010009d0c0c2013c02063c03063c04063c01066a2c"
+  },
+  {
+   "expected": true,
+   "name": "READ 18 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 18 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011982e0010cae2801010008bb800000101080a000f699d000f428b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011982e0010cae2801810003a0100000101080a000f699e000f428b05649044010000003684cdc2818000010200000f8101010101016c14010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016d307e007ed07fa0707081408893a21082e083b084808550862086f087c0855c489089608a308b008bd08ca08d708000088c4000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011982e0010cae2801010008bb800000101080a000f699d000f428b"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000db000140004006a4c3c0a80a07c0a80a014e20e8120011982e0010cae2801810003a0100000101080a000f699e000f428b05649044010000003684cdc2818000010200000f8101010101016c14010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016d307e007ed07fa0707081408893a21082e083b084808550862086f087c0855c489089608a308b008bd08ca08d708000088c4000001020100040004010a0201000400f24104011e0401000400040000aaeb"
+    ]
+   ],
+   "name": "READ 18 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011982e0010cae2801010008bb800000101080a000f699d000f428b",
+   "name": "READ 18 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e8120011982e0010cae2801010008bb800000101080a000f699d000f428b"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 18 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 18 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    167
+   ],
+   "name": "READ 18 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 194,
+   "name": "READ 18 application control preserved",
+   "observed": 194,
+   "ok": true
+  },
+  {
+   "expected": 2,
+   "name": "READ 18 decision matches the wire",
+   "observed": 2,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 194,
+   "name": "READ 18 decision keyed to this reply",
+   "observed": 194,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 18 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 18 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 18 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 18 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "name": "READ 18 object layout matches the SEL-787 single",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-22 G1V2:1024-1024 G10V2:1024-1024 G30V4:1024-1024",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 18 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 110014648,
+    "held_ack_units": 109414062,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 19,
+    "response_arrival_units": 109960936,
+    "response_release_units": 110083006
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 18 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cae200119623801010008dbf00000101080a000f428e000f699e"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cae2001198d5801010008b0d00000101080a000f428e000f699e"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 18 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cae200119623801010008dbf00000101080a000f428e000f699e",
+   "name": "READ 18 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cae200119623801010008dbf00000101080a000f428e000f699e"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 19 request public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cae2001196238018100009bd00000101080a000f428f000f699e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cae2001198d580181000070b00000101080a000f428f000f699e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 19 request IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cae2001196238018100009bd00000101080a000f428f000f699e056414c40000010009d0c0c3013c02063c03063c04063c01069a12",
+   "name": "READ 19 request exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc008004500004f000140004006a54fc0a80a01c0a80a07e8124e200010cae2001196238018100009bd00000101080a000f428f000f699e056414c40000010009d0c0c3013c02063c03063c04063c01069a12"
+  },
+  {
+   "expected": true,
+   "name": "READ 19 prior passes settled",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 19 ACK held until complete response",
+   "observed": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001198d50010cafd801010008aee00000101080a000f69a1000f428f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001198d50010cafd80181000b10500000101080a000f69a2000f428f05648544010000007e044ec3818000010200000f810101010101ec9b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015340841084e085b0868087508442282088f089c08a908b608c308d008dd08ab33ea08f708040911091e092b0938090000944001020100040004010a020100040004014e7a05640d4401000000218f8f1e0400161600001153"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001198d50010cafd801010008aee00000101080a000f69a1000f428f"
+    ],
+    [
+     9,
+     "3cfdfecc5dc00030a7024ca20800450000e2000140004006a4bcc0a80a07c0a80a014e20e812001198d50010cafd80181000b10500000101080a000f69a2000f428f05648544010000007e044ec3818000010200000f810101010101ec9b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015340841084e085b0868087508442282088f089c08a908b608c308d008dd08ab33ea08f708040911091e092b0938090000944001020100040004010a020100040004014e7a05640d4401000000218f8f1e0400161600001153"
+    ]
+   ],
+   "name": "READ 19 public departures",
+   "observed": [
+    9,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001198d50010cafd801010008aee00000101080a000f69a1000f428f",
+   "name": "READ 19 genuine ACK first exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001198d50010cafd801010008aee00000101080a000f69a1000f428f"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 19 ACK IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 19 response IP/TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "name": "READ 19 rewritten (not native)",
+   "observed": true,
+   "ok": true
+  },
+  {
+   "expected": 195,
+   "name": "READ 19 application control preserved",
+   "observed": 195,
+   "ok": true
+  },
+  {
+   "expected": 3,
+   "name": "READ 19 decision matches the wire",
+   "observed": 3,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 195,
+   "name": "READ 19 decision keyed to this reply",
+   "observed": 195,
+   "ok": true,
+   "slot": 0
+  },
+  {
+   "expected": 0,
+   "name": "READ 19 no point sent twice",
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 19 genuine points delivered with original values",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 19 extra points are padding or added",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 19 added points are zero",
+   "observed": [],
+   "ok": true
+  },
+  {
+   "expected": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "name": "READ 19 object layout matches the SEL-787 split",
+   "observed": "G1V2:0-15 G10V2:0-31 G30V4:0-21 G1V2:1024-1024 G10V2:1024-1024 G30V4:22-22",
+   "ok": true
+  },
+  {
+   "expected": [],
+   "name": "READ 19 genuine ACK commit and full compiled gap",
+   "observed": [],
+   "ok": true,
+   "point": {
+    "ack_arrival_ordinal": 4,
+    "ack_release_units": 112958984,
+    "held_ack_units": 112397460,
+    "lane": {
+     "ACK_COMMIT": 1,
+     "RESP_RELEASE": 1
+    },
+    "master_frames": [
+     "ack",
+     "response"
+    ],
+    "order": "ack_first",
+    "response_arrival_ordinal": 17,
+    "response_arrival_units": 112900390,
+    "response_release_units": 113032226
+   }
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "READ 19 translated master ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801010008d1600000101080a000f4292000f69a2"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd00119983801010008a3c00000101080a000f4292000f69a2"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "READ 19 translated master ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801010008d1600000101080a000f4292000f69a2",
+   "name": "READ 19 translated master ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801010008d1600000101080a000f4292000f69a2"
+  },
+  {
+   "expected": "{'split', 'single'}",
+   "name": "both patterns drawn over the session",
+   "observed": "{'split', 'single'}",
+   "ok": true
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "FIN public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801110008d1400000101080a000f4293000f69a2"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd00119983801110008a3a00000101080a000f4293000f69a2"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "FIN IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801110008d1400000101080a000f4293000f69a2",
+   "name": "FIN exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafd001196a9801110008d1400000101080a000f4293000f69a2"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "FIN ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [],
+    "9": [
+     "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001199830010cafe801110008a3700000101080a000f69a4000f4293"
+    ]
+   },
+   "sent_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001196a90010cafe801110008d1100000101080a000f69a4000f4293"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "FIN ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001199830010cafe801110008a3700000101080a000f69a4000f4293",
+   "name": "FIN ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "3cfdfecc5dc00030a7024ca2080045000034000140004006a56ac0a80a07c0a80a014e20e812001199830010cafe801110008a3700000101080a000f69a4000f4293"
+  },
+  {
+   "expected": [
+    0,
+    1
+   ],
+   "name": "final ACK public packet counts",
+   "observed": [
+    0,
+    1
+   ],
+   "ok": true,
+   "public": {
+    "64": [
+     "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafe001196aa801010008d0f00000101080a000f4295000f69a4"
+    ],
+    "9": []
+   },
+   "sent_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafe00119984801010008a3500000101080a000f4295000f69a4"
+  },
+  {
+   "expected": [
+    true,
+    true
+   ],
+   "name": "final ACK IP and TCP checksums",
+   "observed": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "expected": true,
+   "expected_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafe001196aa801010008d0f00000101080a000f4295000f69a4",
+   "name": "final ACK exact Ethernet/IP/TCP/data",
+   "observed": true,
+   "ok": true,
+   "received_frame": "0030a7024ca23cfdfecc5dc0080045000034000140004006a56ac0a80a01c0a80a07e8124e200010cafe001196aa801010008d0f00000101080a000f4295000f69a4"
+  }
+ ],
+ "meta": {
+  "binding": {
+   "compile_manifest_sha256": "ca0f470033631a60969a3a77a23edefc60fa1687ede5ea2f37864c9a61bf9ca5",
+   "derived_config": "noagent.conf",
+   "derived_config_sha256": "265b78a8a82ec7ce889f1f0b0f4a872085fa219b26be3f6e9fa3844b09cfa144",
+   "original_config": "response_only.conf",
+   "original_config_sha256": "852708ba719d33c44459e1f02cf24a4673b3b77c449abc80fbce38704659e127",
+   "schema": "private-model-config-v1",
+   "selected_out": "/tmp/claude-1002/-home-philip-Projects-DNP3/964e5b80-9cb6-42a9-a357-e387e3c48a19/scratchpad/layout_m_751/pkg/compile_local/out",
+   "source_sha256": "519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf"
+  },
+  "compiler_artifact_sha256": {
+   "bfrt.json": "f65d582cf7138362e331cddd674693e3f47f9af0945998070fe6d5417a042b0b",
+   "manifest.json": "d93046e5227bfe5c4153e379f030de2620ddb26e0bbdceb19e6969d2d1f6e62c",
+   "p0/context.json": "ba66dd4e4eb547da4a0612d791eeaf178257ebc2554df4522e048e1fdc6e1a7a",
+   "p0/response_only.bfa": "154b0f730ff81230e9695298943ee7762fa34176810ab280f4fc0dde41c3f7ed",
+   "p0/tofino.bin": "3fa694bd03fb62ea5203a24e80fd3a725f15f6bb23abfec103d730838a53fcae",
+   "p1/context.json": "aca715b5b94313840c740f39cff758877ca44f5edfbfa348f7830876d3307cea",
+   "p1/response_only.bfa": "0d581fef0c7909907f45544e6066193aedc4aae4bf67fd0517e51d9f237d6897",
+   "p1/tofino.bin": "69cdc350af4483421cbea1cf5af2306ef1b33423995aab1f4cc79bbf8fda77b2",
+   "response_only.conf": "852708ba719d33c44459e1f02cf24a4673b3b77c449abc80fbce38704659e127"
+  },
+  "corrupt_tail": null,
+  "decision_register": "p1.x_Egress.matched_decisions",
+  "distinct_values": true,
+  "driver_sha256": "14e9dc8efc45cfa146efd387ac17b2e1442387da820537c852485ccbad00579a",
+  "gen_preset": 65531,
+  "hardware": false,
+  "inputs_sha256": "1484b6cd58416471262611f9bd83e1248be466779da8b07002d5c213dfb06cd6",
+  "matched_layout": true,
+  "measurement_source": "SDK model action log plus functional BFRT state; no physical switch timing",
+  "namespace": "net:[4026532623]",
+  "native_observations_sha256": "43bf89826c9a435156e91f349d0743207dc1c2c0d696b5fd718907634184c1b8",
+  "reads": 20,
+  "relay": "sel751",
+  "source_sha256": "519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf"
+ },
+ "program": "response_only",
+ "sdk_cases": [
+  {
+   "app_ctrl": 192,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 0,
+   "response_wire_hex": "05649044010000003684fbc0818000010200000f8101010101019385010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001601010e011b0128013501420156954f015c0169017601830190019d01aa01a6a6b701c401d101de01eb01f801050200008873000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 193,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 1,
+   "response_wire_hex": "05648544010000007e047cc1818000010200000f8101010101015a71010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001562016f017c0189019601a3011bfeb001bd01ca01d701e401f101fe010b02f9931802250232023f024c025902660200001dc001020100040004010a020100040004014e7a05640d4401000000218fbd1e040016160000de0b",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 194,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 2,
+   "response_wire_hex": "05649044010000003684fdc2818000010200000f810101010101f2b9010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016c301d001dd01ea01f7010402c03f11021e022b023802450252025f026c027eb0790286029302a002ad02ba02c7020000c2ad000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 195,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 3,
+   "response_wire_hex": "05648544010000007e047ec3818000010200000f8101010101017236010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015240231023e024b02580265021f0c72027f028c029902a602b302c002cd02a3c9da02e702f40201030e031b0328030000ff1501020100040004010a020100040004014e7a05640d4401000000218fbf1e040016160000fa27",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 196,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 4,
+   "response_wire_hex": "05649044010000003684ffc4818000010200000f810101010101c30b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016850292029f02ac02b902c602266cd302e002ed02fa020703140321032e03a9df3b034803550362036f037c03890300005a59000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 197,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 5,
+   "response_wire_hex": "05648544010000007e0440c5818000010200000f81010101010106a4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015e602f30200030d031a032703470e340341034e035b036803750382038f03b9479c03a903b603c303d003dd03ea0300001b2601020100040004010a020100040004014e7a05640d4401000000218f811e040016160000ed97",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 198,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 6,
+   "response_wire_hex": "05648544010000007e0441c6818000010200000f810101010101a25b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154703540361036e037b038803c50b9503a203af03bc03c903d603e303f003ca2dfd030a041704240431043e044b0400000f1c01020100040004010a020100040004014e7a05640d4401000000218f821e040016160000dbad",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 199,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 7,
+   "response_wire_hex": "05649044010000003684c2c7818000010200000f81010101010122d4010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016a803b503c203cf03dc03e903b30ff603030410041d042a043704440451041ebf5e046b047804850492049f04ac0400001f65000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 200,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 8,
+   "response_wire_hex": "05648544010000007e0443c8818000010200000f810101010101d84e010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001509041604230430043d044a041b285704640471047e048b049804a504b20412bfbf04cc04d904e604f30400050d050000312201020100040004010a020100040004014e7a05640d4401000000218f841e040016160000b7d9",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 201,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 9,
+   "response_wire_hex": "05649044010000003684c4c9818000010200000f81010101010111ba010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000166a047704840491049e04ab0483ddb804c504d204df04ec04f904060513058ab720052d053a054705540561056e0500004583000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 202,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 10,
+   "response_wire_hex": "05648544010000007e0445ca818000010200000f810101010101b972010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015cb04d804e504f204ff040c05b65119052605330540054d055a05670574052cf881058e059b05a805b505c205cf050000738501020100040004010a020100040004014e7a05640d4401000000218f861e04001616000093f5",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 203,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 11,
+   "response_wire_hex": "05649044010000003684c6cb818000010200000f81010101010139fd010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000162c0539054605530560056d0542617a0587059405a105ae05bb05c805d505022ae205ef05fc0509061606230630060000dd23000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 204,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 12,
+   "response_wire_hex": "05649044010000003684c7cc818000010200000f81010101010184f7010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000168d059a05a705b405c105ce053c57db05e805f50502060f061c0629063606943a430650065d066a067706840691060000d1bc000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 205,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 13,
+   "response_wire_hex": "05649044010000003684c8cd818000010200000f810101010101d3c2010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016ee05fb050806150622062f0691013c0649065606630670067d068a06970674b2a406b106be06cb06d806e506f2060000b14b000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 206,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 14,
+   "response_wire_hex": "05648544010000007e0449ce818000010200000f8101010101017b0a010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d040000154f065c06690676068306900623ed9d06aa06b706c406d106de06eb06f806c163050712071f072c073907460753070000482801020100040004010a020100040004014e7a05640d4401000000218f8a1e0400161600004b1d",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 207,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 15,
+   "response_wire_hex": "05649044010000003684cacf818000010200000f810101010101fb85010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016b006bd06ca06d706e406f106c23efe060b071807250732073f074c07590718486607730780078d079a07a707b4070000d016000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 192,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 16,
+   "response_wire_hex": "05648544010000007e044bc0818000010200000f810101010101011f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001511071e072b07380745075207e0e85f076c07790786079307a007ad07ba074c45c707d407e107ee07fb070808150800006e6c01020100040004010a020100040004014e7a05640d4401000000218f8c1e0400161600002769",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 193,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 17,
+   "response_wire_hex": "05648544010000007e044cc1818000010200000f810101010101c4dc010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d0400001572077f078c079907a607b3075bfac007cd07da07e707f40701080e081b0846872808350842084f085c0869087608000026de01020100040004010a020100040004014e7a05640d4401000000218f8d1e040016160000357f",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 194,
+   "decision": 2,
+   "link_bytes": [
+    167
+   ],
+   "outcome": "single",
+   "read": 18,
+   "response_wire_hex": "05649044010000003684cdc2818000010200000f8101010101016c14010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000016d307e007ed07fa0707081408893a21082e083b084808550862086f087c0855c489089608a308b008bd08ca08d708000088c4000001020100040004010a0201000400f24104011e0401000400040000aaeb",
+   "slot": 0
+  },
+  {
+   "app_ctrl": 195,
+   "decision": 3,
+   "link_bytes": [
+    154,
+    20
+   ],
+   "outcome": "split",
+   "read": 19,
+   "response_wire_hex": "05648544010000007e044ec3818000010200000f810101010101ec9b010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000015340841084e085b0868087508442282088f089c08a908b608c308d008dd08ab33ea08f708040911091e092b0938090000944001020100040004010a020100040004014e7a05640d4401000000218f8f1e0400161600001153",
+   "slot": 0
+  }
+ ],
+ "summary": {
+  "failed": [],
+  "passed": 462,
+  "total": 462
+ }
+}

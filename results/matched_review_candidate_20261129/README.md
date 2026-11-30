@@ -1,6 +1,6 @@
 # Matched ADD/SPLIT review candidate: SDK model results
 
-November 29, 2026. This candidate fixes three defects that the review found in the hardware-qualified source (`p4/matched_integrity/response_only.p4`, SHA-256 `f3a16d8a…`). It has run only in the Tofino SDK model. It has not run on the switch, and it does not replace the qualified build.
+November 29, 2026. The first candidate below fixes three defects that the review found in the hardware-qualified source (`p4/matched_integrity/response_only.p4`, SHA-256 `f3a16d8a…`). It has run only in the Tofino SDK model. It has not run on the switch, and it does not replace the qualified build.
 
 `scripts/matched_integrity/build_review_fixes.py` generates the candidate from the sealed source. Its SHA-256 is `4564476b69d44ad37ed0894d163de35651d002d7062fb4993f248db28ccacd1c`, and `tests/analysis/test_matched_integrity.py` pins that hash.
 
@@ -35,8 +35,32 @@ The relay replies are the captured native replies, re-encoded with each READ's a
 
 On the SEL-751A, READ 0 and READ 16 share application sequence 0 and drew SPLIT and ADD, so the choice is no longer fixed per sequence. Reports, session logs and consoles are in `model/`. The compile manifest and the sealed-build reports name lab home directories.
 
+## Matched object layout (candidate `519a6d58…`)
+
+Equal sizes did not hide the relay, because the object headers differ: G30V4 0–20 on the SEL-751A and 0–22 on the SEL-787. Philip chose to close this on the single Tofino at the outstation. A fourth fix, `matched_object_layout`, makes the SEL-751A recipes take the SEL-787 layout exactly:
+- the G30V4 range becomes 0–22 for ADD and 0–21 for SPLIT, with point 22 in the continuation frame, as on the SEL-787;
+- the switch adds points 21–22 with value 0;
+- the SEL-751A's padding becomes the SEL-787's.
+
+Frame sizes stay 167 B and 154 + 20 B. The master receives the added points and the padding and ignores points it did not configure. There is no second switch and no restoring step.
+
+The full candidate SHA-256 is `519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf`. Its compile resources equal those of `4564476b…` (`layout_compile/`). In every model run below, the relay replies carried a nonzero analog value unique to each READ and point, so the SEL-787's genuine points 21–22 were nonzero.
+
+Every READ was checked for:
+- the timing and register checks above;
+- an object layout equal to the SEL-787's for that action;
+- every genuine point exactly once with its original bytes;
+- extra points only as padding at index 1024 and above, or as the SEL-751A's added G30V4 21–22 with value 0.
+
+| Run | Checks | Result |
+| --- | --- | --- |
+| SEL-751A, 20 READs across both wraps | 462 of 462 | 10 ADD and 10 SPLIT; every layout equal to the SEL-787's for that action; all genuine values delivered unchanged |
+| SEL-787, 20 READs across both wraps | 462 of 462 | 12 ADD and 8 SPLIT; same checks |
+| SEL-751A, 8 READs, corrupted tail at READ 6 | 189 of 189 | READ 6 forwarded unchanged with its bad CRC; the other seven pass the layout and value checks |
+
+The layout no longer names the relay, but the measurements still can. Analog values are plaintext and device-specific. In the 29 Nov native captures, SEL-787 points 21–22 read 10 and 60. The SEL-751A's added points read 0, and its genuine points 18–20 read 0.
+
 ## Not done
 
-- **No hardware run.** The installers in `results/matched_add_split_20261129/evidence/runner/` read the decision register as one byte per sequence slot, so they need updating before this candidate can be installed.
-- **Not yet built:** a timeout for held ACKs and replies; timing anchored to the request, including command replies; TCP timestamp and IP ID normalization; removal of dead code.
-- **Not addressed by any fix:** the READ object ranges still name the relay (G30V4 0–20 vs 0–22, and different padding counts). Equal sizes cannot hide that. Closing it needs a policy choice, for example equal object ranges across relays, which Philip has to make together with the choice about padding points at index 1024 and above.
+- **Not yet built:** a timeout for held ACKs and replies; TCP timestamp and IP ID normalization; removal of dead code. The timing release stays as designed: the ACK leaves when the reply is in, and the reply follows after D.
+- **Hardware:** neither candidate has run on the switch. The installers in `results/matched_add_split_20261129/evidence/runner/` and the SDK certificate step read the decision register as one byte per sequence slot. A hardware proof of the matched layout needs them updated for the pair register, plus Philip's go.

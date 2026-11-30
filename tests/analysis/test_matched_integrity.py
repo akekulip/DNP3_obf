@@ -161,11 +161,13 @@ def test_a_reply_without_an_admission_row_fails(audit, evidence_copy, tmp_path, 
     assert "matches no matched_slots row" in capsys.readouterr().err
 
 
-def test_review_candidate_regenerates_from_the_sealed_source():
+def test_review_candidates_regenerate_from_the_sealed_source():
     import hashlib
     import build_review_fixes
     sealed = (ROOT / "p4/matched_integrity/response_only.p4").read_text(encoding="utf-8")
-    candidate = build_review_fixes.apply(sealed, list(build_review_fixes.FIXES))
-    assert list(build_review_fixes.FIXES) == ["generation_wrap", "tail_crc_check", "every_sequence"]
-    assert hashlib.sha256(candidate.encode()).hexdigest() == (
-        "4564476b69d44ad37ed0894d163de35651d002d7062fb4993f248db28ccacd1c")
+    names = list(build_review_fixes.FIXES)
+    assert names == ["generation_wrap", "tail_crc_check", "every_sequence", "matched_object_layout"]
+    digest = lambda fixes: hashlib.sha256(build_review_fixes.apply(sealed, fixes).encode()).hexdigest()
+    # the three-fix candidate of results/matched_review_candidate_20261129, then the matched-layout candidate
+    assert digest(names[:3]) == "4564476b69d44ad37ed0894d163de35651d002d7062fb4993f248db28ccacd1c"
+    assert digest(names) == "519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf"
