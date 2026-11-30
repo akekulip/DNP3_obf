@@ -5,3 +5,9 @@ tests/fixtures/** -text
 
 # The hardware-qualified snapshot and its generator base keep their exact source hashes.
 p4/matched_integrity/*.p4 -text whitespace=-blank-at-eol
+
+# The qualified runner and generator retain the exact bytes bound in the SDK reports.
+scripts/matched_integrity/bench/*.py -text whitespace=-blank-at-eof
+scripts/matched_integrity/build_safety.py -text whitespace=-blank-at-eof
+scripts/matched_integrity/model/bench_session_witness.py -text whitespace=-blank-at-eof
+scripts/matched_integrity/model/run_bench_session.sh -text whitespace=-blank-at-eof

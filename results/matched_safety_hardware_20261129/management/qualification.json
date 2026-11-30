@@ -1,0 +1,101 @@
+{
+  "arms": [
+    {
+      "master_port": 60103,
+      "mode": "off",
+      "relay": "sel751"
+    },
+    {
+      "master_port": 60104,
+      "mode": "off",
+      "relay": "sel787"
+    },
+    {
+      "master_port": 60105,
+      "mode": "both",
+      "relay": "sel751"
+    },
+    {
+      "master_port": 60106,
+      "mode": "both",
+      "relay": "sel787"
+    }
+  ],
+  "image": {
+    "base_source_sha256": "519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf",
+    "decision_register": "p1.x_Egress.matched_decisions",
+    "evidence": [
+      {
+        "mode": "off",
+        "relay": "sel751",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel751_off_mirror/long_session_report.json",
+        "sha256": "8d7b266b8596af43ce076f807ebd20502767680c1670090988d7bfdbe0773d39"
+      },
+      {
+        "mode": "off",
+        "relay": "sel787",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel787_off_mirror/long_session_report.json",
+        "sha256": "f4a33aff6fde594474171c2de30eb2d1f07c9345171617fea08bb9527a344ddf"
+      },
+      {
+        "mode": "both",
+        "relay": "sel751",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel751_both_mirror/long_session_report.json",
+        "sha256": "e6440ed88c5e61fb20abe75782ce9e588b6188f6a830475d934dfe079124b23a"
+      },
+      {
+        "mode": "both",
+        "relay": "sel787",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel787_both_mirror/long_session_report.json",
+        "sha256": "cc7106c6a5f083d79a8a86e0cab0ffd451f22f3ffa029afcfb8290ac66068ce8"
+      }
+    ],
+    "inputs_sha256": "a7a4d0cf10f41c93d5b86644478465c022876079942cdd79cd4688665c6ed078",
+    "manifest_sha256": "78506056ab52592bb539d647bb1b601298147cb8d27eb87e9e5a173b585621ce",
+    "mirror_disabled_control": {
+      "mode": "both",
+      "relay": "sel787",
+      "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel751_both_no-mirror/long_session_report.json",
+      "sha256": "0d7195c11e239cc5b042c3a796da7f9cc9b9ad80395ba039fd8865eb90aa7a27"
+    },
+    "pins": {
+      "bfrt.json": "574af63d9a1453a5c4b4643434df94a6fc8c14b924189a8149bda24a5658dd2f",
+      "manifest.json": "3dcdc22b88f7ab222a11ff2221195c11b4c05256f6a5bb1b0b5a40dc8b4415b3",
+      "p0/context.json": "d7f9b77cedbbf7174df9e90351e639f5060aadb746f863912a67087f7d4433bc",
+      "p0/response_only.bfa": "a07c9753b7bc8185e5a207a9d109f93aeb4b3681474b45da9b18469ebdb59655",
+      "p0/tofino.bin": "9a6472a4e3574d9d115469bac208e97a854820b726aee0b5834e66ca831e59b7",
+      "p1/context.json": "40333eff565dd5550947b88271ee78b88c9bec8fb58b6ecf63c98a24ebcb8c13",
+      "p1/response_only.bfa": "9274c0db7bae980e8967eb3bf52a0add20d1ef27b90fd5fab4ef4099173856d1",
+      "p1/tofino.bin": "9855a679bf7ce02b682458a7285209895cfe0b50bd09fc1614933de05c6389e1",
+      "response_only.conf": "5181ba9bfcd04b84fcccb9c9e22fce26bb45170347bc9999989ed10ca45b58a5",
+      "response_only.p4pp": "30e1696cf44f565187bb0788a1c31a4a879314a4b96345318eed1d0f7c0ea102"
+    },
+    "safety_evidence": [
+      {
+        "ack_age_ns": 101250048,
+        "relay": "sel751",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel751_safety/long_session_report.json",
+        "response_age_ns": 106249728,
+        "sha256": "56ac7957b0c284e1caa88d5b14c3da8f820506e4e97de425876dd7aad371b0d5"
+      },
+      {
+        "ack_age_ns": 103750144,
+        "relay": "sel787",
+        "report": "/home/philip/.local/state/nomad/matched_integrity_safety_20261129.K33jnZsO/model4_sel787_safety/long_session_report.json",
+        "response_age_ns": 103749632,
+        "sha256": "8d66d83b98f6492aed30e20168f501e6e91a7b4ebf02cb53af0df857387e07e1"
+      }
+    ],
+    "source_sha256": "d581b215233b7b9847b3bcff1d03b6f9da50ad37b0db23cc46acab5251287a31",
+    "stages": {
+      "p0": {
+        "egress": 12,
+        "ingress": 10
+      },
+      "p1": {
+        "egress": 5,
+        "ingress": 12
+      }
+    }
+  }
+}

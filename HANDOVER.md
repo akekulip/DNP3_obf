@@ -1,16 +1,12 @@
-# Current handover (2026-11-06, morning)
+# Current handover (2026-11-29, night)
 
 ## Current lab implementation · November 29, 2026
 
-The matched ADD/SPLIT build is the current lab implementation, with source `p4/matched_integrity/response_only.p4`. It rewrites integrity READ replies from the SEL-751A and SEL-787 so that both relays send either a 167 B reply (ADD) or a 154 B + 20 B pair of link frames in one 174 B TCP segment (SPLIT). Each READ reply is held 5 ms after the relay's TCP ACK. On the Tofino, each relay completed five protected READs and five native SELECT/OPERATE pairs on one TCP connection, one relay at a time.
+The current single-Tofino lab image is [the checksum-validated, hold-bounded matched ADD/SPLIT source](p4/matched_integrity/safety_candidate.p4), SHA-256 `d581b215…`. It rewrites the two tested integrity READ layouts from the SEL-751A and SEL-787, while keeping genuine point bytes. On each relay, 10 native and 10 protected READs ran on one connection per mode, with one native SELECT/OPERATE pair after each READ. The four arms produced eight full unfiltered PCAPs; the protected arm used 167 B ADD or 154 B + 20 B SPLIT link frames and a roughly 5 ms ACK-to-first-reply interval.
 
-The protection is narrower than that run shows. The rewrite tables match only READ replies at DNP3 application sequence 0–4 with the two native lengths. Each ADD/SPLIT choice is drawn once per sequence slot and kept until the program is reloaded. The READ object ranges (G30V4 0–20 vs 0–22), the request → ACK interval, command timing, TCP timestamps and IP ID still differ between the relays.
+[Hardware result, source and exact evidence](results/matched_safety_hardware_20261129/README.md). The TCP-checksum and 100 ms held-packet expiry fault cases passed in the SDK model for both relay profiles. The hardware run used valid relay traffic and restored the reference switch configuration after every arm. The matched layouts still contain synthetic points, and plaintext values, request-to-ACK, command timing, TCP timestamps and IP IDs can still identify the relay. This is a fixed integrity-READ profile, not universal DNP3 coverage.
 
-[Hardware qualification, limits and known defects](results/matched_add_split_20261129/README.md). [Capture summary](results/matched_add_split_20261129/summary.json). `scripts/matched_integrity/regenerate.py` rebuilds the source from committed inputs, and `scripts/matched_integrity/audit_pcaps.py` recomputes every number from the committed captures.
-
-Read PLAN.md for scope and rules, docs/MORNING_REPORT_20261106.md for the night's outcome and decisions, docs/B13_PLAN.md
-for the b13 plan, and WORKING_NOTES.md (chronological; newest sections last) for the journal. On 29 Nov local `main` merged origin's
-`64833ca` (merge `a333b4af6`); local `main` is ahead of origin and not pushed. Push only when Philip asks.
+Read [the current hardware record](results/matched_safety_hardware_20261129/README.md) first. Older b13 decisions remain in PLAN.md, docs/MORNING_REPORT_20261106.md and docs/B13_PLAN.md; the newest journal entry is at the top of WORKING_NOTES.md.
 
 ## State (6 Nov, morning)
 

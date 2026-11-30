@@ -2,16 +2,9 @@
 
 ## Current lab implementation · November 29, 2026
 
-The current [matched integrity source](matched_integrity/response_only.p4) contains two pipelines and targets Intel Tofino-1. It recognizes the two tested integrity response layouts at DNP3 application sequence 0–4, preserves genuine point values, keeps one ADD or SPLIT choice per sequence slot until reload, and holds the READ reply after the relay's TCP ACK by a runtime gap (5 ms in the 29 Nov run). SELECT and OPERATE replies keep their native bytes and bypass the hold. `../scripts/matched_integrity/regenerate.py` generates this source from `calibrated_reference.p4`; change the generators, not the generated file. The older `response_only.p4` and its existing tool entry points reproduce the prior fixed-target experiments.
+The current [matched integrity source](matched_integrity/safety_candidate.p4) runs in two pipelines on one Intel Tofino-1 at the outstation. It recognizes the two tested integrity READ layouts, validates the original TCP checksum before rewriting, preserves genuine point bytes, and bounds held ACKs and replies to about 100 ms. It uses a configured 5 ms ACK-to-first-READ-response gap in the hardware run. SELECT and OPERATE keep native replies and timing. Generate this exact source from the sealed `matched_integrity/response_only.p4` with `../scripts/matched_integrity/build_safety.py`; the output must be named `response_only.p4` when compiling with the pinned SDE profile. The earlier source remains a reproducible historical image.
 
-Build with `bf-p4c` from Intel SDE 9.13.2, using the same source basename and compile flags. The sealed compiler outputs are pinned in `../results/matched_add_split_20261129/evidence/build/compile/manifest.json`. The installers that ran are in `../results/matched_add_split_20261129/evidence/runner/`; they import lab harness modules that this repository does not carry.
-
-```sh
-bf-p4c --target tofino --arch tna -g -Xp4c=--enable-event-logger \
-  -o build/matched_integrity p4/matched_integrity/response_only.p4
-```
-
-[Hardware qualification, resource use, limits and known defects](../results/matched_add_split_20261129/README.md).
+The exact compiler manifest, artifact hashes, SDK fault and workload reports, full hardware captures and limits are in [the hardware record](../results/matched_safety_hardware_20261129/README.md). This is a fixed integrity-READ profile. It does not hide plaintext values or validate the synthetic points on a production master.
 
 The rest of this file describes the earlier fixed-target line. Its editable source is `response_only.p4`, which targets an Intel Tofino-1 switch (TNA architecture) and
 compiles with `bf-p4c` from SDE 9.13.2. The switch sits inline between a DNP3 master and one outstation (tested on a

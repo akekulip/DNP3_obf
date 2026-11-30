@@ -1,5 +1,14 @@
 # Current execution journal
 
+## 2026-11-29 · exact-image safety fixes and one-Tofino rerun
+
+Generated `p4/matched_integrity/safety_candidate.p4` from the sealed source through `build_review_fixes.py`, ingress-witness insertion and `build_safety.py`. Source SHA-256 d581b215…; Intel SDE 9.13.2 compiled p0 10/12 and p1 12/5 ingress/egress stages. The parser now checks the entire 134/140 B READ response TCP checksum before rewrite. Held ACKs and replies have a 100 ms recirculation deadline; expired packets commit, while blocker packets stop. SDK fault reports: 107/107 per relay, including bad checksum, missing ACK/reply and recovery. The four normal SDK arms and mirror-disabled control passed 520/520 or 613/613 checks.
+
+On the one physical Tofino, each relay ran 10 native and 10 protected integrity READs, with 10 SELECT/OPERATE pairs per mode, in two batches of five. Eight full unfiltered PCAPs had zero kernel drops. Protected actions: SEL-751A 6 ADD / 4 SPLIT; SEL-787 4 ADD / 6 SPLIT. Both relays used 167 B ADD or 154 B + 20 B SPLIT link frames. The protected ACK-to-first-response medians were 5.015 and 5.011 ms. Paired ingress/master audit preserved every genuine point and matched object layouts per action. Four restoration receipts passed full reference-configuration comparison. See `results/matched_safety_hardware_20261129/README.md` and its captures, SDK reports, manifest and run command.
+
+Limits: the invalid-checksum and expiry fault cases ran in the SDK, not on live relays; the hardware run used a custom master and one integrity READ profile. The added ONLINE binary and synthetic SEL-751A analog points need production-master interoperability work. Plaintext values, timing other than ACK-to-first-reply, addresses and IP/TCP fields remain visible. Do not describe the relays as indistinguishable.
+
+
 ## Current lab implementation · November 29, 2026
 
 The command parser now admits the native command request and routes its reply through the existing TCP accounting path. The sealed image passed five READs and five command pairs per relay with sizing and timing enabled. [Current P4 source](p4/matched_integrity/response_only.p4). [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json).
