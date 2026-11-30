@@ -57,5 +57,16 @@
     "evidence": "results/matched_add_split_20261129/evidence",
     "regenerate": "scripts/matched_integrity/regenerate.py",
     "audit": "scripts/matched_integrity/audit_pcaps.py (writes results/matched_add_split_20261129/summary.json)"
+  },
+  "prior_local_matched_witness_qualification": {
+    "date": "2026-11-29",
+    "status": "hardware-qualified",
+    "source_sha256": "4276d3daedff810f9ab4f2fc039b4a0e925f600901d6aae29bf2dbb4094a7db6",
+    "qualification": "results/matched_witness_hardware_20261129/README.md",
+    "measurements": "results/matched_witness_hardware_20261129/comparison.json",
+    "sdk_model": "results/matched_witness_qualification_20261129/README.md",
+    "capture_interfaces": "One physical Tofino. Master port 9 and passive ingress mirror from port 64 to port 10.",
+    "scope": "SEL-751A and SEL-787 integrity READ with NOMAD off/on, 10 READs and 10 native SELECT/OPERATE pairs per arm. Reference switch program restored.",
+    "evidence_availability": "local Gambit record; not part of the current safety commit"
   }
 }

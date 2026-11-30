@@ -35,6 +35,38 @@ Review the same evening (three read-only expert passes; load-bearing claims re-c
   and 189/189 with a corrupted tail. Measurements still differ by device (plaintext values). Hardware needs the
   installers and SDK certificate step updated for the pair decision register, then Philip's go.
 
+### Earlier matched-layout qualification (local Gambit record)
+
+- Pushed eefc94b42 (Philip). Hardware prep, PREPARE THEN ASK (Philip, 29 Nov): no switch/relay contact until he
+  approves the run plan. New bench under scripts/matched_integrity/bench/, derived from the as-run copies in
+  results/matched_add_split_20261129/evidence/runner/ (those ran; the onr_review bench copy differs in 3 files):
+  1 modes_installer + matched_installer: pair-aware decision read (Switch.register returns only .f1 fields), fresh
+    {app, choice} = {0, 0} check, readback of the two relay slots (0, 8).
+  2 witness: ingress_witness.derive (pipe 0 only) on 519a6d58; installer derivation expects the sizing line, so adapt
+    for mode "both"; mirror session 101, relay port 64 -> port 10 -> Vision enp59s0f1np1 (same Tofino).
+  3 probe + acquire: integrity READs interleaved with SELECT/OPERATE across the sequence wrap, same cadence both arms.
+  4 SDK model: long-session driver gains the command exchanges and the mirror copy check; certify both relays.
+  5 protected_run gate: bind the long-session reports (source, manifest, inputs, pins, 5 ms, all checks, layout and
+    value checks) instead of the 5-case certificate; new modes_installer pin.
+  6 audit: per-transaction relay-side (witness) vs master-side values, layouts equal per action across relays.
+  7 dry runs: qualification-only protected_run, test_protected_run, exact argv printed. Then ask Philip.
+
+- The 29 Nov hardware-preparation gate is complete. The ingress-only image `4276d3da…` compiled under SDK
+  9.13.2 and passed the four relay/mode model sessions. The same-image mirror-disabled control preserved the
+  master-facing ADD/SPLIT packets and emitted zero copies. The installer dry runs and audit tests passed.
+  [Qualification and run command](results/matched_witness_qualification_20261129/README.md). Philip approved the exact command and the single-Tofino campaign passed.
+- Hardware qualification of `4276d3da…`: all 40 integrity READs and 40 SELECT/OPERATE pairs completed, with
+  one application sequence wrap per arm. Both protected profiles produced the matched ADD and SPLIT layouts.
+  The paired ingress and master PCAPs verified every original point byte. The configured 5 ms ACK-to-READ gap
+  measured 5.012 ms median on the SEL-751A and 5.008 ms on the SEL-787. The two protected first READs had longer
+  request-to-ACK intervals, 76.896 ms and 49.546 ms respectively.
+- Recovery: the first invocation stopped at import, before switch mutation. The first baseline then finished but
+  teardown was referenced at the wrong path. A locked, read-only reconciliation compared all 403 Tofino tables,
+  NIC offloads and relay reachability. We retained that baseline and used the same command for the remaining arms.
+  Corrected teardown and all final restoration checks passed.
+  [As-run reports and captures](results/matched_witness_hardware_20261129/README.md).
+
+
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 
 ## 2026-10-26 — approved repository simplification and stage-cut work

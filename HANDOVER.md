@@ -6,6 +6,22 @@ The current single-Tofino lab image is [the checksum-validated, hold-bounded mat
 
 [Hardware result, source and exact evidence](results/matched_safety_hardware_20261129/README.md). The TCP-checksum and 100 ms held-packet expiry fault cases passed in the SDK model for both relay profiles. The hardware run used valid relay traffic and restored the reference switch configuration after every arm. The matched layouts still contain synthetic points, and plaintext values, request-to-ACK, command timing, TCP timestamps and IP IDs can still identify the relay. This is a fixed integrity-READ profile, not universal DNP3 coverage.
 
+## Earlier matched-layout hardware run (local Gambit record)
+
+The matched-layout image `4276d3da…` passed the one-Tofino bench campaign. Each relay completed ten integrity
+READs and ten G12V1 SELECT/OPERATE pairs per mode. Both protected relays produced the same ordered object
+layout for ADD (167 B) and for SPLIT (154 B + 20 B in one TCP segment). Counts were 6 ADD and 4 SPLIT
+for the SEL-751A and 4 ADD and 6 SPLIT for the SEL-787. The paired ingress and master captures verify that
+each genuine point was delivered once with its original bytes.
+
+The protected median TCP ACK-to-first-READ intervals were 5.012 ms and 5.008 ms. Request-to-ACK and command
+timings still varied. The original reference switch program and port settings were restored. The capture-only
+mirror used port 10 on the same Tofino as the forwarding path from port 64 to port 9.
+
+[Local hardware measurements, eight raw PCAPs and as-run receipts](results/matched_witness_hardware_20261129/README.md).
+[Local exact-image SDK qualification](results/matched_witness_qualification_20261129/README.md). The older
+sealed `f3a16d8a…` hardware result and reproduction remain in `results/matched_add_split_20261129/`.
+
 Read [the current hardware record](results/matched_safety_hardware_20261129/README.md) first. Older b13 decisions remain in PLAN.md, docs/MORNING_REPORT_20261106.md and docs/B13_PLAN.md; the newest journal entry is at the top of WORKING_NOTES.md.
 
 ## State (6 Nov, morning)
