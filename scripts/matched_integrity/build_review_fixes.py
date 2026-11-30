@@ -27,7 +27,8 @@ D4b matched_object_layout: equal sizes still left the READ objects naming the re
    the SEL-787 layout exactly: the G30V4 range header becomes 0-22 (ADD) or 0-21 (SPLIT, point 22 in the continuation),
    the switch adds points 21-22 with value 0, and the padding objects are the SEL-787's. Per action, both relays then send
    the same groups, variations, ranges, padding counts and link-frame sizes; frame sizes stay 167 and 154 + 20, so the TCP
-   accounting is unchanged. The master ignores points it did not configure (Philip, 29 Nov).
+    accounting is unchanged. The custom lab master accepts these added points; behavior of an unchanged production
+    master has not been established.
 
 Usage: python -I scripts/matched_integrity/build_review_fixes.py SEALED.p4 OUT.p4 [--fix NAME ...]
 """
