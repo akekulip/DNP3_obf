@@ -1,0 +1,195 @@
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 1, device 0
+PASS fresh decision slots               expected=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] observed=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS SYN public packet counts           expected=[0, 1]     observed=[0, 1]
+PASS SYN IP and TCP checksums           expected=[True, True] observed=[True, True]
+PASS SYN exact Ethernet/IP/TCP/data     expected=True       observed=True
+PASS SYN ACK public packet counts       expected=[0, 1]     observed=[0, 1]
+PASS SYN ACK IP and TCP checksums       expected=[True, True] observed=[True, True]
+PASS SYN ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS initial ACK public packet counts   expected=[0, 1]     observed=[0, 1]
+PASS initial ACK IP and TCP checksums   expected=[True, True] observed=[True, True]
+PASS initial ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 0 starts empty        expected=0          observed=0
+PASS unforced_rng 0 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 0 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 0 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 0 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 0 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 0 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 0 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 0 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 0 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 0 first DNP3 transport sequence expected=39         observed=39
+PASS unforced_rng 0 wire outcome        expected=split      observed=split
+PASS unforced_rng 0 commit matches observed bytes expected=3          observed=3
+PASS unforced_rng 0 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 0 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 0 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 0 retransmission payload expected=05648544010000007e0467c0818000010200000f810101010101199f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fa81e0400141400000492 observed=05648544010000007e0467c0818000010200000f810101010101199f010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fa81e0400141400000492
+PASS unforced_rng 0 retransmission decision expected=3          observed=3
+PASS unforced_rng 0 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 0 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 0 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 1 starts empty        expected=0          observed=0
+PASS unforced_rng 1 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 1 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 1 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 1 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 1 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 1 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 1 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 1 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 1 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 1 first DNP3 transport sequence expected=40         observed=40
+PASS unforced_rng 1 wire outcome        expected=split      observed=split
+PASS unforced_rng 1 commit matches observed bytes expected=3          observed=3
+PASS unforced_rng 1 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 1 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 1 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 1 retransmission payload expected=05648544010000007e0468c1818000010200000f8101010101014eaa010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fa91e0400141400001684 observed=05648544010000007e0468c1818000010200000f8101010101014eaa010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fa91e0400141400001684
+PASS unforced_rng 1 retransmission decision expected=3          observed=3
+PASS unforced_rng 1 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 1 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 1 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 2 starts empty        expected=0          observed=0
+PASS unforced_rng 2 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 2 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 2 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 2 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 2 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 2 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 2 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 2 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 2 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 2 first DNP3 transport sequence expected=41         observed=41
+PASS unforced_rng 2 wire outcome        expected=split      observed=split
+PASS unforced_rng 2 commit matches observed bytes expected=3          observed=3
+PASS unforced_rng 2 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 2 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 2 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS unforced_rng 2 retransmission payload expected=05648544010000007e0469c2818000010200000f810101010101ea55010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218faa1e04001414000020be observed=05648544010000007e0469c2818000010200000f810101010101ea55010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218faa1e04001414000020be
+PASS unforced_rng 2 retransmission decision expected=3          observed=3
+PASS unforced_rng 2 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS unforced_rng 2 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS unforced_rng 2 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS model-only forced slot 3           expected=2          observed=2
+PASS forced_single 3 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_single 3 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_single 3 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_single 3 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_single 3 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_single 3 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_single 3 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_single 3 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_single 3 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_single 3 first DNP3 transport sequence expected=42         observed=42
+PASS forced_single 3 wire outcome       expected=single     observed=single
+PASS forced_single 3 commit matches observed bytes expected=2          observed=2
+PASS forced_single 3 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_single 3 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_single 3 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_single 3 retransmission payload expected=05649044010000003684eac3818000010200000f8101010101016ada010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020002000200030001000200044a06003c000f000e000a000d000500000080cb0000000008000000000000000000010223f0010004010401010a0201000401040101a9851e04010004010400000000fe14 observed=05649044010000003684eac3818000010200000f8101010101016ada010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020002000200030001000200044a06003c000f000e000a000d000500000080cb0000000008000000000000000000010223f0010004010401010a0201000401040101a9851e04010004010400000000fe14
+PASS forced_single 3 retransmission decision expected=2          observed=2
+PASS forced_single 3 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_single 3 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_single 3 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS model-only forced slot 4           expected=3          observed=3
+PASS forced_split 4 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_split 4 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_split 4 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_split 4 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_split 4 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_split 4 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_split 4 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_split 4 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_split 4 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_split 4 first DNP3 transport sequence expected=43         observed=43
+PASS forced_split 4 wire outcome        expected=split      observed=split
+PASS forced_split 4 commit matches observed bytes expected=3          observed=3
+PASS forced_split 4 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_split 4 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_split 4 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS forced_split 4 retransmission payload expected=05648544010000007e046bc4818000010200000f810101010101dbe7010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fac1e0400141400004cca observed=05648544010000007e046bc4818000010200000f810101010101dbe7010101010101010101010a0200001f01fee801010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000013020002000200030001000200dc9a06003c000f000e000a000d000500000080cb00000000080000000000000001020100076d0402040101010a020100040204010101de8105640d4401000000218fac1e0400141400004cca
+PASS forced_split 4 retransmission decision expected=3          observed=3
+PASS forced_split 4 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS forced_split 4 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS forced_split 4 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS model-only forced slot 3           expected=2          observed=2
+PASS changed_single 3 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_single 3 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_single 3 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_single 3 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_single 3 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_single 3 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_single 3 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_single 3 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_single 3 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_single 3 first DNP3 transport sequence expected=42         observed=42
+PASS changed_single 3 wire outcome      expected=single     observed=single
+PASS changed_single 3 commit matches observed bytes expected=2          observed=2
+PASS changed_single 3 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_single 3 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_single 3 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_single 3 retransmission payload expected=05649044010000003684eac3818200010200000f02828282828299cc828282828282828282820a0200001f82b166828282828282828282828282828282822f198282828282828282828282828282821e092b0400001403022427494c73719496b8bba2f7d9e03906252b41507e75949abbbfe3e4df0a090a2e2f5b5478799d9ec2c3e7e80102374b010004010401010a0201000401040101a9851e04010004010400000000fe14 observed=05649044010000003684eac3818200010200000f02828282828299cc828282828282828282820a0200001f82b166828282828282828282828282828282822f198282828282828282828282828282821e092b0400001403022427494c73719496b8bba2f7d9e03906252b41507e75949abbbfe3e4df0a090a2e2f5b5478799d9ec2c3e7e80102374b010004010401010a0201000401040101a9851e04010004010400000000fe14
+PASS changed_single 3 retransmission decision expected=2          observed=2
+PASS changed_single 3 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_single 3 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_single 3 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS model-only forced slot 4           expected=3          observed=3
+PASS changed_split 4 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_split 4 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_split 4 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_split 4 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_split 4 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_split 4 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_split 4 public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_split 4 IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_split 4 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_split 4 first DNP3 transport sequence expected=43         observed=43
+PASS changed_split 4 wire outcome       expected=split      observed=split
+PASS changed_split 4 commit matches observed bytes expected=3          observed=3
+PASS changed_split 4 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_split 4 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_split 4 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS changed_split 4 retransmission payload expected=05648544010000007e046bc481a000010200000f088888888888d305888888888888888888880a0200001f8809a988888888888888888888888888888888fece8888888888888888888888888888881eed6f040000135e5d8382a4a7c8ccf1f1141795b23d3c5c618a86a4abc5d0f9f51f1b3f40ee4f6465898aa6afd3d4f8f91e1f01020100a8480402040101010a020100040204010101de8105640d4401000000218fac1e040014144344ea5b observed=05648544010000007e046bc481a000010200000f088888888888d305888888888888888888880a0200001f8809a988888888888888888888888888888888fece8888888888888888888888888888881eed6f040000135e5d8382a4a7c8ccf1f1141795b23d3c5c618a86a4abc5d0f9f51f1b3f40ee4f6465898aa6afd3d4f8f91e1f01020100a8480402040101010a020100040204010101de8105640d4401000000218fac1e040014144344ea5b
+PASS changed_split 4 retransmission decision expected=3          observed=3
+PASS changed_split 4 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS changed_split 4 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS changed_split 4 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS guard_miss 0 READ public packet counts expected=[0, 1]     observed=[0, 1]
+PASS guard_miss 0 READ IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS guard_miss 0 READ exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS guard_miss 0 relay ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS guard_miss 0 relay ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS guard_miss 0 relay ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS guard_miss 0 public packet counts  expected=[0, 1]     observed=[0, 1]
+PASS guard_miss 0 IP and TCP checksums  expected=[True, True] observed=[True, True]
+PASS guard_miss 0 exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS guard_miss 0 first DNP3 transport sequence expected=39         observed=39
+PASS guard_miss 0 wire outcome          expected=native_bypass observed=native_bypass
+PASS guard_miss 0 commit matches observed bytes expected=3          observed=3
+PASS guard_miss 0 retransmission public packet counts expected=[0, 1]     observed=[0, 1]
+PASS guard_miss 0 retransmission IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS guard_miss 0 retransmission exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS guard_miss 0 retransmission payload expected=05647344010000001a59e7c0818000010200000f81010101010115a8010101010101010101010a0200012001b23501010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020002000200030001000200044a06003c000f000e000a000d000500000080cb00000000080000000000000000008006 observed=05647344010000001a59e7c0818000010200000f81010101010115a8010101010101010101010a0200012001b23501010101010101010101010101010101bbc30101010101010101010101010101011ec30d04000014020002000200030001000200044a06003c000f000e000a000d000500000080cb00000000080000000000000000008006
+PASS guard_miss 0 retransmission decision expected=3          observed=3
+PASS guard_miss 0 master ACK public packet counts expected=[0, 1]     observed=[0, 1]
+PASS guard_miss 0 master ACK IP and TCP checksums expected=[True, True] observed=[True, True]
+PASS guard_miss 0 master ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS FIN public packet counts           expected=[0, 1]     observed=[0, 1]
+PASS FIN IP and TCP checksums           expected=[True, True] observed=[True, True]
+PASS FIN exact Ethernet/IP/TCP/data     expected=True       observed=True
+PASS FIN ACK public packet counts       expected=[0, 1]     observed=[0, 1]
+PASS FIN ACK IP and TCP checksums       expected=[True, True] observed=[True, True]
+PASS FIN ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS final ACK public packet counts     expected=[0, 1]     observed=[0, 1]
+PASS final ACK IP and TCP checksums     expected=[True, True] observed=[True, True]
+PASS final ACK exact Ethernet/IP/TCP/data expected=True       observed=True
+PASS loopback EtherTypes                expected={}         observed={}
+SUMMARY {'total': 187, 'passed': 187, 'failed': []}
+driver exit code 0
+hugepages free after run: HugePages_Free: 196

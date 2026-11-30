@@ -1,0 +1,456 @@
+python3 -B /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/matched_installer.py --experiment-mode both --build-out /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out --expect bfrt.json=75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f --expect p0/tofino.bin=79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2 --expect p1/tofino.bin=f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d --expect p1/response_only.bfa=bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6 --expect response_only.inputs.json=5398bb5cffcccb639575e565ab9b74d739759ff18cdeff2b3a0d6d4a7c3ffdc2 --expect-source-sha256 f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278 --master-ip 192.168.10.1 --master-port 60662 --relay-ip 192.168.10.7 --read-src 0x0100 --read-dst 0 --t-gap 5000000 --t-budget 240000 --t-enabled 1 --k 2 --pad-enable 1 --block-burst 64 --shape-ack-pps 59570 --shape-resp-pps 59570 --shape-ack-blk-pps 59570 --shape-resp-blk-pps 59570
+BUILD IDENTITY (/tmp/matched_integrity_switch.YL1cEYHw/switch_167/out):
+    OK       75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f  bfrt.json
+    OK       79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2  p0/tofino.bin
+    OK       bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6  p1/response_only.bfa
+    OK       f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d  p1/tofino.bin
+    OK       5398bb5cffcccb639575e565ab9b74d739759ff18cdeff2b3a0d6d4a7c3ffdc2  response_only.inputs.json
+MIRROR GUARD (check_mirror_select on /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out/p1/response_only.bfa, sha256 bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6): PASS
+    select 0: session $tmp4 from H2
+    select 1: session md.clone_ses from H1
+    unconditional mirror_type=1: tbl_response_only4854
+PORTS FROM THE BUILD (response_only.p4pp): clone_session=7, e_ports=runtime, e_relay_departure=runtime, forward=9, held_return=182, n_ack_return=48, n_handoff=180, pktgen_return=196, relay=64, return_port=68, t_in=180
+    front-panel ports this bring-up puts in MAC loopback: n_ack_return=48, t_in=180, held_return=182
+PLAN: 40 writes (+1 pktgen enables, last, only with --enable-pktgen) | pad_enable=1 | T enabled=1
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=48] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=180] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=182] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=7] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=7, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=7] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=6] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=6, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=6] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=5] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=5, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=5] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=4] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=4, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=4] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+     pktgen_port   pipe=0x1    tf1.pktgen.port_cfg            [dev_port=196] -> mod(pktgen_enable=True, recirculation_enable=True, pattern_matching_enable=True)
+     pktgen_buffer pipe=0x1    tf1.pktgen.pkt_buffer          [pkt_buffer_offset=0, pkt_buffer_size=60] -> mod(buffer=<60 bytes, [4:6]=0800>)
+     pktgen_disable pipe=0x1    tf1.pktgen.app_cfg             [app_id=1] -> mod(app_enable=False)
+     pktgen_app    pipe=0x1    tf1.pktgen.app_cfg             [app_id=0] -> trigger_recirc_pattern(pattern_value=3774873600, pattern_mask=4294901760, pkt_len=60, pkt_buffer_offset=0, pipe_local_source_port=68, increment_source_port=False, batch_count_cfg=0, packets_per_batch_cfg=3, ipg=0, ibg=0, trigger_counter=0, batch_counter=0, pkt_counter=0, app_enable=False)
+     mirror        pipe=0xffff $mirror.cfg                    [$sid=7] -> $normal($direction=INGRESS, $ucast_egress_port=196, $ucast_egress_port_valid=True, $session_enable=True, $max_pkt_len=2048)
+     default       pipe=0xffff p1.t_Ingress.params            [] -> t_Ingress.set_params(gap=19534, budget=240000, enabled=1)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, eg.egress_port=9] -> r_Egress.fwd_conn(enable=1, idx=0)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=48] -> r_Egress.rev_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01] -> r_Egress.odd_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07] -> r_Egress.odd_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=64] -> r_Egress.rev_conn(idx=0)
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=9&&&0x1ff] -> mod()
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=48&&&0x1ff] -> mod()
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=64&&&0x1ff] -> mod()
+     p4            pipe=0xffff p1.x_Egress.p1_conn            [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> x_Egress.p1_pad_ok()
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=1&&&0x1, hdr.ip.proto=6&&&0xff, hdr.ip.src=0&&&0x0] prio=1 -> n_Ingress.normalize_ack()
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=64, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=9)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=48, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=68, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=68)
+     p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000] -> n_Ingress.read_configure(dst=0, src=256)
+     p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> n_Ingress.read_configure(dst=256, src=0)
+     p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=3, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=4, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.response_profile  [hdr.dl.magic=1380, hdr.dl.len=38, hdr.dl.ctrl=68, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=129, hdr.first.b5=12, hdr.first.b6=1, hdr.first.b7=23, hdr.first.w2=0x2010101, hdr.first.w3=0xc8000000, hdr.rtail.off=0, hdr.rtail.index2=3, hdr.rtail.code2=1, hdr.rtail.count2=1, hdr.rtail.on2=0xc8000000, hdr.rtail.off2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=48] -> n_Ingress.forward_flow(port=64)
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=68] -> n_Ingress.forward_flow(port=64)
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=64] -> n_Ingress.reverse_flow(port=9)
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=68] -> n_Ingress.reverse_flow(port=9)
+NAME CHECK against /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out/bfrt.json and /home/decps/Downloads/bf-sde-9.13.2/install/share/bf_rt_shared (shared schemas; the switch runs SDE 9.13.2):
+    PASS: every table, key, action, data field and register validated
+The master stays quiet until INSTALLED and successful readback.
+DRY-RUN: nothing written
+
+Exit 0
+bash /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/switch_swap.sh /tmp/matched_integrity_switch.YL1cEYHw/candidate_sel751.log /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/launch_composite.sh /tmp/matched_integrity_switch.YL1cEYHw/response_167.conf /home/decps/Downloads/bf-sde-9.13.2
+stopped
+serving
+
+Exit 0
+python3 /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/restore_ports.py response_only /tmp/matched_integrity_switch.YL1cEYHw/production_before.json --apply --wait 35
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 111, device 0
+snapshot ports to restore: 20 [8, 9, 10, 11, 16, 48, 49, 50, 51, 64, 164, 172, 180, 181, 182, 183, 188, 189, 190, 191]
+dp8 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp9 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp10 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp11 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp16 BF_SPEED_40G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp48 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp49 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp50 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp51 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp64 BF_SPEED_1G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp164 BF_SPEED_100G BF_FEC_TYP_REED_SOLOMON PM_AN_FORCE_DISABLE ADD
+dp172 BF_SPEED_100G BF_FEC_TYP_REED_SOLOMON PM_AN_FORCE_DISABLE ADD
+dp180 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp181 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp182 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp183 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp188 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp189 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp190 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp191 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp8 enable=True up=False speed=BF_SPEED_25G
+dp9 enable=True up=True speed=BF_SPEED_25G
+dp10 enable=True up=True speed=BF_SPEED_25G
+dp11 enable=True up=False speed=BF_SPEED_25G
+dp64 enable=True up=True speed=BF_SPEED_1G
+
+Exit 0
+env DEFENSE4_HW_AUTHORIZED=1 python3 -B /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/matched_installer.py --experiment-mode both --build-out /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out --expect bfrt.json=75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f --expect p0/tofino.bin=79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2 --expect p1/tofino.bin=f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d --expect p1/response_only.bfa=bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6 --expect response_only.inputs.json=5398bb5cffcccb639575e565ab9b74d739759ff18cdeff2b3a0d6d4a7c3ffdc2 --expect-source-sha256 f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278 --master-ip 192.168.10.1 --master-port 60662 --relay-ip 192.168.10.7 --read-src 0x0100 --read-dst 0 --t-gap 5000000 --t-budget 240000 --t-enabled 1 --k 2 --pad-enable 1 --block-burst 64 --shape-ack-pps 59570 --shape-resp-pps 59570 --shape-ack-blk-pps 59570 --shape-resp-blk-pps 59570 --apply --enable-pktgen --manifest-out /tmp/matched_integrity_switch.YL1cEYHw/install_sel751.json --mode-receipt /tmp/matched_integrity_switch.YL1cEYHw/mode_sel751.json
+BUILD IDENTITY (/tmp/matched_integrity_switch.YL1cEYHw/switch_167/out):
+    OK       75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f  bfrt.json
+    OK       79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2  p0/tofino.bin
+    OK       bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6  p1/response_only.bfa
+    OK       f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d  p1/tofino.bin
+    OK       5398bb5cffcccb639575e565ab9b74d739759ff18cdeff2b3a0d6d4a7c3ffdc2  response_only.inputs.json
+MIRROR GUARD (check_mirror_select on /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out/p1/response_only.bfa, sha256 bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6): PASS
+    select 0: session $tmp4 from H2
+    select 1: session md.clone_ses from H1
+    unconditional mirror_type=1: tbl_response_only4854
+PORTS FROM THE BUILD (response_only.p4pp): clone_session=7, e_ports=runtime, e_relay_departure=runtime, forward=9, held_return=182, n_ack_return=48, n_handoff=180, pktgen_return=196, relay=64, return_port=68, t_in=180
+    front-panel ports this bring-up puts in MAC loopback: n_ack_return=48, t_in=180, held_return=182
+PLAN: 40 writes (+1 pktgen enables, last, only with --enable-pktgen) | pad_enable=1 | T enabled=1
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=48] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=180] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     loopback      pipe=0xffff $PORT                          [$DEV_PORT=182] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=7] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=7, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=7] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=6] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=6, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=6] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=5] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=5, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=5] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+     queue         pipe=0x1    tf1.tm.queue.sched_cfg         [dev_port=182, qid=4] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=4, scheduling_enable=True)
+     queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [dev_port=182, qid=4] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+     pktgen_port   pipe=0x1    tf1.pktgen.port_cfg            [dev_port=196] -> mod(pktgen_enable=True, recirculation_enable=True, pattern_matching_enable=True)
+     pktgen_buffer pipe=0x1    tf1.pktgen.pkt_buffer          [pkt_buffer_offset=0, pkt_buffer_size=60] -> mod(buffer=<60 bytes, [4:6]=0800>)
+     pktgen_disable pipe=0x1    tf1.pktgen.app_cfg             [app_id=1] -> mod(app_enable=False)
+     pktgen_app    pipe=0x1    tf1.pktgen.app_cfg             [app_id=0] -> trigger_recirc_pattern(pattern_value=3774873600, pattern_mask=4294901760, pkt_len=60, pkt_buffer_offset=0, pipe_local_source_port=68, increment_source_port=False, batch_count_cfg=0, packets_per_batch_cfg=3, ipg=0, ibg=0, trigger_counter=0, batch_counter=0, pkt_counter=0, app_enable=False)
+     mirror        pipe=0xffff $mirror.cfg                    [$sid=7] -> $normal($direction=INGRESS, $ucast_egress_port=196, $ucast_egress_port_valid=True, $session_enable=True, $max_pkt_len=2048)
+     default       pipe=0xffff p1.t_Ingress.params            [] -> t_Ingress.set_params(gap=19534, budget=240000, enabled=1)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, eg.egress_port=9] -> r_Egress.fwd_conn(enable=1, idx=0)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=48] -> r_Egress.rev_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01] -> r_Egress.odd_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07] -> r_Egress.odd_conn(idx=0)
+     p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=64] -> r_Egress.rev_conn(idx=0)
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=9&&&0x1ff] -> mod()
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=48&&&0x1ff] -> mod()
+     p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=64&&&0x1ff] -> mod()
+     p4            pipe=0xffff p1.x_Egress.p1_conn            [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> x_Egress.p1_pad_ok()
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=1&&&0x1, hdr.ip.proto=6&&&0xff, hdr.ip.src=0&&&0x0] prio=1 -> n_Ingress.normalize_ack()
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=64, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=9)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=48, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+     p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=68, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=68)
+     p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000] -> n_Ingress.read_configure(dst=0, src=256)
+     p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> n_Ingress.read_configure(dst=256, src=0)
+     p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=3, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=4, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.response_profile  [hdr.dl.magic=1380, hdr.dl.len=38, hdr.dl.ctrl=68, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=129, hdr.first.b5=12, hdr.first.b6=1, hdr.first.b7=23, hdr.first.w2=0x2010101, hdr.first.w3=0xc8000000, hdr.rtail.off=0, hdr.rtail.index2=3, hdr.rtail.code2=1, hdr.rtail.count2=1, hdr.rtail.on2=0xc8000000, hdr.rtail.off2=0] -> n_Ingress.eligible()
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=48] -> n_Ingress.forward_flow(port=64)
+     Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 120, device 0
+p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=68] -> n_Ingress.forward_flow(port=64)
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=64] -> n_Ingress.reverse_flow(port=9)
+     p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=68] -> n_Ingress.reverse_flow(port=9)
+NAME CHECK against /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out/bfrt.json and /home/decps/Downloads/bf-sde-9.13.2/install/share/bf_rt_shared (shared schemas; the switch runs SDE 9.13.2):
+    PASS: every table, key, action, data field and register validated
+The master stays quiet until INSTALLED and successful readback.
+RUNNING DAEMON: conf /tmp/matched_integrity_switch.YL1cEYHw/response_167.conf -> matches --build-out
+OK   loopback      pipe=0xffff $PORT                          [$DEV_PORT=48] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+OK   loopback      pipe=0xffff $PORT                          [$DEV_PORT=180] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+OK   loopback      pipe=0xffff $PORT                          [$DEV_PORT=182] -> mod($LOOPBACK_MODE=BF_LPBK_MAC_NEAR)
+OK   queue         pipe=0x1    tf1.tm.queue.sched_cfg         [pg_id=13, pg_queue=23] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=7, scheduling_enable=True)
+OK   queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [pg_id=13, pg_queue=23] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+OK   queue         pipe=0x1    tf1.tm.queue.sched_cfg         [pg_id=13, pg_queue=22] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=6, scheduling_enable=True)
+OK   queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [pg_id=13, pg_queue=22] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+OK   queue         pipe=0x1    tf1.tm.queue.sched_cfg         [pg_id=13, pg_queue=21] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=5, scheduling_enable=True)
+OK   queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [pg_id=13, pg_queue=21] -> mod(unit=PPS, max_rate=59570, max_burst_size=64)
+OK   queue         pipe=0x1    tf1.tm.queue.sched_cfg         [pg_id=13, pg_queue=20] -> mod(min_rate_enable=False, max_rate_enable=True, max_priority=4, scheduling_enable=True)
+OK   queue_shaping pipe=0x1    tf1.tm.queue.sched_shaping     [pg_id=13, pg_queue=20] -> mod(unit=PPS, max_rate=59570, max_burst_size=1)
+OK   pktgen_port   pipe=0x1    tf1.pktgen.port_cfg            [dev_port=196] -> mod(pktgen_enable=True, recirculation_enable=True, pattern_matching_enable=True)
+OK   pktgen_buffer pipe=0x1    tf1.pktgen.pkt_buffer          [pkt_buffer_offset=0, pkt_buffer_size=60] -> mod(buffer=<60 bytes, [4:6]=0800>)
+OK   pktgen_disable pipe=0x1    tf1.pktgen.app_cfg             [app_id=1] -> mod(app_enable=False)
+OK   pktgen_app    pipe=0x1    tf1.pktgen.app_cfg             [app_id=0] -> trigger_recirc_pattern(pattern_value=3774873600, pattern_mask=4294901760, pkt_len=60, pkt_buffer_offset=0, pipe_local_source_port=68, increment_source_port=False, batch_count_cfg=0, packets_per_batch_cfg=3, ipg=0, ibg=0, trigger_counter=0, batch_counter=0, pkt_counter=0, app_enable=False)
+OK   mirror        pipe=0xffff $mirror.cfg                    [$sid=7] -> $normal($direction=INGRESS, $ucast_egress_port=196, $ucast_egress_port_valid=True, $session_enable=True, $max_pkt_len=2048)
+OK   default       pipe=0xffff p1.t_Ingress.params            [] -> t_Ingress.set_params(gap=19534, budget=240000, enabled=1)
+OK   p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, eg.egress_port=9] -> r_Egress.fwd_conn(enable=1, idx=0)
+OK   p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=48] -> r_Egress.rev_conn(idx=0)
+OK   p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01] -> r_Egress.odd_conn(idx=0)
+OK   p4            pipe=0xffff p0.r_Egress.odd_ip_t           [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07] -> r_Egress.odd_conn(idx=0)
+OK   p4            pipe=0xffff p0.r_Egress.conn               [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, eg.egress_port=64] -> r_Egress.rev_conn(idx=0)
+OK   p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=9&&&0x1ff] -> mod()
+OK   p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=48&&&0x1ff] -> mod()
+OK   p4            pipe=0xffff p0.r_EgParser.provenance_ports [f1=64&&&0x1ff] -> mod()
+OK   p4            pipe=0xffff p1.x_Egress.p1_conn            [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> x_Egress.p1_pad_ok()
+OK   p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=1&&&0x1, hdr.ip.proto=6&&&0xff, hdr.ip.src=0&&&0x0] prio=1 -> n_Ingress.normalize_ack()
+OK   p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=9, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+OK   p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=64, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=9)
+OK   p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=48, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=64)
+OK   p4            pipe=0xffff p0.n_Ingress.ports             [ig.ingress_port=68, hdr.ip.$valid=0&&&0x0, hdr.ip.proto=0&&&0x0, hdr.ip.src=0&&&0x0] prio=100 -> n_Ingress.route(port=68)
+OK   p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000] -> n_Ingress.read_configure(dst=0, src=256)
+OK   p4            pipe=0xffff p0.n_Ingress.read_connection   [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662] -> n_Ingress.read_configure(dst=256, src=0)
+OK   p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=3, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+OK   p4            pipe=0xffff p0.n_Ingress.profile           [hdr.dl.magic=1380, hdr.dl.len=36, hdr.dl.ctrl=196, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=4, hdr.first.grp=12, hdr.first.b4=1, hdr.first.b5=23, hdr.first.b6=2, hdr.first.b7=1, hdr.first.w2=0x101c800, hdr.first.w3=0, hdr.tail.off=0, hdr.tail.status=0, hdr.tail.index2=3, hdr.tail.code2=1, hdr.tail.count2=1, hdr.tail.on2=0xc8000000, hdr.tail.off2=0, hdr.tail.status2=0] -> n_Ingress.eligible()
+OK   p4            pipe=0xffff p0.n_Ingress.response_profile  [hdr.dl.magic=1380, hdr.dl.len=38, hdr.dl.ctrl=68, hdr.first.tp_ff=3, hdr.first.app_ff=12, hdr.first.func=129, hdr.first.b5=12, hdr.first.b6=1, hdr.first.b7=23, hdr.first.w2=0x2010101, hdr.first.w3=0xc8000000, hdr.rtail.off=0, hdr.rtail.index2=3, hdr.rtail.code2=1, hdr.rtail.count2=1, hdr.rtail.on2=0xc8000000, hdr.rtail.off2=0] -> n_Ingress.eligible()
+OK   p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=48] -> n_Ingress.forward_flow(port=64)
+OK   p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a01, hdr.ip.dst=0xc0a80a07, hdr.tcp.sport=60662, hdr.tcp.dport=20000, ig.ingress_port=68] -> n_Ingress.forward_flow(port=64)
+OK   Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 120, device 0
+p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=64] -> n_Ingress.reverse_flow(port=9)
+OK   p4            pipe=0xffff p0.n_Ingress.connection        [hdr.ip.src=0xc0a80a07, hdr.ip.dst=0xc0a80a01, hdr.tcp.sport=20000, hdr.tcp.dport=60662, ig.ingress_port=68] -> n_Ingress.reverse_flow(port=9)
+OK   pktgen_enable pipe=0x1    tf1.pktgen.app_cfg             [app_id=0] -> mod(app_enable=True)
+NOTE: read back from software state, not hardware (no hardware read on this SDE): tf1.pktgen.pkt_buffer, tf1.pktgen.port_cfg
+INSTALLED 41 writes; manifest /tmp/matched_integrity_switch.YL1cEYHw/install_sel751.json; pad_enable=1; T enabled=1; pktgen ENABLED
+counters {
+ "pktgen": {
+  "READ": {
+   "trigger_counter": 0,
+   "batch_counter": 0,
+   "pkt_counter": 0,
+   "app_enable": true
+  }
+ },
+ "queues": {
+  "ACK_BLOCK": {
+   "dev_port": 182,
+   "qid": 7,
+   "pg_id": 13,
+   "pg_queue": 23,
+   "watermark_cells": 0,
+   "drop_count_packets": 0
+  },
+  "ACK_HOLD": {
+   "dev_port": 182,
+   "qid": 6,
+   "pg_id": 13,
+   "pg_queue": 22,
+   "watermark_cells": 0,
+   "drop_count_packets": 0
+  },
+  "RESP_BLOCK": {
+   "dev_port": 182,
+   "qid": 5,
+   "pg_id": 13,
+   "pg_queue": 21,
+   "watermark_cells": 0,
+   "drop_count_packets": 0
+  },
+  "RESP_HOLD": {
+   "dev_port": 182,
+   "qid": 4,
+   "pg_id": 13,
+   "pg_queue": 20,
+   "watermark_cells": 0,
+   "drop_count_packets": 0
+  }
+ },
+ "loop_ports": {
+  "n_ack_return": {
+   "dev_port": 48,
+   "$FramesTransmittedAll": 0,
+   "$FramesReceivedAll": 0,
+   "$OctetsTransmittedTotal": 0,
+   "$OctetsTransmittedwithouterror": 0,
+   "$OctetsReceived": 0,
+   "$OctetsReceivedinGoodFrames": 0
+  },
+  "t_in": {
+   "dev_port": 180,
+   "$FramesTransmittedAll": 0,
+   "$FramesReceivedAll": 0,
+   "$OctetsTransmittedTotal": 0,
+   "$OctetsTransmittedwithouterror": 0,
+   "$OctetsReceived": 0,
+   "$OctetsReceivedinGoodFrames": 0
+  },
+  "held_return": {
+   "dev_port": 182,
+   "$FramesTransmittedAll": 0,
+   "$FramesReceivedAll": 0,
+   "$OctetsTransmittedTotal": 0,
+   "$OctetsTransmittedwithouterror": 0,
+   "$OctetsReceived": 0,
+   "$OctetsReceivedinGoodFrames": 0
+  }
+ },
+ "shaping": {
+  "ACK_BLOCK": {
+   "dev_port": 182,
+   "qid": 7,
+   "max_rate_enable": true,
+   "unit": "PPS",
+   "requested_pps": 59570,
+   "achieved_pps": 59570,
+   "max_burst_size": 64
+  },
+  "ACK_HOLD": {
+   "dev_port": 182,
+   "qid": 6,
+   "max_rate_enable": true,
+   "unit": "PPS",
+   "requested_pps": 59570,
+   "achieved_pps": 59570,
+   "max_burst_size": 1
+  },
+  "RESP_BLOCK": {
+   "dev_port": 182,
+   "qid": 5,
+   "max_rate_enable": true,
+   "unit": "PPS",
+   "requested_pps": 59570,
+   "achieved_pps": 59570,
+   "max_burst_size": 64
+  },
+  "RESP_HOLD": {
+   "dev_port": 182,
+   "qid": 4,
+   "max_rate_enable": true,
+   "unit": "PPS",
+   "requested_pps": 59570,
+   "achieved_pps": 59570,
+   "max_burst_size": 1
+  }
+ }
+}
+
+Exit 0
+python3 -B /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/matched_installer.py --read-decisions p1.x_Egress.matched_decisions
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 121, device 0
+{"decision_register": "p1.x_Egress.matched_decisions", "slots": [[2], [2], [3], [3], [2], [0], [0], [0], [0], [0], [0], [0], [0], [0], [0], [0]]}
+
+Exit 0
+test -f /tmp/matched_integrity_switch.YL1cEYHw/install_sel751.json
+
+Exit 0
+env DEFENSE4_HW_AUTHORIZED=1 python3 /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/bringup_teardown.py --manifest /tmp/matched_integrity_switch.YL1cEYHw/install_sel751.json --apply
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name response_only
+Binding with p4_name response_only successful!!
+Received response_only on GetForwarding on client 121, device 0
+disable       tf1.pktgen.app_cfg READ
+t_off         p1.t_Ingress.params []
+delete        p0.n_Ingress.connection [3232238087, 3232238081, 20000, 60662, 68]
+delete        p0.n_Ingress.connection [3232238087, 3232238081, 20000, 60662, 64]
+delete        p0.n_Ingress.connection [3232238081, 3232238087, 60662, 20000, 68]
+delete        p0.n_Ingress.connection [3232238081, 3232238087, 60662, 20000, 48]
+delete        p0.n_Ingress.response_profile [1380, 38, 68, 3, 12, 129, 12, 1, 23, 33620225, 3355443200, 0, 3, 1, 1, 3355443200, 0]
+delete        p0.n_Ingress.profile [1380, 36, 196, 3, 12, 4, 12, 1, 23, 2, 1, 16893952, 0, 0, 0, 3, 1, 1, 3355443200, 0, 0]
+delete        p0.n_Ingress.profile [1380, 36, 196, 3, 12, 3, 12, 1, 23, 2, 1, 16893952, 0, 0, 0, 3, 1, 1, 3355443200, 0, 0]
+delete        p0.n_Ingress.read_connection [3232238087, 3232238081, 20000, 60662]
+delete        p0.n_Ingress.read_connection [3232238081, 3232238087, 60662, 20000]
+delete        p0.n_Ingress.ports [68, 0, 0, 0]
+delete        p0.n_Ingress.ports [48, 0, 0, 0]
+delete        p0.n_Ingress.ports [64, 0, 0, 0]
+delete        p0.n_Ingress.ports [9, 0, 0, 0]
+delete        p0.n_Ingress.ports [9, 1, 6, 0]
+delete        p1.x_Egress.p1_conn [3232238087, 3232238081, 20000, 60662]
+delete        p0.r_EgParser.provenance_ports [64]
+delete        p0.r_EgParser.provenance_ports [48]
+delete        p0.r_EgParser.provenance_ports [9]
+delete        p0.r_Egress.conn [3232238081, 3232238087, 60662, 20000, 64]
+delete        p0.r_Egress.odd_ip_t [3232238081, 3232238087]
+delete        p0.r_Egress.odd_ip_t [3232238087, 3232238081]
+delete        p0.r_Egress.conn [3232238081, 3232238087, 60662, 20000, 48]
+delete        p0.r_Egress.conn [3232238087, 3232238081, 20000, 60662, 9]
+default_reset p1.t_Ingress.params []
+delete        $mirror.cfg [7]
+restore       tf1.pktgen.app_cfg READ
+restore       tf1.pktgen.app_cfg OPERATE stale
+restore       tf1.pktgen.pkt_buffer [0, 60]
+restore       tf1.pktgen.port_cfg [196]
+restore       tf1.tm.queue.sched_shaping RESP_HOLD@59570pps
+restore       tf1.tm.queue.sched_cfg RESP_HOLD
+restore       tf1.tm.queue.sched_shaping RESP_BLOCK@59570pps
+restore       tf1.tm.queue.sched_cfg RESP_BLOCK
+restore       tf1.tm.queue.sched_shaping ACK_HOLD@59570pps
+restore       tf1.tm.queue.sched_cfg ACK_HOLD
+restore       tf1.tm.queue.sched_shaping ACK_BLOCK@59570pps
+restore       tf1.tm.queue.sched_cfg ACK_BLOCK
+restore       $PORT held_return dev 182
+restore       $PORT t_in dev 180
+restore       $PORT n_ack_return dev 48
+settled: (18, 6518)
+tf1.pktgen.app_cfg READ: left disabled (default was a disabled one-shot)
+UNDONE and read back 42 of 42
+
+Exit 0
+bash /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/switch_swap.sh /tmp/matched_integrity_switch.YL1cEYHw/restored.log /home/decps/Philip_repo/logs/bringup_20261005/launch_case4_response_path.sh
+stopped
+serving
+
+Exit 0
+python3 /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/restore_ports.py case4_response_path /tmp/matched_integrity_switch.YL1cEYHw/production_before.json --apply --wait 35
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name case4_response_path
+Binding with p4_name case4_response_path successful!!
+Received case4_response_path on GetForwarding on client 111, device 0
+snapshot ports to restore: 20 [8, 9, 10, 11, 16, 48, 49, 50, 51, 64, 164, 172, 180, 181, 182, 183, 188, 189, 190, 191]
+dp8 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp9 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp10 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp11 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp16 BF_SPEED_40G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp48 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp49 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp50 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp51 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp64 BF_SPEED_1G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp164 BF_SPEED_100G BF_FEC_TYP_REED_SOLOMON PM_AN_FORCE_DISABLE ADD
+dp172 BF_SPEED_100G BF_FEC_TYP_REED_SOLOMON PM_AN_FORCE_DISABLE ADD
+dp180 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp181 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp182 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp183 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp188 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp189 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp190 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp191 BF_SPEED_25G BF_FEC_TYP_NONE PM_AN_FORCE_DISABLE ADD
+dp8 enable=True up=False speed=BF_SPEED_25G
+dp9 enable=True up=True speed=BF_SPEED_25G
+dp10 enable=True up=True speed=BF_SPEED_25G
+dp11 enable=True up=False speed=BF_SPEED_25G
+dp64 enable=True up=True speed=BF_SPEED_1G
+
+Exit 0
+python3 /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/switch_slot.py relay
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name case4_response_path
+Binding with p4_name case4_response_path successful!!
+Received case4_response_path on GetForwarding on client 125, device 0
+{"which": "relay", "master_port": 54321, "enable": 1, "no_forwarding": false, "passthrough": false, "Egress.conn": [{"key": {"hdr.ip.dst": 3232238081, "hdr.ip.src": 3232238087, "hdr.tcp.dport": 54321, "hdr.tcp.sport": 20000}, "data": {"enable": 1, "idx": 0, "action_name": "Egress.fwd_conn"}}, {"key": {"hdr.ip.dst": 3232238087, "hdr.ip.src": 3232238081, "hdr.tcp.dport": 20000, "hdr.tcp.sport": 54321}, "data": {"idx": 0, "action_name": "Egress.rev_conn"}}], "Egress.odd_ip_t": [{"key": {"hdr.ip.dst": 3232238081, "hdr.ip.src": 3232238087}, "data": {"idx": 0, "action_name": "Egress.odd_conn"}}, {"key": {"hdr.ip.dst": 3232238087, "hdr.ip.src": 3232238081}, "data": {"idx": 0, "action_name": "Egress.odd_conn"}}], "Ingress.forwarding": [{"key": {"ig.ingress_port": 64}, "data": {"port": 9, "action_name": "Ingress.route"}}, {"key": {"ig.ingress_port": 9}, "data": {"port": 64, "action_name": "Ingress.route"}}]}
+
+Exit 0
+ping -c 2 -W 1 -I enp59s0f0np0 192.168.10.7
+PING 192.168.10.7 (192.168.10.7) from 192.168.10.1 enp59s0f0np0: 56(84) bytes of data.
+64 bytes from 192.168.10.7: icmp_seq=1 ttl=255 time=0.575 ms
+64 bytes from 192.168.10.7: icmp_seq=2 ttl=255 time=0.413 ms
+
+--- 192.168.10.7 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1046ms
+rtt min/avg/max/mdev = 0.413/0.494/0.575/0.081 ms
+
+Exit 0
+ping -c 2 -W 1 -I enp59s0f0np0 192.168.10.8
+PING 192.168.10.8 (192.168.10.8) from 192.168.10.1 enp59s0f0np0: 56(84) bytes of data.
+64 bytes from 192.168.10.8: icmp_seq=1 ttl=255 time=0.496 ms
+64 bytes from 192.168.10.8: icmp_seq=2 ttl=255 time=0.314 ms
+
+--- 192.168.10.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1038ms
+rtt min/avg/max/mdev = 0.314/0.405/0.496/0.091 ms
+
+Exit 0

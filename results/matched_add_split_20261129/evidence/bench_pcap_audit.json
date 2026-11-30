@@ -1,0 +1,2573 @@
+{
+  "scope": "Original capture bytes on the master-facing side. Point indices and receiver-observed values can be reconstructed; each live relay-side value would require an independent upstream measurement.",
+  "groups": [
+    "G1V2",
+    "G10V2",
+    "G30V4"
+  ],
+  "modes_checked": [
+    "native",
+    "protected"
+  ],
+  "actual_captures": 4,
+  "metrics": {
+    "native": {
+      "shared_frame_sequences": [],
+      "reads_per_relay": 5,
+      "shared_replies_by_relay": {
+        "sel751": 0,
+        "sel787": 0
+      },
+      "frequency_weighted_overlap": 0.0
+    },
+    "protected": {
+      "shared_frame_sequences": [
+        [
+          154,
+          20
+        ],
+        [
+          167
+        ]
+      ],
+      "reads_per_relay": 5,
+      "shared_replies_by_relay": {
+        "sel751": 5,
+        "sel787": 5
+      },
+      "frequency_weighted_overlap": 1.0
+    }
+  },
+  "arms": {
+    "native": {
+      "sel751": {
+        "pcap": "native/sel751/evidence/integrity.pcap",
+        "capture_sha256": "6e5bf498230ac01b3700a8f425b42c600ebbbf4798673591b95d6eff7a994f9a",
+        "total_capture_records": 62,
+        "master_port": 60660,
+        "master_receipt_verified": true,
+        "capture_sidecar_present": true,
+        "full_unfiltered_command_verified": true,
+        "offloads_restored": true,
+        "commands": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              8
+            ],
+            "response_packets": [
+              10
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              11
+            ],
+            "response_packets": [
+              13
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              31
+            ],
+            "response_packets": [
+              33
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              34
+            ],
+            "response_packets": [
+              36
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              42
+            ],
+            "response_packets": [
+              44
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              45
+            ],
+            "response_packets": [
+              47
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              53
+            ],
+            "response_packets": [
+              55
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "transaction_order": [
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4
+        ],
+        "retransmissions": {
+          "request": 0,
+          "response": 0
+        },
+        "action_counts": {
+          "native": 5
+        },
+        "padding_value_check": {
+          "groups_with_added_points": 0,
+          "groups_with_verified_constant_padding": 0,
+          "groups_copying_the_last_genuine_value": 0
+        },
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              134
+            ],
+            "reads": 5
+          }
+        ],
+        "reads": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              4
+            ],
+            "response_packets": [
+              6
+            ],
+            "response_packets_by_link_frame": [
+              [
+                6
+              ]
+            ],
+            "ack_packet": 5,
+            "request_to_ack_ms": 1.405,
+            "ack_to_first_response_ms": 39.301,
+            "request_to_complete_response_ms": 40.706,
+            "application_sequence": 0,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              134
+            ],
+            "application_bytes_by_frame": [
+              109
+            ],
+            "original_application_hex": "c0818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020001000b000d000400050009003c0001000400030002000300000000000000fbff0000000000000000"
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              15
+            ],
+            "response_packets": [
+              17
+            ],
+            "response_packets_by_link_frame": [
+              [
+                17
+              ]
+            ],
+            "ack_packet": 16,
+            "request_to_ack_ms": 0.515,
+            "ack_to_first_response_ms": 2.85,
+            "request_to_complete_response_ms": 3.365,
+            "application_sequence": 3,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              134
+            ],
+            "application_bytes_by_frame": [
+              109
+            ],
+            "original_application_hex": "c3818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000140100020008000900010004000a003c000400110015000e001400000000000000fbff0000000000000000"
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              27
+            ],
+            "response_packets": [
+              29
+            ],
+            "response_packets_by_link_frame": [
+              [
+                29
+              ]
+            ],
+            "ack_packet": 28,
+            "request_to_ack_ms": 0.445,
+            "ack_to_first_response_ms": 2.934,
+            "request_to_complete_response_ms": 3.379,
+            "application_sequence": 6,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              134
+            ],
+            "application_bytes_by_frame": [
+              109
+            ],
+            "original_application_hex": "c6818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000140200020008000300010004000c003c0005000b000e000a00110000000000000001000000000000000000"
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              38
+            ],
+            "response_packets": [
+              40
+            ],
+            "response_packets_by_link_frame": [
+              [
+                40
+              ]
+            ],
+            "ack_packet": 39,
+            "request_to_ack_ms": 0.45,
+            "ack_to_first_response_ms": 1.897,
+            "request_to_complete_response_ms": 2.347,
+            "application_sequence": 9,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              134
+            ],
+            "application_bytes_by_frame": [
+              109
+            ],
+            "original_application_hex": "c9818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e0400001402000200030000000100020007003c0006000f0013000d00160000000000000009000000000000000000"
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              49
+            ],
+            "response_packets": [
+              51
+            ],
+            "response_packets_by_link_frame": [
+              [
+                51
+              ]
+            ],
+            "ack_packet": 50,
+            "request_to_ack_ms": 0.399,
+            "ack_to_first_response_ms": 2.98,
+            "request_to_complete_response_ms": 3.379,
+            "application_sequence": 12,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              134
+            ],
+            "application_bytes_by_frame": [
+              109
+            ],
+            "original_application_hex": "cc818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e0400001400000100040005000100020004003c0006000d0013000d001200000000000000faff0000000000000000"
+          }
+        ]
+      },
+      "sel787": {
+        "pcap": "native/sel787/evidence/integrity.pcap",
+        "capture_sha256": "a501f18c8d5c9a6179a3915c4f25cf18b5f44b24ab262b50f6bac076a9858bdc",
+        "total_capture_records": 62,
+        "master_port": 60661,
+        "master_receipt_verified": true,
+        "capture_sidecar_present": true,
+        "full_unfiltered_command_verified": true,
+        "offloads_restored": true,
+        "commands": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              8
+            ],
+            "response_packets": [
+              10
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              11
+            ],
+            "response_packets": [
+              13
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              30
+            ],
+            "response_packets": [
+              32
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              33
+            ],
+            "response_packets": [
+              35
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              42
+            ],
+            "response_packets": [
+              44
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              45
+            ],
+            "response_packets": [
+              47
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              53
+            ],
+            "response_packets": [
+              55
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "transaction_order": [
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4,
+          1,
+          3,
+          4
+        ],
+        "retransmissions": {
+          "request": 0,
+          "response": 0
+        },
+        "action_counts": {
+          "native": 5
+        },
+        "padding_value_check": {
+          "groups_with_added_points": 0,
+          "groups_with_verified_constant_padding": 0,
+          "groups_copying_the_last_genuine_value": 0
+        },
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              140
+            ],
+            "reads": 5
+          }
+        ],
+        "reads": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              4
+            ],
+            "response_packets": [
+              6
+            ],
+            "response_packets_by_link_frame": [
+              [
+                6
+              ]
+            ],
+            "ack_packet": 5,
+            "request_to_ack_ms": 1.296,
+            "ack_to_first_response_ms": 13.54,
+            "request_to_complete_response_ms": 14.836,
+            "application_sequence": 0,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              140
+            ],
+            "application_bytes_by_frame": [
+              113
+            ],
+            "original_application_hex": "c0818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              15
+            ],
+            "response_packets": [
+              17
+            ],
+            "response_packets_by_link_frame": [
+              [
+                17
+              ]
+            ],
+            "ack_packet": 16,
+            "request_to_ack_ms": 0.482,
+            "ack_to_first_response_ms": 1.377,
+            "request_to_complete_response_ms": 1.859,
+            "application_sequence": 3,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              140
+            ],
+            "application_bytes_by_frame": [
+              113
+            ],
+            "original_application_hex": "c3818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              26
+            ],
+            "response_packets": [
+              28
+            ],
+            "response_packets_by_link_frame": [
+              [
+                28
+              ]
+            ],
+            "ack_packet": 27,
+            "request_to_ack_ms": 4.445,
+            "ack_to_first_response_ms": 1.542,
+            "request_to_complete_response_ms": 5.987,
+            "application_sequence": 6,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              140
+            ],
+            "application_bytes_by_frame": [
+              113
+            ],
+            "original_application_hex": "c6818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              38
+            ],
+            "response_packets": [
+              40
+            ],
+            "response_packets_by_link_frame": [
+              [
+                40
+              ]
+            ],
+            "ack_packet": 39,
+            "request_to_ack_ms": 0.388,
+            "ack_to_first_response_ms": 1.559,
+            "request_to_complete_response_ms": 1.947,
+            "application_sequence": 9,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              140
+            ],
+            "application_bytes_by_frame": [
+              113
+            ],
+            "original_application_hex": "c9818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              49
+            ],
+            "response_packets": [
+              51
+            ],
+            "response_packets_by_link_frame": [
+              [
+                51
+              ]
+            ],
+            "ack_packet": 50,
+            "request_to_ack_ms": 0.384,
+            "ack_to_first_response_ms": 1.459,
+            "request_to_complete_response_ms": 1.843,
+            "application_sequence": 12,
+            "iin": 128,
+            "policy_outcome": "native",
+            "signed_actions": [
+              0,
+              0,
+              0
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "native",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G10V2": {
+                "action": "native",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              },
+              "G30V4": {
+                "action": "native",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [],
+                "continued_indices": [],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              140
+            ],
+            "application_bytes_by_frame": [
+              113
+            ],
+            "original_application_hex": "cc818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          }
+        ]
+      }
+    },
+    "protected": {
+      "sel751": {
+        "pcap": "protected/sel751/evidence/integrity.pcap",
+        "capture_sha256": "f8bab1fad16e9f5ab3a40af35a6574e3b0dbe1338d147c75f351c5a03d47e97b",
+        "total_capture_records": 64,
+        "master_port": 60662,
+        "master_receipt_verified": true,
+        "capture_sidecar_present": true,
+        "full_unfiltered_command_verified": true,
+        "offloads_restored": true,
+        "commands": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              25
+            ],
+            "response_packets": [
+              27
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              29
+            ],
+            "response_packets": [
+              31
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              33
+            ],
+            "response_packets": [
+              35
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              37
+            ],
+            "response_packets": [
+              39
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              41
+            ],
+            "response_packets": [
+              43
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              46
+            ],
+            "response_packets": [
+              48
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              50
+            ],
+            "response_packets": [
+              52
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              54
+            ],
+            "response_packets": [
+              56
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              58
+            ],
+            "response_packets": [
+              60
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "transaction_order": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "retransmissions": {
+          "request": 0,
+          "response": 0
+        },
+        "action_counts": {
+          "matched_single": 3,
+          "matched_split": 2
+        },
+        "padding_value_check": {
+          "groups_with_added_points": 13,
+          "groups_with_verified_constant_padding": 13,
+          "groups_copying_the_last_genuine_value": 13
+        },
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "reads": 2
+          },
+          {
+            "frame_lengths": [
+              167
+            ],
+            "reads": 3
+          }
+        ],
+        "reads": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              6
+            ],
+            "response_packets": [
+              8
+            ],
+            "response_packets_by_link_frame": [
+              [
+                8
+              ]
+            ],
+            "ack_packet": 7,
+            "request_to_ack_ms": 5.531,
+            "ack_to_first_response_ms": 5.01,
+            "request_to_complete_response_ms": 10.541,
+            "application_sequence": 0,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              2,
+              2,
+              2
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000",
+                  "0000"
+                ],
+                "pads_copy_last_native_value": true
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c0818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020000000c000e00030005000a003c00060003000a0006000900000000000000f7ff0000000000000000"
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              10
+            ],
+            "response_packets": [
+              12
+            ],
+            "response_packets_by_link_frame": [
+              [
+                12
+              ]
+            ],
+            "ack_packet": 11,
+            "request_to_ack_ms": 2.43,
+            "ack_to_first_response_ms": 5.001,
+            "request_to_complete_response_ms": 7.431,
+            "application_sequence": 1,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              2,
+              2,
+              2
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000",
+                  "0000"
+                ],
+                "pads_copy_last_native_value": true
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c1818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020000000c000e00030005000a003c00060003000a0006000900000000000000f7ff0000000000000000"
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              13
+            ],
+            "response_packets": [
+              15
+            ],
+            "response_packets_by_link_frame": [
+              [
+                15
+              ],
+              [
+                15
+              ]
+            ],
+            "ack_packet": 14,
+            "request_to_ack_ms": 3.44,
+            "ack_to_first_response_ms": 5.001,
+            "request_to_complete_response_ms": 8.441,
+            "application_sequence": 2,
+            "iin": 128,
+            "policy_outcome": "matched_split",
+            "signed_actions": [
+              3,
+              3,
+              -1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024,
+                  1025,
+                  1026
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024,
+                  1025,
+                  1026
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "SPLIT",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  19
+                ],
+                "added_indices": [],
+                "continued_indices": [
+                  20
+                ],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "application_bytes_by_frame": [
+              127,
+              7
+            ],
+            "original_application_hex": "c2818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020000000c000e00030005000a003c00060003000a0006000900000000000000f7ff0000000000000000"
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              16
+            ],
+            "response_packets": [
+              18
+            ],
+            "response_packets_by_link_frame": [
+              [
+                18
+              ],
+              [
+                18
+              ]
+            ],
+            "ack_packet": 17,
+            "request_to_ack_ms": 2.868,
+            "ack_to_first_response_ms": 4.999,
+            "request_to_complete_response_ms": 7.867,
+            "application_sequence": 3,
+            "iin": 128,
+            "policy_outcome": "matched_split",
+            "signed_actions": [
+              3,
+              3,
+              -1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024,
+                  1025,
+                  1026
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024,
+                  1025,
+                  1026
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "SPLIT",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  19
+                ],
+                "added_indices": [],
+                "continued_indices": [
+                  20
+                ],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "application_bytes_by_frame": [
+              127,
+              7
+            ],
+            "original_application_hex": "c3818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020000000c000e00030005000a003c00060003000a0006000900000000000000f7ff0000000000000000"
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "response_packets_by_link_frame": [
+              [
+                21
+              ]
+            ],
+            "ack_packet": 20,
+            "request_to_ack_ms": 3.382,
+            "ack_to_first_response_ms": 5.042,
+            "request_to_complete_response_ms": 8.424,
+            "application_sequence": 4,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              2,
+              2,
+              2
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01",
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 21,
+                "first_frame_native_indices": [
+                  0,
+                  20
+                ],
+                "added_indices": [
+                  1024,
+                  1025
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000",
+                  "0000"
+                ],
+                "pads_copy_last_native_value": true
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c4818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e04000014020000000c000e00030005000a003c00060003000a0006000900000000000000f7ff0000000000000000"
+          }
+        ]
+      },
+      "sel787": {
+        "pcap": "protected/sel787/evidence/integrity.pcap",
+        "capture_sha256": "b1a01f523306ab5546cb91e360b5bdb429aecafdc2663a4112b8b05212d756e5",
+        "total_capture_records": 66,
+        "master_port": 60663,
+        "master_receipt_verified": true,
+        "capture_sidecar_present": true,
+        "full_unfiltered_command_verified": true,
+        "offloads_restored": true,
+        "commands": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              25
+            ],
+            "response_packets": [
+              27
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              31
+            ],
+            "response_packets": [
+              33
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              35
+            ],
+            "response_packets": [
+              37
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              40
+            ],
+            "response_packets": [
+              42
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              44
+            ],
+            "response_packets": [
+              46
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              48
+            ],
+            "response_packets": [
+              50
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              52
+            ],
+            "response_packets": [
+              54
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              60
+            ],
+            "response_packets": [
+              62
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "transaction_order": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "retransmissions": {
+          "request": 0,
+          "response": 0
+        },
+        "action_counts": {
+          "matched_single": 3,
+          "matched_split": 2
+        },
+        "padding_value_check": {
+          "groups_with_added_points": 13,
+          "groups_with_verified_constant_padding": 13,
+          "groups_copying_the_last_genuine_value": 10
+        },
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "reads": 2
+          },
+          {
+            "frame_lengths": [
+              167
+            ],
+            "reads": 3
+          }
+        ],
+        "reads": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              6
+            ],
+            "response_packets": [
+              8
+            ],
+            "response_packets_by_link_frame": [
+              [
+                8
+              ]
+            ],
+            "ack_packet": 7,
+            "request_to_ack_ms": 22.553,
+            "ack_to_first_response_ms": 5.001,
+            "request_to_complete_response_ms": 27.554,
+            "application_sequence": 0,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              1,
+              1,
+              1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000"
+                ],
+                "pads_copy_last_native_value": false
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c0818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              10
+            ],
+            "response_packets": [
+              12
+            ],
+            "response_packets_by_link_frame": [
+              [
+                12
+              ]
+            ],
+            "ack_packet": 11,
+            "request_to_ack_ms": 2.815,
+            "ack_to_first_response_ms": 4.957,
+            "request_to_complete_response_ms": 7.772,
+            "application_sequence": 1,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              1,
+              1,
+              1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000"
+                ],
+                "pads_copy_last_native_value": false
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c1818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              13
+            ],
+            "response_packets": [
+              15
+            ],
+            "response_packets_by_link_frame": [
+              [
+                15
+              ],
+              [
+                15
+              ]
+            ],
+            "ack_packet": 14,
+            "request_to_ack_ms": 2.823,
+            "ack_to_first_response_ms": 5.002,
+            "request_to_complete_response_ms": 7.825,
+            "application_sequence": 2,
+            "iin": 128,
+            "policy_outcome": "matched_split",
+            "signed_actions": [
+              1,
+              1,
+              -1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "SPLIT",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  21
+                ],
+                "added_indices": [],
+                "continued_indices": [
+                  22
+                ],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "application_bytes_by_frame": [
+              127,
+              7
+            ],
+            "original_application_hex": "c2818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              16
+            ],
+            "response_packets": [
+              18
+            ],
+            "response_packets_by_link_frame": [
+              [
+                18
+              ],
+              [
+                18
+              ]
+            ],
+            "ack_packet": 17,
+            "request_to_ack_ms": 1.94,
+            "ack_to_first_response_ms": 4.965,
+            "request_to_complete_response_ms": 6.905,
+            "application_sequence": 3,
+            "iin": 128,
+            "policy_outcome": "matched_split",
+            "signed_actions": [
+              1,
+              1,
+              -1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "SPLIT",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  21
+                ],
+                "added_indices": [],
+                "continued_indices": [
+                  22
+                ],
+                "pad_raw_values_hex": [],
+                "pads_copy_last_native_value": null
+              }
+            },
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "application_bytes_by_frame": [
+              127,
+              7
+            ],
+            "original_application_hex": "c3818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "response_packets_by_link_frame": [
+              [
+                21
+              ]
+            ],
+            "ack_packet": 20,
+            "request_to_ack_ms": 4.889,
+            "ack_to_first_response_ms": 5.003,
+            "request_to_complete_response_ms": 9.892,
+            "application_sequence": 4,
+            "iin": 128,
+            "policy_outcome": "matched_single",
+            "signed_actions": [
+              1,
+              1,
+              1
+            ],
+            "groups": {
+              "G1V2": {
+                "action": "ADD",
+                "original_count": 16,
+                "first_frame_native_indices": [
+                  0,
+                  15
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G10V2": {
+                "action": "ADD",
+                "original_count": 32,
+                "first_frame_native_indices": [
+                  0,
+                  31
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "01"
+                ],
+                "pads_copy_last_native_value": true
+              },
+              "G30V4": {
+                "action": "ADD",
+                "original_count": 23,
+                "first_frame_native_indices": [
+                  0,
+                  22
+                ],
+                "added_indices": [
+                  1024
+                ],
+                "continued_indices": [],
+                "pad_raw_values_hex": [
+                  "0000"
+                ],
+                "pads_copy_last_native_value": false
+              }
+            },
+            "frame_lengths": [
+              167
+            ],
+            "application_bytes_by_frame": [
+              138
+            ],
+            "original_application_hex": "c4818000010200000f810101010101010101010101010101010a0200001f01010101010101010101010101010101010101010101010101010101010101011e040000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000a003c00"
+          }
+        ]
+      }
+    }
+  }
+}

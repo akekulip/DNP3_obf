@@ -1,0 +1,36 @@
+mktemp -d /tmp/matched_integrity_switch.XXXXXXXX
+/tmp/matched_integrity_switch.YL1cEYHw
+
+Exit 0
+mkdir /tmp/matched_integrity_switch.YL1cEYHw/scripts
+
+Exit 0
+sha256sum /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/mixed_hardware_installer.py /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/modes_installer.py /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/matched_installer.py
+34ed0a45f814ae6ad3419913d2e46e5433b2ad6cf1b7bc9bfee92a88266e21aa  /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/mixed_hardware_installer.py
+fd6c2c87e8f35f97ecbd821aa3a257509e77b098dd56deacf831b78963747b00  /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/modes_installer.py
+54e7c556a625bf244be6cff92beb14ec1ac9a5644ff2e4eaec81b29dd00d1744  /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/matched_installer.py
+
+Exit 0
+python3 /tmp/matched_integrity_switch.YL1cEYHw/scripts/hardware/make_conf.py /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out --remote-dir /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out --pcie 0000:04:00.0 -o /tmp/matched_integrity_switch.YL1cEYHw/response_167.conf
+PCIe prefix from the 2026-09-17 conf that loaded: 0000:04:00.0 | operator says: 0000:04:00.0
+operator check on the switch:  cat /sys/bus/pci/devices/0000:04:00.0/vendor   # must print 0x1d1c (Barefoot)
+PCI vendor at 0000:04:00.0 is 0x1d1c: OK
+program response_only | scopes {'p0': [0], 'p1': [1]}
+  sha256 75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f  bfrt.json
+  sha256 0781bcc2dece69883579b74f4c5ba1563af8bdea204c748062f9b095e3dbc025  p0/context.json
+  sha256 79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2  p0/tofino.bin
+  sha256 b57eec3e46b909128e02f40e5a2c4c45826d7e5137f6a4e76117481e10d66ac9  p1/context.json
+  sha256 f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d  p1/tofino.bin
+  sha256 bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6  p1/response_only.bfa   (read by the mirror guard at load; --expect p1/response_only.bfa=<sha> is required)
+wrote /tmp/matched_integrity_switch.YL1cEYHw/response_167.conf (copy ALL of out/ to /tmp/matched_integrity_switch.YL1cEYHw/switch_167/out first, including p1/*.bfa; the paths above must exist there)
+
+Exit 0
+python3 /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/live_snapshot.py case4_response_path /tmp/matched_integrity_switch.YL1cEYHw/production_before.json
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name case4_response_path
+Binding with p4_name case4_response_path successful!!
+Received case4_response_path on GetForwarding on client 110, device 0
+tables: 403 -> /tmp/matched_integrity_switch.YL1cEYHw/production_before.json
+
+Exit 0

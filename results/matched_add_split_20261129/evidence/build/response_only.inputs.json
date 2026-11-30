@@ -1,0 +1,160 @@
+{
+  "milestone": "current",
+  "scope": "Two integrity READ layouts matched on object headers and rewritten from live bytes",
+  "supported_profile": {
+    "candidate": {
+      "build": "candidate3_package",
+      "milestone": "current",
+      "source_sha256": "f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278",
+      "segment_sha256": {
+        "N": "8f71bbcbbff8c114c1a12d6a6c8a3ae5e152f0ecf4e914b2612327f03a7ea78b",
+        "E": "be6896293b0b9e67ac1c0cd57c3fd38f896d531cd5bb238a4989565593ab268d",
+        "T": "507cfd47e0e9821204818a109adb6d0c8025bfbf4f2ed3b9746f62a54a9bc4ec"
+      },
+      "artifact_sha256": {
+        "compile_local": {
+          "bfrt.json": "75f846aef5ea024b57950d73698d44aaa0d265239fec7ff0f83c7a585a458f6f",
+          "manifest.json": "1fae4823fbd51c8adbbc2a9758a353cb781a2e562bcb9692860aa3375803c8ee",
+          "p0/context.json": "0781bcc2dece69883579b74f4c5ba1563af8bdea204c748062f9b095e3dbc025",
+          "p0/response_only.bfa": "cafa8dfd87752fee243cb208e16236afa340b5c6074acc9ffaf2a29783a6412d",
+          "p0/tofino.bin": "79f3df402fd3b416b0200f5c57db769ca15fbfa9f642e31ad1981f2d42ea9db2",
+          "p1/context.json": "b57eec3e46b909128e02f40e5a2c4c45826d7e5137f6a4e76117481e10d66ac9",
+          "p1/response_only.bfa": "bf06d037be98c8aea172ea751740546c184d8df7af99d2e4de96ca96341542e6",
+          "p1/tofino.bin": "f2bbc3a397f11cd6d7f3a8e2becf7e2ebcef02c95dddff73f9dc4780af76040d",
+          "response_only.conf": "050fa8a2055f6b0416481efaacff37033e500c8fb46686ccd7884ef465c7ab27",
+          "response_only.p4pp": "c1043c5204e6f220c63b4e8c407ff9eb7453c62092b841c3f467a8091ff14dcf"
+        }
+      }
+    },
+    "profile_version": "matched-integrity-v1",
+    "reset_restart_required": true,
+    "t_child_count": 1,
+    "endpoint_profile": "sel751",
+    "tcp_profile": "sel751_ts",
+    "endpoint_profile_note": "Two integrity READ layouts matched on object headers and rewritten from live bytes",
+    "timing_contract": "response_ready_ack_d_no_j_v3",
+    "clock": {
+      "t_unit_ns": 256,
+      "t_grid_ns": 512,
+      "t_source": "global_tstamp[39:8] & ~1"
+    },
+    "timing_ns": {
+      "D_release_budget": 5000000
+    },
+    "ports": {
+      "master_dev": 9,
+      "relay_dev": 64,
+      "n_ack_return": 48,
+      "t_in": 180,
+      "held_return": 182,
+      "recirc": 68,
+      "stat_ports": "9,64"
+    },
+    "encoding": {
+      "native_input_octets": {
+        "READ": [
+          134,
+          140
+        ]
+      },
+      "read_output_octets": [
+        167,
+        174
+      ],
+      "read_images": {
+        "134": 167,
+        "140": 167
+      },
+      "tcp_header_octets": 32,
+      "syn_tcp_header_octets": 40,
+      "synack_tcp_header_octets": 44,
+      "ipv4_ihl": 5,
+      "timestamp_option_prefix": "0101080a",
+      "link_shapes": [
+        [
+          167
+        ],
+        [
+          154,
+          20
+        ]
+      ]
+    },
+    "switch_telemetry": false
+  },
+  "t_time": {
+    "unit_ns": 256,
+    "grid_ns": 512,
+    "source": "global_tstamp[39:8] & ~1"
+  },
+  "t_lifetime_encoding": "sealed_low31",
+  "read_images": {
+    "134": 167,
+    "140": 167
+  },
+  "port_map": {
+    "relay_port": 64,
+    "n_ack_return": 48,
+    "t_in": 180,
+    "held_return": 182
+  },
+  "mixed_read": {
+    "model_gate": "integrity-read-sdk-v1",
+    "vectors_sha256": "892e7ea54c63c0099698424ab8e8e9017a40488c51ae547a433b5ae3820a763d",
+    "cases": [
+      "integrity_0",
+      "integrity_1",
+      "integrity_2",
+      "integrity_3",
+      "integrity_4"
+    ]
+  },
+  "read_images_semantics": "Single-frame member of the matched distribution in link bytes",
+  "matched_integrity": {
+    "link_shapes": [
+      [
+        167
+      ],
+      [
+        154,
+        20
+      ]
+    ],
+    "decision_register": "p1.x_Egress.matched_decisions",
+    "commands": "Excluded",
+    "value_scope": "Preserve the original application header, genuine point values and status bytes",
+    "probability": [
+      0.5,
+      0.5
+    ],
+    "live_payload": true
+  },
+  "package_template": "profile_template.json",
+  "source_sha256": "f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278",
+  "segment_sha256": {
+    "N": "8f71bbcbbff8c114c1a12d6a6c8a3ae5e152f0ecf4e914b2612327f03a7ea78b",
+    "E": "be6896293b0b9e67ac1c0cd57c3fd38f896d531cd5bb238a4989565593ab268d",
+    "T": "507cfd47e0e9821204818a109adb6d0c8025bfbf4f2ed3b9746f62a54a9bc4ec"
+  },
+  "package_files": {
+    "scripts/profile.py": "55a66cce7acc74840ced7a133562b9324cc43a3d1acf7e6e4529c699ff432780",
+    "scripts/build.py": "8462fb9cc3e8866342d2412a61e8b6aeb70b51c53198a599c9890be2739f8a47",
+    "tests/fixtures/vectors/constants.json": "6f819e7e136606325b9ded70a458e9f69ebd7b4da5d57fb5ac0d1b4ae9cedc73",
+    "tests/fixtures/vectors/constants_segmented.json": "72beff0382a66820b12833d36b1ff554496f96dc5afd1a8307f8abdb5453152d",
+    "tests/fixtures/vectors/constants_transform_b1.json": "c87dfb4d0c116494100cadb9efe1cec7695e6f9a375631c6fd94117a769d916f",
+    "tests/fixtures/vectors/constants_two_read.json": "40b5f03bb380cf22089e51ebda577199a199cbdc0cb296ef8270994bf11992d7",
+    "tests/fixtures/vectors/constants_two_read_relay.json": "9e715d8f02d60d909333aa09ba42f6adec92d7f04e5846fc457bf412066dd745",
+    "tests/fixtures/vectors/constants_two_read_relay_boundary.json": "6c40d5445b7001be7ebcf3d0a646eb492b6095396e9749650ce27013306d7174",
+    "tests/fixtures/vectors/read141_vectors.json": "5c4cad9012244189d7cc4e1e668dbab66a9a07cda428fd09542d020e39250466",
+    "tests/fixtures/vectors/read_class_templates.json": "ff461802d772e6ff2c557055a1e2902b6840440981bf128d0ae3f3eff1a166eb",
+    "tests/fixtures/vectors/relay_sbo_templates.json": "b30d9c279414ca847e55f33940bdc533df3bd56996cf8b316610f7df0f7dda4c",
+    "tests/fixtures/vectors/reset_postcheck_cases.json": "86ad22f2ea54f5b15a240f9c930805b5eba666238fe69482c40603cbd7aabf97",
+    "tests/fixtures/vectors/segmented_vectors.json": "37e9875667cba2c4ef58c2c7fbf541a3f34301e3314add4642a67232352ae566",
+    "tests/fixtures/vectors/templates_transform_b1.json": "c39211df19b6e6b2fb0f1ee4c71959c60c7e7162eb410cccd1001df0244ac0b7",
+    "tests/fixtures/vectors/two_read_templates.json": "df8685c0b9326ab13746a9c1bebfe0ea379247240fd5fc77f89d5cba2cd00e03",
+    "tests/fixtures/vectors/two_read_templates_relay.json": "20decbee1451f8c6563ed549b3a6a3966b4c7fc15f02f5ef91515582f91cd751",
+    "p4/response_only.p4": "f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278",
+    "profile_template.json": "c75c89bea6623ae679da42a7fbea3809503cdd182772d08a7ee84cbe4bebcc88"
+  },
+  "package_sha256": "084b305e3604b738b162bf9f29d8ea853543b72ea26bf21fac163973fae0c856"
+}

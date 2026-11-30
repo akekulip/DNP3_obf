@@ -1,0 +1,109 @@
+{
+  "milestone": "current",
+  "scope": "Two integrity READ layouts matched on object headers and rewritten from live bytes",
+  "supported_profile": {
+    "candidate": {},
+    "profile_version": "matched-integrity-v1",
+    "reset_restart_required": true,
+    "t_child_count": 1,
+    "endpoint_profile": "sel751",
+    "tcp_profile": "sel751_ts",
+    "endpoint_profile_note": "Two integrity READ layouts matched on object headers and rewritten from live bytes",
+    "timing_contract": "response_ready_ack_d_no_j_v3",
+    "clock": {
+      "t_unit_ns": 256,
+      "t_grid_ns": 512,
+      "t_source": "global_tstamp[39:8] & ~1"
+    },
+    "timing_ns": {
+      "D_release_budget": 5000000
+    },
+    "ports": {
+      "master_dev": 9,
+      "relay_dev": 64,
+      "n_ack_return": 48,
+      "t_in": 180,
+      "held_return": 182,
+      "recirc": 68,
+      "stat_ports": "9,64"
+    },
+    "encoding": {
+      "native_input_octets": {
+        "READ": [
+          134,
+          140
+        ]
+      },
+      "read_output_octets": [
+        167,
+        174
+      ],
+      "read_images": {
+        "134": 167,
+        "140": 167
+      },
+      "tcp_header_octets": 32,
+      "syn_tcp_header_octets": 40,
+      "synack_tcp_header_octets": 44,
+      "ipv4_ihl": 5,
+      "timestamp_option_prefix": "0101080a",
+      "link_shapes": [
+        [
+          167
+        ],
+        [
+          154,
+          20
+        ]
+      ]
+    },
+    "switch_telemetry": false
+  },
+  "t_time": {
+    "unit_ns": 256,
+    "grid_ns": 512,
+    "source": "global_tstamp[39:8] & ~1"
+  },
+  "t_lifetime_encoding": "sealed_low31",
+  "read_images": {
+    "134": 167,
+    "140": 167
+  },
+  "port_map": {
+    "relay_port": 64,
+    "n_ack_return": 48,
+    "t_in": 180,
+    "held_return": 182
+  },
+  "mixed_read": {
+    "model_gate": "integrity-read-sdk-v1",
+    "vectors_sha256": "892e7ea54c63c0099698424ab8e8e9017a40488c51ae547a433b5ae3820a763d",
+    "cases": [
+      "integrity_0",
+      "integrity_1",
+      "integrity_2",
+      "integrity_3",
+      "integrity_4"
+    ]
+  },
+  "read_images_semantics": "Single-frame member of the matched distribution in link bytes",
+  "matched_integrity": {
+    "link_shapes": [
+      [
+        167
+      ],
+      [
+        154,
+        20
+      ]
+    ],
+    "decision_register": "p1.x_Egress.matched_decisions",
+    "commands": "Excluded",
+    "value_scope": "Preserve the original application header, genuine point values and status bytes",
+    "probability": [
+      0.5,
+      0.5
+    ],
+    "live_payload": true
+  }
+}

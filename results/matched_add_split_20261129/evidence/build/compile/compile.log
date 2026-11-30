@@ -1,0 +1,215 @@
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(952): [--Wwarn=unused] warning: Table data_connection is not used; removing
+ table data_connection{
+       ^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1967): [--Wwarn=unused] warning: Table real_links_t is not used; removing
+table real_links_t{
+      ^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2008): [--Wwarn=unused] warning: Table real_tcp_dst_t is not used; removing
+table real_tcp_dst_t{
+      ^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2048): [--Wwarn=unused] warning: Table native_end_t is not used; removing
+table native_end_t{
+      ^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2078): [--Wwarn=unused] warning: Table compare_response_inputs_t is not used; removing
+table compare_response_inputs_t{
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2103): [--Wwarn=unused] warning: Table compare_operate_inputs_t is not used; removing
+table compare_operate_inputs_t{
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2126): [--Wwarn=unused] warning: Table compare_select_inputs_t is not used; removing
+table compare_select_inputs_t{
+      ^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3831): [--Wwarn=unused] warning: tcp_read: unused instance
+    Checksum() ip_new; Checksum() tcp_plain; Checksum() tcp_read; Checksum() tcp_syn;
+                                                        ^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1942): [--Wwarn=unused] warning: write_real_links: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<32>>(pair_real_links_native_start) write_real_links={
+                                                                             ^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1949): [--Wwarn=unused] warning: read_real_links: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<8>>(pair_real_links_native_start) read_real_links={
+                                                                            ^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1959): [--Wwarn=unused] warning: write_native_start: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<32>>(pair_real_links_native_start) write_native_start={
+                                                                             ^^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1990): [--Wwarn=unused] warning: write_real_tcp_dst: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<32>>(pair_real_tcp_dst_real_tcp_ports) write_real_tcp_dst={
+                                                                                 ^^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1997): [--Wwarn=unused] warning: read_real_tcp_dst: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<8>>(pair_real_tcp_dst_real_tcp_ports) read_real_tcp_dst={
+                                                                                ^^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2030): [--Wwarn=unused] warning: write_native_end: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<32>>(pair_native_end_server_start) write_native_end={
+                                                                             ^^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2037): [--Wwarn=unused] warning: read_native_end: unused instance
+RegisterAction<n_object_pair_t,bit<1>,bit<8>>(pair_native_end_server_start) read_native_end={
+                                                                            ^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(261): [--Wwarn=uninitialized_out_param] warning: out parameter 'm' may be uninitialized when 'n_IgParser' terminates
+parser n_IgParser(packet_in pkt,out n_headers_t hdr,out n_meta_t m,out ingress_intrinsic_metadata_t ig){
+                                                                 ^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(261)
+parser n_IgParser(packet_in pkt,out n_headers_t hdr,out n_meta_t m,out ingress_intrinsic_metadata_t ig){
+       ^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2808): [--Wwarn=invalid_header] warning: accessing a field of an invalid header hdr.linux_pre
+    state start { m.ts_enabled=0; m.ts_ok=1; m.ts_ready_value=1; m.ts_syn_changed=0; m.ts_data_changed=0;hdr.linux_pre.v=32w0;hdr.linux_post.v=32w0;
+                                                                                                         ^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2808): [--Wwarn=invalid_header] warning: accessing a field of an invalid header hdr.linux_post
+    state start { m.ts_enabled=0; m.ts_ok=1; m.ts_ready_value=1; m.ts_syn_changed=0; m.ts_data_changed=0;hdr.linux_pre.v=32w0;hdr.linux_post.v=32w0;
+                                                                                                                              ^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2917): [--Wwarn=invalid_header] warning: accessing a field of an invalid header hdr.tso
+        hdr.tso.a=32w0;hdr.tso.b=32w0;hdr.tso.c=32w0;
+        ^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2917): [--Wwarn=invalid_header] warning: accessing a field of an invalid header hdr.tso
+        hdr.tso.a=32w0;hdr.tso.b=32w0;hdr.tso.c=32w0;
+                       ^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2917): [--Wwarn=invalid_header] warning: accessing a field of an invalid header hdr.tso
+        hdr.tso.a=32w0;hdr.tso.b=32w0;hdr.tso.c=32w0;
+                                      ^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2802): [--Wwarn=uninitialized_out_param] warning: out parameter 'm' may be uninitialized when 'r_EgParser' terminates
+parser r_EgParser(packet_in pkt, out r_headers_t hdr, out r_meta_t m, out egress_intrinsic_metadata_t eg) {
+                                                                   ^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(2802)
+parser r_EgParser(packet_in pkt, out r_headers_t hdr, out r_meta_t m, out egress_intrinsic_metadata_t eg) {
+       ^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4034): [--Wwarn=uninitialized_out_param] warning: out parameter 'md' may be uninitialized when 't_IngressParser' terminates
+parser t_IngressParser(packet_in pkt, out t_header_t hdr, out t_metadata_t md,
+                                                                           ^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4034)
+parser t_IngressParser(packet_in pkt, out t_header_t hdr, out t_metadata_t md,
+       ^^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4968): [--Wwarn=uninitialized_out_param] warning: out parameter 'm' may be uninitialized when 'x_EgParser' terminates
+parser x_EgParser(packet_in pkt, out x_headers_t hdr, out x_meta_t m, out egress_intrinsic_metadata_t eg) {
+                                                                   ^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4968)
+parser x_EgParser(packet_in pkt, out x_headers_t hdr, out x_meta_t m, out egress_intrinsic_metadata_t eg) {
+       ^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(999): warning: Expected single call to get for hash instance 'n_Ingress.hash_head'.Control plane API is not generated for this hash call
+Hash<bit<16>>(HashAlgorithm_t.CUSTOM,poly) hash_head;
+                                           ^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1043): warning: Expected single call to get for hash instance 'n_Ingress.hash_first'.Control plane API is not generated for this hash call
+Hash<bit<16>>(HashAlgorithm_t.CUSTOM,poly) hash_first;
+                                           ^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(999): warning: Expected single call to get for hash instance 'n_Ingress.hash_head'.Control plane API is not generated for this hash call
+Hash<bit<16>>(HashAlgorithm_t.CUSTOM,poly) hash_head;
+                                           ^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(1043): warning: Expected single call to get for hash instance 'n_Ingress.hash_first'.Control plane API is not generated for this hash call
+Hash<bit<16>>(HashAlgorithm_t.CUSTOM,poly) hash_first;
+                                           ^^^^^^^^^^
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: Parser state min_parse_depth_accept_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+warning: Parser state min_parse_depth_reject_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+warning: Parser state min_parse_depth_accept_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: checksum.get() will deprecate in future versions. Please use void subtract_all_and_deposit(bit<16>) instead
+warning: Parser state min_parse_depth_accept_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+warning: Parser state min_parse_depth_reject_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+warning: Parser state min_parse_depth_accept_loop will be unrolled up to 4 times due to @pragma max_loop_depth.
+[--Wwarn=invalid] warning: "md.clone_ses": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.rd_req_mx": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "md.clone_ses": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.rd_req_mx": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "md.clone_ses": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.rd_req_mx": No matching PHV field in the pipe `p0'. Ignoring pragma.
+[--Wwarn=invalid] warning: "md.clone_ses": No matching PHV field in the pipe `p0'. Ignoring pragma.
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3380): The stage specified for table r_Egress.ina_img_t is 2, but we could not place it until stage 4
+    table ina_img_t { key = { m.read_shape : exact; m.ctl_shape : exact; hdr.dl.len : ternary; }
+          ^^^^^^^^^
+
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3367): The stage specified for table r_Egress.front_t is 2, but we could not place it until stage 4
+    table front_t {
+          ^^^^^^^
+
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3613): The stage specified for table r_Egress.img_wend_t is 6, but we could not place it until stage 8
+    table img_wend_t {
+          ^^^^^^^^^^
+
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3551): The stage specified for table r_Egress.classify_fwd is 6, but we could not place it until stage 8
+    table classify_fwd {
+          ^^^^^^^^^^^^
+
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3667): The stage specified for table r_Egress.classify_rev is 7, but we could not place it until stage 9
+    table classify_rev {
+          ^^^^^^^^^^^^
+
+warning: /tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(3706): The stage specified for table r_Egress.window_t is 8, but we could not place it until stage 10
+    table window_t {
+          ^^^^^^^^
+
+[--Wwarn=substitution] warning: n_Ingress.retry_epoch_t: Table key name not supported. Replacing "hdr.origin.normalized_epoch[15:0]" with "hdr.origin.normalized_epoch".
+[--Wwarn=substitution] warning: n_Ingress.read_request_full_profile: Table key name not supported. Replacing "hdr.rd_req_full.tp[7:6]" with "hdr.rd_req_full.tp".
+[--Wwarn=substitution] warning: n_Ingress.read_response_profile: Table key name not supported. Replacing "hdr.first.w2[31:24]" with "hdr.first.w2".
+[--Wwarn=substitution] warning: n_Ingress.read_response_profile: Table key name not supported. Replacing "hdr.first.w2[23:16]" with "hdr.first.w2".
+[--Wwarn=substitution] warning: n_Ingress.busy_t: Table key name not supported. Replacing "hdr.expected_cell.expected_cell[5:0]" with "hdr.expected_cell.expected_cell".
+[--Wwarn=substitution] warning: r_Egress.classify_rev: Table key name not supported. Replacing "m.s_end[7:0]" with "m.s_end".
+[--Wwarn=target-error] warning: Tofino does not support clear-on-write semantic on re-assignment to field ingress::md.epoch_delta in parser state ingress::parse_tev. Try to use advance() to skip over there-assigned values and only extract them once.
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4053): [--Wwarn=target-error] warning: ingress::md.epoch_delta[30:0] is assigned in state ingress::parse_tev but has also previous assignment. See the following errors for the list of previous assignments. This re-assignment is not supported by Tofino.
+        md.epoch_delta = 1w1 ++ hdr.tev.epoch[30:0];
+        ^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4053): warning: ingress::md.epoch_delta[31:31] previously assigned in state ingress::parse_tev.
+        md.epoch_delta = 1w1 ++ hdr.tev.epoch[30:0];
+        ^^^^^^^^^^^^^^
+[--Wwarn=invalid] warning: "m.expected_work_phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.code": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.rd_req_full": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.epoch_diff": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.expected_work_phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.code": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_real_links": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_real_tcp_dst": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_native_end": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.badh": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.read_shape": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.ctl_shape": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "eg_intr_md_for_dprsr.drop_ctl": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=target-error] warning: Tofino does not support clear-on-write semantic on re-assignment to field ingress::md.epoch_delta in parser state ingress::parse_tev. Try to use advance() to skip over there-assigned values and only extract them once.
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4053): [--Wwarn=target-error] warning: ingress::md.epoch_delta[30:0] is assigned in state ingress::parse_tev but has also previous assignment. See the following errors for the list of previous assignments. This re-assignment is not supported by Tofino.
+        md.epoch_delta = 1w1 ++ hdr.tev.epoch[30:0];
+        ^^^^^^^^^^^^^^
+/tmp/nomad-sbo-model.u0kwFiYZ/candidate3/compile_local/source/response_only.p4(4053): warning: ingress::md.epoch_delta[31:31] previously assigned in state ingress::parse_tev.
+        md.epoch_delta = 1w1 ++ hdr.tev.epoch[30:0];
+        ^^^^^^^^^^^^^^
+[--Wwarn=invalid] warning: "m.expected_work_phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.code": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.rd_req_full": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.epoch_diff": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.expected_work_phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.phase": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.event.code": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_real_links": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_real_tcp_dst": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.diff_native_end": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.badh": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.read_shape": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "m.ctl_shape": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "eg_intr_md_for_dprsr.drop_ctl": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_original_csum": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=invalid] warning: "hdr.ip.checksum.$deparse_updated_csum_0": No matching PHV field in the pipe `p1'. Ignoring pragma.
+[--Wwarn=substitution] warning: t_Ingress.matched_admit: Table key name not supported. Replacing "hdr.keep[0].data[127:126]" with "hdr.keep[0].data".
+[--Wwarn=substitution] warning: t_Ingress.matched_admit: Table key name not supported. Replacing "hdr.keep[0].data[119:112]" with "hdr.keep[0].data".
+[--Wwarn=substitution] warning: t_Ingress.live_layout: Table key name not supported. Replacing "hdr.keep[0].data[111:104]" with "hdr.keep[0].data".
+[--Wwarn=substitution] warning: t_Ingress.live_layout: Table key name not supported. Replacing "hdr.keep[0].data[87:48]" with "hdr.keep[0].data".
+[--Wwarn=substitution] warning: t_Ingress.live_layout: Table key name not supported. Replacing "hdr.keep[1].data[47:8]" with "hdr.keep[1].data".
+[--Wwarn=substitution] warning: t_Ingress.live_layout: Table key name not supported. Replacing "hdr.keep[3].data[7:0]" with "hdr.keep[3].data".
+[--Wwarn=substitution] warning: t_Ingress.live_layout: Table key name not supported. Replacing "hdr.keep[4].data[127:96]" with "hdr.keep[4].data".
+[--Wwarn=substitution] warning: x_Egress.matched_slots: Table key name not supported. Replacing "hdr.seqs.data[15:14]" with "hdr.seqs.data".
+[--Wwarn=substitution] warning: x_Egress.matched_slots: Table key name not supported. Replacing "hdr.seqs.data[7:0]" with "hdr.seqs.data".
+
+0 errors, 118 warnings generated.
+
