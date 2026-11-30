@@ -1,5 +1,9 @@
 # Current execution journal
 
+## Current lab implementation · November 29, 2026
+
+The command parser now admits the native command request and routes its reply through the existing TCP accounting path. The sealed image passed five READs and five command pairs per relay with sizing and timing enabled. The hardware record gives timings, frame sizes, packet numbers and restoration. [Current P4 source](p4/matched_integrity/response_only.p4). [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json). Full PCAPs, SDK checks, compile output and replay tools are in the [Gambit lab archive](onr_review/output/NOMAD_Mixed_Qualification_20261129/RESULT.md).
+
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 
 ## 2026-10-26 — approved repository simplification and stage-cut work
@@ -646,4 +650,121 @@ and not the final"; do not stop agents.
 ### Compaction handoff — 2026-11-05T20:39:20Z
 - Git: branch `main`, 368 uncommitted file(s): PLAN.md results/hardware/control/run_block.log 2026_NSDI_Defending Image results/analysis/c74_confirmation/runs/rc01_hw_c74_e4b_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r1_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r2_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74_recovery_r3_20261030_01/ results/analysis/c74_confirmation/runs/rc01_hw_c74diag_e2o_20261030_01/ results/builds/b13_w1_check/out/bfrt.json results/builds/b13_w1_check/out/events.json results/builds/b13_w1_check/out/frontend-ir.json 
 - Last verification run recorded: 2026-11-05T19:45:19Z	/usr/bin/python3 /home/philip/Projects/DNP3/results/lin_runs/watch_b13_eval.py; date +%T; grep -E '"active"|unsafe' ~/.l
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+## 7 Nov: NSDI-style schematics (figures only; paper text untouched)
+- Philip asked for Securitas (NSDI'26) Figs. 4-7 redrawn for NOMAD in draw.io. New folder
+  `paper/figures/nsdi_adapt/`: four `.drawio` sources + SVG/PDF/PNG, `build.sh`, `check_figures.py` (gates),
+  `PROVENANCE.md` (every label -> b13 source/device file/paper line), `preview.pdf` (IEEEtran, natural size).
+- Content is b13 (Philip's choice). Not wired into `paper/main.tex`; nothing committed.
+- 8 Nov: workflow figure redrawn as Dr. Lin's board chain, as functions: U = E(P), P' = R(U), O = T_D(P'); D marked in the output.
+  Formulas are HTML rich text (Times italic, <sub>/<sup>; MathJax dropped: it rendered differently in the editor),
+  so that figure is exported straight to PDF by draw.io (`--scale 1.3888889` = 1 pt per unit);
+  `gen_workflow.py` generates it and asserts causal timing. Independent audits of all four figures done.
+
+## 10 Nov: repository review and index fix
+- `results/current.json` indexed c72; it now indexes b13 and keeps the c72 record under `previous_c72` (4f7f08253).
+- `.gitignore` covers the SDK `out/` trees of four compile probes (90d900013); uncommitted paths 218 -> 33.
+- Not done: moving the `p4/response_only_*` variants. About 30 `lin/` tests and two `scripts/model` files name those paths.
+- Open: `paper/figures/nomad/` is deleted in the working tree, while `paper/sections/03_overview.tex:68` and
+  `05_strategies.tex:31` still include two of its figures. Restore with `git checkout -- paper/figures/nomad`, or rewire.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-10T16:11:13Z -->
+### Compaction handoff — 2026-11-10T16:11:13Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-10T15:17:08Z	S=/tmp/claude-1002/-home-philip-Projects-DNP3/bd1675df-e394-4d10-82cf-1e62a0582c1b/scratchpad; timeout 200 git grep -h -
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-12T05:20:37Z -->
+### Compaction handoff — 2026-11-12T05:20:37Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-12T05:18:30Z	cd /home/philip/Projects/DNP3-primitives && cat > scripts/devices/model_length_class_read.py <<'EOF' #!/usr/bin/env pyth
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-12T13:30:28Z -->
+### Compaction handoff — 2026-11-12T13:30:28Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-12T12:32:39Z	cat >> /home/philip/.claude/projects/-home-philip-Projects-DNP3/memory/general-read-primitive-20261110.md <<'EOF' **12 N
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-12T23:45:49Z -->
+### Compaction handoff — 2026-11-12T23:45:49Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-12T23:38:29Z	cd /home/philip/Projects/DNP3-primitives && python3 -m py_compile scripts/devices/model_concurrency_limit.py && echo "co
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-13T09:01:46Z -->
+### Compaction handoff — 2026-11-13T09:01:46Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-13T08:54:46Z	cd /home/philip/Projects/DNP3-primitives; python3 - <<'EOF' from pathlib import Path p=Path('/home/philip/Projects/DNP3-
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-13T17:53:10Z -->
+### Compaction handoff — 2026-11-13T17:53:10Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-13T16:59:10Z	cd /home/philip/Projects/DNP3-primitives; cat >> WORKING_NOTES.md <<'EOF' - 13 Nov ~17:05Z CHECKPOINT (primitive lane, m
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-14T13:51:38Z -->
+### Compaction handoff — 2026-11-14T13:51:38Z
+- Git: branch `main`, 33 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-14T13:31:37Z	cd /home/philip/Projects/DNP3-primitives; python3 - <<'PYEOF' from pathlib import Path p = Path('docs/G4B_DESIGN.md'); s
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+## 2026-11-27 — ONR review deck: draw.io figures and two results slides
+
+Workspace copied from Windows to `onr_review/` (821/821 files match its SHA256SUMS; untracked). New deck
+`onr_review/output/ONR_Project_Review_20261127/ONR_Project_Review_Problem_and_Results.pptx` (12 slides) built from the
+26 Nov deck by `onr_review/tmp/onr_review/{pcap_recompute,build_review_figures,assemble_deck}.py`; draw.io source
+`ONR_Review_Figures.drawio`; hashes and commands in that folder's `MANIFEST.json`. Slides 3 and 6 and all slide text
+unchanged (Philip). Independent PCAP decode agrees with verified.json on all 20 READs. Open point for Philip: the
+protected replies use qualifiers 0x17 and 0x18 for static objects; IEEE 1815-2012 Tables 4-7, 14-2 and 14-4 list
+00/01 for these, so other masters may reject them. No hardware traffic, no commit.
+
+Update (Philip): data charts come from matplotlib, diagrams from draw.io. Slides 10-12 now use
+`onr_review/tmp/onr_review/plot_review_results.py` (writes `figures/chart_data.json`); the draw.io file keeps the
+four diagram pages of slides 4 and 7, whose PNGs are byte-identical to the previous build. MANIFEST refreshed.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-27T14:27:08Z -->
+### Compaction handoff — 2026-11-27T14:27:08Z
+- Git: branch `main`, 34 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-27T13:33:08Z	cd ~/Projects/DNP3; cat >> WORKING_NOTES.md <<'EOF' ## 2026-11-27 — ONR review deck: draw.io figures and two results sli
+- RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.
+
+## 2026-11-28 — ONR review deck v3: size story, 10 slides
+
+Philip asked for a size-only rebuild: background, polling, DNP3 objects and control events, padding, ADD/SPLIT and
+the probability model, the Tofino pipeline, and a Formby-style size plot (mean vs variance), before and after.
+Deck: `onr_review/output/ONR_Project_Review_20261128/ONR_Project_Review_Size.pptx`. Diagrams are in
+`ONR_Size_Diagrams.drawio`; commands and hashes are in that folder's `MANIFEST.json`. Scripts are in
+`onr_review/tmp/onr_review/`: `size_fingerprint.py`, `build_v3_diagrams.py`, `plot_v3_results.py`,
+`assemble_v3_deck.py`. All 800 Poll Privacy and Four Modes replies were re-decoded from 160 PCAPs and matched their
+ledgers.
+
+**Finding for Philip:** after ADD/SPLIT, 5-reply windows of Poll A and Poll B overlap. The means still differ by
+about 2 B (83.3–83.6 vs 85.5–85.8), so 25-reply windows separate on the SEL-751A. The SEL-787 windows still touch at
+84.52. Closing the gap would need s/P chosen per poll. No hardware traffic, no commit.
+Update the same day, after the Windows handoff (`onr_review/output/ONR_Poll_Privacy_20261128/handoff/ADD_SPLIT.md`).
+My decode matches its numbers. Changes to the deck:
+- Slide 4 has the IEEE Figure 4-9 back.
+- Slide 7 shows s_i as +2/+2/+1.
+- Slide 8 states its population and gives the 39 % plainly; the tests and their populations are in the notes, and the
+  six-size test gives p = .033 on the SEL-787.
+- Slide 9 now says the paired build rewrote 200 of 200 replies (I had said 300).
+- Slide 10 leads with 59/100 and 67/100 shared sequences.
+Second update (Philip's review):
+- Reused figures: the threat-model figure (`fig_observation`), the August testbed row on slide 6 (this replaces Dr.
+  Lin's Figure 2) and `Tofino Pipeline2`, with only its size label changed to ADD / SPLIT.
+- Result charts redone in plain matplotlib in the NSDI 2026 paper's style.
+- Slides 4 and 5 decluttered, run dates removed from slides, and reply counts dropped from slide 8.
+- Slide 6 is now text only: 'The idea' and 'Why it matters' (Philip, same day).
+- 2026-11-29: the deck file on Gambit had been overwritten with a truncated copy (425,984 B, not a zip) at 21:37:44 on 28 Nov, after the build; Syncthing mirrors /home/philip. Rebuilt from the unchanged scripts; assemble_v3_deck.py now saves atomically.
+- 2026-11-29: Philip's edited deck kept as is; corrected copy ONR_Project_Review_Size_20261129.pptx (finalize_v3_deck.py): empty click removed (s2), sentences finished (s3, s5, s9), s9 chart states aligned, conclusion slide written, notes restored.
+- 2026-11-29: per Philip, no speaker notes and footer 'Project Review' only (slide master); corrected deck regenerated.
+- 2026-11-29: slide 4 now carries the paper's Definitions 1 and 2 (network event, control event) on its single click.
+
+<!-- AUTO-HANDOFF (PreCompact/auto) 2026-11-29T16:46:21Z -->
+### Compaction handoff — 2026-11-29T16:46:21Z
+- Git: branch `main`, 34 uncommitted file(s): PLAN.md WORKING_NOTES.md paper/figures/nomad/SCHEMATICS.sha256 paper/figures/nomad/fig_nomad_components.drawio paper/figures/nomad/fig_nomad_components.pdf paper/figures/nomad/fig_nomad_components.png paper/figures/nomad/fig_nomad_components.svg paper/figures/nomad/fig_nomad_timeline.drawio paper/figures/nomad/fig_nomad_timeline.pdf paper/figures/nomad/fig_nomad_timeline.png paper/figures/nomad/fig_nomad_timeline.svg paper/figures/nomad/fig_psa_pipeline.drawio 
+- Last verification run recorded: 2026-11-29T15:52:02Z	cd /home/philip/Projects/DNP3/onr_review/output/ONR_Project_Review_20261128 && S=/tmp/claude-1002/-home-philip-Projects-
 - RESUME: re-read the Task/Status/Next-action sections above; trust this file over recollection.

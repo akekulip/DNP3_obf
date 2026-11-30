@@ -1,5 +1,9 @@
 # Current DNP3 operating rules
 
+## Current lab implementation · November 29, 2026
+
+Use the source and exact profile recorded in [the current hardware handover](HANDOVER.md) for the matched integrity READ work. [Current P4 source](p4/matched_integrity/response_only.p4). The older SEL-751 operating rules below apply to the archived fixed-target line.
+
 Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second status history.
 
 - Editable dataplane source: `p4/response_only.p4`. Build inputs are immutable snapshots of this file.

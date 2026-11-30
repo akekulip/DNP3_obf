@@ -1,8 +1,33 @@
-# Current task: none open. c75 stopped and c72 restored as the build (2026-10-30)
+# DNP3 work plan
+
+## Current lab implementation · November 29, 2026
+
+The November 29 qualification is complete for the recorded hardware workload. [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json). The current scope is a single protected connection, with the SEL-751A and SEL-787 profiles tested in sequence. Treat broader layouts, simultaneous relay sessions and PRT as separate validation questions.
+
+## Set aside 2026-11-04: c76, c72 with the READ padding points ONLINE
+
+This 2 Nov plan was never committed. Commit cb41f8bfb moved the c76 work to the git-ignored `Archive/c76_wip/`;
+the step statuses below are as of 2 Nov.
+
+Philip opened c76 on 2026-11-02: every READ padding point octet becomes 0x01 (g1v2 flags ONLINE, state 0) instead of
+0x00, so the padding no longer shows as Offline to a passive observer; the master ignores points >= 1024 by index.
+c72 stays the build until c76 is qualified. Other ways to spot the padding (unrequested indices >= 1024, 16-bit index
+width, constant first object, separate prefix frame) are unchanged and were discussed with Philip before he chose this.
+
+| Step | Content | Status |
+|---|---|---|
+| 1 | Derive c76 from c72 (pipe-1 egress only) and the online constants; tests first | done, `results/builds/c76/derive_c76.py` |
+| 2 | Package, compile once (SDK 9.13.2), pin; resources against c72 | done; stages unchanged, p1 egress +4 PHV containers |
+| 3 | 17-driver model gate on c76; compare with c72 | running |
+| 4 | Re-run c72's gate in the new tree (the shared expectation code and vectors changed) | pending |
+| 5 | Independent review | running |
+| 6 | Hardware: `dnp3_codec.py` padding check (bound checker closure) and any SEL-751 run | needs Philip's go |
+
+## Previous state: c75 stopped and c72 restored as the build (2026-10-30)
 
 Philip stopped the c75 confirmation after three of its eight SEL-751 blocks and restored c72 as the build, keeping
-history and results (`results/analysis/c75_confirmation/CLOSING_NOTE.md`). c75 is not hardware-qualified. No candidate,
-experiment, cleanup or paper work is open. The SELECT/OPERATE wrap replay is blocked (closing note).
+history and results (`results/analysis/c75_confirmation/CLOSING_NOTE.md`). c75 is not hardware-qualified. The
+SELECT/OPERATE wrap replay is blocked (closing note).
 
 ## Previous task (stopped 2026-10-30): c75, request retries only
 

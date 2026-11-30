@@ -1,5 +1,18 @@
 # P4 dataplane
 
+## Current lab implementation · November 29, 2026
+
+The current [matched integrity source](matched_integrity/response_only.p4) contains two pipelines and targets Intel Tofino-1. It recognizes the tested integrity response layouts, preserves genuine point values, picks an ADD or SPLIT response pattern, and schedules the ACK and READ reply with a 5 ms gap. SELECT and OPERATE use native command objects. The older `response_only.p4` and its existing tool entry points reproduce the prior fixed-target experiments.
+
+Build with `bf-p4c` from Intel SDE 9.13.2, using the same source basename and compile flags. Hardware deployment uses the matching sealed package and runtime installer, indexed in the handover.
+
+```sh
+bf-p4c --target tofino --arch tna -g -Xp4c=--enable-event-logger \
+  -o build/matched_integrity p4/matched_integrity/response_only.p4
+```
+
+[Hardware qualification and resource use](../results/matched_add_split_20261129/README.md).
+
 `response_only.p4` is the one editable dataplane source. It targets an Intel Tofino-1 switch (TNA architecture) and
 compiles with `bf-p4c` from SDE 9.13.2. The switch sits inline between a DNP3 master and one outstation (tested on a
 SEL-751 relay). It hides two features of the outstation's responses from an on-path observer: their size, by padding

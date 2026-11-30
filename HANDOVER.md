@@ -1,5 +1,11 @@
 # Current handover (2026-11-06, morning)
 
+## Current lab implementation · November 29, 2026
+
+The matched ADD/SPLIT build is the current implementation for the two qualified integrity READ layouts. The Tofino run covered the SEL-751A and SEL-787 with one active relay profile at a time. On each relay the protected TCP session completed five READs and five SELECT/OPERATE pairs. Sizing and timing applied to READ replies. The commands completed with their native DNP3 content and lengths. The previous source and its qualification records remain available for historical reproduction.
+
+[Current P4 source](p4/matched_integrity/response_only.p4). [Hardware qualification](results/matched_add_split_20261129/README.md) and [capture summary](results/matched_add_split_20261129/summary.json). Full PCAPs, SDK checks, compile output and replay tools are in the [Gambit lab archive](onr_review/output/NOMAD_Mixed_Qualification_20261129/RESULT.md).
+
 Read PLAN.md for scope and rules, docs/MORNING_REPORT_20261106.md for the night's outcome and decisions, docs/B13_PLAN.md
 for the b13 plan, and WORKING_NOTES.md (chronological; newest sections last) for the journal. Origin (`akekulip/DNP3_obf`) still holds
 `main` at `182e13625`; local `main` is 118 commits ahead, not pushed. Push only when Philip asks.

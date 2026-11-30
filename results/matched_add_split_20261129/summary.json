@@ -1,0 +1,1005 @@
+{
+  "date": "2026-11-29",
+  "status": "hardware-qualified",
+  "platform": "Tofino-1",
+  "compiler": "bf-p4c 9.13.2 (1baf055)",
+  "source_sha256": "f3a16d8aea86d5dcea456f9936fdd31f2584387a2ee4b7bf590d0688a3b7e278",
+  "sealed_inputs_sha256": "5398bb5cffcccb639575e565ab9b74d739759ff18cdeff2b3a0d6d4a7c3ffdc2",
+  "compile_manifest_sha256": "61efc1d8b5d73a12234bc731ae2e4cf01b6249d4f497f5afa1ddcfdf7737c9e3",
+  "scope": "Two integrity READ layouts. Five READs and five SELECT/OPERATE pairs on one TCP connection per relay and arm. Relay profiles activated in sequence.",
+  "target_ack_to_read_ms": 5,
+  "sdk_mixed_session_checks_per_profile": 240,
+  "resources": {
+    "pipe0": {
+      "ingress_stages": 10,
+      "egress_stages": 12,
+      "mean_per_stage_sram_pct": 15.31,
+      "mean_per_stage_map_ram_pct": 5.9,
+      "mean_per_stage_tcam_pct": 23.26
+    },
+    "pipe1": {
+      "ingress_stages": 12,
+      "egress_stages": 5,
+      "mean_per_stage_sram_pct": 5.94,
+      "mean_per_stage_map_ram_pct": 2.78,
+      "mean_per_stage_tcam_pct": 10.07
+    }
+  },
+  "raw_captures": 4,
+  "metrics": {
+    "native": {
+      "shared_frame_sequences": [],
+      "reads_per_relay": 5,
+      "shared_replies_by_relay": {
+        "sel751": 0,
+        "sel787": 0
+      },
+      "frequency_weighted_overlap": 0.0
+    },
+    "protected": {
+      "shared_frame_sequences": [
+        [
+          154,
+          20
+        ],
+        [
+          167
+        ]
+      ],
+      "reads_per_relay": 5,
+      "shared_replies_by_relay": {
+        "sel751": 5,
+        "sel787": 5
+      },
+      "frequency_weighted_overlap": 1.0
+    }
+  },
+  "arms": {
+    "native": {
+      "sel751": {
+        "pcap_sha256": "6e5bf498230ac01b3700a8f425b42c600ebbbf4798673591b95d6eff7a994f9a",
+        "capture_records": 62,
+        "kernel_drops": 0,
+        "full_snaplen_unfiltered_both_directions": true,
+        "restoration_verified": true,
+        "reads": 5,
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              134
+            ],
+            "reads": 5
+          }
+        ],
+        "read_reply_packets": [
+          [
+            6
+          ],
+          [
+            17
+          ],
+          [
+            29
+          ],
+          [
+            40
+          ],
+          [
+            51
+          ]
+        ],
+        "command_exchanges": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              8
+            ],
+            "response_packets": [
+              10
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              11
+            ],
+            "response_packets": [
+              13
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              31
+            ],
+            "response_packets": [
+              33
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              34
+            ],
+            "response_packets": [
+              36
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              42
+            ],
+            "response_packets": [
+              44
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              45
+            ],
+            "response_packets": [
+              47
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              53
+            ],
+            "response_packets": [
+              55
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "timing_ms": {
+          "request_to_ack_ms": {
+            "min": 0.399,
+            "median": 0.45,
+            "max": 1.405
+          },
+          "ack_to_first_response_ms": {
+            "min": 1.897,
+            "median": 2.934,
+            "max": 39.301
+          },
+          "request_to_complete_response_ms": {
+            "min": 2.347,
+            "median": 3.379,
+            "max": 40.706
+          }
+        }
+      },
+      "sel787": {
+        "pcap_sha256": "a501f18c8d5c9a6179a3915c4f25cf18b5f44b24ab262b50f6bac076a9858bdc",
+        "capture_records": 62,
+        "kernel_drops": 0,
+        "full_snaplen_unfiltered_both_directions": true,
+        "restoration_verified": true,
+        "reads": 5,
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              140
+            ],
+            "reads": 5
+          }
+        ],
+        "read_reply_packets": [
+          [
+            6
+          ],
+          [
+            17
+          ],
+          [
+            28
+          ],
+          [
+            40
+          ],
+          [
+            51
+          ]
+        ],
+        "command_exchanges": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              8
+            ],
+            "response_packets": [
+              10
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              11
+            ],
+            "response_packets": [
+              13
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              19
+            ],
+            "response_packets": [
+              21
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              30
+            ],
+            "response_packets": [
+              32
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              33
+            ],
+            "response_packets": [
+              35
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              42
+            ],
+            "response_packets": [
+              44
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              45
+            ],
+            "response_packets": [
+              47
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              53
+            ],
+            "response_packets": [
+              55
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "timing_ms": {
+          "request_to_ack_ms": {
+            "min": 0.384,
+            "median": 0.482,
+            "max": 4.445
+          },
+          "ack_to_first_response_ms": {
+            "min": 1.377,
+            "median": 1.542,
+            "max": 13.54
+          },
+          "request_to_complete_response_ms": {
+            "min": 1.843,
+            "median": 1.947,
+            "max": 14.836
+          }
+        }
+      }
+    },
+    "protected": {
+      "sel751": {
+        "pcap_sha256": "f8bab1fad16e9f5ab3a40af35a6574e3b0dbe1338d147c75f351c5a03d47e97b",
+        "capture_records": 64,
+        "kernel_drops": 0,
+        "full_snaplen_unfiltered_both_directions": true,
+        "restoration_verified": true,
+        "reads": 5,
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "reads": 2
+          },
+          {
+            "frame_lengths": [
+              167
+            ],
+            "reads": 3
+          }
+        ],
+        "read_reply_packets": [
+          [
+            8
+          ],
+          [
+            12
+          ],
+          [
+            15
+          ],
+          [
+            18
+          ],
+          [
+            21
+          ]
+        ],
+        "command_exchanges": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              25
+            ],
+            "response_packets": [
+              27
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              29
+            ],
+            "response_packets": [
+              31
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              33
+            ],
+            "response_packets": [
+              35
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              37
+            ],
+            "response_packets": [
+              39
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              41
+            ],
+            "response_packets": [
+              43
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              46
+            ],
+            "response_packets": [
+              48
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              50
+            ],
+            "response_packets": [
+              52
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              54
+            ],
+            "response_packets": [
+              56
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              58
+            ],
+            "response_packets": [
+              60
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "timing_ms": {
+          "request_to_ack_ms": {
+            "min": 2.43,
+            "median": 3.382,
+            "max": 5.531
+          },
+          "ack_to_first_response_ms": {
+            "min": 4.999,
+            "median": 5.001,
+            "max": 5.042
+          },
+          "request_to_complete_response_ms": {
+            "min": 7.431,
+            "median": 8.424,
+            "max": 10.541
+          }
+        }
+      },
+      "sel787": {
+        "pcap_sha256": "b1a01f523306ab5546cb91e360b5bdb429aecafdc2663a4112b8b05212d756e5",
+        "capture_records": 66,
+        "kernel_drops": 0,
+        "full_snaplen_unfiltered_both_directions": true,
+        "restoration_verified": true,
+        "reads": 5,
+        "pattern_counts": [
+          {
+            "frame_lengths": [
+              154,
+              20
+            ],
+            "reads": 2
+          },
+          {
+            "frame_lengths": [
+              167
+            ],
+            "reads": 3
+          }
+        ],
+        "read_reply_packets": [
+          [
+            8
+          ],
+          [
+            12
+          ],
+          [
+            15
+          ],
+          [
+            18
+          ],
+          [
+            21
+          ]
+        ],
+        "command_exchanges": [
+          {
+            "attempt": 1,
+            "request_packets": [
+              22
+            ],
+            "response_packets": [
+              24
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 1,
+            "request_packets": [
+              25
+            ],
+            "response_packets": [
+              27
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              31
+            ],
+            "response_packets": [
+              33
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 2,
+            "request_packets": [
+              35
+            ],
+            "response_packets": [
+              37
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              40
+            ],
+            "response_packets": [
+              42
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 3,
+            "request_packets": [
+              44
+            ],
+            "response_packets": [
+              46
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              48
+            ],
+            "response_packets": [
+              50
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 4,
+            "request_packets": [
+              52
+            ],
+            "response_packets": [
+              54
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              56
+            ],
+            "response_packets": [
+              58
+            ],
+            "function": 3,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          },
+          {
+            "attempt": 5,
+            "request_packets": [
+              60
+            ],
+            "response_packets": [
+              62
+            ],
+            "function": 4,
+            "points": [
+              1,
+              3
+            ],
+            "frame_lengths": [
+              45,
+              49
+            ]
+          }
+        ],
+        "timing_ms": {
+          "request_to_ack_ms": {
+            "min": 1.94,
+            "median": 2.823,
+            "max": 22.553
+          },
+          "ack_to_first_response_ms": {
+            "min": 4.957,
+            "median": 5.001,
+            "max": 5.003
+          },
+          "request_to_complete_response_ms": {
+            "min": 6.905,
+            "median": 7.825,
+            "max": 27.554
+          }
+        }
+      }
+    }
+  }
+}
