@@ -1,0 +1,195 @@
+{
+  "schema": "matched-observer-audit-v1",
+  "scope": "one protected TCP connection and ten READs per relay; descriptive only",
+  "frame_patterns": {
+    "sel751": [
+      {
+        "link_frames": [
+          154,
+          20
+        ],
+        "count": 4
+      },
+      {
+        "link_frames": [
+          167
+        ],
+        "count": 6
+      }
+    ],
+    "sel787": [
+      {
+        "link_frames": [
+          154,
+          20
+        ],
+        "count": 6
+      },
+      {
+        "link_frames": [
+          167
+        ],
+        "count": 4
+      }
+    ]
+  },
+  "empirical_frame_pattern_total_variation": 0.19999999999999996,
+  "empirical_best_single_read_size_accuracy_balanced": 0.6,
+  "g30v4_21_22_values": {
+    "sel751": [
+      {
+        "values": [
+          [
+            21,
+            0.0
+          ],
+          [
+            22,
+            0.0
+          ]
+        ],
+        "count": 10
+      }
+    ],
+    "sel787": [
+      {
+        "values": [
+          [
+            21,
+            10.0
+          ],
+          [
+            22,
+            60.0
+          ]
+        ],
+        "count": 10
+      }
+    ]
+  },
+  "shared_g30v4_21_22_values": [],
+  "plaintext_values_separate_all_observed_reads": true,
+  "explicit_range_master": {
+    "requested": "G1V2 point 0 only",
+    "by_relay": {
+      "sel751": {
+        "accepted_reads": 10,
+        "added_point_callbacks": 46
+      },
+      "sel787": {
+        "accepted_reads": 10,
+        "added_point_callbacks": 24
+      }
+    }
+  },
+  "protected_timing_ms": {
+    "READ": {
+      "sel751": {
+        "req_to_ack_ms": {
+          "min": 2.373,
+          "median": 3.3645,
+          "max": 6.07
+        },
+        "ack_to_first_ms": {
+          "min": 4.981,
+          "median": 5.015000000000001,
+          "max": 5.033
+        },
+        "req_to_complete_ms": {
+          "min": 7.394,
+          "median": 8.381,
+          "max": 11.055
+        }
+      },
+      "sel787": {
+        "req_to_ack_ms": {
+          "min": 1.842,
+          "median": 5.1945,
+          "max": 11.035
+        },
+        "ack_to_first_ms": {
+          "min": 5.006,
+          "median": 5.0105,
+          "max": 5.027
+        },
+        "req_to_complete_ms": {
+          "min": 6.851,
+          "median": 10.213,
+          "max": 16.046
+        }
+      }
+    },
+    "SELECT": {
+      "sel751": {
+        "req_to_ack_ms": {
+          "min": 0.386,
+          "median": 0.4945,
+          "max": 1.467
+        },
+        "ack_to_first_ms": {
+          "min": 1.027,
+          "median": 1.0815000000000001,
+          "max": 4.047
+        },
+        "req_to_complete_ms": {
+          "min": 1.47,
+          "median": 1.53,
+          "max": 4.542
+        }
+      },
+      "sel787": {
+        "req_to_ack_ms": {
+          "min": 0.346,
+          "median": 0.435,
+          "max": 4.9
+        },
+        "ack_to_first_ms": {
+          "min": 0.813,
+          "median": 2.3735,
+          "max": 5.561
+        },
+        "req_to_complete_ms": {
+          "min": 1.375,
+          "median": 3.2225,
+          "max": 5.912
+        }
+      }
+    },
+    "OPERATE": {
+      "sel751": {
+        "req_to_ack_ms": {
+          "min": 0.568,
+          "median": 1.1320000000000001,
+          "max": 1.744
+        },
+        "ack_to_first_ms": {
+          "min": 1.838,
+          "median": 1.9180000000000001,
+          "max": 6.862
+        },
+        "req_to_complete_ms": {
+          "min": 2.935,
+          "median": 3.471,
+          "max": 8.503
+        }
+      },
+      "sel787": {
+        "req_to_ack_ms": {
+          "min": 0.414,
+          "median": 0.447,
+          "max": 1.315
+        },
+        "ack_to_first_ms": {
+          "min": 1.366,
+          "median": 2.9255,
+          "max": 8.546
+        },
+        "req_to_complete_ms": {
+          "min": 1.983,
+          "median": 3.3725,
+          "max": 9.544
+        }
+      }
+    }
+  }
+}

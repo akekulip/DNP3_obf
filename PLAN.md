@@ -6,6 +6,8 @@ The current [single-Tofino hardware run](results/matched_safety_hardware_2026112
 
 Philip's unchanged-endpoint requirement makes added-point compatibility a first-class check. The lab master accepted the synthetic points, but a production master may ignore, expose, log, or reject them. The [receiver compatibility and representation-only probe](docs/POINT_PADDING_COMPATIBILITY_20261129.md) records a no-synthetic-point alternative for one integrity READ; it is offline evidence only.
 
+The [OpenDNP3 replay and observer audit](results/matched_master_replay_20261129/README.md) now show that the protected bytes are accepted by an independent master, while all added points reach its application callback. The same hardware captures show device-distinguishing plaintext values. The next privacy criterion must identify the observer's features and measure device classification on held-out sessions; a single equal frame length is not the goal. The hardware runner now rejects missing ADD/SPLIT coverage and a protected READ gap outside 5.0 ± 0.1 ms.
+
 | Phase | Content | Status |
 |---|---|---|
 | B | Merge origin's `64833ca` into `main` without rewriting history | done; later safety-qualified result pushed to `main` |

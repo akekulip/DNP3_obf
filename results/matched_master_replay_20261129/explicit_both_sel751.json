@@ -1,0 +1,668 @@
+{
+  "schema": "matched-master-replay-v1",
+  "relay": "sel751",
+  "mode": "both",
+  "request_policy": "explicit",
+  "source_capture": "both/sel751/evidence/integrity.pcap",
+  "source_capture_sha256": "824c85d9e049cb66268b3db9ed222d00db5ba1760874f246972a10107bab1dd5",
+  "replayed_reads": 10,
+  "accepted_reads": 10,
+  "added_point_callbacks": 46,
+  "stack_error_counters": {
+    "numTransportErrorRx": 0,
+    "numTransportIgnore": 0,
+    "numTransportDiscard": 0,
+    "numTransportBufferOverflow": 0,
+    "numUnexpectedFrame": 0,
+    "numUnknownSource": 0,
+    "numUnknownDestination": 0,
+    "numBadMasterBit": 0
+  },
+  "unexpected_requests": [],
+  "server_errors": [],
+  "run_ok": true,
+  "reads": [
+    {
+      "action": "ADD",
+      "capture_request_packet": 6,
+      "capture_reply_packets": [
+        8
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": []
+    },
+    {
+      "action": "ADD",
+      "capture_request_packet": 17,
+      "capture_reply_packets": [
+        19
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "c3",
+          "new": "c1"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "ec",
+          "new": "dc"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "f7",
+          "new": "2b"
+        }
+      ]
+    },
+    {
+      "action": "SPLIT",
+      "capture_request_packet": 28,
+      "capture_reply_packets": [
+        30
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "c6",
+          "new": "c2"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "ae",
+          "new": "b7"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "00",
+          "new": "f5"
+        }
+      ]
+    },
+    {
+      "action": "SPLIT",
+      "capture_request_packet": 39,
+      "capture_reply_packets": [
+        41
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "c9",
+          "new": "c3"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "11",
+          "new": "6a"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "d6",
+          "new": "ad"
+        }
+      ]
+    },
+    {
+      "action": "SPLIT",
+      "capture_request_packet": 51,
+      "capture_reply_packets": [
+        53
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "cc",
+          "new": "c4"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "84",
+          "new": "cf"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "9b",
+          "new": "3c"
+        }
+      ]
+    },
+    {
+      "action": "ADD",
+      "capture_request_packet": 62,
+      "capture_reply_packets": [
+        64
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "cf",
+          "new": "c5"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "69",
+          "new": "12"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "73",
+          "new": "08"
+        }
+      ]
+    },
+    {
+      "action": "ADD",
+      "capture_request_packet": 73,
+      "capture_reply_packets": [
+        75
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "c2",
+          "new": "c6"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "fe",
+          "new": "e7"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "e2",
+          "new": "17"
+        }
+      ]
+    },
+    {
+      "action": "SPLIT",
+      "capture_request_packet": 84,
+      "capture_reply_packets": [
+        86
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "c5",
+          "new": "c7"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "94",
+          "new": "a4"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "52",
+          "new": "8e"
+        }
+      ]
+    },
+    {
+      "action": "ADD",
+      "capture_request_packet": 96,
+      "capture_reply_packets": [
+        98
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": []
+    },
+    {
+      "action": "ADD",
+      "capture_request_packet": 108,
+      "capture_reply_packets": [
+        110
+      ],
+      "completion": "SUCCESS",
+      "request_match": true,
+      "values_match": true,
+      "added_indices": [
+        [
+          1,
+          2,
+          1024
+        ],
+        [
+          10,
+          2,
+          1024
+        ],
+        [
+          30,
+          4,
+          21
+        ],
+        [
+          30,
+          4,
+          22
+        ],
+        [
+          30,
+          4,
+          1024
+        ]
+      ],
+      "added_indices_delivered": true,
+      "analog_g30v4_21_22": [
+        [
+          21,
+          0.0
+        ],
+        [
+          22,
+          0.0
+        ]
+      ],
+      "warnings": [],
+      "ok": true,
+      "app_seq_or_crc_changes": [
+        {
+          "offset": 11,
+          "field": "app_ctrl",
+          "old": "cb",
+          "new": "c9"
+        },
+        {
+          "offset": 26,
+          "field": "block_crc",
+          "old": "ab",
+          "new": "9b"
+        },
+        {
+          "offset": 27,
+          "field": "block_crc",
+          "old": "0b",
+          "new": "d7"
+        }
+      ]
+    }
+  ]
+}

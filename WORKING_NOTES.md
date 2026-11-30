@@ -1,5 +1,11 @@
 # Current execution journal
 
+## 2026-11-29 · master replay and observer limit
+
+Replayed the four retained one-Tofino capture arms into an unchanged OpenDNP3 2.x master through the repository's localhost replay server. All 40 READ tasks succeeded with zero link/transport errors. The SOE callback received 46 synthetic points across ten protected SEL-751A READs and 24 across ten protected SEL-787 READs; the native arms delivered none. This is an offline receiver result, not a new hardware run. A production point database, alarm configuration and historian are still untested. `results/matched_master_replay_20261129/` contains exact packet numbers, changed replay bytes, stack counters and a hash-bound observer audit. The protected frame-pattern counts have empirical TV 0.20, but G30V4 21–22 values separate all 20 protected replies. Equalizing a frame size is no longer the objective; the observation model and preserved endpoint semantics determine what can be hidden.
+
+The guarded hardware runner now refuses a protected READ more than 0.1 ms from its configured 5 ms ACK-to-first-reply gap and refuses missing ADD/SPLIT coverage. Its full offline test file passed 12/12 on Gambit. This is a future-run acceptance gate; no P4 image or prior PCAP was changed.
+
 ## 2026-11-29 · unchanged-master compatibility review
 
 The test master deliberately permits padding indices >=1024; that acceptance does not prove an unchanged production master ignores them. Ignition documents automatic mapping of supported points returned by integrity polls. `docs/POINT_PADDING_COMPATIBILITY_20261129.md` records the receiver risk and a representation-only alternative. `python scripts/analysis/representation_padding_probe.py` rechecked all ten native READ observations per relay: recoding the SEL-751A G1V2 and G10V2 static range headers as 16-bit ranges changed 109 application / 134 link bytes to 113 / 140, matching the SEL-787's 113 / 140 without adding points. CRC parsing, repository READ validation, and exact point-byte preservation passed offline. This is not a Tofino build or a production-master result; a DNP3 parser can still see the different qualifiers and measurements.

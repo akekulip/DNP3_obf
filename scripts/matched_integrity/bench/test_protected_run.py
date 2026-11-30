@@ -46,6 +46,22 @@ def test_final_readback_matches_capture():
         runner.check_decisions(receipt, qualify.DECISION_REGISTER, "sel751", "off", row)
 
 
+def test_protected_timing_and_action_coverage_are_acceptance_gates():
+    good = {"transactions": [{"function": "READ", "ack_to_first_ms": 5.015},
+                             {"function": "SELECT", "ack_to_first_ms": 1.2}]}
+    runner.require_protected_gap(good, "sel751")
+    bad = copy.deepcopy(good)
+    bad["transactions"][0]["ack_to_first_ms"] = 5.12
+    with pytest.raises(ValueError, match="protected READ outside"):
+        runner.require_protected_gap(bad, "sel751")
+    with pytest.raises(ValueError, match="protected READ outside"):
+        runner.require_protected_gap({"transactions": []}, "sel751")
+    runner.require_action_coverage({"full_action_coverage": True})
+    with pytest.raises(ValueError, match="coverage missing"):
+        runner.require_action_coverage({"full_action_coverage": False,
+                                        "missing_actions": {"sel787": ["SPLIT"]}})
+
+
 def test_sdk_binding_rejects_hash_and_failed_checks():
     rel = "sel751"
     identity = dict(source_sha256="a", manifest_sha256="b", inputs_sha256="c",

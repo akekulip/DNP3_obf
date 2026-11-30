@@ -25,6 +25,7 @@ WITNESS_RECEIPT = {
     "max_packet_len": 16384, "enabled": True, "from_hardware": True,
 }
 FRESH = {slot: {"app": 0, "choice": 0} for slot in ("0", "8")}
+MAX_GAP_ERROR_MS = 0.1
 
 
 def options(plan, remote, relay_ip, port, mode):
@@ -58,6 +59,18 @@ def check_decisions(readback, register, relay, mode, last_read):
     if (readback["decision_register"] != register or readback["pipe"] != 1
             or readback["slots"] != expected):
         raise ValueError("Final ASIC register state disagrees with the capture")
+
+
+def require_protected_gap(result, relay):
+    reads = [row for row in result["transactions"] if row["function"] == "READ"]
+    if not reads or any(abs(row["ack_to_first_ms"] - GAP_NS / 1_000_000) > MAX_GAP_ERROR_MS
+                        for row in reads):
+        raise ValueError(f"{relay}: protected READ outside the configured ACK-to-first-reply gap")
+
+
+def require_action_coverage(comparison):
+    if not comparison["full_action_coverage"]:
+        raise ValueError(f"Protected ADD/SPLIT coverage missing: {comparison['missing_actions']}")
 
 
 def enabled_ports(snapshot):
@@ -209,6 +222,8 @@ def audit_arm(output, relay, mode, port, decisions, register):
     folder = output / mode / relay
     evidence = folder / "evidence"
     result = audit(evidence / "integrity.pcap", evidence / "witness.pcap", relay, mode, READS, master_port=port)
+    if mode == "both":
+        require_protected_gap(result, relay)
     (folder / "audit.json").write_text(json.dumps(result, indent=2) + "\n")
     last = next(row for row in reversed(result["transactions"]) if row["function"] == "READ")
     check_decisions(decisions, register, relay, mode, last)
@@ -279,6 +294,7 @@ def main():
             decisions = run_arm(args, mode, relay, port, staging, original, remote, staged, owner, bench)
             audits[mode, relay] = audit_arm(args.output, relay, mode, port, decisions, args.decision_register)
     comparison = compare(audits["both", "sel751"], audits["both", "sel787"])
+    require_action_coverage(comparison)
     views = []
     for (mode, relay), audit in audits.items():
         path = args.output / mode / relay / "audit.json"

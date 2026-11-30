@@ -6,6 +6,15 @@ An integrity READ asks broadly for class data, rather than naming every static p
 
 The repository's older test master deliberately distinguishes padding indices at or above 1024 from genuine points ([validator](../scripts/hardware/active_harness/dnp3_codec.py)). This makes it useful for checking the current test image, but unsuitable as the sole plug-and-play interoperability test. The inserted SEL-751A G30V4 points 21–22 need particular care: they sit next to genuine points, so a master cannot identify them by the reserved 1024 range.
 
+An [offline replay of the actual one-Tofino captures](../results/matched_master_replay_20261129/README.md) into OpenDNP3 accepted all 40 READs. Its SOE application callback received every added point, including indices 1024 and SEL-751A G30V4 21–22. This verifies protocol acceptance for one independent master, while showing that the library does not discard the extra points before its application handler. It does not predict a configured control-room application's database or alarm behavior.
+
+In a separate explicit-range replay, that master asked for G1V2 point 0 only.
+All 20 protected tasks still succeeded, and its callback received the 70
+added points across the two relays as well as objects from other groups. The
+master did **not** automatically suppress unrequested points before the
+application callback. This is an observed library behavior, not a claim that
+every master stores or displays the extra points.
+
 ## A no-synthetic-point size probe
 
 IEEE 1815-2012 Tables 4-7 and 4-8 list both qualifier `0x00` (8-bit start/stop) and qualifier `0x01` (16-bit start/stop) for static objects. Replacing one `0x00` range with `0x01` adds two header bytes without changing the group's variation, point indices, point count, values, or flags. Both are preferred static-response encodings in the standard. Actual master support still has to be checked.
