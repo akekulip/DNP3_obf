@@ -18,13 +18,23 @@ READs per relay, that number cannot establish future indistinguishability.
 The observed 5 ms ACK-to-first-response interval is also only one timing feature:
 request-to-ACK, request-to-complete, and SELECT/OPERATE timing remain different.
 
+The [30 November one-Tofino rerun](../results/matched_metadata_hardware_20261130/README.md)
+closed the tested TCP-checksum, held-packet fallback, and IPv4 ID implementation
+gaps. All 63 protected relay-origin packets per arm now have DF and IPv4 ID
+zero. It did not close the observer gap: protected request-to-ACK medians were
+7.711 versus 2.782 ms, TCP timestamp residues remain 14 versus 0 modulo 30,
+and genuine plaintext values remain visible. Ten READs per relay still cannot
+estimate privacy on independent sessions. Its frame-pattern counts alone give
+empirical TV 0.10 and in-sample one-READ accuracy 0.55; these numbers do not
+include the still-separating timing, metadata, or DNP3 content.
+
 ## Which observer can be defended?
 
 | Observer sees | Current evidence | Consequence |
 | --- | --- | --- |
 | Frame lengths/count and event timing | Both protected arms produce ADD and SPLIT; the ACK-to-first-READ gap is tight. Other intervals differ. | Evaluate on held-out *connections* after defining the full feature set. Do not infer privacy from one overlapping length. |
 | Plaintext DNP3 objects and values | Every protected SEL-751A READ reports G30V4 points 21–22 as `(0, 0)`; the SEL-787 reports genuine `(10, 60)`. | These captures identify the relay model even when lengths match. |
-| TCP/IP fields | The [hash-bound full-PCAP audit](../results/matched_master_replay_20261129/transport_identifiers.json) finds TCP timestamp residues modulo 30 of 14 and 0 and SYN-ACK IPv4 IDs of 511 and 49297 (SEL-751A / SEL-787). | These fields must be measured or excluded explicitly in the adversary definition. |
+| TCP/IP fields | The [hash-bound full-PCAP audit](../results/matched_master_replay_20261129/transport_identifiers.json) finds distinct relay IP addresses, TCP timestamp residues modulo 30 of 14 and 0, and SYN-ACK IPv4 IDs of 511 and 49297 (SEL-751A / SEL-787). | A model-fingerprinting study must define whether source addresses are known identities and exclude them from model features; timestamp and ID behavior still needs measurement. |
 
 With one switch at the outstation, unchanged endpoints, and genuine values
 delivered to the master, a passive observer on the same plaintext path sees
@@ -61,6 +71,10 @@ plug and play.
    historian writes caused by protection, and successful READ/SELECT/OPERATE.
 4. For physical response timing, measure the feedback transition after an
    actual command; successful command replies alone do not establish PRT.
+5. Keep padding free of new measurement indices for a plug-and-play claim.
+   The [16 no-synthetic-point OpenDNP3 replays](../results/representation_master_20261130/README.md)
+   demonstrate an offline qualifier-width option; they do not establish P4
+   resource fit or configured-master database behavior.
 
 These are separate evidence gates. Passing a checksum, decoder, SDK model, or
 local replay does not substitute for a protected hardware run or an operator

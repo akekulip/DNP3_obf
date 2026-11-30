@@ -63,7 +63,9 @@ This is an observation-model limit, not a target-size problem.
 
 The [transport identifier audit](transport_identifiers.json) independently
 re-decoded the full master PCAPs and checked their SHA-256 hashes against the
-hardware audit. The protected SEL-751A packets had TCP timestamp values
+hardware audit. The relay IP addresses are different, as expected on this
+bench; they cannot be treated as a model feature in a meaningful fingerprinting
+test. The protected SEL-751A packets had TCP timestamp values
 congruent to 14 modulo 30; SEL-787 had 0 modulo 30. Their SYN-ACK IPv4 IDs
 were 511 and 49297. This is descriptive evidence from one connection per
 relay. It shows that a passive observer using TCP/IP fields still has device

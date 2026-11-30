@@ -27,10 +27,10 @@ def evaluate(hardware):
             digest = hashlib.sha256(pcap.read_bytes()).hexdigest()
             if digest != audit["capture_sha256"]["master"]:
                 raise ValueError(f"{mode}/{relay}: capture hash differs")
-            _, packets, transactions, ids = read_capture(pcap)
+            relay_ip, packets, transactions, ids = read_capture(pcap)
             if packets != audit["capture_packet_counts"]["master"] or len(transactions) != 30:
                 raise ValueError(f"{mode}/{relay}: strict parser count differs")
-            arms[f"{mode}/{relay}"] = {"capture_sha256": digest,
+            arms[f"{mode}/{relay}"] = {"capture_sha256": digest, "relay_ip": relay_ip,
                                         "packet_count": packets, "identifiers": ids}
     return {"schema": "matched-transport-identifiers-v1", "arms": arms}
 

@@ -1,8 +1,8 @@
 # Current DNP3 operating rules
 
-## Current lab implementation · November 29, 2026
+## Current lab implementation · November 30, 2026
 
-The matched integrity line is the current lab implementation. Its source `p4/matched_integrity/response_only.p4` is generated from `p4/matched_integrity/calibrated_reference.p4` by `scripts/matched_integrity/regenerate.py`: change the generators in `scripts/matched_integrity/`, regenerate, then compile. Its limits and known defects are in `results/matched_add_split_20261129/README.md`. The bullets below that name `p4/response_only.p4` and the guarded SEL-751 profile apply to the earlier fixed-target line (c72, b13).
+The current one-Tofino fixed-profile lab image is `p4/matched_integrity/metadata_candidate.p4` (SHA-256 `7ac58866…`). Generate it from the sealed matched source using `scripts/matched_integrity/build_metadata.py`; its [hardware and SDK record](results/matched_metadata_hardware_20261130/README.md) is indexed by `results/current.json`. It validates the incoming TCP checksum, bounds held ACK/reply expiry, and normalizes protected atomic IPv4 IDs. Its admission covers two captured integrity READ layouts, and it inserts synthetic points. The unchanged production-master and device-indistinguishability claims are **not** established. The preceding `safety_candidate.p4` and older `response_only.p4` are historical evidence. The bullets below naming `p4/response_only.p4` and the guarded SEL-751 profile apply to the earlier fixed-target line (c72, b13).
 
 Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second status history.
 
@@ -23,7 +23,7 @@ Read `PLAN.md` and `HANDOVER.md`. This file holds stable rules, not a second sta
 - Derive CROB status from captured bytes; a delivered TIMEOUT is transport evidence and application failure.
 - Receiver captures do not prove switch-emission boundaries, departure timing or physical-event protection.
 - `Archive/`, old plans, recovered memory and dated reports are historical data, not current authority.
-- Work on main. Preserve Git history. No push or history rewrite without an explicit new instruction.
+- Work on main. Preserve Git history. The user authorized updating Gambit/GitHub with the current one-Tofino code and evidence; do not rewrite history.
 - Use explicit staging paths. Author and committer: akekulip <akekulip@gmail.com>; no co-author trailers.
 - Preserve unrelated work and private agent/runtime state. Do not execute historical cleanup scripts.
 - Follow existing guarded ownership, freeze, point restrictions and independent restoration procedures.

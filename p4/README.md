@@ -1,8 +1,12 @@
 # P4 dataplane
 
-## Current lab implementation · November 29, 2026
+## Current lab implementation · November 30, 2026
 
-The current [matched integrity source](matched_integrity/safety_candidate.p4) runs in two pipelines on one Intel Tofino-1 at the outstation. It recognizes the two tested integrity READ layouts, validates the original TCP checksum before rewriting, preserves genuine point bytes, and bounds held ACKs and replies to about 100 ms. It uses a configured 5 ms ACK-to-first-READ-response gap in the hardware run. SELECT and OPERATE keep native replies and timing. Generate this exact source from the sealed `matched_integrity/response_only.p4` with `../scripts/matched_integrity/build_safety.py`; the output must be named `response_only.p4` when compiling with the pinned SDE profile. The earlier source remains a reproducible historical image.
+The current [matched metadata source](matched_integrity/metadata_candidate.p4), SHA-256 `7ac58866e589418eece08228a47448541f19689b4a4d588731cc74aa41428b5d`, is the one-Tofino image used in the [30 November hardware campaign](../results/matched_metadata_hardware_20261130/README.md). Generate it with `../scripts/matched_integrity/build_metadata.py` from the sealed matched source. It preserves the incoming TCP-checksum check and genuine point bytes, bounds held ACK/reply fallback at 300 ms, and sets DF with IPv4 ID zero on protected atomic relay packets. The master receives responses directly from this one switch at the outstation. The eight full unfiltered PCAPs, SDK reports, compiled image and switch-restoration receipts are in the result record. The image recognizes two captured integrity READ layouts and still inserts synthetic points; production-master acceptance and device-model indistinguishability have not been established.
+
+## Previous safety image · November 29, 2026
+
+The preceding [matched integrity source](matched_integrity/safety_candidate.p4) runs in two pipelines on one Intel Tofino-1 at the outstation. It recognizes the two tested integrity READ layouts, validates the original TCP checksum before rewriting, preserves genuine point bytes, and bounds held ACKs and replies to about 100 ms. It uses a configured 5 ms ACK-to-first-READ-response gap in the hardware run. SELECT and OPERATE keep native replies and timing. Generate this exact source from the sealed `matched_integrity/response_only.p4` with `../scripts/matched_integrity/build_safety.py`; the output must be named `response_only.p4` when compiling with the pinned SDE profile. The earlier source remains a reproducible historical image.
 
 The exact compiler manifest, artifact hashes, SDK fault and workload reports, full hardware captures and limits are in [the hardware record](../results/matched_safety_hardware_20261129/README.md). This is a fixed integrity-READ profile. It does not hide plaintext values or validate the synthetic points on a production master.
 

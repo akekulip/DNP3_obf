@@ -1,8 +1,16 @@
 # DNP3 work plan
 
-## Current lab implementation · November 29, 2026
+## Current evidence and open gates · 30 November 2026
 
-The current [single-Tofino hardware run](results/matched_safety_hardware_20261129/README.md) used the checksum-validated, hold-bounded `safety_candidate.p4`. Each relay completed ten native and ten protected integrity READs and ten SELECT/OPERATE pairs per mode. The paired full captures, SDK fault reports, exact source hash, and scope limits are in that result. The current pointer is [results/current.json](results/current.json). The older `matched_add_split_20261129` result below is historical.
+The [current one-Tofino hardware result](results/matched_metadata_hardware_20261130/README.md) used source `7ac58866…` with incoming TCP-checksum validation, a 300 ms ACK/reply fallback, and protected atomic IPv4 ID zero. Both relays completed 10 native and 10 protected integrity READs with 10 SELECT/OPERATE pairs per mode; all full master/ingress PCAPs and exact SDK/compiler/restoration evidence are committed. This closes those bounded implementation checks for the tested workload. The current source is [metadata_candidate.p4](p4/matched_integrity/metadata_candidate.p4); `results/current.json` is the index.
+
+The objective is device-model indistinguishability under a stated observation model, **not** a single target size. A size/timing-only evaluation needs independent TCP connections and sessions with identical request workloads, held-out testing, and confidence intervals. The current protected captures still differ in request→ACK (7.711 versus 2.782 ms median), command timing, TCP timestamp residues, relay addresses, and plaintext genuine values. The current ADD/SPLIT recipes still insert synthetic points, and independent OpenDNP3 replay exposes them to the application callback. Thus no production-master plug-and-play or full-device-privacy claim follows. [No-synthetic-point qualifier re-encoding](results/representation_master_20261130/README.md) passed 16 offline OpenDNP3 replays, but requires a new compiled P4 reserializer and a configured-master test. PRT still requires a measured feedback transition.
+
+Next engineering gates, in order: (1) choose observer-visible features and collect independent connections for a device-model classification test; (2) compile and SDK-test a minimal live qualifier rewrite without new points, recording resource use before expanding ADD/SPLIT outcomes; (3) test a configured master for database, alarm, and historian side effects; (4) only then evaluate full receiver-safe size and timing behavior on the same one-Tofino bench. Do not characterize the present image as universal; its rewrite admission recognizes two captured integrity layouts. The 300 ms fallback also needs a master-response-timeout check outside the software SDK.
+
+## Previous safety-image plan · 29 November
+
+The preceding [single-Tofino hardware run](results/matched_safety_hardware_20261129/README.md) used the checksum-validated, hold-bounded `safety_candidate.p4`. Each relay completed ten native and ten protected integrity READs and ten SELECT/OPERATE pairs per mode. The paired full captures, SDK fault reports, exact source hash, and scope limits are in that result. The older `matched_add_split_20261129` result below is historical.
 
 Philip's unchanged-endpoint requirement makes added-point compatibility a first-class check. The lab master accepted the synthetic points, but a production master may ignore, expose, log, or reject them. The [receiver compatibility and representation-only probe](docs/POINT_PADDING_COMPATIBILITY_20261129.md) records a no-synthetic-point alternative for one integrity READ; it is offline evidence only.
 
@@ -13,7 +21,7 @@ The [OpenDNP3 replay and observer audit](results/matched_master_replay_20261129/
 | B | Merge origin's `64833ca` into `main` without rewriting history | done; later safety-qualified result pushed to `main` |
 | A | Correct the write-up: scope (sequence 0–4), request → ACK and command timing, TCP sizes, chance level of equal counts | done |
 | C | Commit generators, base source, captures and receipts; independent PCAP audit with fail-closed tests | done |
-| D | Data-plane fixes, model first | generation wrap, tail CRC check, every-sequence admission, matched object layouts, incoming TCP checksum validation, and bounded ACK/reply holds passed the SDK model. The exact safety image ran the normal workload on hardware. Fault injection was SDK-only. TCP timestamp/IP ID normalization and dead-code review remain open. |
+| D | Data-plane fixes, model first | At this 29 Nov checkpoint, generation wrap, tail CRC check, every-sequence admission, matched object layouts, incoming TCP checksum validation, and bounded ACK/reply holds passed the SDK model. The exact safety image ran the normal workload on hardware. Fault injection was SDK-only. The 30 Nov image subsequently normalized protected IPv4 IDs; TCP timestamps and dead-code review remain open. |
 | E | Hardware evaluation able to carry an indistinguishability claim | current fixed-profile hardware run complete; broader READ layouts, unchanged-master compatibility, PRT feedback, and an observer-defined device-identification evaluation remain open |
 
 ## Set aside 2026-11-04: c76, c72 with the READ padding points ONLINE

@@ -28,6 +28,16 @@ Run `python scripts/analysis/representation_padding_probe.py` in a checkout cont
 
 This is an **offline representation experiment**, not an implementation in P4 and not a production-master test. It equalizes link size for this one integrity READ. A DNP3-parsing observer can still distinguish the qualifier choices, point counts, and plaintext values. A size-only observer sees equal 140 B frames in this example. Its overhead is four application bytes plus the link-layer CRC block boundary, or six link bytes, on the SEL-751A.
 
+On 30 November, the [eight-mask receiver replay](../results/representation_master_20261130/README.md)
+tested each relay's captured native READ with every combination of G1V2,
+G10V2, and G30V4 qualifier widths. All 16 READs completed in OpenDNP3 with
+the original point indices and values and zero link/transport errors. No
+synthetic point was delivered. This establishes receiver acceptance only for
+the replayed test stack. Uniformly drawing from all eight masks does not make
+the relay size distributions equal, and the current Tofino image still uses
+synthetic ADD/SPLIT points. The no-synthetic-point rewrite has not been
+compiled or run on hardware.
+
 ## Receiver test required before a plug-and-play claim
 
 Use an unchanged master and unchanged relay configuration. Compare (1) native response, (2) the current synthetic-point ADD/SPLIT response, and (3) the representation-only response. For each, record task outcome, point map before and after, alarms, historian writes, response parsing errors, and whether all genuine values and flags were delivered once. Include an explicit-range READ as well as an integrity READ. A custom parser or Wireshark decoding alone cannot establish production compatibility.
