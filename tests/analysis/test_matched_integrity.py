@@ -159,3 +159,13 @@ def test_a_reply_without_an_admission_row_fails(audit, evidence_copy, tmp_path, 
     source.write_text("\n".join(line for line in text.split("\n") if not line.endswith(row)))
     assert audit(evidence_copy, tmp_path, source)[0] == 1
     assert "matches no matched_slots row" in capsys.readouterr().err
+
+
+def test_review_candidate_regenerates_from_the_sealed_source():
+    import hashlib
+    import build_review_fixes
+    sealed = (ROOT / "p4/matched_integrity/response_only.p4").read_text(encoding="utf-8")
+    candidate = build_review_fixes.apply(sealed, list(build_review_fixes.FIXES))
+    assert list(build_review_fixes.FIXES) == ["generation_wrap", "tail_crc_check", "every_sequence"]
+    assert hashlib.sha256(candidate.encode()).hexdigest() == (
+        "4564476b69d44ad37ed0894d163de35651d002d7062fb4993f248db28ccacd1c")

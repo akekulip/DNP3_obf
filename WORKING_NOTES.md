@@ -12,9 +12,12 @@ Review the same evening (three read-only expert passes; load-bearing claims re-c
 - Phase D (model first, no hardware): `scripts/matched_integrity/build_review_fixes.py` applies named fixes to the
   sealed source. D1 generation_wrap and D4 every_sequence compile (stages unchanged; p1 TCAM 10.07 → 12.15%, SRAM
   5.94 → 4.90%). First D4 attempt failed with "PHV allocation creates an invalid container action" (header byte copied
-  into metadata beside constants); fixed by reading the byte inside the RegisterAction. D2 tail_crc_check compiling.
-  Next: an SDK-model long-session driver (re-encoded fixtures at sequence 5–15 and across the wrap; pair-register
-  readback), then D3 hold budget. D5 request-anchored timing and D8 padding policy need Philip's design choice.
+  into metadata beside constants); fixed by reading the byte inside the RegisterAction. D2 tail_crc_check compiles (p1 TCAM 11.81%).
+  SDK model (scripts/matched_integrity/model/): candidate 4564476b… passes 362/362 on each relay over 20 READs across the
+  sequence and generation wraps, and 154/154 with a corrupted tail forwarded unchanged; the sealed build fails both
+  controls (request dropped at generation 0xffff; corrupted tail re-signed). Evidence: results/matched_review_candidate_20261129/.
+  Pushed at Philip's request once these passed. Next: hold budget, then the design choices that need Philip
+  (request-anchored timing, READ object ranges, padding policy).
 
 Earlier diary preserved byte-exactly at Archive/tracked/root/WORKING_NOTES.md and Git anchor63833e020.
 

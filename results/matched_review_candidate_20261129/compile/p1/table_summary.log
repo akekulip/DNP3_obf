@@ -1,0 +1,314 @@
+Table allocation done 1 time(s), state = INITIAL
+Number of stages in table allocation: 15
+  Number of stages for ingress table allocation: 15
+  Number of stages for egress table allocation: 6
+Critical path length through the table dependency graph: 7
+Invoking table placement without container conflicts because first round of table placement required 15 stages.
+Number of tables allocated: 49
++-------+-----------------+-----------------------------------------------------------+
+| Stage | Min / Max Stage |                        Table Name                         |
++-------+-----------------+-----------------------------------------------------------+
+|   0   |    [ -, - ]     |                  t_Ingress.matched_admit                  |
+|   0   |    [ 0, 5 ]     |                       tbl_tail_calc                       |
+|   0   |    [ 0, 5 ]     |                      tbl_tail_calc_0                      |
+|   0   |    [ 0, 7 ]     |                  x_Egress.matched_slots                   |
+|   1   |    [ 1, 6 ]     |                   t_Ingress.live_layout                   |
+|   1   |    [ 1, 6 ]     |                     tbl_tail_to_wire                      |
+|   1   |    [ 0, 5 ]     |                  tbl_read_matched_choice                  |
+|   1   |    [ 0, 5 ]     |                    tbl_matched_native                     |
+|   1   |    [ 0, 5 ]     |                   tbl_matched_native_0                    |
+|   1   |    [ 0, 7 ]     |                     x_Egress.p1_conn                      |
+|   2   |    [ 2, 7 ]     |                       tbl_tail_bad                        |
+|   2   |    [ -, - ]     |                     tbl_matched_draw                      |
+|   3   |    [ 3, 8 ]     |                  tbl_live_next_sequence                   |
+|   3   |    [ 3, 8 ]     |                   t_Ingress.live_shape                    |
+|   3   |    [ 2, 9 ]     |                     tbl_matched_mark                      |
+|   4   |    [ -, - ]     |                  t_Ingress.live_crc_calc                  |
+|   4   |    [ -, - ]     |                  tbl_live_cont_sequence                   |
+|   4   |   [ 3, 10 ]     |                    tbl_matched_commit                     |
+|   5   |   [ 5, 10 ]     |                    tbl_live_calc_cont                     |
+|   5   |   [ 4, 11 ]     |                  tbl_matched_mark_recipe                  |
+|   6   |   [ 6, 11 ]     |                    tbl_live_write_cont                    |
+|   6   |   [ 5, 11 ]     |                 t_Ingress.live_crc_write                  |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ 0, 5 ]*    |                     t_Ingress.params                      |
+|   6   |    [ 0, 5 ]*    |                 t_Ingress.lifetime_access                 |
+|   6   |    [ 0, 7 ]     |                      t_Ingress.clock                      |
+|   6   |   [ 0, 10 ]     |                   tbl_response_only4852                   |
+|   6   |   [ 0, 11 ]     |                   tbl_response_only4900                   |
+|   7   |    [ 1, 6 ]*    |                   t_Ingress.gen_access                    |
+|   7   |    [ 1, 8 ]     |                     tbl_held_offsets                      |
+|   8   |    [ 2, 7 ]*    |               t_Ingress.child_seen0_access                |
+|   8   |    [ 2, 7 ]*    |                    tbl_read_lgen_diff                     |
+|   9   |    [ 3, 8 ]*    |              t_Ingress.ack_completion_access              |
+|  10   |    [ 4, 9 ]*    |            t_Ingress.commit_generation_access             |
+|  10   |    [ 4, 9 ]*    |                t_Ingress.commit_at_access                 |
+|  11   |   [ 5, 10 ]*    |           t_Ingress.response_completion_access            |
+|  11   |    [ -, - ]     |                      tbl_drop_clone                       |
+|  11   |    [ -, - ]     |                         cond-123                          |
+|  11   |   [ 5, 10 ]*    |                         cond-124                          |
+|  11   |   [ 5, 10 ]*    |                   tbl_response_only4876                   |
+|  11   |   [ 5, 10 ]*    |                      tbl_token_diffs                      |
+|  11   |   [ 5, 11 ]     |                     tbl_drop_foreign                      |
+|  12   |   [ 6, 11 ]*    |                  t_Ingress.held_verdict                   |
+|  12   |   [ 6, 11 ]*    |                  t_Ingress.token_verdict                  |
+|  12   |   [ 6, 11 ]*    |                   t_Ingress.tin_verdict                   |
+|  13   |   [ 4, 11 ]*    | ingresshdr.ip.checksum_encode_update_condition_6_ingress  |
+|  14   |   [ 4, 11 ]*    | ingresshdr.tcp.checksum_encode_update_condition_7_ingress |
++-------+-----------------+-----------------------------------------------------------+
+
+NOTES:  - A '*' next to the min / max stage column indicates the table is placed outside its allowed scope
+
+Table allocation done 2 time(s), state = NOCC_TRY1
+Number of stages in table allocation: 13
+  Number of stages for ingress table allocation: 13
+  Number of stages for egress table allocation: 5
+Critical path length through the table dependency graph: 7
+Invoking table placement without metadata initialization because container conflict-free table placement required 13 stages.
+Number of tables allocated: 49
++-------+-----------------+-----------------------------------------------------------+
+| Stage | Min / Max Stage |                        Table Name                         |
++-------+-----------------+-----------------------------------------------------------+
+|   0   |    [ -, - ]     |                  t_Ingress.matched_admit                  |
+|   0   |    [ 0, 5 ]     |                       tbl_tail_calc                       |
+|   0   |    [ 0, 5 ]     |                      tbl_tail_calc_0                      |
+|   0   |    [ 0, 5 ]     |                  tbl_read_matched_choice                  |
+|   0   |    [ 0, 5 ]     |                    tbl_matched_native                     |
+|   0   |    [ 0, 5 ]     |                   tbl_matched_native_0                    |
+|   0   |    [ 0, 7 ]     |                  x_Egress.matched_slots                   |
+|   0   |    [ 0, 7 ]     |                     x_Egress.p1_conn                      |
+|   1   |    [ 1, 6 ]     |                   t_Ingress.live_layout                   |
+|   1   |    [ 1, 6 ]     |                     tbl_tail_to_wire                      |
+|   1   |    [ -, - ]     |                     tbl_matched_draw                      |
+|   2   |    [ 2, 7 ]     |                       tbl_tail_bad                        |
+|   2   |    [ 2, 9 ]     |                     tbl_matched_mark                      |
+|   3   |    [ 3, 8 ]     |                  tbl_live_next_sequence                   |
+|   3   |    [ 3, 8 ]     |                   t_Ingress.live_shape                    |
+|   3   |   [ 3, 10 ]     |                    tbl_matched_commit                     |
+|   4   |    [ -, - ]     |                  t_Ingress.live_crc_calc                  |
+|   4   |    [ -, - ]     |                  tbl_live_cont_sequence                   |
+|   4   |   [ 4, 11 ]     |                  tbl_matched_mark_recipe                  |
+|   5   |   [ 5, 10 ]     |                    tbl_live_calc_cont                     |
+|   6   |   [ 6, 11 ]     |                    tbl_live_write_cont                    |
+|   6   |   [ 5, 11 ]     |                 t_Ingress.live_crc_write                  |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ -, - ]     |                         cond-121                          |
+|   6   |    [ 0, 5 ]*    |                     t_Ingress.params                      |
+|   6   |    [ 0, 5 ]*    |                 t_Ingress.lifetime_access                 |
+|   6   |    [ 0, 7 ]     |                      t_Ingress.clock                      |
+|   6   |   [ 0, 10 ]     |                   tbl_response_only4852                   |
+|   6   |   [ 0, 11 ]     |                   tbl_response_only4900                   |
+|   7   |    [ 1, 6 ]*    |                   t_Ingress.gen_access                    |
+|   7   |    [ 1, 8 ]     |                     tbl_held_offsets                      |
+|   8   |    [ 2, 7 ]*    |               t_Ingress.child_seen0_access                |
+|   8   |    [ 2, 7 ]*    |                    tbl_read_lgen_diff                     |
+|   9   |    [ 3, 8 ]*    |              t_Ingress.ack_completion_access              |
+|  10   |    [ 4, 9 ]*    |            t_Ingress.commit_generation_access             |
+|  10   |    [ 4, 9 ]*    |                t_Ingress.commit_at_access                 |
+|  11   |   [ 5, 10 ]*    |           t_Ingress.response_completion_access            |
+|  11   |    [ -, - ]     |                      tbl_drop_clone                       |
+|  11   |    [ -, - ]     |                         cond-123                          |
+|  11   |   [ 5, 10 ]*    |                         cond-124                          |
+|  11   |   [ 5, 10 ]*    |                   tbl_response_only4876                   |
+|  11   |   [ 5, 10 ]*    |                      tbl_token_diffs                      |
+|  11   |   [ 5, 11 ]     |                     tbl_drop_foreign                      |
+|  12   |   [ 6, 11 ]*    |                  t_Ingress.held_verdict                   |
+|  12   |   [ 6, 11 ]*    |                  t_Ingress.token_verdict                  |
+|  12   |   [ 6, 11 ]*    |                   t_Ingress.tin_verdict                   |
+|  12   |   [ 4, 11 ]*    | ingresshdr.ip.checksum_encode_update_condition_6_ingress  |
+|  12   |   [ 4, 11 ]*    | ingresshdr.tcp.checksum_encode_update_condition_7_ingress |
++-------+-----------------+-----------------------------------------------------------+
+
+NOTES:  - A '*' next to the min / max stage column indicates the table is placed outside its allowed scope
+
+Table allocation done 3 time(s), state = REDO_PHV1
+Number of stages in table allocation: 14
+  Number of stages for ingress table allocation: 14
+  Number of stages for egress table allocation: 5
+Critical path length through the table dependency graph: 7
+Invoking table placement without container conflicts because previous round of table placement took 14 stages.
+Number of tables allocated: 49
++-------+-----------------+-----------------------------------------------------------+
+| Stage | Min / Max Stage |                        Table Name                         |
++-------+-----------------+-----------------------------------------------------------+
+|   0   |    [ -, - ]     |                  t_Ingress.matched_admit                  |
+|   0   |    [ 0, 5 ]     |                  tbl_read_matched_choice                  |
+|   0   |    [ 0, 5 ]     |                       tbl_tail_calc                       |
+|   0   |    [ 0, 5 ]     |                      tbl_tail_calc_0                      |
+|   0   |    [ 0, 5 ]     |                    tbl_matched_native                     |
+|   0   |    [ 0, 5 ]     |                   tbl_matched_native_0                    |
+|   0   |    [ 0, 7 ]     |                  x_Egress.matched_slots                   |
+|   0   |    [ 0, 7 ]     |                     x_Egress.p1_conn                      |
+|   1   |    [ 1, 6 ]     |                   t_Ingress.live_layout                   |
+|   1   |    [ 1, 6 ]     |                     tbl_tail_to_wire                      |
+|   1   |    [ -, - ]     |                     tbl_matched_draw                      |
+|   2   |    [ 2, 7 ]     |                       tbl_tail_bad                        |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ 0, 5 ]     |                 t_Ingress.lifetime_access                 |
+|   2   |    [ 0, 7 ]     |                      t_Ingress.clock                      |
+|   2   |   [ 0, 10 ]     |                   tbl_response_only4852                   |
+|   2   |   [ 0, 11 ]     |                   tbl_response_only4900                   |
+|   2   |    [ 2, 9 ]     |                     tbl_matched_mark                      |
+|   3   |    [ 0, 5 ]     |                     t_Ingress.params                      |
+|   3   |   [ 3, 10 ]     |                    tbl_matched_commit                     |
+|   4   |    [ 1, 6 ]     |                   t_Ingress.gen_access                    |
+|   4   |    [ 1, 8 ]     |                     tbl_held_offsets                      |
+|   4   |   [ 4, 11 ]     |                  tbl_matched_mark_recipe                  |
+|   5   |    [ 2, 7 ]     |               t_Ingress.child_seen0_access                |
+|   5   |    [ 2, 7 ]     |                    tbl_read_lgen_diff                     |
+|   6   |    [ 3, 8 ]     |              t_Ingress.ack_completion_access              |
+|   7   |    [ 4, 9 ]     |            t_Ingress.commit_generation_access             |
+|   7   |    [ 4, 9 ]     |                t_Ingress.commit_at_access                 |
+|   8   |   [ 5, 10 ]     |           t_Ingress.response_completion_access            |
+|   8   |    [ -, - ]     |                      tbl_drop_clone                       |
+|   8   |    [ -, - ]     |                         cond-123                          |
+|   8   |   [ 5, 10 ]     |                         cond-124                          |
+|   8   |   [ 5, 10 ]     |                   tbl_response_only4876                   |
+|   8   |   [ 5, 10 ]     |                      tbl_token_diffs                      |
+|   8   |   [ 5, 11 ]     |                     tbl_drop_foreign                      |
+|   9   |   [ 6, 11 ]     |                  t_Ingress.held_verdict                   |
+|   9   |   [ 6, 11 ]     |                  t_Ingress.token_verdict                  |
+|   9   |   [ 6, 11 ]     |                   t_Ingress.tin_verdict                   |
+|   9   |    [ 3, 8 ]*    |                  tbl_live_next_sequence                   |
+|  10   |    [ 3, 8 ]*    |                   t_Ingress.live_shape                    |
+|  11   |    [ -, - ]     |                  t_Ingress.live_crc_calc                  |
+|  11   |    [ -, - ]     |                  tbl_live_cont_sequence                   |
+|  12   |   [ 5, 10 ]*    |                    tbl_live_calc_cont                     |
+|  13   |   [ 6, 11 ]*    |                    tbl_live_write_cont                    |
+|  13   |   [ 5, 11 ]*    |                 t_Ingress.live_crc_write                  |
+|  13   |   [ 4, 11 ]*    | ingresshdr.ip.checksum_encode_update_condition_6_ingress  |
+|  13   |   [ 4, 11 ]*    | ingresshdr.tcp.checksum_encode_update_condition_7_ingress |
++-------+-----------------+-----------------------------------------------------------+
+
+NOTES:  - A '*' next to the min / max stage column indicates the table is placed outside its allowed scope
+
+Table allocation done 4 time(s), state = NOCC_TRY2
+Number of stages in table allocation: 12
+  Number of stages for ingress table allocation: 12
+  Number of stages for egress table allocation: 5
+Critical path length through the table dependency graph: 7
+Invoking table placement without metadata initialization because container second conflict-free table placement required 12 stages.
+Number of tables allocated: 49
++-------+-----------------+-----------------------------------------------------------+
+| Stage | Min / Max Stage |                        Table Name                         |
++-------+-----------------+-----------------------------------------------------------+
+|   0   |    [ -, - ]     |                  t_Ingress.matched_admit                  |
+|   0   |    [ 0, 5 ]     |                  tbl_read_matched_choice                  |
+|   0   |    [ 0, 5 ]     |                       tbl_tail_calc                       |
+|   0   |    [ 0, 5 ]     |                      tbl_tail_calc_0                      |
+|   0   |    [ 0, 5 ]     |                    tbl_matched_native                     |
+|   0   |    [ 0, 5 ]     |                   tbl_matched_native_0                    |
+|   0   |    [ 0, 7 ]     |                  x_Egress.matched_slots                   |
+|   0   |    [ 0, 7 ]     |                     x_Egress.p1_conn                      |
+|   1   |    [ 1, 6 ]     |                   t_Ingress.live_layout                   |
+|   1   |    [ 1, 6 ]     |                     tbl_tail_to_wire                      |
+|   1   |    [ -, - ]     |                     tbl_matched_draw                      |
+|   2   |    [ 2, 7 ]     |                       tbl_tail_bad                        |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ 0, 5 ]     |                     t_Ingress.params                      |
+|   2   |    [ 0, 5 ]     |                 t_Ingress.lifetime_access                 |
+|   2   |    [ 0, 7 ]     |                      t_Ingress.clock                      |
+|   2   |   [ 0, 10 ]     |                   tbl_response_only4852                   |
+|   2   |   [ 0, 11 ]     |                   tbl_response_only4900                   |
+|   2   |    [ 2, 9 ]     |                     tbl_matched_mark                      |
+|   3   |    [ 1, 6 ]     |                   t_Ingress.gen_access                    |
+|   3   |    [ 1, 8 ]     |                     tbl_held_offsets                      |
+|   3   |   [ 3, 10 ]     |                    tbl_matched_commit                     |
+|   4   |    [ 2, 7 ]     |               t_Ingress.child_seen0_access                |
+|   4   |    [ 2, 7 ]     |                    tbl_read_lgen_diff                     |
+|   4   |   [ 4, 11 ]     |                  tbl_matched_mark_recipe                  |
+|   5   |    [ 3, 8 ]     |              t_Ingress.ack_completion_access              |
+|   6   |    [ 4, 9 ]     |            t_Ingress.commit_generation_access             |
+|   6   |    [ 4, 9 ]     |                t_Ingress.commit_at_access                 |
+|   7   |   [ 5, 10 ]     |           t_Ingress.response_completion_access            |
+|   7   |    [ -, - ]     |                      tbl_drop_clone                       |
+|   7   |    [ -, - ]     |                         cond-123                          |
+|   7   |   [ 5, 10 ]     |                         cond-124                          |
+|   7   |   [ 5, 10 ]     |                   tbl_response_only4876                   |
+|   7   |   [ 5, 10 ]     |                      tbl_token_diffs                      |
+|   7   |   [ 5, 11 ]     |                     tbl_drop_foreign                      |
+|   8   |   [ 6, 11 ]     |                  t_Ingress.held_verdict                   |
+|   8   |   [ 6, 11 ]     |                  t_Ingress.token_verdict                  |
+|   8   |   [ 6, 11 ]     |                   t_Ingress.tin_verdict                   |
+|   8   |    [ 3, 8 ]     |                  tbl_live_next_sequence                   |
+|   8   |    [ 3, 8 ]     |                   t_Ingress.live_shape                    |
+|   9   |    [ -, - ]     |                  t_Ingress.live_crc_calc                  |
+|   9   |    [ -, - ]     |                  tbl_live_cont_sequence                   |
+|  10   |   [ 5, 10 ]     |                    tbl_live_calc_cont                     |
+|  11   |   [ 6, 11 ]     |                    tbl_live_write_cont                    |
+|  11   |   [ 5, 11 ]     |                 t_Ingress.live_crc_write                  |
+|  11   |   [ 4, 11 ]     | ingresshdr.ip.checksum_encode_update_condition_6_ingress  |
+|  11   |   [ 4, 11 ]     | ingresshdr.tcp.checksum_encode_update_condition_7_ingress |
++-------+-----------------+-----------------------------------------------------------+
+
+NOTES:  - A '*' next to the min / max stage column indicates the table is placed outside its allowed scope
+
+Table allocation done 5 time(s), state = REDO_PHV2
+Number of stages in table allocation: 12
+  Number of stages for ingress table allocation: 12
+  Number of stages for egress table allocation: 5
+Critical path length through the table dependency graph: 7
+Number of tables allocated: 49
++-------+-----------------+-----------------------------------------------------------+
+| Stage | Min / Max Stage |                        Table Name                         |
++-------+-----------------+-----------------------------------------------------------+
+|   0   |    [ -, - ]     |                  t_Ingress.matched_admit                  |
+|   0   |    [ 0, 5 ]     |                       tbl_tail_calc                       |
+|   0   |    [ 0, 5 ]     |                      tbl_tail_calc_0                      |
+|   0   |    [ 0, 5 ]     |                  tbl_read_matched_choice                  |
+|   0   |    [ 0, 5 ]     |                    tbl_matched_native                     |
+|   0   |    [ 0, 5 ]     |                   tbl_matched_native_0                    |
+|   0   |    [ 0, 7 ]     |                  x_Egress.matched_slots                   |
+|   0   |    [ 0, 7 ]     |                     x_Egress.p1_conn                      |
+|   1   |    [ 1, 6 ]     |                   t_Ingress.live_layout                   |
+|   1   |    [ 1, 6 ]     |                     tbl_tail_to_wire                      |
+|   1   |    [ -, - ]     |                     tbl_matched_draw                      |
+|   2   |    [ 2, 7 ]     |                       tbl_tail_bad                        |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ -, - ]     |                         cond-121                          |
+|   2   |    [ 0, 5 ]     |                     t_Ingress.params                      |
+|   2   |    [ 0, 5 ]     |                 t_Ingress.lifetime_access                 |
+|   2   |    [ 0, 7 ]     |                      t_Ingress.clock                      |
+|   2   |   [ 0, 10 ]     |                   tbl_response_only4852                   |
+|   2   |   [ 0, 11 ]     |                   tbl_response_only4900                   |
+|   2   |    [ 2, 9 ]     |                     tbl_matched_mark                      |
+|   3   |    [ 1, 6 ]     |                   t_Ingress.gen_access                    |
+|   3   |    [ 1, 8 ]     |                     tbl_held_offsets                      |
+|   3   |   [ 3, 10 ]     |                    tbl_matched_commit                     |
+|   4   |    [ 2, 7 ]     |               t_Ingress.child_seen0_access                |
+|   4   |    [ 2, 7 ]     |                    tbl_read_lgen_diff                     |
+|   4   |   [ 4, 11 ]     |                  tbl_matched_mark_recipe                  |
+|   5   |    [ 3, 8 ]     |              t_Ingress.ack_completion_access              |
+|   6   |    [ 4, 9 ]     |            t_Ingress.commit_generation_access             |
+|   6   |    [ 4, 9 ]     |                t_Ingress.commit_at_access                 |
+|   7   |   [ 5, 10 ]     |           t_Ingress.response_completion_access            |
+|   7   |    [ -, - ]     |                      tbl_drop_clone                       |
+|   7   |    [ -, - ]     |                         cond-123                          |
+|   7   |   [ 5, 10 ]     |                         cond-124                          |
+|   7   |   [ 5, 10 ]     |                   tbl_response_only4876                   |
+|   7   |   [ 5, 10 ]     |                      tbl_token_diffs                      |
+|   7   |   [ 5, 11 ]     |                     tbl_drop_foreign                      |
+|   8   |   [ 6, 11 ]     |                  t_Ingress.held_verdict                   |
+|   8   |   [ 6, 11 ]     |                  t_Ingress.token_verdict                  |
+|   8   |   [ 6, 11 ]     |                   t_Ingress.tin_verdict                   |
+|   8   |    [ 3, 8 ]     |                  tbl_live_next_sequence                   |
+|   8   |    [ 3, 8 ]     |                   t_Ingress.live_shape                    |
+|   9   |    [ -, - ]     |                  t_Ingress.live_crc_calc                  |
+|   9   |    [ -, - ]     |                  tbl_live_cont_sequence                   |
+|  10   |   [ 5, 10 ]     |                    tbl_live_calc_cont                     |
+|  11   |   [ 6, 11 ]     |                    tbl_live_write_cont                    |
+|  11   |   [ 5, 11 ]     |                 t_Ingress.live_crc_write                  |
+|  11   |   [ 4, 11 ]     | ingresshdr.ip.checksum_encode_update_condition_6_ingress  |
+|  11   |   [ 4, 11 ]     | ingresshdr.tcp.checksum_encode_update_condition_7_ingress |
++-------+-----------------+-----------------------------------------------------------+
+
+NOTES:  - A '*' next to the min / max stage column indicates the table is placed outside its allowed scope
+
