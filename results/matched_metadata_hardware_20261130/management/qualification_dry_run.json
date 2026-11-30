@@ -1,0 +1,110 @@
+{
+  "qualified": true,
+  "hardware": false,
+  "image": {
+    "source_sha256": "7ac58866e589418eece08228a47448541f19689b4a4d588731cc74aa41428b5d",
+    "base_source_sha256": "519a6d580daecded9f74227de0888a820c73115c7b5ffe6ee6f4df433b3782bf",
+    "metadata_variant": true,
+    "hold_ns": 300000000,
+    "manifest_sha256": "70f1669413e6cfed3539a9df26e23264a7d5b611ff48ad71d1eb4462d92eb133",
+    "inputs_sha256": "e3e56da76c94bb3119e682b201f9ea38013ec43cfd61aeea785e21c381267cc4",
+    "decision_register": "p1.x_Egress.matched_decisions",
+    "pins": {
+      "bfrt.json": "a757d5a995a1f9fc3c57d5b1f1e50cbaa5b88f5b456f807ad5ad5814279a46b1",
+      "manifest.json": "59d7099cd48cd2d706dc5bc5d8ce0d37f1c4fdd65ba5106f5b1491fb5344d645",
+      "p0/context.json": "63901900789ff37470149919cae03e2e371121ca2da7aeeae7f16aab07b5ea95",
+      "p0/response_only.bfa": "400814f776a983c9a709c571b74ca9409280a22516b144cafdffb2392516cc34",
+      "p0/tofino.bin": "24267ff9cf215b983e4b06b6b7e6e5c2d309aaa4127927df9ccf963367e806f2",
+      "p1/context.json": "da1c9c0f1be37da033db4c337dbf3d86ce09038b45096c492d23e2b3207ee1f1",
+      "p1/response_only.bfa": "07b79f2a75df0db467dd92d4bd2bf88cf8c9b45c197ffbd65dcbf33b0cc0f296",
+      "p1/tofino.bin": "48fa3d6be3826721095a967ed88edf3c597dae0f9fbbd846b0e658b40e888950",
+      "response_only.conf": "d90b9028910a9f8d19ca7d297b3f785e0f5edcb4cb7df4e949a247e33fcad38e",
+      "response_only.p4pp": "0ac1f638c5e9f5bcf72e63880adccaf3a72a3a88774bf3a8f51fda6a0132f392"
+    },
+    "stages": {
+      "p0": {
+        "egress": 12,
+        "ingress": 10
+      },
+      "p1": {
+        "egress": 5,
+        "ingress": 12
+      }
+    },
+    "evidence": [
+      {
+        "relay": "sel751",
+        "mode": "off",
+        "report": "results/matched_metadata_candidate_20261129/final_off751/long_session_report.json",
+        "sha256": "0650bcd91180705f5f4318015ddf873e755b7b40edddc1b42b6d263062a55607"
+      },
+      {
+        "relay": "sel787",
+        "mode": "off",
+        "report": "results/matched_metadata_candidate_20261129/final_off787/long_session_report.json",
+        "sha256": "adca1fc22201c801972bdb18360d433f527790d4c192ac682bce6afd982a193e"
+      },
+      {
+        "relay": "sel751",
+        "mode": "both",
+        "report": "results/matched_metadata_candidate_20261129/final_both751/long_session_report.json",
+        "sha256": "1af9537da3deadb8316bf860903472700519720807631c5273368a9f8cb33310"
+      },
+      {
+        "relay": "sel787",
+        "mode": "both",
+        "report": "results/matched_metadata_candidate_20261129/final_both787/long_session_report.json",
+        "sha256": "9e05973dc0968fb209c074f746055b8d333adf4cb7321b7ccda02cddafb2bc9c"
+      }
+    ],
+    "safety_evidence": [
+      {
+        "relay": "sel751",
+        "report": "results/matched_metadata_candidate_20261129/final_fault751/long_session_report.json",
+        "ack_age_ns": 302499840,
+        "response_age_ns": 303749632,
+        "sha256": "218dde813e5a540e70e4bd45cb48823ee2cb3653046bfdbeb19900d502a4734c"
+      },
+      {
+        "relay": "sel787",
+        "report": "results/matched_metadata_candidate_20261129/final_fault787/long_session_report.json",
+        "ack_age_ns": 308749824,
+        "response_age_ns": 302499840,
+        "sha256": "1a6c4ba16d3bf9b4b1c44bcb20f07cb3e73561be0312c2f1ed74feb8476d52bf"
+      }
+    ],
+    "mirror_disabled_control": {
+      "relay": "sel751",
+      "mode": "both",
+      "report": "results/matched_metadata_candidate_20261129/final_nomirror751/long_session_report.json",
+      "sha256": "e8624db19f0ac9ff2abba7941545656e8110e0ae79e5d4a2394fcc89128b3f15"
+    }
+  },
+  "installer_sha256": {
+    "modes_installer.py": "25b01b791604178328306b2d6ede00c3a30095738fe40fa8c28f96c0120bd67c",
+    "matched_installer.py": "3c682e5ed8a30c8013d062bea1c9e832e5ee87343a377bddcba4eed4003d4bbc"
+  },
+  "arms": [
+    {
+      "relay": "sel751",
+      "mode": "off",
+      "master_port": 60103
+    },
+    {
+      "relay": "sel787",
+      "mode": "off",
+      "master_port": 60104
+    },
+    {
+      "relay": "sel751",
+      "mode": "both",
+      "master_port": 60105
+    },
+    {
+      "relay": "sel787",
+      "mode": "both",
+      "master_port": 60106
+    }
+  ],
+  "apply_argv": "env DEFENSE4_HW_AUTHORIZED=1 /usr/bin/python3 -B /home/philip/Projects/DNP3/scripts/matched_integrity/bench/protected_run.py --build results/matched_metadata_candidate_20261129/final_sel751_long/pkg --model-evidence results/matched_metadata_candidate_20261129/final_off751/long_session_report.json results/matched_metadata_candidate_20261129/final_off787/long_session_report.json results/matched_metadata_candidate_20261129/final_both751/long_session_report.json results/matched_metadata_candidate_20261129/final_both787/long_session_report.json --mirror-control results/matched_metadata_candidate_20261129/final_nomirror751/long_session_report.json --safety-evidence results/matched_metadata_candidate_20261129/final_fault751/long_session_report.json results/matched_metadata_candidate_20261129/final_fault787/long_session_report.json --output results/matched_metadata_hardware_20261130 --apply"
+}

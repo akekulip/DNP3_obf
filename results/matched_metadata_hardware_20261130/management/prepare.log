@@ -1,0 +1,65 @@
+ip -j route get 192.168.10.7
+[{"dst":"192.168.10.7","dev":"enp59s0f0np0","prefsrc":"192.168.10.1","flags":[],"uid":1001,"cache":[]}]
+
+Exit 0
+ip -j route get 192.168.10.8
+[{"dst":"192.168.10.8","dev":"enp59s0f0np0","prefsrc":"192.168.10.1","flags":[],"uid":1001,"cache":[]}]
+
+Exit 0
+ip -j address show dev enp59s0f1np1
+[{"ifindex":5,"ifname":"enp59s0f1np1","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"mq","operstate":"UP","group":"default","txqlen":1000,"link_type":"ether","address":"3c:fd:fe:cc:5d:c1","broadcast":"ff:ff:ff:ff:ff:ff","addr_info":[]}]
+
+Exit 0
+mktemp -d /tmp/matched_witness_switch.XXXXXXXX
+/tmp/matched_witness_switch.RKQH32fn
+
+Exit 0
+mkdir /tmp/matched_witness_switch.RKQH32fn/scripts
+
+Exit 0
+sha256sum /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/mixed_hardware_installer.py /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/modes_installer.py /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/matched_installer.py /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/bringup_teardown.py
+34ed0a45f814ae6ad3419913d2e46e5433b2ad6cf1b7bc9bfee92a88266e21aa  /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/mixed_hardware_installer.py
+25b01b791604178328306b2d6ede00c3a30095738fe40fa8c28f96c0120bd67c  /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/modes_installer.py
+3c682e5ed8a30c8013d062bea1c9e832e5ee87343a377bddcba4eed4003d4bbc  /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/matched_installer.py
+40f4afcb06486a9a8f137b8af6a91de223e9d6a43fe68267e78322d76c2b4894  /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/bringup_teardown.py
+
+Exit 0
+python3 /tmp/matched_witness_switch.RKQH32fn/scripts/hardware/make_conf.py /tmp/matched_witness_switch.RKQH32fn/switch_167/out --remote-dir /tmp/matched_witness_switch.RKQH32fn/switch_167/out --pcie 0000:04:00.0 -o /tmp/matched_witness_switch.RKQH32fn/response_167.conf
+PCIe prefix from the 2026-09-17 conf that loaded: 0000:04:00.0 | operator says: 0000:04:00.0
+operator check on the switch:  cat /sys/bus/pci/devices/0000:04:00.0/vendor   # must print 0x1d1c (Barefoot)
+PCI vendor at 0000:04:00.0 is 0x1d1c: OK
+program response_only | scopes {'p0': [0], 'p1': [1]}
+  sha256 a757d5a995a1f9fc3c57d5b1f1e50cbaa5b88f5b456f807ad5ad5814279a46b1  bfrt.json
+  sha256 63901900789ff37470149919cae03e2e371121ca2da7aeeae7f16aab07b5ea95  p0/context.json
+  sha256 24267ff9cf215b983e4b06b6b7e6e5c2d309aaa4127927df9ccf963367e806f2  p0/tofino.bin
+  sha256 da1c9c0f1be37da033db4c337dbf3d86ce09038b45096c492d23e2b3207ee1f1  p1/context.json
+  sha256 48fa3d6be3826721095a967ed88edf3c597dae0f9fbbd846b0e658b40e888950  p1/tofino.bin
+  sha256 07b79f2a75df0db467dd92d4bd2bf88cf8c9b45c197ffbd65dcbf33b0cc0f296  p1/response_only.bfa   (read by the mirror guard at load; --expect p1/response_only.bfa=<sha> is required)
+wrote /tmp/matched_witness_switch.RKQH32fn/response_167.conf (copy ALL of out/ to /tmp/matched_witness_switch.RKQH32fn/switch_167/out first, including p1/*.bfa; the paths above must exist there)
+
+Exit 0
+sha256sum /tmp/matched_witness_switch.RKQH32fn/switch_167/out/bfrt.json /tmp/matched_witness_switch.RKQH32fn/switch_167/out/manifest.json /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/context.json /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/response_only.bfa /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/tofino.bin /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/context.json /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/response_only.bfa /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/tofino.bin /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.conf /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.p4pp /tmp/matched_witness_switch.RKQH32fn/switch_167/out/profile/response_only.p4 /tmp/matched_witness_switch.RKQH32fn/switch_167/out/profile/compile_local/manifest.json /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.inputs.json
+a757d5a995a1f9fc3c57d5b1f1e50cbaa5b88f5b456f807ad5ad5814279a46b1  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/bfrt.json
+59d7099cd48cd2d706dc5bc5d8ce0d37f1c4fdd65ba5106f5b1491fb5344d645  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/manifest.json
+63901900789ff37470149919cae03e2e371121ca2da7aeeae7f16aab07b5ea95  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/context.json
+400814f776a983c9a709c571b74ca9409280a22516b144cafdffb2392516cc34  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/response_only.bfa
+24267ff9cf215b983e4b06b6b7e6e5c2d309aaa4127927df9ccf963367e806f2  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p0/tofino.bin
+da1c9c0f1be37da033db4c337dbf3d86ce09038b45096c492d23e2b3207ee1f1  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/context.json
+07b79f2a75df0db467dd92d4bd2bf88cf8c9b45c197ffbd65dcbf33b0cc0f296  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/response_only.bfa
+48fa3d6be3826721095a967ed88edf3c597dae0f9fbbd846b0e658b40e888950  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/p1/tofino.bin
+d90b9028910a9f8d19ca7d297b3f785e0f5edcb4cb7df4e949a247e33fcad38e  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.conf
+0ac1f638c5e9f5bcf72e63880adccaf3a72a3a88774bf3a8f51fda6a0132f392  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.p4pp
+7ac58866e589418eece08228a47448541f19689b4a4d588731cc74aa41428b5d  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/profile/response_only.p4
+70f1669413e6cfed3539a9df26e23264a7d5b611ff48ad71d1eb4462d92eb133  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/profile/compile_local/manifest.json
+e3e56da76c94bb3119e682b201f9ea38013ec43cfd61aeea785e21c381267cc4  /tmp/matched_witness_switch.RKQH32fn/switch_167/out/response_only.inputs.json
+
+Exit 0
+python3 /home/decps/Philip_repo/dnp3-defense4/response_only_composite/aux/live_snapshot.py case4_response_path /tmp/matched_witness_switch.RKQH32fn/production_before.json
+Subscribe attempt #1
+Subscribe response received 0
+Binding with p4_name case4_response_path
+Binding with p4_name case4_response_path successful!!
+Received case4_response_path on GetForwarding on client 110, device 0
+tables: 403 -> /tmp/matched_witness_switch.RKQH32fn/production_before.json
+
+Exit 0

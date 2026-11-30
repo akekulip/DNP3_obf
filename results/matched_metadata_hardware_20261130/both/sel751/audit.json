@@ -1,0 +1,1875 @@
+{
+  "schema": "matched-integrity-witness-v1",
+  "relay": "sel751",
+  "mode": "both",
+  "master_port": 60105,
+  "capture_sha256": {
+    "master": "32a1fc9a37afc138013a30416e2381c66d4d8b33c01afae86b4669535d7df4d0",
+    "witness": "327e4eeba57abf011eeaf839df2df29e06d9b7479fed6aa51c8eaa019fd197b5"
+  },
+  "capture_packet_counts": {
+    "master": 126,
+    "witness": 72
+  },
+  "read_count": 10,
+  "action_counts": {
+    "ADD": 5,
+    "SPLIT": 5
+  },
+  "application_sequence_wraps": 1,
+  "read_timing_ms": {
+    "req_to_ack_ms": {
+      "min": 6.861,
+      "median": 7.711,
+      "max": 28.229
+    },
+    "ack_to_first_ms": {
+      "min": 5.001,
+      "median": 5.015,
+      "max": 5.022
+    },
+    "req_to_complete_ms": {
+      "min": 11.88,
+      "median": 12.725,
+      "max": 33.251
+    }
+  },
+  "command_timing_ms": {
+    "SELECT": {
+      "req_to_ack_ms": {
+        "min": 0.407,
+        "median": 0.499,
+        "max": 1.473
+      },
+      "ack_to_first_ms": {
+        "min": 1.711,
+        "median": 4.169,
+        "max": 9.172
+      },
+      "req_to_complete_ms": {
+        "min": 2.158,
+        "median": 5.042,
+        "max": 9.918
+      }
+    },
+    "OPERATE": {
+      "req_to_ack_ms": {
+        "min": 0.497,
+        "median": 0.558,
+        "max": 1.375
+      },
+      "ack_to_first_ms": {
+        "min": 3.509,
+        "median": 4.321,
+        "max": 6.981
+      },
+      "req_to_complete_ms": {
+        "min": 4.056,
+        "median": 4.881,
+        "max": 7.538
+      }
+    }
+  },
+  "transactions": [
+    {
+      "function": "READ",
+      "app_control": 192,
+      "app_sequence": 0,
+      "request_packet": 6,
+      "ack_packet": 7,
+      "reply_packets": [
+        8
+      ],
+      "witness_ack_packet": 3,
+      "witness_reply_packets": [
+        4
+      ],
+      "tcp_payload_bytes": [
+        167
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 28.229,
+      "ack_to_first_ms": 5.022,
+      "req_to_complete_ms": 33.251,
+      "action": "ADD",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 138,
+      "application_fragment_bytes": [
+        138
+      ],
+      "link_bytes": [
+        167
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          22
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          1,
+          1024,
+          1024
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 1024,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 193,
+      "app_sequence": 1,
+      "request_packet": 10,
+      "ack_packet": 11,
+      "reply_packets": [
+        12
+      ],
+      "witness_ack_packet": 5,
+      "witness_reply_packets": [
+        6
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 1.473,
+      "ack_to_first_ms": 5.111,
+      "req_to_complete_ms": 6.584,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 194,
+      "app_sequence": 2,
+      "request_packet": 13,
+      "ack_packet": 14,
+      "reply_packets": [
+        15
+      ],
+      "witness_ack_packet": 7,
+      "witness_reply_packets": [
+        8
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.497,
+      "ack_to_first_ms": 4.061,
+      "req_to_complete_ms": 4.558,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 195,
+      "app_sequence": 3,
+      "request_packet": 17,
+      "ack_packet": 18,
+      "reply_packets": [
+        19
+      ],
+      "witness_ack_packet": 9,
+      "witness_reply_packets": [
+        10
+      ],
+      "tcp_payload_bytes": [
+        174
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 7.889,
+      "ack_to_first_ms": 5.017,
+      "req_to_complete_ms": 12.906,
+      "action": "SPLIT",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 134,
+      "application_fragment_bytes": [
+        127,
+        7
+      ],
+      "link_bytes": [
+        154,
+        20
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          0,
+          22,
+          22
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 196,
+      "app_sequence": 4,
+      "request_packet": 21,
+      "ack_packet": 22,
+      "reply_packets": [
+        23
+      ],
+      "witness_ack_packet": 11,
+      "witness_reply_packets": [
+        12
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.407,
+      "ack_to_first_ms": 6.319,
+      "req_to_complete_ms": 6.726,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 197,
+      "app_sequence": 5,
+      "request_packet": 24,
+      "ack_packet": 25,
+      "reply_packets": [
+        26
+      ],
+      "witness_ack_packet": 13,
+      "witness_reply_packets": [
+        14
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.502,
+      "ack_to_first_ms": 4.199,
+      "req_to_complete_ms": 4.701,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 198,
+      "app_sequence": 6,
+      "request_packet": 29,
+      "ack_packet": 30,
+      "reply_packets": [
+        31
+      ],
+      "witness_ack_packet": 16,
+      "witness_reply_packets": [
+        17
+      ],
+      "tcp_payload_bytes": [
+        174
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 6.877,
+      "ack_to_first_ms": 5.013,
+      "req_to_complete_ms": 11.89,
+      "action": "SPLIT",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 134,
+      "application_fragment_bytes": [
+        127,
+        7
+      ],
+      "link_bytes": [
+        154,
+        20
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          0,
+          22,
+          22
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 199,
+      "app_sequence": 7,
+      "request_packet": 33,
+      "ack_packet": 34,
+      "reply_packets": [
+        35
+      ],
+      "witness_ack_packet": 18,
+      "witness_reply_packets": [
+        19
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.441,
+      "ack_to_first_ms": 3.305,
+      "req_to_complete_ms": 3.746,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 200,
+      "app_sequence": 8,
+      "request_packet": 36,
+      "ack_packet": 37,
+      "reply_packets": [
+        38
+      ],
+      "witness_ack_packet": 20,
+      "witness_reply_packets": [
+        21
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.511,
+      "ack_to_first_ms": 4.198,
+      "req_to_complete_ms": 4.709,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 201,
+      "app_sequence": 9,
+      "request_packet": 42,
+      "ack_packet": 43,
+      "reply_packets": [
+        44
+      ],
+      "witness_ack_packet": 24,
+      "witness_reply_packets": [
+        25
+      ],
+      "tcp_payload_bytes": [
+        167
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 6.861,
+      "ack_to_first_ms": 5.019,
+      "req_to_complete_ms": 11.88,
+      "action": "ADD",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 138,
+      "application_fragment_bytes": [
+        138
+      ],
+      "link_bytes": [
+        167
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          22
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          1,
+          1024,
+          1024
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 1024,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 202,
+      "app_sequence": 10,
+      "request_packet": 46,
+      "ack_packet": 47,
+      "reply_packets": [
+        48
+      ],
+      "witness_ack_packet": 26,
+      "witness_reply_packets": [
+        27
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.444,
+      "ack_to_first_ms": 2.239,
+      "req_to_complete_ms": 2.683,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 203,
+      "app_sequence": 11,
+      "request_packet": 49,
+      "ack_packet": 50,
+      "reply_packets": [
+        51
+      ],
+      "witness_ack_packet": 28,
+      "witness_reply_packets": [
+        29
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.827,
+      "ack_to_first_ms": 5.104,
+      "req_to_complete_ms": 5.931,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 204,
+      "app_sequence": 12,
+      "request_packet": 53,
+      "ack_packet": 54,
+      "reply_packets": [
+        55
+      ],
+      "witness_ack_packet": 30,
+      "witness_reply_packets": [
+        31
+      ],
+      "tcp_payload_bytes": [
+        167
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 7.533,
+      "ack_to_first_ms": 5.011,
+      "req_to_complete_ms": 12.544,
+      "action": "ADD",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 138,
+      "application_fragment_bytes": [
+        138
+      ],
+      "link_bytes": [
+        167
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          22
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          1,
+          1024,
+          1024
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 1024,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 205,
+      "app_sequence": 13,
+      "request_packet": 57,
+      "ack_packet": 58,
+      "reply_packets": [
+        59
+      ],
+      "witness_ack_packet": 32,
+      "witness_reply_packets": [
+        33
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.447,
+      "ack_to_first_ms": 1.711,
+      "req_to_complete_ms": 2.158,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 206,
+      "app_sequence": 14,
+      "request_packet": 60,
+      "ack_packet": 61,
+      "reply_packets": [
+        62
+      ],
+      "witness_ack_packet": 34,
+      "witness_reply_packets": [
+        35
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 1.375,
+      "ack_to_first_ms": 4.702,
+      "req_to_complete_ms": 6.077,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 207,
+      "app_sequence": 15,
+      "request_packet": 64,
+      "ack_packet": 65,
+      "reply_packets": [
+        66
+      ],
+      "witness_ack_packet": 36,
+      "witness_reply_packets": [
+        37
+      ],
+      "tcp_payload_bytes": [
+        174
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 8.014,
+      "ack_to_first_ms": 5.022,
+      "req_to_complete_ms": 13.036,
+      "action": "SPLIT",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 134,
+      "application_fragment_bytes": [
+        127,
+        7
+      ],
+      "link_bytes": [
+        154,
+        20
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          0,
+          22,
+          22
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 192,
+      "app_sequence": 0,
+      "request_packet": 68,
+      "ack_packet": 69,
+      "reply_packets": [
+        70
+      ],
+      "witness_ack_packet": 38,
+      "witness_reply_packets": [
+        39
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.556,
+      "ack_to_first_ms": 5.921,
+      "req_to_complete_ms": 6.477,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 193,
+      "app_sequence": 1,
+      "request_packet": 71,
+      "ack_packet": 72,
+      "reply_packets": [
+        73
+      ],
+      "witness_ack_packet": 40,
+      "witness_reply_packets": [
+        41
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 1.217,
+      "ack_to_first_ms": 4.653,
+      "req_to_complete_ms": 5.87,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 194,
+      "app_sequence": 2,
+      "request_packet": 75,
+      "ack_packet": 76,
+      "reply_packets": [
+        77
+      ],
+      "witness_ack_packet": 42,
+      "witness_reply_packets": [
+        43
+      ],
+      "tcp_payload_bytes": [
+        167
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 8.057,
+      "ack_to_first_ms": 5.011,
+      "req_to_complete_ms": 13.068,
+      "action": "ADD",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 138,
+      "application_fragment_bytes": [
+        138
+      ],
+      "link_bytes": [
+        167
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          22
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          1,
+          1024,
+          1024
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 1024,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 195,
+      "app_sequence": 3,
+      "request_packet": 79,
+      "ack_packet": 80,
+      "reply_packets": [
+        81
+      ],
+      "witness_ack_packet": 44,
+      "witness_reply_packets": [
+        45
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.746,
+      "ack_to_first_ms": 9.172,
+      "req_to_complete_ms": 9.918,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 196,
+      "app_sequence": 4,
+      "request_packet": 82,
+      "ack_packet": 83,
+      "reply_packets": [
+        84
+      ],
+      "witness_ack_packet": 46,
+      "witness_reply_packets": [
+        47
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.557,
+      "ack_to_first_ms": 6.981,
+      "req_to_complete_ms": 7.538,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 197,
+      "app_sequence": 5,
+      "request_packet": 87,
+      "ack_packet": 88,
+      "reply_packets": [
+        89
+      ],
+      "witness_ack_packet": 49,
+      "witness_reply_packets": [
+        50
+      ],
+      "tcp_payload_bytes": [
+        174
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 8.351,
+      "ack_to_first_ms": 5.001,
+      "req_to_complete_ms": 13.352,
+      "action": "SPLIT",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 134,
+      "application_fragment_bytes": [
+        127,
+        7
+      ],
+      "link_bytes": [
+        154,
+        20
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          0,
+          22,
+          22
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 198,
+      "app_sequence": 6,
+      "request_packet": 91,
+      "ack_packet": 92,
+      "reply_packets": [
+        93
+      ],
+      "witness_ack_packet": 51,
+      "witness_reply_packets": [
+        52
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 1.304,
+      "ack_to_first_ms": 5.033,
+      "req_to_complete_ms": 6.337,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 199,
+      "app_sequence": 7,
+      "request_packet": 94,
+      "ack_packet": 95,
+      "reply_packets": [
+        96
+      ],
+      "witness_ack_packet": 53,
+      "witness_reply_packets": [
+        54
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.56,
+      "ack_to_first_ms": 4.331,
+      "req_to_complete_ms": 4.891,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 200,
+      "app_sequence": 8,
+      "request_packet": 98,
+      "ack_packet": 99,
+      "reply_packets": [
+        100
+      ],
+      "witness_ack_packet": 55,
+      "witness_reply_packets": [
+        56
+      ],
+      "tcp_payload_bytes": [
+        167
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 7.131,
+      "ack_to_first_ms": 5.017,
+      "req_to_complete_ms": 12.148,
+      "action": "ADD",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 138,
+      "application_fragment_bytes": [
+        138
+      ],
+      "link_bytes": [
+        167
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          22
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          1,
+          1024,
+          1024
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 1024,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 201,
+      "app_sequence": 9,
+      "request_packet": 102,
+      "ack_packet": 103,
+      "reply_packets": [
+        104
+      ],
+      "witness_ack_packet": 57,
+      "witness_reply_packets": [
+        58
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.502,
+      "ack_to_first_ms": 3.143,
+      "req_to_complete_ms": 3.645,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 202,
+      "app_sequence": 10,
+      "request_packet": 105,
+      "ack_packet": 106,
+      "reply_packets": [
+        107
+      ],
+      "witness_ack_packet": 59,
+      "witness_reply_packets": [
+        60
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.547,
+      "ack_to_first_ms": 3.509,
+      "req_to_complete_ms": 4.056,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "READ",
+      "app_control": 203,
+      "app_sequence": 11,
+      "request_packet": 112,
+      "ack_packet": 113,
+      "reply_packets": [
+        114
+      ],
+      "witness_ack_packet": 64,
+      "witness_reply_packets": [
+        65
+      ],
+      "tcp_payload_bytes": [
+        174
+      ],
+      "witness_tcp_payload_bytes": [
+        134
+      ],
+      "req_to_ack_ms": 7.156,
+      "ack_to_first_ms": 5.007,
+      "req_to_complete_ms": 12.163,
+      "action": "SPLIT",
+      "witness_application_bytes": 109,
+      "witness_link_bytes": [
+        134
+      ],
+      "application_bytes": 134,
+      "application_fragment_bytes": [
+        127,
+        7
+      ],
+      "link_bytes": [
+        154,
+        20
+      ],
+      "layout": [
+        [
+          1,
+          2,
+          0,
+          0,
+          15
+        ],
+        [
+          10,
+          2,
+          0,
+          0,
+          31
+        ],
+        [
+          30,
+          4,
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          10,
+          2,
+          1,
+          1024,
+          1024
+        ],
+        [
+          30,
+          4,
+          0,
+          22,
+          22
+        ]
+      ],
+      "genuine_points_checked": 69,
+      "added_points": [
+        {
+          "group": 1,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 10,
+          "variation": 2,
+          "index": 1024,
+          "raw_hex": "01"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 21,
+          "raw_hex": "0000"
+        },
+        {
+          "group": 30,
+          "variation": 4,
+          "index": 22,
+          "raw_hex": "0000"
+        }
+      ]
+    },
+    {
+      "function": "SELECT",
+      "app_control": 204,
+      "app_sequence": 12,
+      "request_packet": 116,
+      "ack_packet": 117,
+      "reply_packets": [
+        118
+      ],
+      "witness_ack_packet": 66,
+      "witness_reply_packets": [
+        67
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.496,
+      "ack_to_first_ms": 3.13,
+      "req_to_complete_ms": 3.626,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    },
+    {
+      "function": "OPERATE",
+      "app_control": 205,
+      "app_sequence": 13,
+      "request_packet": 119,
+      "ack_packet": 120,
+      "reply_packets": [
+        121
+      ],
+      "witness_ack_packet": 68,
+      "witness_reply_packets": [
+        69
+      ],
+      "tcp_payload_bytes": [
+        49
+      ],
+      "witness_tcp_payload_bytes": [
+        49
+      ],
+      "req_to_ack_ms": 0.56,
+      "ack_to_first_ms": 4.311,
+      "req_to_complete_ms": 4.871,
+      "points": [
+        1,
+        3
+      ],
+      "status": [
+        0,
+        0
+      ],
+      "application_bytes": 32,
+      "link_bytes": [
+        49
+      ]
+    }
+  ]
+}
